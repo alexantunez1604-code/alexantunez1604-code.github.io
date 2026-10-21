@@ -1,6 +1,6 @@
-/* Balanza en la tarjeta de Presupuestos: el papel de la figura es el fondo rayado de la tarjeta (--paper2) */
+/* Balanza en la tarjeta de Presupuestos: el papel de la figura es el fondo blanco de la tarjeta */
 .iso.fig-bal{
-  --anatomy-paper:var(--paper2,#D8DDE0);--anatomy-card:var(--paper2,#D8DDE0);--anatomy-weight:.6px;
+  --anatomy-paper:var(--white,#FFFFFF);--anatomy-card:var(--white,#FFFFFF);--anatomy-weight:.6px;
   position:absolute;right:0;top:0;bottom:0;width:64%;display:flex;align-items:center;pointer-events:none}
 .iso.fig-bal svg{width:100%;height:100%}
 .iso.fig-bal [data-part="needle"] .iso-edge{stroke:var(--mag,#C8402F)}

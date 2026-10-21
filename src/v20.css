@@ -139,8 +139,7 @@ body.hero-top .bar::before{opacity:0}
 /* miniaturas planas: sin fibra de papel ni sombras */
 .m-dis{background:var(--paper)}
 .m-con{background:var(--paper2)}
-.m-pres{background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% 28px,var(--paper2)}
-.m-pres .fan i{background:var(--pl2);border:1px solid rgba(20,24,28,.34);box-shadow:none}
+.m-pres{background:var(--white)}
 .m-con .drw{background:var(--pl2);border:1px solid rgba(20,24,28,.34);box-shadow:none}
 .m-obra .tube{border-width:1px;background:rgba(255,255,255,.55);box-shadow:none}
 .m-obra.ok .tube{background:rgba(200,64,47,.18)}

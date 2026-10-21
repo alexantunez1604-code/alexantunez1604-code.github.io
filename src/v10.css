@@ -74,7 +74,7 @@
 .m-obra.ok .okk{opacity:1;transform:translate(-50%,0)}
 
 /* 03 · Presupuestos: doce informes en abanico */
-.m-pres{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px,var(--paper2)}
+.m-pres{background:var(--white)}
 .m-pres .big{position:absolute;left:16px;top:10px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(48px,5.4vw,80px);line-height:.9;letter-spacing:-.03em;transition:color .5s}
 .vcard:is(:hover,:focus-visible,.act) .m-pres .big{color:var(--mag)}
 .m-pres .lbl{position:absolute;left:16px;bottom:12px;font-size:14px;color:var(--cob);transition:opacity .3s}
