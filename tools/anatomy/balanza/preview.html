@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balanza · vista previa</title>
+<style>
+  body{margin:0;padding:24px;background:#E7EAEC;font-family:system-ui,sans-serif;display:grid;gap:24px}
+  .card{display:block;color:#14181C;text-decoration:none;position:relative;background:#F1F2F4;border:1.5px solid #14181C;border-top:7px solid #C8402F;max-width:560px}
+  .vm{display:block;position:relative;overflow:hidden;height:236px}
+  .big{position:absolute;left:16px;top:10px;font:italic 300 64px/0.9 Georgia,serif;letter-spacing:-.03em}
+  .lbl{position:absolute;left:16px;bottom:12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .zoom{width:1200px;background:#F1F2F4;border:1px solid #999}
+  .zoom .iso.fig-bal{position:relative;width:100%;height:auto}
+</style>
+</head>
+<body>
+  <a class="card" href="#" id="card"><span class="vm"><span class="iso fig-bal" data-theme="light" id="stage"></span><span class="big" id="out">+68.1 %</span><span class="lbl">ejecutado sobre el contractual</span></span></a>
+  <div class="zoom"><span class="iso fig-bal" data-theme="light" id="stage2"></span><span id="out2" hidden></span></div>
+  <script type="module">
+    import { mount } from "/src/anatomy/balanza.js";
+    const motion = new URLSearchParams(location.search).has("motion");
+    mount(document.getElementById("stage"), document.getElementById("out"), document.getElementById("card"), { motion });
+    mount(document.getElementById("stage2"), document.getElementById("out2"), document.querySelector(".zoom"), { motion });
+  </script>
+</body>
+</html>

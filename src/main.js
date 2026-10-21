@@ -72,6 +72,13 @@ var JOBS=[
   show(6);
 })();
 
+/* ---------- balanza de Presupuestos (anatomy): se carga cuando la tarjeta se acerca ---------- */
+(function(){
+  var pres=document.querySelector('.m-pres');if(!pres||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(entries,io){if(!entries[0].isIntersecting)return;io.disconnect();
+    import('./anatomy/balanza.js').then(function(m){m.mount(pres.querySelector('.fig-bal'),pres.querySelector('.big'),pres.closest('.vcard'))})},{rootMargin:'400px 0px'}).observe(pres);
+})();
+
 /* ---------- ocho ejes del criterio de diseño: se trazan y el punto viaja a su sitio ---------- */
 (function(){
   var P=[['Sobrio','Expresivo',100],['Preciso','Intuitivo',9],['Técnico','Poético',51],['Silencioso','Manifiesto',92],['Luminoso','Sombrío',79],['Orden','Gesto',78],['Futuro','Tierra',13],['Colectivo','De autor',87]];
