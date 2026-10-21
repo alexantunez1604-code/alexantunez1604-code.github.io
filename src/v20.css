@@ -133,9 +133,8 @@ body.hero-top .bar::before{opacity:0}
 .vcard:is(:hover,:focus-visible,.act) .vgo{color:var(--mag)}
 .vcard:is(:hover,:focus-visible,.act) .vgo::after{width:60px}
 .vm .vh{left:14px;bottom:10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--ink2);transform:none}
-.m-dis .vh{left:auto;right:14px;bottom:10px;transform:none}
 /* miniaturas planas: sin fibra de papel ni sombras */
-.m-dis{background:var(--paper)}
+.m-dis{background:var(--white)}
 .m-con{background:var(--white)}
 .m-pres{background:var(--white)}
 .m-doc{background:var(--white)}
