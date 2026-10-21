@@ -41,25 +41,9 @@
 .vm .vh{position:absolute;left:16px;bottom:8px;z-index:3;font-size:26px;transform:rotate(-2deg);transition:opacity .45s}
 .vcard:is(:hover,:focus-visible,.act) .vm .vh{opacity:0}
 
-/* 01 · BIM: el modelo se separa por capas */
-.m-bim{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/26px 26px,var(--paper2);perspective:1100px}
-.m-bim .stk{position:absolute;left:50%;top:50%;width:min(72%,420px);aspect-ratio:7/5;transform-style:preserve-3d;
-  transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-32deg);animation:stk 9s ease-in-out infinite}
-@keyframes stk{0%,100%{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-32deg)}50%{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-21deg)}}
-.m-bim .pl{position:absolute;inset:0;display:block;transform:translateZ(calc(var(--k)*9px));transition:transform .95s var(--out)}
-.m-bim .pl svg{display:block;width:100%;height:100%}
-.vcard:is(:hover,:focus-visible,.act) .m-bim .pl{transform:translateZ(calc(var(--k)*46px))}
-.m-bim .lbls{position:absolute;right:16px;top:16px;z-index:2;display:grid;gap:7px;font-size:14px;color:var(--ink)}
-.m-bim .lbls b{display:flex;align-items:center;gap:8px;font-weight:600;opacity:0;transform:translateX(12px);
-  transition:opacity .5s var(--out) calc(var(--d)*90ms),transform .5s var(--out) calc(var(--d)*90ms)}
-.m-bim .lbls i{display:block;width:10px;height:10px}
-.vcard:is(:hover,:focus-visible,.act) .m-bim .lbls b{opacity:1;transform:none}
-
-/* 02 · Obra: burbuja de nivel */
-@keyframes sway{0%,100%{transform:translate(calc(-50% - 70px),-50%)}50%{transform:translate(calc(-50% + 58px),-50%)}}
-
-/* 03 · Presupuestos: doce informes en abanico */
-.m-pres,.m-obra{background:var(--white)}
+/* 01 a 03 · BIM, Obra y Presupuestos: figuras de anatomy (src/anatomy/) sobre fondo blanco,
+   con cifra, leyenda y rótulo que narra cada fase */
+.m-bim,.m-pres,.m-obra{background:var(--white)}
 .m-fig{--big:clamp(38px,4.2vw,62px)}
 .m-fig .big{position:absolute;left:16px;top:12px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:var(--big);line-height:.9;letter-spacing:-.03em;transition:color .5s}
 .vcard:is(:hover,:focus-visible,.act) .m-fig .big{color:var(--mag)}
@@ -73,6 +57,8 @@
 .m-fig .kw.t{width:10px;height:10px;border-radius:1px}
 .m-fig .kw.n{width:5px;height:13px;vertical-align:-2px}
 .m-fig .kw.g{width:12px;height:4px;vertical-align:2px;border-color:var(--mag)}
+.m-fig .kw.b{width:14px;height:5px;vertical-align:1px;border-radius:1px}
+.m-fig .kw.p{width:3px;height:14px;vertical-align:-3px;border-radius:2px}
 
 /* 04 · Diseño: marcas de corrección sobre un croquis */
 .m-dis{background:var(--paper)}
@@ -282,20 +268,14 @@
   .vw{padding:18px 14px 24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .m-bim .stk{animation:none}
-  .vcard,.m-bim .pl,.m-bim .lbls b,.m-dis svg path,.m-con .drw,.ct b,.st-d b,.st-d p{transition:none;animation:none}
+  .vcard,.m-dis svg path,.m-con .drw,.ct b,.st-d b,.st-d p{transition:none;animation:none}
   .vcard:is(:hover,:focus-visible,.act) .m-doc svg g path,.vcard:is(:hover,:focus-visible,.act) .m-doc .bubs{animation:none}
   .ct b{transform:none}
   .m-dis svg path{stroke-dashoffset:0}
-}
-@media (hover:none){
-  .m-bim .lbls b{opacity:1;transform:none}
 }
 
 /* entrada de las tarjetas (propiedad individual: no choca con el levantado al pasar el cursor) */
 .vcard{transition:transform .6s var(--out),box-shadow .6s var(--out),opacity .9s var(--out) var(--dl,0s),translate .9s var(--out) var(--dl,0s)}
 .js:not(.rm) .vgrid .vcard:not(.in){opacity:0;translate:0 38px}
-/* la burbuja de nivel: transición propia mientras sigue al cursor */
 a.btn{text-decoration:none}
-.m-bim .pl path{fill:none}
 .vw .qtabs{margin-top:clamp(24px,3vw,36px)}
