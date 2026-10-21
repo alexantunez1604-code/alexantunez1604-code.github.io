@@ -10,7 +10,8 @@ import U from "./union.data.js";
 
 export const WIDTH = 300;
 export const HEIGHT = 340;
-export const AZIMUTH = 32;          // como la vista 3D del plano CM-02: de frente la cara de los pernos
+export const AZIMUTH = 35;          // como la vista 3D del plano CM-02: de frente la cara de los pernos
+export const ELEVATION = 32;
 const MM = 4;
 
 /* ---------- piezas en mm ---------- */
@@ -30,29 +31,30 @@ const WASH34 = { r: 20, h: 4 }, WASH58 = { r: 16, h: 4 };
 
 /* ---------- despiece en etapas (mm) ---------- */
 const stage = (s, a, b) => { const t = Math.min(1, Math.max(0, (s - a) / (b - a))); return t * t * (3 - 2 * t); };
-/* orden de desmontaje real: salen las tuercas de los pernos, los pernos se retiran por la cabeza,
-   suben las tres columnas de madera, salen las tuercas de los anclajes y sube la platina con sus alas
-   soldadas (PB-2). Los anclajes quedan embebidos en el podio. */
+/* orden de desmontaje real: salen las tuercas de los pernos, los pernos se retiran por la cabeza y
+   las columnas de madera se separan: la CM2-A del fondo sale arriba a la izquierda (al espacio libre),
+   la central CM2-B sube y la CM2-A del frente sube más. Al final las tuercas de los anclajes salen
+   lo justo para dejar libre la varilla. La platina con sus alas soldadas (PB-2) queda en el podio. */
 const moves = (s) => {
-  const lift = 560 * stage(s, 0.38, 0.68), plate = 120 * stage(s, 0.72, 0.97);
+  const lift = stage(s, 0.36, 0.7), out = stage(s, 0.5, 0.88);
   return {
-    tuercaPerno: [90 * stage(s, 0, 0.2), 0, 0],
+    tuercaPerno: [150 * stage(s, 0, 0.22), 0, 0],
     perno: [-300 * stage(s, 0.14, 0.4), 0, 0],
-    columna: () => [0, 0, lift],
-    centro: [0, 0, lift],
-    tuercaAnclaje: [0, 0, 160 * stage(s, 0.55, 0.8)],
-    platina: [0, 0, plate],
-    ala: () => [0, 0, plate],
+    columna: (side) => (side < 0 ? [-500 * out, 0, 420 * lift] : [0, 0, 560 * lift]),
+    centro: [0, 0, 460 * lift],
+    tuercaAnclaje: [0, 0, 55 * stage(s, 0.72, 0.95)],
+    platina: [0, 0, 0],
+    ala: () => [0, 0, 0],
   };
 };
 const shift = (b, [dx, dy, dz]) => ({ x: [b.x[0] + dx, b.x[1] + dx], y: [b.y[0] + dy, b.y[1] + dy], z: [b.z[0] + dz, b.z[1] + dz] });
 
 /* ---------- cámara: encuadra la unión despiezada, no más ---------- */
 const W = (p) => p.map((v) => v / MM);
-const EXTENT = [[-450, -125, -310], [330, 125, 1330]];
+const EXTENT = [[-640, -125, -310], [340, 125, 1330]];
 const corners = [];
 for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) corners.push(W([EXTENT[x][0], EXTENT[y][1], EXTENT[z][2]]));
-export const P = k.fitProjection(corners, WIDTH, HEIGHT, { pad: 4, azimuth: AZIMUTH });
+export const P = k.fitProjection(corners, WIDTH, HEIGHT, { pad: 4, azimuth: AZIMUTH, elevation: ELEVATION });
 
 /* encuadres: armada en reposo, despiezada al abrir; la figura pasa de uno a otro */
 const frame = (lo, hi, pad) => {
