@@ -31,18 +31,19 @@ const WASH34 = { r: 20, h: 4 }, WASH58 = { r: 16, h: 4 };
 
 /* ---------- despiece en etapas (mm) ---------- */
 const stage = (s, a, b) => { const t = Math.min(1, Math.max(0, (s - a) / (b - a))); return t * t * (3 - 2 * t); };
-/* orden de desmontaje real: salen las tuercas de los pernos, los pernos se retiran por la cabeza y
-   las columnas de madera se separan: la CM2-A del fondo sale arriba a la izquierda (al espacio libre),
-   la central CM2-B sube y la CM2-A del frente sube más. Al final las tuercas de los anclajes salen
-   lo justo para dejar libre la varilla. La platina con sus alas soldadas (PB-2) queda en el podio. */
+/* vista explotada en orden de desmontaje: salen las tuercas de los pernos, los pernos se retiran por
+   la cabeza, el conjunto de madera sube con pernos y tuercas alineados a sus agujeros y luego todo se
+   abre en fila sobre el eje de los pernos (pernos, CM2-A, CM2-B, CM2-A, arandelas y tuercas).
+   La platina con sus alas (PB-2) y los anclajes quedan en el podio; sus tuercas suben al final. */
+const LIFT = 450, SPREAD = 240;
 const moves = (s) => {
-  const lift = stage(s, 0.36, 0.7), out = stage(s, 0.5, 0.88);
+  const nut = stage(s, 0, 0.2), out = stage(s, 0.12, 0.38), lift = LIFT * stage(s, 0.38, 0.65), apart = SPREAD * stage(s, 0.6, 0.9);
   return {
-    tuercaPerno: [150 * stage(s, 0, 0.22), 0, 0],
-    perno: [-300 * stage(s, 0.14, 0.4), 0, 0],
-    columna: (side) => (side < 0 ? [-500 * out, 0, 420 * lift] : [0, 0, 560 * lift]),
-    centro: [0, 0, 460 * lift],
-    tuercaAnclaje: [0, 0, 55 * stage(s, 0.72, 0.95)],
+    tuercaPerno: [120 * nut + apart, 0, lift],
+    perno: [-320 * out - apart, 0, lift],
+    columna: (side) => [side * apart, 0, lift],
+    centro: [0, 0, lift],
+    tuercaAnclaje: [0, 0, 55 * stage(s, 0.75, 0.95)],
     platina: [0, 0, 0],
     ala: () => [0, 0, 0],
   };
@@ -51,7 +52,7 @@ const shift = (b, [dx, dy, dz]) => ({ x: [b.x[0] + dx, b.x[1] + dx], y: [b.y[0] 
 
 /* ---------- cámara: encuadra la unión despiezada, no más ---------- */
 const W = (p) => p.map((v) => v / MM);
-const EXTENT = [[-640, -125, -310], [340, 125, 1330]];
+const EXTENT = [[-720, -125, -310], [530, 125, 1100]];
 const corners = [];
 for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) corners.push(W([EXTENT[x][0], EXTENT[y][1], EXTENT[z][2]]));
 export const P = k.fitProjection(corners, WIDTH, HEIGHT, { pad: 4, azimuth: AZIMUTH, elevation: ELEVATION });
@@ -63,7 +64,7 @@ const frame = (lo, hi, pad) => {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
 };
-export const VIEW = { armada: frame([-235, -125, -310], [235, 125, 770], 6), despiezada: frame(EXTENT[0], EXTENT[1], 4) };
+export const VIEW = { armada: frame([-235, -125, -310], [235, 125, 650], 6), despiezada: frame(EXTENT[0], EXTENT[1], 4) };
 export const viewAt = (s) => { const t = s * s * (3 - 2 * s); return VIEW.armada.map((v, i) => v + (VIEW.despiezada[i] - v) * t).map((v) => v.toFixed(1)).join(" "); };
 
 const at = (p) => k.iso(W(p), P);
@@ -183,7 +184,7 @@ export function bodyAt(s) {
 
   // pernos pasantes: cabeza a −x; arandela y tuerca a +x; vástago visible fuera de la madera y las alas
   for (const p of PERNOS) {
-    const y = p.y, z = p.z, dx = m.perno[0];
+    const y = p.y, z = p.z + m.perno[2], dx = m.perno[0];
     const blocks = [...columnas, ...alas, centro].filter((o) => crosses(y, z, PERNO_R, o)).map((o) => o.x);
     const head = [COLUMNAS[0].x[0] - HEAD58.h + dx, COLUMNAS[0].x[0] + dx];
     spans([head[1], p.x[1] + dx], blocks).forEach(([x0, x1]) => put(rod([x0, x1], y, z, PERNO_R), discX(x0, x1, y, z, PERNO_R)));

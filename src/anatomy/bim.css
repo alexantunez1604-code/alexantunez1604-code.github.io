@@ -7,4 +7,4 @@
 .iso.fig-bim .w-exceso>.iso-edge{stroke:var(--mag,#C8402F);stroke-width:1px}
 .iso.fig-bim .w-exceso>.iso-crease,.iso.fig-bim .w-exceso>.iso-bevel{stroke:var(--mag,#C8402F);opacity:.55}
 /* en la tarjeta grande de escritorio la unión, alta y estrecha, toma más ancho */
-@media (min-width:861px){.vc-lg .iso.fig-bim{left:30%;top:24px;bottom:40px}}
+@media (min-width:861px){.vc-lg .iso.fig-bim{left:20%;top:20px;bottom:36px}}
