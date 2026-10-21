@@ -295,7 +295,7 @@ document.querySelectorAll('.btn').forEach(enhance);
     o=o||{};if(!arts[id])return;
     if(cur===id&&!panel.hidden){if(!o.noScroll)toPanel();return}
     if(cur){arts[cur].querySelectorAll('.num').forEach(function(c){c.dispatchEvent(new Event('numrest'))});if(LEAVE[cur])LEAVE[cur]()}
-    cur=id;panel.hidden=false;var cc=document.querySelector('.cur');if(cc)cc.classList.remove('on');
+    cur=id;panel.hidden=false;
     ORDER.forEach(function(k){arts[k].hidden=k!==id});
     tabs.forEach(function(t){var on=t.dataset.w===id;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
       if(on){var p=t.parentNode;p.scrollLeft=Math.max(0,t.offsetLeft-24)}});
@@ -557,16 +557,6 @@ document.querySelectorAll('.btn').forEach(enhance);
   });
   /* líneas de cota que se dibujan al entrar */
   gsap.utils.toArray('.cota').forEach(function(c){ScrollTrigger.create({trigger:c,start:'top 92%',once:true,onEnter:function(){c.classList.add('in')}})});
-  if(matchMedia('(pointer:fine)').matches){
-    /* caja que sigue al cursor sobre las piezas que se pueden abrir */
-    var cur=document.createElement('div'),ci=document.createElement('span');cur.className='cur';ci.className='ci';cur.appendChild(ci);cur.setAttribute('aria-hidden','true');document.body.appendChild(cur);
-    document.documentElement.classList.add('has-cur');
-    var cx=gsap.quickTo(cur,'x',{duration:.4,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.4,ease:'power3'}),shown=false;
-    document.addEventListener('pointermove',function(e){cx(e.clientX);cy(e.clientY);
-      var t=e.target.closest?e.target.closest('[data-cur]'):null;
-      if(t){if(ci.textContent!==t.dataset.cur)ci.textContent=t.dataset.cur;if(!shown){gsap.set(cur,{x:e.clientX,y:e.clientY});shown=true}cur.classList.add('on')}else{cur.classList.remove('on');shown=false}},{passive:true});
-    document.addEventListener('pointerleave',function(){cur.classList.remove('on')});
-  }
   /* panorámica: la imagen se desplaza un poco más despacio que la página */
   var pano=document.querySelector('.pano');
   if(pano){

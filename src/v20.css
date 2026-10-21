@@ -60,8 +60,6 @@ body.hero-top .bar::before{opacity:0}
 .lb-f{background:var(--pl2);border:1px solid var(--rule2)}
 .lb-im{background:#fff}
 .lb-x{border-radius:0;background:var(--pl2);border:1px solid var(--rule2)}
-.cur .ci{border-radius:0;background:var(--pl2);border:1px solid var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;font-size:12.5px;letter-spacing:.2em}
-.cur .ci::before{display:none}
 .vbar{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--rule2)}
 
 /* las cruces de la plancha del Método compartían nombre con la línea de tiempo (.tl): se anula su margen y su borde */
