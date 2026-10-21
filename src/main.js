@@ -76,7 +76,7 @@ var JOBS=[
 (function(){
   var pres=document.querySelector('.m-pres');if(!pres||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(entries,io){if(!entries[0].isIntersecting)return;io.disconnect();
-    import('./anatomy/balanza.js').then(function(m){m.mount(pres.querySelector('.fig-bal'),pres.querySelector('.big'),pres.closest('.vcard'))})},{rootMargin:'400px 0px'}).observe(pres);
+    import('./anatomy/balanza.js').then(function(m){m.mount(pres.querySelector('.fig-bal'),pres.querySelector('.big'),pres.closest('.vcard'),pres.querySelector('.lbl'))})},{rootMargin:'400px 0px'}).observe(pres);
 })();
 
 /* ---------- ocho ejes del criterio de diseño: se trazan y el punto viaja a su sitio ---------- */

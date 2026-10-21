@@ -8,15 +8,26 @@ import "./balanza.css";
 import { translateAlong } from "./kit/iso-kit.mjs";
 import SVG from "./balanza.gen.js";
 import { P, PAD_UP, PAD_DOWN, DROP, beamSvg, needleSvg, padSvg, knobMarkSvg, hangOffset, padLimit } from "./balanza.geo.mjs";
-import { PHI_TARGET, lectura } from "./balanza.model.mjs";
+import { PHI_TARGET, EXCESO, lectura } from "./balanza.model.mjs";
 
 const STIFF = 30, DAMP = 5;            // ω₀ ≈ 5.5 rad/s, ζ ≈ 0.45: un vaivén y se asienta
 /* Fases y su duración en segundos; "swing" dura hasta que el fiel se asienta. */
 const STEPS = { lift: 1.0, equal: 1.3, drop: 0.55 };
 const NEXT = { lift: "equal", equal: "drop", drop: "swing" };
 const smooth = (t) => t * t * (3 - 2 * t);
+/* Rótulo de cada fase; en reposo vuelve el texto original de la tarjeta. */
+const SAYS = { lift: "Contractual = campo", equal: "Contractual = campo", drop: `+${EXCESO} % de metrado adicional`, swing: `+${EXCESO} % de metrado adicional` };
 
-export function mount(stage, readout, card) {
+export function mount(stage, readout, card, caption) {
+  const resting = caption ? caption.textContent : "";
+  let said = resting, swap = 0;
+  const say = (text) => {
+    if (!caption || text === said) return;
+    said = text;
+    caption.classList.add("swap");
+    clearTimeout(swap);
+    swap = setTimeout(() => { caption.textContent = text; caption.classList.remove("swap"); }, 180);
+  };
   stage.innerHTML = SVG;
   const svg = stage.querySelector("svg");
   const part = (name) => svg.querySelector(`[data-part="${name}"]`);
@@ -42,6 +53,7 @@ export function mount(stage, readout, card) {
     exceso.setAttribute("opacity", shown.toFixed(3));
     const text = lectura(phi);
     if (readout.textContent !== text) readout.textContent = text;
+    say(SAYS[phase] || resting);
   }
 
   function tick(now) {

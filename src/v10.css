@@ -77,7 +77,13 @@
 .m-pres{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px,var(--paper2)}
 .m-pres .big{position:absolute;left:16px;top:10px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(48px,5.4vw,80px);line-height:.9;letter-spacing:-.03em;transition:color .5s}
 .vcard:is(:hover,:focus-visible,.act) .m-pres .big{color:var(--mag)}
-.m-pres .lbl{position:absolute;left:16px;bottom:12px;font-size:14px;color:var(--cob)}
+.m-pres .lbl{position:absolute;left:16px;bottom:12px;font-size:14px;color:var(--cob);transition:opacity .3s}
+.m-pres .lbl.swap{opacity:0}
+/* leyenda: cada muestra copia lo que lleva su platillo */
+.m-pres .bkey{position:absolute;left:16px;top:calc(clamp(48px,5.4vw,80px)*.9 + 24px);display:grid;gap:3px;font-size:12px;letter-spacing:.06em;color:var(--ink2)}
+.m-pres .kw{display:inline-block;width:7px;height:11px;margin-right:3px;vertical-align:-1px;border:1.5px solid var(--ink);border-radius:2px 2px 1px 1px;background:#F3F4F5}
+.m-pres .kw:last-of-type{margin-right:7px}
+.m-pres .kw.r{height:8px;border-color:var(--mag)}
 
 /* 04 · Diseño: marcas de corrección sobre un croquis */
 .m-dis{background:var(--paper)}
