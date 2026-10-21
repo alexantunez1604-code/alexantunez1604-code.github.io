@@ -3,5 +3,8 @@
   --anatomy-paper:var(--white,#FFFFFF);--anatomy-card:var(--white,#FFFFFF);--anatomy-weight:.6px;
   position:absolute;left:44%;right:10px;top:10px;bottom:34px;display:flex;align-items:center;pointer-events:none}
 .iso.fig-bim svg{width:100%;height:100%}
-/* en la tarjeta grande de escritorio la maqueta, alta y estrecha, toma más ancho */
+/* el acero de la unión lleva el contorno rojo */
+.iso.fig-bim .w-exceso>.iso-edge{stroke:var(--mag,#C8402F);stroke-width:1px}
+.iso.fig-bim .w-exceso>.iso-crease,.iso.fig-bim .w-exceso>.iso-bevel{stroke:var(--mag,#C8402F);opacity:.55}
+/* en la tarjeta grande de escritorio la unión, alta y estrecha, toma más ancho */
 @media (min-width:861px){.vc-lg .iso.fig-bim{left:30%;top:24px;bottom:40px}}

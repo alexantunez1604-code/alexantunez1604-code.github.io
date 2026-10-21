@@ -57,8 +57,6 @@
 .m-fig .kw.t{width:10px;height:10px;border-radius:1px}
 .m-fig .kw.n{width:5px;height:13px;vertical-align:-2px}
 .m-fig .kw.g{width:12px;height:4px;vertical-align:2px;border-color:var(--mag)}
-.m-fig .kw.b{width:14px;height:5px;vertical-align:1px;border-radius:1px}
-.m-fig .kw.p{width:3px;height:14px;vertical-align:-3px;border-radius:2px}
 
 /* 04 · Diseño: marcas de corrección sobre un croquis */
 .m-dis{background:var(--paper)}
