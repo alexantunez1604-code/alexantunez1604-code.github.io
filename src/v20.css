@@ -136,9 +136,8 @@ body.hero-top .bar::before{opacity:0}
 .m-dis .vh{left:auto;right:14px;bottom:10px;transform:none}
 /* miniaturas planas: sin fibra de papel ni sombras */
 .m-dis{background:var(--paper)}
-.m-con{background:var(--paper2)}
+.m-con{background:var(--white)}
 .m-pres{background:var(--white)}
-.m-con .drw{background:var(--pl2);border:1px solid rgba(20,24,28,.34);box-shadow:none}
 .m-doc{background:#1A1E22}
 .m-doc .chalk{left:14px;bottom:10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--on-ink2)}
 
