@@ -1,0 +1,10 @@
+/* Figura de Docencia en su tarjeta: papel blanco, columna propia a la derecha del texto */
+.iso.fig-doc{
+  --anatomy-paper:var(--white,#FFFFFF);--anatomy-card:var(--white,#FFFFFF);--anatomy-weight:.6px;
+  position:absolute;left:44%;right:10px;top:10px;bottom:34px;display:flex;align-items:center;pointer-events:none}
+.iso.fig-doc svg{width:100%;height:100%}
+/* la diapositiva en la ventanilla lleva el contorno rojo */
+.iso.fig-doc .w-exceso>.iso-edge{stroke:var(--mag,#C8402F);stroke-width:1px}
+.iso.fig-doc .w-exceso>.iso-crease,.iso.fig-doc .w-exceso>.iso-bevel{stroke:var(--mag,#C8402F);opacity:.55}
+/* haz del proyector: una luz tenue entre la lente y la imagen */
+.iso.fig-doc .iso-beam{fill:var(--anatomy-faint);opacity:.45;stroke:none}

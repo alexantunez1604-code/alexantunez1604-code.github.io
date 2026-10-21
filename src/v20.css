@@ -138,8 +138,7 @@ body.hero-top .bar::before{opacity:0}
 .m-dis{background:var(--paper)}
 .m-con{background:var(--white)}
 .m-pres{background:var(--white)}
-.m-doc{background:#1A1E22}
-.m-doc .chalk{left:14px;bottom:10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--on-ink2)}
+.m-doc{background:var(--white)}
 
 /* ---------- contacto y quién soy: fondos lisos, sin fotografía ---------- */
 #contacto{background:var(--ink)}

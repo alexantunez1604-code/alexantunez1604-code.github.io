@@ -80,6 +80,7 @@ var JOBS=[
   near(document.querySelector('.m-obra'),function(vm){import('./anatomy/obra.js').then(function(m){m.mount(vm.querySelector('.fig-obra'),vm.closest('.vcard'),vm.querySelector('.lbl'))})});
   near(document.querySelector('.m-bim'),function(vm){import('./anatomy/bim.js').then(function(m){m.mount(vm.querySelector('.fig-bim'),vm.closest('.vcard'),vm.querySelector('.lbl'))})});
   near(document.querySelector('.m-con'),function(vm){import('./anatomy/concursos.js').then(function(m){m.mount(vm.querySelector('.fig-con'),vm.closest('.vcard'),vm.querySelector('.lbl'))})});
+  near(document.querySelector('.m-doc'),function(vm){import('./anatomy/docencia.js').then(function(m){m.mount(vm.querySelector('.fig-doc'),vm.closest('.vcard'),vm.querySelector('.lbl'))})});
 })();
 
 /* ---------- ocho ejes del criterio de diseño: se trazan y el punto viaja a su sitio ---------- */
