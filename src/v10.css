@@ -49,6 +49,7 @@
 .vcard:is(:hover,:focus-visible,.act) .m-fig .big{color:var(--mag)}
 .m-fig .lbl{position:absolute;left:16px;bottom:11px;font-size:12px;letter-spacing:.1em;color:var(--cob);transition:opacity .3s}
 .m-fig .lbl.swap{opacity:0}
+.m-fig .big small{font-size:.42em;letter-spacing:0}
 /* leyenda: cada muestra copia lo que lleva su platillo */
 .m-fig .bkey{position:absolute;left:16px;top:calc(var(--big)*.9 + 26px);display:grid;gap:4px;font-size:11px;letter-spacing:.05em;color:var(--ink2)}
 .m-fig .kw{display:inline-block;width:7px;height:11px;margin-right:3px;vertical-align:-1px;border:1.5px solid var(--ink);border-radius:2px 2px 1px 1px;background:#F3F4F5}
