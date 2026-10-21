@@ -5,19 +5,18 @@ import "./kit/iso.css";
 import "./bim.css";
 import SVG from "./bim.gen.js";
 import U from "./union.data.js";
-import { bodyAt } from "./bim.geo.mjs";
+import { bodyAt, viewAt, PIEZAS } from "./bim.geo.mjs";
 
 const RUN = 2.2;                         // segundos de armada a despiezada
-const ACERO = U.anclaje.length + 1 + U.cartela.length + U.perno.length;
-const PIEZAS = 1 + ACERO + U.pilares.length + 1;
+/* rótulos del despiece, con los nombres del plano CM-02 y las piezas de la geometría */
 const SAYS = [
-  [0.02, `Se despieza: ${PIEZAS} piezas`],
-  [0.95, `${ACERO} de acero · ${U.pilares.length + 1} de madera · podio`],
+  [0.02, "Despiece de la unión CM-02"],
+  [0.95, `Platina, ${U.cartela.length} alas, ${U.anclaje.length} anclajes, ${U.perno.length} pernos · ${PIEZAS.tornilleria} tuercas y arandelas`],
 ];
 
 export function mount(stage, card, caption) {
   stage.innerHTML = SVG;
-  const union = stage.querySelector('[data-part="union"]');
+  const svg = stage.querySelector("svg"), union = stage.querySelector('[data-part="union"]');
   const resting = caption ? caption.textContent : "";
   let said = resting, swap = 0;
   const say = (text) => {
@@ -30,7 +29,7 @@ export function mount(stage, card, caption) {
 
   let share = 0, target = 0, last = 0, frame = 0, visible = false, drawn = 0;
   function draw() {
-    if (share !== drawn) { union.innerHTML = bodyAt(share); drawn = share; }
+    if (share !== drawn) { union.innerHTML = bodyAt(share); svg.setAttribute("viewBox", viewAt(share)); drawn = share; }
     let text = resting;
     for (const [from, t] of SAYS) if (share >= from) text = t;
     say(text);

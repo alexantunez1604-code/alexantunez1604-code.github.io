@@ -1,105 +1,157 @@
-/* Geometría de la figura BIM: la unión podio de concreto + acero + pilar doble de madera del
-   Módulo 1B de Gocta, con las piezas y medidas que extrae tools/anatomy/bim/extract.mjs del modelo (src/anatomy/union.data.js).
-   Mundo: 1 unidad = 4 mm; x a lo largo de la unión, y en profundidad, z hacia arriba.
-   El despiece se describe con share (0 armada, 1 despiezada) y se redibuja ordenando por profundidad. */
+/* Geometría de la figura BIM: la unión CM-02 del Módulo 1B de Gocta (podio de concreto, platina PB-2,
+   columnas de madera CM2-A y CM2-B). Las piezas y su posición salen del modelo (union.data.js, que
+   extrae tools/anatomy/bim/extract.mjs); el plano CM-02 corrige lo que el modelo simplifica:
+   alas visibles entre columnas (75 + 6 + 100 + 6 + 75), platina apoyada en el podio, podio biselado,
+   varillas de 3/4" con arandela y doble tuerca, y pernos de 5/8" con cabeza, arandela y tuerca.
+   Mundo: 1 unidad = 4 mm; x a lo largo de la unión, y en profundidad, z hacia arriba (en mm hasta pintar). */
 import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
 import U from "./union.data.js";
 
 export const WIDTH = 300;
-export const HEIGHT = 380;
+export const HEIGHT = 340;
 export const AZIMUTH = 58;
 const MM = 4;
-const box = (b) => ({ x: b.x.map((v) => v / MM), y: b.y.map((v) => v / MM), z: b.z.map((v) => v / MM) });
 
-const PODIO = box(U.podio), PLANCHA = box(U.plancha), RELLENO = box(U.relleno);
-const PILARES = U.pilares.map(box), CARTELAS = U.cartela.map(box), ANCLAJES = U.anclaje.map(box), PERNOS = U.perno.map(box);
+/* ---------- piezas en mm ---------- */
+const ALA = 5.6;                                          // espesor de ala que el modelo deja dentro de la columna
+const PLATINA = U.plancha;
+const TOP = PLATINA.z[0];                                 // la platina apoya en el podio (plano CM-02)
+const PODIO = { ...U.podio, z: [U.podio.z[0], TOP] };
+const CHAMFER = { x: PODIO.x[1] - PLATINA.x[1], z: 45 };   // bisel del podio en sus extremos
+const CENTRO = U.relleno;                                 // CM2-B, 100 × 200
+const COLUMNAS = U.pilares.map((b) => ({ ...b, x: b.x.map((v) => v + Math.sign(b.x[0] + b.x[1]) * ALA) }));   // CM2-A, 75 × 200
+const ALAS = U.cartela;
+const VARILLA_R = 19.05 / 2, PERNO_R = 15.88 / 2;          // 3/4" y 5/8"
+const VARILLAS = U.anclaje.map((b) => ({ x: (b.x[0] + b.x[1]) / 2, y: (b.y[0] + b.y[1]) / 2, z: b.z }));
+const PERNOS = U.perno.map((b) => ({ x: b.x, y: (b.y[0] + b.y[1]) / 2, z: (b.z[0] + b.z[1]) / 2 }));
+const NUT34 = { af: 31.75, h: 18.6 }, NUT58 = { af: 26.99, h: 15.5 }, HEAD58 = { af: 23.8, h: 10 };
+const WASH34 = { r: 20, h: 4 }, WASH58 = { r: 16, h: 4 };
 
-/* desplazamientos del despiece, en mm, por etapas: sube el conjunto superior, salen plancha y anclajes,
-   se abren pilares y cartelas y el relleno sale al frente; los pernos quedan en su sitio */
-const LIFT = 400 / MM, PLATE_UP = 330 / MM, ANCHOR_UP = 260 / MM;
-const OUT_PILAR = 220 / MM, OUT_CARTELA = 130 / MM, OUT_RELLENO = 280 / MM;
+/* ---------- despiece en etapas (mm) ---------- */
 const stage = (s, a, b) => { const t = Math.min(1, Math.max(0, (s - a) / (b - a))); return t * t * (3 - 2 * t); };
 const moves = (s) => {
-  const up = stage(s, 0, 0.35) * LIFT, apart = stage(s, 0.45, 0.9);
+  const nuts = stage(s, 0, 0.3), lift = stage(s, 0.35, 0.7), apart = stage(s, 0.55, 1);
   return {
-    plancha: [0, 0, stage(s, 0.25, 0.55) * PLATE_UP],
-    anclaje: [0, 0, stage(s, 0.35, 0.65) * ANCHOR_UP],
-    pilar: (i) => [(i ? 1 : -1) * apart * OUT_PILAR, 0, up],
-    cartela: (i) => [(i ? 1 : -1) * apart * OUT_CARTELA, 0, up],
-    relleno: [0, apart * OUT_RELLENO, up],
-    perno: [0, 0, up],
+    tuercaPerno: [90 * nuts + 70 * apart, 0, 230 * lift],
+    tuercaAnclaje: [0, 0, 160 * stage(s, 0.15, 0.45)],
+    platina: [0, 0, 120 * stage(s, 0.3, 0.6)],
+    columna: (side) => [side * 110 * apart, 0, 230 * lift],
+    ala: (side) => [side * 60 * apart, 0, 230 * lift],
+    centro: [0, 200 * apart, 230 * lift],
+    perno: [0, 0, 230 * lift],
   };
 };
 const shift = (b, [dx, dy, dz]) => ({ x: [b.x[0] + dx, b.x[1] + dx], y: [b.y[0] + dy, b.y[1] + dy], z: [b.z[0] + dz, b.z[1] + dz] });
-const at3 = (b) => [(b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2];
 
-const EXT = shift({ x: [-345 / MM, 345 / MM], y: [-120 / MM, (100 + 280) / MM], z: [-310 / MM, (500 + 400) / MM] }, [0, 0, 0]);
-export const P = k.fitProjection(
-  [[EXT.x[0], EXT.y[0], EXT.z[0]], [EXT.x[1], EXT.y[1], EXT.z[1]], [EXT.x[0], EXT.y[1], EXT.z[0]], [EXT.x[1], EXT.y[0], EXT.z[1]], [EXT.x[0], EXT.y[0], EXT.z[1]], [EXT.x[1], EXT.y[1], EXT.z[0]]],
-  WIDTH,
-  HEIGHT,
-  { pad: 8, azimuth: AZIMUTH },
-);
+/* ---------- cámara: encuadra la unión despiezada, no más ---------- */
+const W = (p) => p.map((v) => v / MM);
+const EXTENT = [[-330, -120, -310], [330, 300, 800]];
+const corners = [];
+for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) corners.push(W([EXTENT[x][0], EXTENT[y][1], EXTENT[z][2]]));
+export const P = k.fitProjection(corners, WIDTH, HEIGHT, { pad: 4, azimuth: AZIMUTH });
 
+/* encuadres: armada en reposo, despiezada al abrir; la figura pasa de uno a otro */
+const frame = (lo, hi, pad) => {
+  const pts = [];
+  for (const x of [lo[0], hi[0]]) for (const y of [lo[1], hi[1]]) for (const z of [lo[2], hi[2]]) pts.push(k.iso(W([x, y, z]), P));
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
+};
+export const VIEW = { armada: frame([-235, -125, -310], [235, 125, 570], 6), despiezada: frame(EXTENT[0], EXTENT[1], 4) };
+export const viewAt = (s) => { const t = s * s * (3 - 2 * s); return VIEW.armada.map((v, i) => v + (VIEW.despiezada[i] - v) * t).map((v) => v.toFixed(1)).join(" "); };
+
+const at = (p) => k.iso(W(p), P);
 const S = (paths, style) => k.solidSvg(paths, style);
 const Ln = (d, style) => k.lineSvg(d, style);
-const plan = (b, r = 0.3) => ({ x: b.x[0], y: b.y[0], w: b.x[1] - b.x[0], d: b.y[1] - b.y[0], r });
 const STEEL = { tone: "hi", crease: "lo", className: "w-exceso" };
+const plan = (b, r = 0.3) => ({ x: b.x[0] / MM, y: b.y[0] / MM, w: (b.x[1] - b.x[0]) / MM, d: (b.y[1] - b.y[0]) / MM, r });
+const slab = (b, style, steps = 2, bevel = 0.3) => S(k.slabOf(plan(b), b.z[0] / MM, (b.z[1] - b.z[0]) / MM, P, steps, bevel), style);
+const hexRing = (cx, cy, af) => [...Array(6)].map((_, i) => { const a = (i / 6) * 2 * Math.PI + Math.PI / 6, r = af / Math.sqrt(3); return [(cx + r * Math.cos(a)) / MM, (cy + r * Math.sin(a)) / MM]; });
+const hexAlongX = (x0, x1, y, z, af) => {
+  const F = { o: W([0, y, z]), a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
+  const poly = [...Array(6)].map((_, i) => { const a = (i / 6) * 2 * Math.PI, r = af / Math.sqrt(3) / MM; return [r * Math.cos(a), r * Math.sin(a)]; });
+  return S(G.prismOf(F, poly, x0 / MM, x1 / MM, P), STEEL);
+};
+const discX = (x0, x1, y, z, r) => S(G.disc(x0 / MM, x1 / MM, r / MM, G.frameAlong(W([0, y, z]), [1, 0, 0]), P, { steps: 18 }), STEEL);
 
+/* ---------- pieza fija: podio biselado con textura de concreto ---------- */
 function podio() {
-  const p = plan(PODIO, 0.6), h = PODIO.z[1] - PODIO.z[0];
-  return `<path class="iso-halo" d="${k.haloOf(k.insetPlan(p, -2), PODIO.z[0], h, P)}"/>` + S(k.slabOf(p, PODIO.z[0], h, P, 3, 0.8), { tone: "mid", inner: Ln(k.sideSeam(p, PODIO.z[0] + h * 0.35, P, 3), { tone: "faint" }) });
+  const F = { o: [0, PODIO.y[1] / MM, 0], a: [0, -1, 0], u: [1, 0, 0], v: [0, 0, 1] };
+  const [x0, x1] = PODIO.x, [z0, z1] = PODIO.z;
+  const poly = [[x0, z0], [x1, z0], [x1, z1 - CHAMFER.z], [x1 - CHAMFER.x, z1], [x0 + CHAMFER.x, z1], [x0, z1 - CHAMFER.z]].map(([x, z]) => [x / MM, z / MM]);
+  const depth = (PODIO.y[1] - PODIO.y[0]) / MM;
+  // puntos de concreto en la cara frontal, repartidos sin azar para que el SVG no cambie entre builds
+  const dots = [];
+  for (let i = 0; i < 46; i++) {
+    const u = (0.5 + i * 0.7548777) % 1, v = (0.5 + i * 0.5698403) % 1;   // secuencia R2: reparto parejo en dos ejes
+    const x = x0 + 14 + u * (x1 - x0 - 28), z = z0 + 12 + v * (z1 - CHAMFER.z - z0 - 24);
+    dots.push([...at([x, PODIO.y[1], z]), 0.35 + (i % 3) * 0.15]);
+  }
+  return `<path class="iso-halo" d="${k.haloOf(plan(PODIO, 1), z0 / MM, 4, P)}"/>` + S(G.prismOf(F, poly, 0, depth, P), { tone: "mid" }) + k.dotsSvg(dots, { size: 0.42, tone: "lo" });
 }
-/* madera: veta en la cara frontal, de canto a canto */
-function madera(b) {
-  const p = plan(b), h = b.z[1] - b.z[0], y = b.y[1];
-  const n = Math.max(2, Math.round((b.x[1] - b.x[0]) / 6));
-  let grain = "";
-  for (let i = 1; i < n; i++) { const x = b.x[0] + ((b.x[1] - b.x[0]) * i) / n; grain += k.segment([x, y, b.z[0]], [x + (i % 2 ? 0.6 : -0.5), y, b.z[1]], P); }
-  return S(k.slabOf(p, b.z[0], h, P, 2, 0.4), { tone: "hi", crease: "faint", inner: Ln(grain, { tone: "faint" }) });
-}
-const plancha = (b) => S(k.slabOf(plan(b, 0.4), b.z[0], b.z[1] - b.z[0], P, 2, 0.3), STEEL);
-const cartela = (b) => S(k.slabOf(plan(b, 0.1), b.z[0], b.z[1] - b.z[0], P, 1), STEEL);
-const varilla = (x, y, r, z0, z1) => S(k.cylinder(x, y, r, z0, z1 - z0, P, 14), { ...STEEL, crease: "none" });
-const pernoSeg = (b, x0, x1) => { const r = (b.z[1] - b.z[0]) / 2, c = at3(b); return S(G.disc(x0, x1, r, G.frameAlong([0, c[1], c[2]], [1, 0, 0]), P, { steps: 14 }), { ...STEEL, crease: "none" }); };
 
-/* tramos visibles de una barra a lo largo de un eje, quitando lo que ocupan otras piezas */
-function visibleSpans([a, b], blocks) {
-  let spans = [[a, b]];
-  for (const [lo, hi] of blocks) spans = spans.flatMap(([s0, s1]) => (hi <= s0 || lo >= s1 ? [[s0, s1]] : [[s0, Math.max(s0, lo)], [Math.min(s1, hi), s1]]).filter(([u, v]) => v - u > 0.15));
-  return spans;
+/* madera: veta en las caras visibles, de canto a canto */
+function madera(b) {
+  const n = Math.max(2, Math.round((b.x[1] - b.x[0]) / 22));
+  let grain = "";
+  for (let i = 1; i < n; i++) { const x = b.x[0] + ((b.x[1] - b.x[0]) * i) / n; grain += k.segment(W([x, b.y[1], b.z[0]]), W([x + (i % 2 ? 2 : -2), b.y[1], b.z[1]]), P); }
+  for (let i = 1; i < 4; i++) { const y = b.y[0] + ((b.y[1] - b.y[0]) * i) / 4; grain += k.segment(W([b.x[1], y, b.z[0]]), W([b.x[1], y + (i % 2 ? -2 : 2), b.z[1]]), P); }
+  return slab(b, { tone: "hi", crease: "faint", inner: Ln(grain, { tone: "faint" }) }, 2, 0.4);
 }
-const crosses = (b, o, axes) => axes.every((ax) => b[ax][0] < o[ax][1] && b[ax][1] > o[ax][0]);
+
+/* tramos visibles de una barra, quitando lo que ocupan otras piezas */
+function spans([a, b], blocks) {
+  let out = [[a, b]];
+  for (const [lo, hi] of blocks) out = out.flatMap(([s0, s1]) => (hi <= s0 || lo >= s1 ? [[s0, s1]] : [[s0, Math.max(s0, lo)], [Math.min(s1, hi), s1]]).filter(([u, v]) => v - u > 0.6));
+  return out;
+}
+const crosses = (y, z, r, o) => y + r > o.y[0] && y - r < o.y[1] && z + r > o.z[0] && z - r < o.z[1];
 
 export function bodyAt(s) {
   const m = moves(s);
   const items = [];
-  const put = (center, svg) => items.push({ key: k.depthOf(center, P), svg });
-  const pilares = PILARES.map((b, i) => shift(b, m.pilar(i)));
-  const cartelas = CARTELAS.map((b, i) => shift(b, m.cartela(i)));
-  const relleno = shift(RELLENO, m.relleno);
-  const placa = shift(PLANCHA, m.plancha);
+  const put = (c, svg) => items.push({ key: k.depthOf(W(c), P), svg });
+  const mid = (b) => [(b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2];
 
-  pilares.forEach((b) => put(at3(b), madera(b)));
-  put(at3(relleno), madera(relleno));
-  put(at3(placa), plancha(placa));
-  // cartelas: solo lo que queda fuera del pilar que las aloja
-  cartelas.forEach((b) => {
-    const spans = visibleSpans(b.x, pilares.filter((p) => crosses(b, p, ["y", "z"])).map((p) => p.x));
-    spans.forEach(([x0, x1]) => { const c = { ...b, x: [x0, x1] }; put(at3(c), cartela(c)); });
-  });
-  // pernos: tramos fuera de pilares, cartelas y relleno
-  PERNOS.map((b) => shift(b, m.perno)).forEach((b) => {
-    const blocks = [...pilares, ...cartelas, relleno].filter((o) => crosses(b, o, ["y", "z"])).map((o) => o.x);
-    visibleSpans(b.x, blocks).forEach(([x0, x1]) => put([(x0 + x1) / 2, at3(b)[1], at3(b)[2]], pernoSeg(b, x0, x1)));
-  });
-  // anclajes: lo que sale del podio, partido por la plancha que atraviesan
-  ANCLAJES.map((b) => shift(b, m.anclaje)).forEach((b) => {
-    const r = (b.x[1] - b.x[0]) / 2, [cx, cy] = at3(b);
-    const blocks = [[PODIO.z[0], PODIO.z[1]], crosses(b, placa, ["x", "y"]) ? placa.z : [1e9, 1e9]];
-    visibleSpans(b.z, blocks).forEach(([z0, z1]) => put([cx, cy, (z0 + z1) / 2], varilla(cx, cy, r, z0, z1)));
-  });
+  const columnas = COLUMNAS.map((b) => shift(b, m.columna(Math.sign(b.x[0]))));
+  const alas = ALAS.map((b) => shift(b, m.ala(Math.sign(b.x[0] + b.x[1]))));
+  const centro = shift(CENTRO, m.centro);
+  const platina = shift(PLATINA, m.platina);
+  columnas.forEach((b) => put(mid(b), madera(b)));
+  put(mid(centro), madera(centro));
+  put(mid(platina), slab(platina, STEEL, 2, 0.3));
+  alas.forEach((b) => put(mid(b), slab(b, STEEL, 1, 0)));
+
+  // varillas de anclaje: embebidas en el podio; sobre él, partidas por la platina que atraviesan
+  const tA = m.tuercaAnclaje;
+  for (const v of VARILLAS) {
+    const pierced = Math.abs(v.x) < platina.x[1] && Math.abs(v.y) < platina.y[1];
+    spans([TOP, v.z[1]], pierced ? [platina.z] : []).forEach(([z0, z1]) => put([v.x, v.y, (z0 + z1) / 2], S(k.cylinder(v.x / MM, v.y / MM, VARILLA_R / MM, z0 / MM, (z1 - z0) / MM, P, 16), { ...STEEL, crease: "none" })));
+    let z = PLATINA.z[1] + tA[2];
+    put([v.x, v.y, z + 2], S(k.cylinder(v.x / MM, v.y / MM, WASH34.r / MM, z / MM, WASH34.h / MM, P, 22), STEEL));
+    z += WASH34.h;
+    for (let n = 0; n < 2; n++, z += NUT34.h) put([v.x, v.y, z + NUT34.h / 2], S(k.extrude(hexRing(v.x, v.y, NUT34.af), z / MM, NUT34.h / MM, P), STEEL));
+  }
+
+  // pernos pasantes: cabeza a −x; arandela y tuerca a +x; vástago visible fuera de la madera y las alas
+  for (const p of PERNOS) {
+    const y = p.y, z = p.z + m.perno[2];
+    const blocks = [...columnas, ...alas, centro].filter((o) => crosses(y, z, PERNO_R, o)).map((o) => o.x);
+    const head = [COLUMNAS[0].x[0] - HEAD58.h, COLUMNAS[0].x[0]];
+    spans([head[1], p.x[1]], blocks).forEach(([x0, x1]) => put([(x0 + x1) / 2, y, z], discX(x0, x1, y, z, PERNO_R)));
+    put([head[0] + HEAD58.h / 2, y, z], hexAlongX(head[0], head[1], y, z, HEAD58.af));
+    const x0 = COLUMNAS[1].x[1] + m.tuercaPerno[0];
+    put([x0 + WASH58.h / 2, y, z], discX(x0, x0 + WASH58.h, y, z, WASH58.r));
+    put([x0 + WASH58.h + NUT58.h / 2, y, z], hexAlongX(x0 + WASH58.h, x0 + WASH58.h + NUT58.h, y, z, NUT58.af));
+  }
   items.sort((a, b) => a.key - b.key);
   return podio() + items.map((i) => i.svg).join("");
 }
+
+/* piezas, para la leyenda y la narración */
+export const PIEZAS = {
+  acero: 1 + ALAS.length + VARILLAS.length + PERNOS.length,
+  tornilleria: VARILLAS.length * 3 + PERNOS.length * 2,
+  madera: COLUMNAS.length + 1,
+};
