@@ -1,26 +1,31 @@
-/* Balanza de Presupuestos: anima la figura generada. En reposo marca la lectura del modelo;
-   al pasar el cursor (o enfocar la tarjeta) se traba, se nivela y se suelta, y el fiel sigue
-   un resorte amortiguado hasta asentarse. La animación la dispara quien mira, así que corre
-   también con movimiento reducido; no hay ningún bucle automático. */
+/* Balanza de Presupuestos: anima la figura generada. En reposo marca la lectura del modelo.
+   Al pasar el cursor (o enfocar la tarjeta): se retira la pesa roja y la traba nivela el brazo;
+   al soltarla, contractual y campo quedan en equilibrio; cae la pesa roja del adicional y el fiel,
+   con un resorte amortiguado, se asienta en la lectura. La animación la dispara quien mira,
+   así que corre también con movimiento reducido; no hay ningún bucle automático. */
 import "./kit/iso.css";
 import "./balanza.css";
 import { translateAlong } from "./kit/iso-kit.mjs";
 import SVG from "./balanza.gen.js";
-import { P, PAD_UP, PAD_DOWN, beamSvg, needleSvg, padSvg, knobMarkSvg, hangOffset, padLimit } from "./balanza.geo.mjs";
+import { P, PAD_UP, PAD_DOWN, DROP, beamSvg, needleSvg, padSvg, knobMarkSvg, hangOffset, padLimit } from "./balanza.geo.mjs";
 import { PHI_TARGET, lectura } from "./balanza.model.mjs";
 
 const STIFF = 30, DAMP = 5;            // ω₀ ≈ 5.5 rad/s, ζ ≈ 0.45: un vaivén y se asienta
-const LOCK = 1.1;                      // segundos trabada antes de soltar
+/* Fases y su duración en segundos; "swing" dura hasta que el fiel se asienta. */
+const STEPS = { lift: 1.0, equal: 1.3, drop: 0.55 };
+const NEXT = { lift: "equal", equal: "drop", drop: "swing" };
+const smooth = (t) => t * t * (3 - 2 * t);
 
 export function mount(stage, readout, card) {
   stage.innerHTML = SVG;
   const svg = stage.querySelector("svg");
   const part = (name) => svg.querySelector(`[data-part="${name}"]`);
-  const beam = part("beam"), needle = part("needle"), knob = part("knob");
+  const beam = part("beam"), needle = part("needle"), knob = part("knob"), exceso = part("exceso");
   const pads = { ejecutado: part("pad-ejecutado"), contractual: part("pad-contractual") };
   const hang = ["ejecutado", "contractual"].map((side) => [side, part("low-" + side), part("high-" + side)]);
 
   let phi = PHI_TARGET, rate = 0, pad = PAD_DOWN;
+  let lift = 0, shown = 1;             // pesa roja: altura sobre el platillo (0..1 de DROP) y opacidad
   let phase = "rest", clock = 0, last = 0, frame = 0, visible = false;
 
   function draw() {
@@ -33,6 +38,8 @@ export function mount(stage, readout, card) {
       low.setAttribute("transform", t);
       high.setAttribute("transform", t);
     }
+    exceso.setAttribute("transform", translateAlong(P, [0, 0, lift * DROP]));
+    exceso.setAttribute("opacity", shown.toFixed(3));
     const text = lectura(phi);
     if (readout.textContent !== text) readout.textContent = text;
   }
@@ -40,25 +47,31 @@ export function mount(stage, readout, card) {
   function tick(now) {
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
     last = now;
-    if (phase === "lock" && (clock += dt) > LOCK) phase = "release";
-    const padTarget = phase === "lock" ? PAD_UP : PAD_DOWN;
+    clock += dt;
+    if (phase in STEPS && clock > STEPS[phase]) { phase = NEXT[phase]; clock = 0; }
+    if (phase === "lift") { const s = smooth(Math.min(1, clock / 0.5)); lift = s; shown = 1 - s; }
+    if (phase === "drop") { const t = Math.min(1, clock / STEPS.drop); lift = 1 - t * t; shown = Math.min(1, t / 0.4); }
+    if (phase === "swing") { lift = 0; shown = 1; }
+
+    const padTarget = phase === "lift" ? PAD_UP : PAD_DOWN;
     pad += (padTarget - pad) * (1 - Math.exp(-dt / 0.22));
     if (Math.abs(padTarget - pad) < 0.01) pad = padTarget;
+    const target = phase === "swing" ? PHI_TARGET : 0;
+    const damp = phase === "swing" ? DAMP : 2 * Math.sqrt(STIFF);   // mientras la traba nivela, sin vaivén
     for (let i = 0; i < 4; i++) {
-      rate += (-(phi - PHI_TARGET) * STIFF - rate * DAMP) * (dt / 4);
+      rate += (-(phi - target) * STIFF - rate * damp) * (dt / 4);
       phi += rate * (dt / 4);
-      const limit = padLimit(pad);
+      const limit = padLimit(pad);     // los pasadores sostienen ambos platillos
       if (phi > limit) { phi = limit; rate = Math.min(rate, 0); }
+      if (phi < -limit) { phi = -limit; rate = Math.max(rate, 0); }
     }
-    if (phase === "release" && pad === PAD_DOWN && Math.abs(phi - PHI_TARGET) < 1e-4 && Math.abs(rate) < 1e-4) {
-      phi = PHI_TARGET; rate = 0; phase = "rest";
-    }
+    if (Math.abs(phi - target) < 1e-4 && Math.abs(rate) < 1e-4) { phi = target; rate = 0; if (phase === "swing") phase = "rest"; }
     draw();
     frame = visible && phase !== "rest" ? requestAnimationFrame(tick) : 0;
   }
 
   const run = () => { if (!frame && visible && phase !== "rest") { last = 0; frame = requestAnimationFrame(tick); } };
-  const play = () => { if (phase === "rest") { phase = "lock"; clock = 0; } run(); };
+  const play = () => { if (phase === "rest") { phase = "lift"; clock = 0; } run(); };
   card.addEventListener("pointerenter", play);
   card.addEventListener("focus", play);
   new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; if (visible) run(); }, { rootMargin: "80px 0px" }).observe(stage);

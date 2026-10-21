@@ -21,7 +21,8 @@ export const PAD_UP = PAN_Z - BOSS_H;          // tope del pasador de traba cuan
 export const PAD_DOWN = PAD_UP - 26;           // retirado: más bajo que la caída máxima (L·sen 16° ≈ 20.4)
 const SLEEVE_H = 6;
 const ROD_Y = 11;
-const PAN_R = 16;
+const PAN_R = 18;
+const SLOT = 7.6;                    // en el platillo del campo, cada pesa va a un lado del centro (eje x)
 const SCALE_IN = 30, SCALE_OUT = 42, SCALE_SPAN = PHI_MAX + (5 * Math.PI) / 180;
 const PLATE_S = [4.8, 6];         // la placa de la escala, detrás del fiel (s crece hacia el fondo)
 const KNOB = [-40, PLATE.y + PLATE.d];
@@ -156,16 +157,24 @@ function panLow(side) {
   out.push(S(k.cylinder(x, -ROD_Y, 1.8, top, 1.2, P, 16), { tone: "mid" }));
   out.push(S(k.cylinder(x, -ROD_Y, 0.85, top + 1.2, PIVOT[2] + KNIFE_V - top - 1.2, P, 14), { tone: "mid", crease: "none" }));
   out.push(S(k.cylinder(x, ROD_Y, 1.8, top, 1.2, P, 16), { tone: "mid" }));
-  let z = top;
-  const stack = side === "ejecutado" ? [H_CONTRACTUAL, H_EXCESO] : [H_CONTRACTUAL];
-  stack.forEach((h, i) => {
-    out.push(S(k.cylinder(x, 0, WEIGHT_R, z, h, P, 36, i === stack.length - 1 ? 0.6 : 0), { tone: "hi", crease: "lo" }));
-    out.push(Ln(k.sideArc(x, 0, WEIGHT_R, z + 1.6, P, 32), { tone: "faint" }));
-    z += h;
-  });
-  out.push(S(k.cylinder(x, 0, 2.8, z, 2, P, 20), { tone: "hi", crease: "lo" }));
-  out.push(S(k.cylinder(x, 0, 4.4, z + 2, 2.6, P, 28, 0.5), { tone: "hi", crease: "lo" }));
+  out.push(weight(side === "ejecutado" ? x - SLOT : x, top, H_CONTRACTUAL));
   return out.join("");
+}
+
+/* Pesa de cuerpo cilíndrico con cuello y perilla, apoyada en z. */
+function weight(x, z, h, className) {
+  const o = { tone: "hi", crease: "lo", className };
+  return (
+    S(k.cylinder(x, 0, WEIGHT_R, z, h, P, 36, 0.6), { ...o, inner: Ln(k.sideArc(x, 0, WEIGHT_R, z + 1.6, P, 32), { tone: "faint" }) }) +
+    S(k.cylinder(x, 0, 2.2, z + h, 1.8, P, 20), o) +
+    S(k.cylinder(x, 0, 3.6, z + h + 1.8, 2.4, P, 28, 0.5), o)
+  );
+}
+
+/* La pesa del 68.1 % adicional, en el hueco del platillo del campo. Se mueve con su platillo y además cae al llegar. */
+export const DROP = 30;
+function excesoSvg() {
+  return weight(SIDES.ejecutado + SLOT, PAN_Z + 2.2, H_EXCESO, "w-exceso");
 }
 
 /* Varilla delantera y travesaño que apoya sobre la cuchilla: van delante del brazo. */
@@ -228,7 +237,7 @@ export function figureBody(phi, padTop) {
     column(),
     cheek(-8, -4),
     scale(),
-    live("low-ejecutado", panLow("ejecutado"), hangOffset("ejecutado", phi)),
+    live("low-ejecutado", panLow("ejecutado") + live("exceso", excesoSvg()), hangOffset("ejecutado", phi)),
     live("beam", beamSvg(phi)),
     live("needle", needleSvg(phi)),
     cheek(4, 8),

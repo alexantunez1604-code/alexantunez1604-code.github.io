@@ -13,8 +13,8 @@ export const pctOf = (phi) => (phi / PHI_MAX) * 100;
 export const PHI_TARGET = phiOf(((EJECUTADO - CONTRACTUAL) / CONTRACTUAL) * 100);
 
 /* Pesas: mismo radio, altura proporcional a la masa. */
-export const WEIGHT_R = 8;
-export const H_CONTRACTUAL = 16;
+export const WEIGHT_R = 6.4;
+export const H_CONTRACTUAL = 18;
 export const H_EXCESO = H_CONTRACTUAL * (EXCESO / CONTRACTUAL);
 
 export const lectura = (phi) => {
