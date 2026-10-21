@@ -1,6 +1,6 @@
 /* Balanza de Presupuestos: anima la figura generada. En reposo marca la lectura del modelo.
    Al pasar el cursor (o enfocar la tarjeta): se retira la pesa roja y la traba nivela el brazo;
-   al soltarla, contractual y campo quedan en equilibrio; cae la pesa roja del adicional y el fiel,
+   al soltarla, contractual y ejecutado quedan en equilibrio; cae la pesa roja del adicional y el fiel,
    con un resorte amortiguado, se asienta en la lectura. La animación la dispara quien mira,
    así que corre también con movimiento reducido; no hay ningún bucle automático. */
 import "./kit/iso.css";
@@ -16,7 +16,7 @@ const STEPS = { lift: 1.0, equal: 1.3, drop: 0.55 };
 const NEXT = { lift: "equal", equal: "drop", drop: "swing" };
 const smooth = (t) => t * t * (3 - 2 * t);
 /* Rótulo de cada fase; en reposo vuelve el texto original de la tarjeta. */
-const SAYS = { lift: "Contractual = campo", equal: "Contractual = campo", drop: `+${EXCESO} % de metrado adicional`, swing: `+${EXCESO} % de metrado adicional` };
+const SAYS = { lift: "Contractual = ejecutado", equal: "Contractual = ejecutado", drop: `+${EXCESO} % de metrado adicional`, swing: `+${EXCESO} % de metrado adicional` };
 
 export function mount(stage, readout, card, caption) {
   const resting = caption ? caption.textContent : "";

@@ -22,7 +22,7 @@ export const PAD_DOWN = PAD_UP - 26;           // retirado: más bajo que la ca�
 const SLEEVE_H = 6;
 const ROD_Y = 11;
 const PAN_R = 18;
-const SLOT = 7.6;                    // en el platillo del campo, cada pesa va a un lado del centro (eje x)
+const SLOT = 7.6;                    // en el platillo del ejecutado, cada pesa va a un lado del centro (eje x)
 const SCALE_IN = 30, SCALE_OUT = 42, SCALE_SPAN = PHI_MAX + (5 * Math.PI) / 180;
 const PLATE_S = [4.8, 6];         // la placa de la escala, detrás del fiel (s crece hacia el fondo)
 const KNOB = [-40, PLATE.y + PLATE.d];
@@ -171,7 +171,7 @@ function weight(x, z, h, className) {
   );
 }
 
-/* La pesa del 68.1 % adicional, en el hueco del platillo del campo. Se mueve con su platillo y además cae al llegar. */
+/* La pesa del 68.1 % adicional, en el hueco del platillo del ejecutado. Se mueve con su platillo y además cae al llegar. */
 export const DROP = 30;
 function excesoSvg() {
   return weight(SIDES.ejecutado + SLOT, PAN_Z + 2.2, H_EXCESO, "w-exceso");
