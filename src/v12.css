@@ -207,7 +207,7 @@ body.hero-top .bar .mn{letter-spacing:.2em}
 .pl-ix li.ok .n{color:var(--ink)}
 .pl-ix li.on button{color:var(--ink)}
 .pl-ix li.on .n{color:var(--mag)}
-.pl-ix li.on .t{font-style:italic;font-size:24px}
+.pl-ix li.on .t{font-style:italic;font-weight:600;font-size:24px}
 .pl-ix .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--out)}
 .pl-ix .d p{min-height:0;overflow:hidden;margin:0;padding:0 0 0 30px;font-size:13.5px;line-height:1.45;color:var(--ink2);transition:padding .45s var(--out)}
 .pl-ix li.on .d{grid-template-rows:1fr}

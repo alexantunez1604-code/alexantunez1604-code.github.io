@@ -185,7 +185,7 @@
 .bd-s li::before{content:"";position:absolute;left:0;top:1.05em;width:9px;height:1.5px;background:var(--mint)}
 .bd-s .crit{margin-top:10px;font-size:15px;color:var(--on-ink2)}
 .bd-s .pen{display:block;margin-bottom:4px;font-size:30px;color:var(--mint)}
-.bd-s .logro{padding-left:16px;border-left:2px solid var(--mint);font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(21px,2vw,27px);line-height:1.2}
+.bd-s .logro{padding-left:16px;border-left:2px solid var(--mint);font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(21px,2vw,27px);line-height:1.2}
 .bd-s.fl>*{animation:cap .55s var(--out)}
 
 /* pie de cada ventana */
