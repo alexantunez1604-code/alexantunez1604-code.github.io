@@ -86,6 +86,8 @@ export function mount(stage, readout, card, caption) {
   const play = () => { if (phase === "rest") { phase = "lift"; clock = 0; } run(); };
   card.addEventListener("pointerenter", play);
   card.addEventListener("focus", play);
+  // en pantallas táctiles no hay cursor: se dispara al quedar la tarjeta a la vista
+  if (matchMedia("(hover: none)").matches) new IntersectionObserver((entries) => { if (entries[0].intersectionRatio >= 0.6) play(); }, { threshold: [0.6] }).observe(card);
   new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; if (visible) run(); }, { rootMargin: "80px 0px" }).observe(stage);
   draw();
 }

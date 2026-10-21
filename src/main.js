@@ -72,11 +72,12 @@ var JOBS=[
   show(6);
 })();
 
-/* ---------- balanza de Presupuestos (anatomy): se carga cuando la tarjeta se acerca ---------- */
+/* ---------- figuras de anatomy: cada una se carga cuando su tarjeta se acerca ---------- */
 (function(){
-  var pres=document.querySelector('.m-pres');if(!pres||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(entries,io){if(!entries[0].isIntersecting)return;io.disconnect();
-    import('./anatomy/balanza.js').then(function(m){m.mount(pres.querySelector('.fig-bal'),pres.querySelector('.big'),pres.closest('.vcard'),pres.querySelector('.lbl'))})},{rootMargin:'400px 0px'}).observe(pres);
+  if(!('IntersectionObserver' in window))return;
+  function near(vm,load){if(!vm)return;new IntersectionObserver(function(entries,io){if(!entries[0].isIntersecting)return;io.disconnect();load(vm)},{rootMargin:'400px 0px'}).observe(vm)}
+  near(document.querySelector('.m-pres'),function(vm){import('./anatomy/balanza.js').then(function(m){m.mount(vm.querySelector('.fig-bal'),vm.querySelector('.big'),vm.closest('.vcard'),vm.querySelector('.lbl'))})});
+  near(document.querySelector('.m-obra'),function(vm){import('./anatomy/obra.js').then(function(m){m.mount(vm.querySelector('.fig-obra'),vm.closest('.vcard'),vm.querySelector('.lbl'))})});
 })();
 
 /* ---------- ocho ejes del criterio de diseño: se trazan y el punto viaja a su sitio ---------- */
@@ -468,24 +469,6 @@ document.querySelectorAll('.btn').forEach(enhance);
 
   /* ---------- miniaturas ---------- */
   (function(){
-    /* Obra: la burbuja sigue al cursor; si queda entre las marcas, la obra queda conforme */
-    var m=document.querySelector('.m-obra');
-    if(m){
-      var lev=m.querySelector('.lev'),bub=m.querySelector('.bub');
-      function move(e){
-        var lr=lev.getBoundingClientRect(),cx=lr.left+lr.width/2,lim=Math.max(30,lev.offsetWidth/2-26);
-        if(!m.classList.contains('live')){
-          var br=bub.getBoundingClientRect();m.style.setProperty('--bx',Math.max(-lim,Math.min(lim,(br.left+br.width/2)-cx))+'px');
-          m.classList.add('live');void m.offsetWidth;
-        }
-        var mr=m.getBoundingClientRect(),bx=Math.max(-lim,Math.min(lim,(e.clientX-cx)));
-        m.style.setProperty('--bx',bx+'px');
-        m.style.setProperty('--rot',(Math.max(-1,Math.min(1,(e.clientY-(mr.top+mr.height/2))/(mr.height/2)))*-9).toFixed(1)+'deg');
-        m.classList.toggle('ok',Math.abs(bx)<10);
-      }
-      function leave(){m.classList.remove('live','ok');m.style.removeProperty('--rot')}
-      m.addEventListener('pointermove',move);m.addEventListener('pointerdown',move);m.addEventListener('pointerleave',leave);
-    }
     /* en pantallas táctiles no hay cursor: la miniatura se anima sola al quedar a la vista */
     if(matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
       var io=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle('act',x.isIntersecting&&x.intersectionRatio>=.6)})},{threshold:[0,.6,1]});

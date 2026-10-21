@@ -56,35 +56,23 @@
 .vcard:is(:hover,:focus-visible,.act) .m-bim .lbls b{opacity:1;transform:none}
 
 /* 02 · Obra: burbuja de nivel */
-.m-obra{background:repeating-linear-gradient(135deg,rgba(20,22,23,.05) 0 1px,transparent 1px 11px),var(--paper2)}
-.m-obra .lev{position:absolute;left:50%;top:46%;width:min(80%,340px);height:54px;transform:translate(-50%,-50%) rotate(var(--rot,-5deg));transition:transform .5s var(--out)}
-.m-obra .tube{position:absolute;inset:0;border:2px solid var(--ink);border-radius:30px;
-  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(178,187,194,.5) 55%,rgba(123,128,133,.55));
-  box-shadow:inset 0 -6px 10px -6px rgba(8,10,11,.35),0 14px 18px -14px rgba(8,10,11,.6);transition:border-color .4s,background-color .4s}
-.m-obra .mk{position:absolute;top:9px;bottom:9px;width:1.5px;background:var(--ink)}
-.m-obra .m1{left:calc(50% - 25px)}.m-obra .m2{left:calc(50% + 25px)}
-.m-obra .bub{position:absolute;left:50%;top:50%;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);
-  background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.95),rgba(255,255,255,.4) 55%,rgba(88,99,108,.3));
-  transform:translate(-50%,-50%);animation:sway 5.2s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:translate(calc(-50% - 70px),-50%)}50%{transform:translate(calc(-50% + 58px),-50%)}}
-.m-obra.live .bub{animation:none;left:calc(50% + var(--bx,0px));transition:left .14s linear}
-.m-obra.ok .tube{border-color:var(--mag);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(200,64,47,.42) 55%,rgba(200,64,47,.55))}
-.m-obra.ok .mk{background:var(--mag)}
-.m-obra .okk{position:absolute;left:50%;top:calc(46% + 50px);z-index:2;transform:translate(-50%,8px);opacity:0;font-size:15px;color:var(--mag);border:1.5px solid var(--mag);padding:0 12px;background:rgba(242,243,243,.7);transition:opacity .35s,transform .45s var(--out)}
-.m-obra.ok .okk{opacity:1;transform:translate(-50%,0)}
 
 /* 03 · Presupuestos: doce informes en abanico */
-.m-pres{background:var(--white)}
-.m-pres{--big:clamp(38px,4.2vw,62px)}
-.m-pres .big{position:absolute;left:16px;top:12px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:var(--big);line-height:.9;letter-spacing:-.03em;transition:color .5s}
-.vcard:is(:hover,:focus-visible,.act) .m-pres .big{color:var(--mag)}
-.m-pres .lbl{position:absolute;left:16px;bottom:11px;font-size:12px;letter-spacing:.1em;color:var(--cob);transition:opacity .3s}
-.m-pres .lbl.swap{opacity:0}
+.m-pres,.m-obra{background:var(--white)}
+.m-fig{--big:clamp(38px,4.2vw,62px)}
+.m-fig .big{position:absolute;left:16px;top:12px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:var(--big);line-height:.9;letter-spacing:-.03em;transition:color .5s}
+.vcard:is(:hover,:focus-visible,.act) .m-fig .big{color:var(--mag)}
+.m-fig .lbl{position:absolute;left:16px;bottom:11px;font-size:12px;letter-spacing:.1em;color:var(--cob);transition:opacity .3s}
+.m-fig .lbl.swap{opacity:0}
 /* leyenda: cada muestra copia lo que lleva su platillo */
-.m-pres .bkey{position:absolute;left:16px;top:calc(var(--big)*.9 + 26px);display:grid;gap:4px;font-size:11px;letter-spacing:.05em;color:var(--ink2)}
-.m-pres .kw{display:inline-block;width:7px;height:11px;margin-right:3px;vertical-align:-1px;border:1.5px solid var(--ink);border-radius:2px 2px 1px 1px;background:#F3F4F5}
-.m-pres .kw:last-of-type{margin-right:7px}
-.m-pres .kw.r{height:8px;border-color:var(--mag)}
+.m-fig .bkey{position:absolute;left:16px;top:calc(var(--big)*.9 + 26px);display:grid;gap:4px;font-size:11px;letter-spacing:.05em;color:var(--ink2)}
+.m-fig .kw{display:inline-block;width:7px;height:11px;margin-right:3px;vertical-align:-1px;border:1.5px solid var(--ink);border-radius:2px 2px 1px 1px;background:#F3F4F5}
+.m-fig .kw:last-of-type{margin-right:7px}
+.m-fig .kw.r{height:8px;border-color:var(--mag)}
+.m-fig .kw.t{width:10px;height:10px;border-radius:1px}
+.m-fig .kw.n{width:5px;height:13px;vertical-align:-2px}
+.m-fig .kw.g{width:12px;height:4px;vertical-align:2px;border-color:var(--mag)}
 
 /* 04 · Diseño: marcas de corrección sobre un croquis */
 .m-dis{background:var(--paper)}
@@ -294,7 +282,7 @@
   .vw{padding:18px 14px 24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .m-bim .stk,.m-obra .bub{animation:none}
+  .m-bim .stk{animation:none}
   .vcard,.m-bim .pl,.m-bim .lbls b,.m-dis svg path,.m-con .drw,.ct b,.st-d b,.st-d p{transition:none;animation:none}
   .vcard:is(:hover,:focus-visible,.act) .m-doc svg g path,.vcard:is(:hover,:focus-visible,.act) .m-doc .bubs{animation:none}
   .ct b{transform:none}
@@ -308,7 +296,6 @@
 .vcard{transition:transform .6s var(--out),box-shadow .6s var(--out),opacity .9s var(--out) var(--dl,0s),translate .9s var(--out) var(--dl,0s)}
 .js:not(.rm) .vgrid .vcard:not(.in){opacity:0;translate:0 38px}
 /* la burbuja de nivel: transición propia mientras sigue al cursor */
-.m-obra.live .bub{transition:left .14s linear}
 a.btn{text-decoration:none}
 .m-bim .pl path{fill:none}
 .vw .qtabs{margin-top:clamp(24px,3vw,36px)}

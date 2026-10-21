@@ -139,10 +139,6 @@ body.hero-top .bar::before{opacity:0}
 .m-con{background:var(--paper2)}
 .m-pres{background:var(--white)}
 .m-con .drw{background:var(--pl2);border:1px solid rgba(20,24,28,.34);box-shadow:none}
-.m-obra .tube{border-width:1px;background:rgba(255,255,255,.55);box-shadow:none}
-.m-obra.ok .tube{background:rgba(200,64,47,.18)}
-.m-obra .bub{background:rgba(255,255,255,.9);border-width:1px}
-.m-obra .okk{background:var(--pl2);font-size:12px;letter-spacing:.2em}
 .m-doc{background:#1A1E22}
 .m-doc .chalk{left:14px;bottom:10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--on-ink2)}
 
