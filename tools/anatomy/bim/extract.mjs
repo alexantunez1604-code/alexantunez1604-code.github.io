@@ -64,7 +64,7 @@ const size = (b) => ["x", "y", "z"].map((k) => b[k][1] - b[k][0]);
 
 const steel = partsOf(tris.get(union)).map(mm).map(r1);
 const kind = (b) => { const [sx, sy, sz] = size(b); if (sz > 5 * Math.max(sx, sy)) return "anclaje"; if (sx > 5 * Math.max(sy, sz)) return "perno"; if (sz < 10) return "plancha"; return "cartela"; };
-const CUT = 560;   // los pilares se muestran hasta 560 mm sobre el podio, cortados
+const CUT = 760;   // las columnas CM2-A se muestran hasta 760 mm sobre el podio, cortadas
 const out = {
   fuente: { archivo: head.file, modelo: head.slug, union: typeOf(union), podio: typeOf(podio), relleno: typeOf(relleno), pilar: typeOf(pilares[0]), instancias: [...tris.keys()].filter((ei) => typeOf(ei) === typeOf(union)).length, uniones: head.st.bySys.uni },
   podio: r1(mm(pb)),

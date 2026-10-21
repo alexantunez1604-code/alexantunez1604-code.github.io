@@ -10,7 +10,7 @@ import U from "./union.data.js";
 
 export const WIDTH = 300;
 export const HEIGHT = 340;
-export const AZIMUTH = 58;
+export const AZIMUTH = 32;          // como la vista 3D del plano CM-02: de frente la cara de los pernos
 const MM = 4;
 
 /* ---------- piezas en mm ---------- */
@@ -30,23 +30,26 @@ const WASH34 = { r: 20, h: 4 }, WASH58 = { r: 16, h: 4 };
 
 /* ---------- despiece en etapas (mm) ---------- */
 const stage = (s, a, b) => { const t = Math.min(1, Math.max(0, (s - a) / (b - a))); return t * t * (3 - 2 * t); };
+/* orden de desmontaje real: salen las tuercas de los pernos, los pernos se retiran por la cabeza,
+   suben las tres columnas de madera, salen las tuercas de los anclajes y sube la platina con sus alas
+   soldadas (PB-2). Los anclajes quedan embebidos en el podio. */
 const moves = (s) => {
-  const nuts = stage(s, 0, 0.3), lift = stage(s, 0.35, 0.7), apart = stage(s, 0.55, 1);
+  const lift = 560 * stage(s, 0.38, 0.68), plate = 120 * stage(s, 0.72, 0.97);
   return {
-    tuercaPerno: [90 * nuts + 70 * apart, 0, 230 * lift],
-    tuercaAnclaje: [0, 0, 160 * stage(s, 0.15, 0.45)],
-    platina: [0, 0, 120 * stage(s, 0.3, 0.6)],
-    columna: (side) => [side * 110 * apart, 0, 230 * lift],
-    ala: (side) => [side * 60 * apart, 0, 230 * lift],
-    centro: [0, 200 * apart, 230 * lift],
-    perno: [0, 0, 230 * lift],
+    tuercaPerno: [90 * stage(s, 0, 0.2), 0, 0],
+    perno: [-300 * stage(s, 0.14, 0.4), 0, 0],
+    columna: () => [0, 0, lift],
+    centro: [0, 0, lift],
+    tuercaAnclaje: [0, 0, 160 * stage(s, 0.55, 0.8)],
+    platina: [0, 0, plate],
+    ala: () => [0, 0, plate],
   };
 };
 const shift = (b, [dx, dy, dz]) => ({ x: [b.x[0] + dx, b.x[1] + dx], y: [b.y[0] + dy, b.y[1] + dy], z: [b.z[0] + dz, b.z[1] + dz] });
 
 /* ---------- cámara: encuadra la unión despiezada, no más ---------- */
 const W = (p) => p.map((v) => v / MM);
-const EXTENT = [[-330, -120, -310], [330, 300, 800]];
+const EXTENT = [[-450, -125, -310], [330, 125, 1330]];
 const corners = [];
 for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) corners.push(W([EXTENT[x][0], EXTENT[y][1], EXTENT[z][2]]));
 export const P = k.fitProjection(corners, WIDTH, HEIGHT, { pad: 4, azimuth: AZIMUTH });
@@ -58,7 +61,7 @@ const frame = (lo, hi, pad) => {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
 };
-export const VIEW = { armada: frame([-235, -125, -310], [235, 125, 570], 6), despiezada: frame(EXTENT[0], EXTENT[1], 4) };
+export const VIEW = { armada: frame([-235, -125, -310], [235, 125, 770], 6), despiezada: frame(EXTENT[0], EXTENT[1], 4) };
 export const viewAt = (s) => { const t = s * s * (3 - 2 * s); return VIEW.armada.map((v, i) => v + (VIEW.despiezada[i] - v) * t).map((v) => v.toFixed(1)).join(" "); };
 
 const at = (p) => k.iso(W(p), P);
@@ -91,13 +94,15 @@ function podio() {
   return `<path class="iso-halo" d="${k.haloOf(plan(PODIO, 1), z0 / MM, 4, P)}"/>` + S(G.prismOf(F, poly, 0, depth, P), { tone: "mid" }) + k.dotsSvg(dots, { size: 0.42, tone: "lo" });
 }
 
-/* madera: veta en las caras visibles, de canto a canto */
+/* madera: veta a lo largo de las caras visibles y en la testa superior, siempre de canto a canto */
 function madera(b) {
   const n = Math.max(2, Math.round((b.x[1] - b.x[0]) / 22));
   let grain = "";
   for (let i = 1; i < n; i++) { const x = b.x[0] + ((b.x[1] - b.x[0]) * i) / n; grain += k.segment(W([x, b.y[1], b.z[0]]), W([x + (i % 2 ? 2 : -2), b.y[1], b.z[1]]), P); }
-  for (let i = 1; i < 4; i++) { const y = b.y[0] + ((b.y[1] - b.y[0]) * i) / 4; grain += k.segment(W([b.x[1], y, b.z[0]]), W([b.x[1], y + (i % 2 ? -2 : 2), b.z[1]]), P); }
-  return slab(b, { tone: "hi", crease: "faint", inner: Ln(grain, { tone: "faint" }) }, 2, 0.4);
+  for (let i = 1; i < 5; i++) { const y = b.y[0] + ((b.y[1] - b.y[0]) * i) / 5; grain += k.segment(W([b.x[1], y, b.z[0]]), W([b.x[1], y + (i % 2 ? -2 : 2), b.z[1]]), P); }
+  let testa = "";
+  for (let i = 1; i < 6; i++) { const x = b.x[0] + ((b.x[1] - b.x[0]) * i) / 6; testa += k.lineOnTop(W([x, b.y[0]]), W([x, b.y[1]]), b.z[1] / MM, P); }
+  return slab(b, { tone: "hi", crease: "faint", inner: Ln(grain, { tone: "faint" }) }, 2, 0.4) + Ln(testa, { tone: "lo" });
 }
 
 /* tramos visibles de una barra, quitando lo que ocupan otras piezas */
@@ -108,45 +113,84 @@ function spans([a, b], blocks) {
 }
 const crosses = (y, z, r, o) => y + r > o.y[0] && y - r < o.y[1] && z + r > o.z[0] && z - r < o.z[1];
 
+/* Orden de pintado exacto para piezas que son cajas alineadas: si dos piezas se superponen en pantalla,
+   va delante la que queda más hacia el observador en el eje en que se separan (la cámara mira desde
+   +x, +y y +z). Se ordena con un grafo de precedencias; el centro solo desempata. */
+const EPS = 0.05;
+function paint(items) {
+  const scr = items.map(({ box: b }) => {
+    const pts = [];
+    for (const x of b.x) for (const y of b.y) for (const z of b.z) pts.push(at([x, y, z]));
+    return [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+  });
+  const depth = items.map(({ box: b }) => k.depthOf(W([(b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2]), P));
+  const after = items.map(() => []), need = items.map(() => 0);
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+    const a = scr[i], c = scr[j];
+    if (a[2] <= c[0] || c[2] <= a[0] || a[3] <= c[1] || c[3] <= a[1]) continue;
+    // cada eje que separa las dos cajas vota; si los votos se contradicen, las piezas no se tapan
+    // de verdad (solo se cruzan sus rectángulos en pantalla) y no se fija orden entre ellas
+    const votes = new Set();
+    for (const ax of ["x", "y", "z"]) {
+      const A = items[i].box[ax], B = items[j].box[ax];
+      if (A[1] <= B[0] + EPS) votes.add(-1);
+      else if (B[1] <= A[0] + EPS) votes.add(1);
+    }
+    if (votes.size > 1) continue;
+    const order = votes.size ? [...votes][0] : depth[i] <= depth[j] ? -1 : 1;
+    const [back, front] = order < 0 ? [i, j] : [j, i];
+    after[back].push(front); need[front]++;
+  }
+  const out = [], done = items.map(() => false), ready = items.map((_, i) => i).filter((i) => !need[i]);
+  for (let left = items.length; left > 0; left--) {
+    // un ciclo residual se rompe por la pieza más lejana, nunca mandándola al frente
+    if (!ready.length) ready.push(items.map((_, i) => i).filter((i) => !done[i]).sort((a, b) => depth[a] - depth[b])[0]);
+    ready.sort((a, b) => depth[a] - depth[b]);
+    const i = ready.shift(); done[i] = true; out.push(items[i].svg);
+    for (const j of after[i]) if (--need[j] === 0 && !done[j]) ready.push(j);
+  }
+  return out.join("");
+}
+
 export function bodyAt(s) {
   const m = moves(s);
   const items = [];
-  const put = (c, svg) => items.push({ key: k.depthOf(W(c), P), svg });
-  const mid = (b) => [(b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2];
+  const put = (box, svg) => items.push({ box, svg });
+  const rod = (x, y, z, r) => ({ x, y: [y - r, y + r], z: [z - r, z + r] });
 
   const columnas = COLUMNAS.map((b) => shift(b, m.columna(Math.sign(b.x[0]))));
   const alas = ALAS.map((b) => shift(b, m.ala(Math.sign(b.x[0] + b.x[1]))));
   const centro = shift(CENTRO, m.centro);
   const platina = shift(PLATINA, m.platina);
-  columnas.forEach((b) => put(mid(b), madera(b)));
-  put(mid(centro), madera(centro));
-  put(mid(platina), slab(platina, STEEL, 2, 0.3));
-  alas.forEach((b) => put(mid(b), slab(b, STEEL, 1, 0)));
+  columnas.forEach((b) => put(b, madera(b)));
+  put(centro, madera(centro));
+  put(platina, slab(platina, STEEL, 2, 0.3));
+  alas.forEach((b) => put(b, slab(b, STEEL, 1, 0)));
 
   // varillas de anclaje: embebidas en el podio; sobre él, partidas por la platina que atraviesan
   const tA = m.tuercaAnclaje;
   for (const v of VARILLAS) {
     const pierced = Math.abs(v.x) < platina.x[1] && Math.abs(v.y) < platina.y[1];
-    spans([TOP, v.z[1]], pierced ? [platina.z] : []).forEach(([z0, z1]) => put([v.x, v.y, (z0 + z1) / 2], S(k.cylinder(v.x / MM, v.y / MM, VARILLA_R / MM, z0 / MM, (z1 - z0) / MM, P, 16), { ...STEEL, crease: "none" })));
+    spans([TOP, v.z[1]], pierced ? [platina.z] : []).forEach(([z0, z1]) => put({ x: [v.x - VARILLA_R, v.x + VARILLA_R], y: [v.y - VARILLA_R, v.y + VARILLA_R], z: [z0, z1] }, S(k.cylinder(v.x / MM, v.y / MM, VARILLA_R / MM, z0 / MM, (z1 - z0) / MM, P, 16), { ...STEEL, crease: "none" })));
     let z = PLATINA.z[1] + tA[2];
-    put([v.x, v.y, z + 2], S(k.cylinder(v.x / MM, v.y / MM, WASH34.r / MM, z / MM, WASH34.h / MM, P, 22), STEEL));
+    put({ x: [v.x - WASH34.r, v.x + WASH34.r], y: [v.y - WASH34.r, v.y + WASH34.r], z: [z, z + WASH34.h] }, S(k.cylinder(v.x / MM, v.y / MM, WASH34.r / MM, z / MM, WASH34.h / MM, P, 22), STEEL));
     z += WASH34.h;
-    for (let n = 0; n < 2; n++, z += NUT34.h) put([v.x, v.y, z + NUT34.h / 2], S(k.extrude(hexRing(v.x, v.y, NUT34.af), z / MM, NUT34.h / MM, P), STEEL));
+    const half = NUT34.af / Math.sqrt(3);
+    for (let n = 0; n < 2; n++, z += NUT34.h) put({ x: [v.x - half, v.x + half], y: [v.y - half, v.y + half], z: [z, z + NUT34.h] }, S(k.extrude(hexRing(v.x, v.y, NUT34.af), z / MM, NUT34.h / MM, P), STEEL));
   }
 
   // pernos pasantes: cabeza a −x; arandela y tuerca a +x; vástago visible fuera de la madera y las alas
   for (const p of PERNOS) {
-    const y = p.y, z = p.z + m.perno[2];
+    const y = p.y, z = p.z, dx = m.perno[0];
     const blocks = [...columnas, ...alas, centro].filter((o) => crosses(y, z, PERNO_R, o)).map((o) => o.x);
-    const head = [COLUMNAS[0].x[0] - HEAD58.h, COLUMNAS[0].x[0]];
-    spans([head[1], p.x[1]], blocks).forEach(([x0, x1]) => put([(x0 + x1) / 2, y, z], discX(x0, x1, y, z, PERNO_R)));
-    put([head[0] + HEAD58.h / 2, y, z], hexAlongX(head[0], head[1], y, z, HEAD58.af));
+    const head = [COLUMNAS[0].x[0] - HEAD58.h + dx, COLUMNAS[0].x[0] + dx];
+    spans([head[1], p.x[1] + dx], blocks).forEach(([x0, x1]) => put(rod([x0, x1], y, z, PERNO_R), discX(x0, x1, y, z, PERNO_R)));
+    put(rod(head, y, z, HEAD58.af / Math.sqrt(3)), hexAlongX(head[0], head[1], y, z, HEAD58.af));
     const x0 = COLUMNAS[1].x[1] + m.tuercaPerno[0];
-    put([x0 + WASH58.h / 2, y, z], discX(x0, x0 + WASH58.h, y, z, WASH58.r));
-    put([x0 + WASH58.h + NUT58.h / 2, y, z], hexAlongX(x0 + WASH58.h, x0 + WASH58.h + NUT58.h, y, z, NUT58.af));
+    put(rod([x0, x0 + WASH58.h], y, z, WASH58.r), discX(x0, x0 + WASH58.h, y, z, WASH58.r));
+    put(rod([x0 + WASH58.h, x0 + WASH58.h + NUT58.h], y, z, NUT58.af / Math.sqrt(3)), hexAlongX(x0 + WASH58.h, x0 + WASH58.h + NUT58.h, y, z, NUT58.af));
   }
-  items.sort((a, b) => a.key - b.key);
-  return podio() + items.map((i) => i.svg).join("");
+  return podio() + paint(items);
 }
 
 /* piezas, para la leyenda y la narración */

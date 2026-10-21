@@ -50,7 +50,7 @@ export default {
    ],
    "z": [
     56.5,
-    560
+    760
    ]
   },
   {
@@ -64,11 +64,11 @@ export default {
    ],
    "z": [
     56.5,
-    560
+    760
    ]
   }
  ],
- "corte": 560,
+ "corte": 760,
  "anclaje": [
   {
    "x": [
