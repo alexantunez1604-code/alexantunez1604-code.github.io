@@ -19,9 +19,8 @@
   <div class="zoom"><span class="iso fig-bal" data-theme="light" id="stage2"></span><span id="out2" hidden></span></div>
   <script type="module">
     import { mount } from "/src/anatomy/balanza.js";
-    const motion = new URLSearchParams(location.search).has("motion");
-    mount(document.getElementById("stage"), document.getElementById("out"), document.getElementById("card"), { motion });
-    mount(document.getElementById("stage2"), document.getElementById("out2"), document.querySelector(".zoom"), { motion });
+    mount(document.getElementById("stage"), document.getElementById("out"), document.getElementById("card"));
+    mount(document.getElementById("stage2"), document.getElementById("out2"), document.querySelector(".zoom"));
   </script>
 </body>
 </html>
