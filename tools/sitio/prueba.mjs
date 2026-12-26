@@ -79,7 +79,8 @@ for (const [nombre, simular, cambio] of [
   const fijos = new Set(COMPLETO.DEPENDENCIAS.map(([s]) => s)), web = rutas(COMPLETO), fallos = []; let casos = 0, datos = 0;
   for (const p of COMPLETO.proyectos.filter((q) => !fijos.has(q.slug))) {
     const h = web[`proyectos/${p.slug}/index.html`].replace(/<aside class="sec rel"[\s\S]*?<\/aside>|<(script|style|svg|nav|header class="cab|footer)\b[\s\S]*?<\/(script|style|svg|nav|header|footer)>/g, "").match(/<main[\s\S]*<\/main>/)[0], nodos = h.split(/<\/?(?:p|dt|dd|li|h[1-6]|span|small|div|figcaption|strong|b|td|th|summary|a|section|article)\b[^>]*>/).map((t) => t.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()).filter(Boolean);
-    /* el botón del visor no es un dato */
+    /* alcance: se copian los datos de más de siete caracteres con al menos una palabra de tres letras. Una cantidad suelta («1 mm», «144 ml», «320 m²»)
+       no identifica un proyecto y se admite; unida a su descripción («Casa 1: 320 m²», «144 puertas») se rechaza. El botón del visor no es un dato */
     const conDato = nodos.filter((t) => t !== "Recorrer en 3D" && t.length > 7 && /\p{L}{3,}/u.test(t) && /\d/.test(t.replaceAll(p.periodo?.etiqueta || "\u0001", "").replace(/(19|20)\d\d(?!\d)/g, "")));
     /* además, cada frase larga de la ficha por separado, y lo que sus gráficos escriben al recorrerlos */
     const sueltos = [...COMPLETO.TEXTOS_COMPARTIDOS, ...COMPLETO.TRAYECTORIA.map((j) => j.n), ...p.disciplinas, p.participacion?.cargo || "", "Recorre el dibujo con el cursor o el dedo.", "Escríbeme con el tipo de encargo, la ubicación y el plazo previsto."].filter(Boolean).sort((a, b) => b.length - a.length);     // cargo, empleador, disciplinas e interfaz no se protegen

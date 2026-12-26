@@ -13,6 +13,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 7 | `6ab8cc5` | Rechazada | 9.2 | 6.94 (califica la versión publicada de referencia) |
 | 1 | 8 | `7a75c1a` | Rechazada | 9.3 | 6.96 (califica la versión publicada de referencia) |
 | 1 | 9 | `8c939b4` | Rechazada | 9.4 | 7.00 (califica la versión publicada de referencia) |
+| 1 | 10 | `c0ce540` | **Aprobada** | 9.6 | 7.00 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -125,3 +126,12 @@ Codex dio por resueltas E1-25, E1-26, E1-27 y E1-28. Quedó abierta una observac
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
 
 La primera ejecución de la iteración 10 (`74d62e0`) se cortó por el límite de uso de la cuenta de Codex y no dio veredicto ni nota. Su registro parcial señalaba que el cliente de Tiendas 3A («Grupo AJE») no estaba protegido; se corrigió antes de repetirla, con cuatro pruebas por estado editorial.
+
+## Etapa 1 · Iteración 10 · Aprobada
+
+Codex dio por resuelta E1-17 y aprobó la etapa. Dejó tres observaciones bajas, que no la bloquean:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-29 | baja | El barrido no copia cantidades aisladas («1 mm», «144 ml», «320 m²»), y el informe lo presentaba como exhaustivo | Atendida en la documentación, pendiente de que Codex la verifique: el alcance figura en `tools/sitio/prueba.mjs` y en la sección 4 del plan |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Pendientes: corresponden a las etapas 2 a 6 |

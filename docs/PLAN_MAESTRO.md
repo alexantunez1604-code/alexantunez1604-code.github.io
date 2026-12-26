@@ -99,7 +99,7 @@ Se resuelven en el inicio, al cargar y en cada cambio de fragmento, con `locatio
 | Atribuir autoría ajena | `naturaleza` obligatoria en todo registro; créditos obligatorios en las colaboraciones; los modelos de terceros dicen quién proyectó |
 | Datos sin confirmar | El campo queda en `null` y la ficha no lo muestra: ni se rellena ni se deduce |
 | Decisiones del propietario | El grado es «bachiller en Arquitectura»; ningún cargo laboral en presente; concursos solo como «propuesta presentada a concurso», sin año, rol ni resultado. SolBIM no es un cargo: es un negocio propio, y su texto lo fijó el propietario |
-| Publicar material reservado | `publicacion: "borrador"` o `"privado"` sale del conjunto antes de generar páginas, índices, búsqueda, relacionados y `sitemap.xml` |
+| Publicar material reservado | `publicacion: "borrador"` o `"privado"` sale del conjunto antes de generar páginas, índices, búsqueda, relacionados y `sitemap.xml`. Si otra página copia un texto o un dato con descripción de ese proyecto, la compilación se detiene. No cubre paráfrasis ni cantidades sueltas («1 mm», «320 m²»), que por sí solas no identifican una obra |
 | Romper el Método | Captura de las cinco etapas antes y después |
 | Rutas en GitHub Pages | Carpetas con `index.html`; recarga directa probada en servidor estático |
 | Proyectos sin fotografía (Alpes 2, docencia) | Portada dibujada con sus propios datos, nunca una imagen genérica |
