@@ -1,5 +1,5 @@
 /* Pruebas del sitio compilado en un navegador real. Uso: npx vite build && node tools/pruebas/sitio.mjs [grupo...]
-   Grupos: rutas, navegacion, archivo, bim, metodo, contacto, anchos. Los grupos corren en paralelo, de tres en tres. */
+   Grupos: rutas, navegacion, archivo, bim, metodo, graficos, contacto, anchos. Los grupos corren en paralelo, de tres en tres. */
 import fs from "node:fs";
 import path from "node:path";
 import { serve, open, sleep } from "./navegador.mjs";
@@ -70,6 +70,11 @@ const G = {
     await p.ev("scrollTo(0,document.querySelector('.etp').getBoundingClientRect().bottom+scrollY)"); await sleep(300); ok("metodo", "la página sigue al terminar", await p.ev("document.querySelector('.pl').getBoundingClientRect().bottom<=2")); await p.close();
     const q = await open({ W: 390, H: 844 }); await ir(q, "/#metodo", 900); ok("metodo", "en celular las cinco hojas van una tras otra", await q.ev("document.querySelector('.etp').classList.contains('flat')&&[...document.querySelectorAll('.pl-st')].every((h,i,a)=>h.getBoundingClientRect().height>150&&(!i||h.getBoundingClientRect().top>=a[i-1].getBoundingClientRect().bottom-2))")); await q.close();
     const r = await open({ reduced: true }); await ir(r, "/proyectos/la-huaraca/#metodo", 900); await r.ev("document.querySelectorAll('#etNav button')[3].click()"); await sleep(300); ok("metodo", "movimiento reducido: cambia de hoja sin animar", await r.ev(activa) === 3); await r.close();
+  },
+  async graficos() {
+    const p = await open({ W: 1280, H: 850 }), mueve = (q) => `[...document.querySelectorAll('${q}')].map(v=>{const b=v.getBoundingClientRect(),d=v.closest('.num,.oxa').querySelector('.vd,.cap'),o=d.textContent,q=new PointerEvent('pointermove',{clientX:b.left+b.width*.3,clientY:b.top+b.height*.3,bubbles:true});(v.querySelector('.base,.oxa-g i')||v.querySelector('i')||v).dispatchEvent(q);const t=d.textContent;v.dispatchEvent(new PointerEvent('pointerleave'));return [t,t!==o&&!/[{}]|undefined|NaN/.test(t)&&d.textContent===o]})`;
+    for (const [r, q, n] of [["edificio-bicameralidad", ".viz", 3], ["monte-alegre", ".viz", 1], ["alpes-2", ".oxa-g", 1]]) { await ir(p, `/proyectos/${r}/`); const l = await p.ev(mueve(q)); ok("graficos", `${r}: cada dibujo da su lectura y vuelve al reposo`, l.length === n && l.every((x) => x[1]), JSON.stringify(l)); }
+    await p.close();
   },
   async contacto() {
     const p = await open(); await ir(p, "/contacto/?tema=modelado-y-coordinacion-bim"); ok("contacto", "el tema llega marcado", await p.ev("document.querySelector('#topics [aria-pressed=true]').dataset.t==='Modelado y coordinación BIM'&&document.getElementById('subjT').textContent.includes('Modelado')"));

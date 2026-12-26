@@ -230,9 +230,23 @@
   },
   {
    "texto": "de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape.",
-   "en": "código",
+   "en": "proyectos/alpes-2/",
    "partes": [
-    "6 ml de mueblería, 6 puertas y 15 m² de enchape."
+    "de {n}: 6 ml de mueblería, 6 puertas y 15 m² de enchape."
+   ]
+  },
+  {
+   "texto": "de 12, con evidencia fotográfica georreferenciada.",
+   "en": "proyectos/edificio-bicameralidad/",
+   "partes": [
+    "de {n}, con evidencia fotográfica georreferenciada."
+   ]
+  },
+  {
+   "texto": "de 197, contrastado con el proyecto aprobado.",
+   "en": "proyectos/edificio-bicameralidad/",
+   "partes": [
+    "de {n}, contrastado con el proyecto aprobado."
    ]
   }
  ]

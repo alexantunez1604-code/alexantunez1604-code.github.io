@@ -29,8 +29,10 @@ export default function sitio() {
     resolveId(s) { const r = s.replace(/\\/g, "/"); if (r.startsWith(RAIZ + "/") && mapa[r.slice(RAIZ.length + 1)] != null) return r; },
     load(s) { const r = s.replace(/\\/g, "/"); if (r.startsWith(RAIZ + "/") && r.endsWith(".html")) return mapa[r.slice(RAIZ.length + 1)]; },
     configResolved(c) { salida = path.resolve(c.root, c.build.outDir); },
+    /* Las figuras de proyectos no publicados no llegan al navegador: se quita su importación si ninguna página la usa */
     /* el registro BIM que llega al navegador solo contiene los modelos publicados */
     transform(t, s) {
+      if (s.replace(/\\/g, "/").endsWith("src/js/figuras.js")) { const todo = Object.values(mapa).join(""); return t.replace(/(\w+): \(\) => import\("\.\.\/anatomy\/\w+\.js"\),?/g, (m, k) => (todo.includes(`data-fig="${k}"`) ? m : "")); }
       if (!reservados.modelos.length || !s.replace(/\\/g, "/").endsWith("src/bimreg.js")) return;
       const R = Function(t.replace(/^[\s\S]*?export default/, "return "))(); R.models = R.models.filter((m) => !reservados.modelos.includes(m.slug));
       return "export default " + JSON.stringify(R);

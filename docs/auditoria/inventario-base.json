@@ -1718,6 +1718,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Muro de contención, casa 3",
    "activo": "img/ob-lag-1.webp",
+   "miniatura": "img/ob-lag-1.webp",
    "detalle": "Las Lagunas, La Molina.",
    "proyecto": "las-lagunas"
   },
@@ -1727,6 +1728,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Encofrado de techo, casa 3",
    "activo": "img/ob-lag-2.webp",
+   "miniatura": "img/ob-lag-2.webp",
    "detalle": "Las Lagunas, La Molina.",
    "proyecto": "las-lagunas"
   },
@@ -1736,6 +1738,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Piscina de la casa 1",
    "activo": "img/ob-lag-3.webp",
+   "miniatura": "img/ob-lag-3.webp",
    "detalle": "Las Lagunas, La Molina. Los rostros se difuminaron.",
    "proyecto": "las-lagunas"
   },
@@ -1745,6 +1748,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Piscina de la casa 2",
    "activo": "img/ob-lag-4.webp",
+   "miniatura": "img/ob-lag-4.webp",
    "detalle": "Las Lagunas, La Molina.",
    "proyecto": "las-lagunas"
   },
@@ -1754,6 +1758,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Piscina de la casa 3",
    "activo": "img/ob-lag-5.webp",
+   "miniatura": "img/ob-lag-5.webp",
    "detalle": "Las Lagunas, La Molina.",
    "proyecto": "las-lagunas"
   },
@@ -1763,6 +1768,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Piscina de la casa 4, en la azotea",
    "activo": "img/ob-lag-6.webp",
+   "miniatura": "img/ob-lag-6.webp",
    "detalle": "Las Lagunas, La Molina.",
    "proyecto": "las-lagunas"
   },
@@ -1772,6 +1778,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Losa aligerada con ladrillo pastelero",
    "activo": "img/ob-lag-7.webp",
+   "miniatura": "img/ob-lag-7.webp",
    "detalle": "Las Lagunas, La Molina. Antes del vaciado.",
    "proyecto": "las-lagunas"
   },
@@ -1781,6 +1788,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Escalera de concreto",
    "activo": "img/ob-lag-8.webp",
+   "miniatura": "img/ob-lag-8.webp",
    "detalle": "Las Lagunas, La Molina. Obra gruesa.",
    "proyecto": "las-lagunas"
   },
@@ -1790,6 +1798,7 @@
    "contexto": "w-obra/las-lagunas",
    "texto": "Sala y cocina en acabados",
    "activo": "img/ob-lag-9.webp",
+   "miniatura": "img/ob-lag-9.webp",
    "detalle": "Las Lagunas, La Molina.",
    "proyecto": "las-lagunas"
   },
@@ -2085,6 +2094,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Fachada en obra",
    "activo": "img/ob-ti-1.webp",
+   "miniatura": "img/ob-ti-1.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2094,6 +2104,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Interior en montaje",
    "activo": "img/ob-ti-2.webp",
+   "miniatura": "img/ob-ti-2.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2103,6 +2114,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Góndolas instaladas",
    "activo": "img/ob-ti-3.webp",
+   "miniatura": "img/ob-ti-3.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2112,6 +2124,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Góndolas, vista del pasillo",
    "activo": "img/ob-ti-4.webp",
+   "miniatura": "img/ob-ti-4.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2121,6 +2134,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Pasillo con mercadería",
    "activo": "img/ob-ti-5.webp",
+   "miniatura": "img/ob-ti-5.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2130,6 +2144,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Sala de ventas",
    "activo": "img/ob-ti-6.webp",
+   "miniatura": "img/ob-ti-6.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2139,6 +2154,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Fachada terminada",
    "activo": "img/ob-ti-7.webp",
+   "miniatura": "img/ob-ti-7.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2148,6 +2164,7 @@
    "contexto": "w-obra/tiendas-3a",
    "texto": "Fachada de noche",
    "activo": "img/ob-ti-8.webp",
+   "miniatura": "img/ob-ti-8.webp",
    "detalle": "Tiendas 3A, La Victoria.",
    "proyecto": "tiendas-3a"
   },
@@ -2403,6 +2420,7 @@
    "contexto": "w-obra/monte-alegre",
    "texto": "Crucetas en la esquina",
    "activo": "img/ob-ma-5.webp",
+   "miniatura": "img/ob-ma-5.webp",
    "detalle": "Monte Alegre, Surco. Control del espesor de juntas.",
    "proyecto": "monte-alegre"
   },
@@ -2412,6 +2430,7 @@
    "contexto": "w-obra/monte-alegre",
    "texto": "Encuentro en esquina",
    "activo": "img/ob-ma-4.webp",
+   "miniatura": "img/ob-ma-4.webp",
    "detalle": "Monte Alegre, Surco.",
    "proyecto": "monte-alegre"
   },
@@ -2421,6 +2440,7 @@
    "contexto": "w-obra/monte-alegre",
    "texto": "Piso de formato grande",
    "activo": "img/ob-ma-3.webp",
+   "miniatura": "img/ob-ma-3.webp",
    "detalle": "Monte Alegre, Surco.",
    "proyecto": "monte-alegre"
   },
@@ -2430,6 +2450,7 @@
    "contexto": "w-obra/monte-alegre",
    "texto": "Muro en espiga, arranque",
    "activo": "img/ob-ma-1.webp",
+   "miniatura": "img/ob-ma-1.webp",
    "detalle": "Monte Alegre, Surco.",
    "proyecto": "monte-alegre"
   },
@@ -2439,6 +2460,7 @@
    "contexto": "w-obra/monte-alegre",
    "texto": "Muro en espiga, detalle",
    "activo": "img/ob-ma-2.webp",
+   "miniatura": "img/ob-ma-2.webp",
    "detalle": "Monte Alegre, Surco.",
    "proyecto": "monte-alegre"
   },
@@ -2448,6 +2470,7 @@
    "contexto": "w-obra/monte-alegre",
    "texto": "Piso decorativo y zócalo",
    "activo": "img/ob-ma-6.webp",
+   "miniatura": "img/ob-ma-6.webp",
    "detalle": "Monte Alegre, Surco.",
    "proyecto": "monte-alegre"
   },
@@ -2687,6 +2710,7 @@
    "contexto": "w-presupuestos",
    "texto": "En obra, frente a los paños de vidrio",
    "activo": "img/pr-fr-2.webp",
+   "miniatura": "img/pr-fr-2.webp",
    "detalle": "Edificio de la Bicameralidad, Fractal.",
    "proyecto": "edificio-bicameralidad"
   },
@@ -2696,6 +2720,7 @@
    "contexto": "w-presupuestos",
    "texto": "Caja de escalera con barandas de vidrio",
    "activo": "img/pr-fr-3.webp",
+   "miniatura": "img/pr-fr-3.webp",
    "detalle": "Edificio de la Bicameralidad, Fractal.",
    "proyecto": "edificio-bicameralidad"
   },
@@ -2705,6 +2730,7 @@
    "contexto": "w-presupuestos",
    "texto": "Caja de escalera en ejecución",
    "activo": "img/pr-fr-4.webp",
+   "miniatura": "img/pr-fr-4.webp",
    "detalle": "Edificio de la Bicameralidad, Fractal.",
    "proyecto": "edificio-bicameralidad"
   },
@@ -2714,6 +2740,7 @@
    "contexto": "w-presupuestos",
    "texto": "Trabajos en fachada desde andamio",
    "activo": "img/pr-fr-5.webp",
+   "miniatura": "img/pr-fr-5.webp",
    "detalle": "Edificio de la Bicameralidad, Fractal.",
    "proyecto": "edificio-bicameralidad"
   },
@@ -2957,6 +2984,7 @@
    "contexto": "w-diseno",
    "texto": "Perspectiva a línea",
    "activo": "img/sk-persp.webp",
+   "miniatura": "img/sk-persp.webp",
    "detalle": "Boceto a línea en perspectiva: un volumen largo y bajo, con vegetación al fondo.",
    "proyecto": "perfil: cuaderno"
   },
@@ -2966,6 +2994,7 @@
    "contexto": "w-diseno",
    "texto": "Elevación estructural",
    "activo": "img/sk-elev.webp",
+   "miniatura": "img/sk-elev.webp",
    "detalle": "Marcador sobre papel, con escala gráfica: una estructura de arcos que sostiene una cubierta continua.",
    "proyecto": "perfil: cuaderno"
   },
@@ -2975,6 +3004,7 @@
    "contexto": "w-diseno",
    "texto": "Planta de zonificación",
    "activo": "img/sk-plan.webp",
+   "miniatura": "img/sk-plan.webp",
    "detalle": "Centro de alto rendimiento, patio de comidas, humedal artificial y áreas verdes, dibujados en una sola planta.",
    "proyecto": "perfil: cuaderno"
   },
@@ -3316,241 +3346,248 @@
   },
   {
    "id": "T0506",
-   "tipo": "alternativo",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles.",
-   "activo": "img/co-al-1.webp",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0507",
-   "tipo": "alternativo",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales.",
-   "activo": "img/co-al-2.webp",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0508",
-   "tipo": "alternativo",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del eje de bicicletas, ahora y en la propuesta.",
-   "activo": "img/co-al-3.webp",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0509",
-   "tipo": "alternativo",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposición.",
-   "activo": "img/co-al-4.webp",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0510",
-   "tipo": "alternativo",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espacial, la evolución volumétrica y una perspectiva del edificio entre los pabellones del campus.",
-   "activo": "img/co-pb-1.webp",
-   "proyecto": "nuevo-pabellon-faua"
-  },
-  {
-   "id": "T0511",
-   "tipo": "alternativo",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto, sección en rojo y cuatro vistas de los patios y las fachadas.",
-   "activo": "img/co-pb-2.webp",
-   "proyecto": "nuevo-pabellon-faua"
-  },
-  {
-   "id": "T0512",
-   "tipo": "alternativo",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, isometría de flujos, recorrido solar y selección de especies vegetales.",
-   "activo": "img/co-pb-3.webp",
-   "proyecto": "nuevo-pabellon-faua"
-  },
-  {
-   "id": "T0513",
-   "tipo": "ampliación",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Alameda Central UNI, lámina L01",
-   "activo": "img/co-al-1.webp",
-   "detalle": "Movilidad entre la ciudad y la UNI, planta del tramo FAUA, FIC y Pabellón J, lecturas del sitio y perspectiva.",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0514",
-   "tipo": "ampliación",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Alameda Central UNI, lámina L02",
-   "activo": "img/co-al-2.webp",
-   "detalle": "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0515",
-   "tipo": "ampliación",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Detalle de la lámina L01",
-   "activo": "img/co-al-3.webp",
-   "detalle": "Sistema de movilidad de la UNI, con la alameda, el eje vehicular y el de bicicletas, ahora y en la propuesta.",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0516",
-   "tipo": "ampliación",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Detalle de la lámina L02",
-   "activo": "img/co-al-4.webp",
-   "detalle": "Axonometría de los atrios y las zonas de trabajo y de exposición de la alameda.",
-   "proyecto": "alameda-central-uni"
-  },
-  {
-   "id": "T0517",
-   "tipo": "ampliación",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Nuevo Pabellón FAUA, lámina 1",
-   "activo": "img/co-pb-1.webp",
-   "detalle": "Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva.",
-   "proyecto": "nuevo-pabellon-faua"
-  },
-  {
-   "id": "T0518",
-   "tipo": "ampliación",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Nuevo Pabellón FAUA, lámina 2",
-   "activo": "img/co-pb-2.webp",
-   "detalle": "Sección renderizada, axonometría del conjunto, sección y cuatro vistas de los patios.",
-   "proyecto": "nuevo-pabellon-faua"
-  },
-  {
-   "id": "T0519",
-   "tipo": "ampliación",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Nuevo Pabellón FAUA, lámina 3",
-   "activo": "img/co-pb-3.webp",
-   "detalle": "Detalles de fachada y paisajismo: isometría, detalles A y B, alzados, recorrido solar y selección de especies.",
-   "proyecto": "nuevo-pabellon-faua"
-  },
-  {
-   "id": "T0520",
    "tipo": "texto",
    "contexto": "w-concursos/c-lam",
    "texto": "Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla."
   },
   {
+   "id": "T0507",
+   "tipo": "alternativo",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles.",
+   "activo": "img/co-al-1.webp",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0508",
+   "tipo": "alternativo",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales.",
+   "activo": "img/co-al-2.webp",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0509",
+   "tipo": "alternativo",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del eje de bicicletas, ahora y en la propuesta.",
+   "activo": "img/co-al-3.webp",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0510",
+   "tipo": "alternativo",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposición.",
+   "activo": "img/co-al-4.webp",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0511",
+   "tipo": "ampliación",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Alameda Central UNI, lámina L01",
+   "activo": "img/co-al-1.webp",
+   "miniatura": "img/co-al-1.webp",
+   "detalle": "Movilidad entre la ciudad y la UNI, planta del tramo FAUA, FIC y Pabellón J, lecturas del sitio y perspectiva.",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0512",
+   "tipo": "ampliación",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Alameda Central UNI, lámina L02",
+   "activo": "img/co-al-2.webp",
+   "miniatura": "img/co-al-2.webp",
+   "detalle": "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0513",
+   "tipo": "ampliación",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Detalle de la lámina L01",
+   "activo": "img/co-al-3.webp",
+   "miniatura": "img/co-al-3.webp",
+   "detalle": "Sistema de movilidad de la UNI, con la alameda, el eje vehicular y el de bicicletas, ahora y en la propuesta.",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0514",
+   "tipo": "ampliación",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Detalle de la lámina L02",
+   "activo": "img/co-al-4.webp",
+   "miniatura": "img/co-al-4.webp",
+   "detalle": "Axonometría de los atrios y las zonas de trabajo y de exposición de la alameda.",
+   "proyecto": "alameda-central-uni"
+  },
+  {
+   "id": "T0515",
+   "tipo": "texto",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Alameda Central UNI"
+  },
+  {
+   "id": "T0516",
+   "tipo": "texto",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J."
+  },
+  {
+   "id": "T0517",
+   "tipo": "texto",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Lámina L01"
+  },
+  {
+   "id": "T0518",
+   "tipo": "texto",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva."
+  },
+  {
+   "id": "T0519",
+   "tipo": "texto",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Lámina L02"
+  },
+  {
+   "id": "T0520",
+   "tipo": "texto",
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas."
+  },
+  {
    "id": "T0521",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Alameda Central UNI"
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Detalle de las láminas"
   },
   {
    "id": "T0522",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J."
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Detalle de L01"
   },
   {
    "id": "T0523",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Lámina L01"
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta."
   },
   {
    "id": "T0524",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva."
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Detalle de L02"
   },
   {
    "id": "T0525",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Lámina L02"
+   "contexto": "w-concursos/alameda-central-uni",
+   "texto": "Axonometría de los atrios y las zonas de trabajo y de exposición."
   },
   {
    "id": "T0526",
-   "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas."
+   "tipo": "alternativo",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
+   "texto": "Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espacial, la evolución volumétrica y una perspectiva del edificio entre los pabellones del campus.",
+   "activo": "img/co-pb-1.webp",
+   "proyecto": "nuevo-pabellon-faua"
   },
   {
    "id": "T0527",
-   "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Detalle de las láminas"
+   "tipo": "alternativo",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
+   "texto": "Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto, sección en rojo y cuatro vistas de los patios y las fachadas.",
+   "activo": "img/co-pb-2.webp",
+   "proyecto": "nuevo-pabellon-faua"
   },
   {
    "id": "T0528",
-   "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Detalle de L01"
+   "tipo": "alternativo",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
+   "texto": "Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, isometría de flujos, recorrido solar y selección de especies vegetales.",
+   "activo": "img/co-pb-3.webp",
+   "proyecto": "nuevo-pabellon-faua"
   },
   {
    "id": "T0529",
-   "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta."
+   "tipo": "ampliación",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
+   "texto": "Nuevo Pabellón FAUA, lámina 1",
+   "activo": "img/co-pb-1.webp",
+   "miniatura": "img/co-pb-1.webp",
+   "detalle": "Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva.",
+   "proyecto": "nuevo-pabellon-faua"
   },
   {
    "id": "T0530",
-   "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Detalle de L02"
+   "tipo": "ampliación",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
+   "texto": "Nuevo Pabellón FAUA, lámina 2",
+   "activo": "img/co-pb-2.webp",
+   "miniatura": "img/co-pb-2.webp",
+   "detalle": "Sección renderizada, axonometría del conjunto, sección y cuatro vistas de los patios.",
+   "proyecto": "nuevo-pabellon-faua"
   },
   {
    "id": "T0531",
-   "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
-   "texto": "Axonometría de los atrios y las zonas de trabajo y de exposición."
+   "tipo": "ampliación",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
+   "texto": "Nuevo Pabellón FAUA, lámina 3",
+   "activo": "img/co-pb-3.webp",
+   "miniatura": "img/co-pb-3.webp",
+   "detalle": "Detalles de fachada y paisajismo: isometría, detalles A y B, alzados, recorrido solar y selección de especies.",
+   "proyecto": "nuevo-pabellon-faua"
   },
   {
    "id": "T0532",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "Nuevo Pabellón FAUA"
   },
   {
    "id": "T0533",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "«Arquitectura entre patios»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI."
   },
   {
    "id": "T0534",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "Lámina 1"
   },
   {
    "id": "T0535",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva."
   },
   {
    "id": "T0536",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "Lámina 2"
   },
   {
    "id": "T0537",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "Sección renderizada, axonometría del conjunto, sección y cuatro vistas."
   },
   {
    "id": "T0538",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "Lámina 3"
   },
   {
    "id": "T0539",
    "tipo": "texto",
-   "contexto": "w-concursos/c-lam",
+   "contexto": "w-concursos/nuevo-pabellon-faua",
    "texto": "Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies."
   },
   {
@@ -3941,6 +3978,7 @@
    "contexto": "metodo",
    "texto": "Boceto, escala 1:100",
    "activo": "img/puck-boceto.webp",
+   "miniatura": "img/puck-boceto.webp",
    "detalle": "Del cuaderno: la forma de la cobertura y cómo se encuentran sus piezas.",
    "proyecto": "la-huaraca"
   },
@@ -3950,6 +3988,7 @@
    "contexto": "metodo",
    "texto": "Modelo BIM en isométrica",
    "activo": "img/puck-modelo.webp",
+   "miniatura": "img/puck-modelo.webp",
    "detalle": "La estructura en su entorno, con los seis encuentros marcados (DET01 a DET06).",
    "proyecto": "la-huaraca"
   },
@@ -3959,6 +3998,7 @@
    "contexto": "metodo",
    "texto": "Lámina A05 · Cerchas transversales",
    "activo": "img/puck-lamina-a05.webp",
+   "miniatura": "img/puck-lamina-a05.webp",
    "detalle": "Escala 1:50, con los detalles DET01 a DET03 de los encuentros.",
    "proyecto": "la-huaraca"
   },
@@ -3968,6 +4008,7 @@
    "contexto": "metodo",
    "texto": "DET03 · Encuentro de diagonales",
    "activo": "img/puck-det03.webp",
+   "miniatura": "img/puck-det03.webp",
    "detalle": "Detalle de la lámina A05.",
    "proyecto": "la-huaraca"
   },
@@ -3977,6 +4018,7 @@
    "contexto": "metodo",
    "texto": "El mismo encuentro, en obra",
    "activo": "img/puck-obra-2.webp",
+   "miniatura": "img/puck-obra-2.webp",
    "detalle": "Foto del encuentro DET03 ya ejecutado.",
    "proyecto": "la-huaraca"
   },
@@ -3986,6 +4028,7 @@
    "contexto": "metodo",
    "texto": "DET05 · Encuentro de diagonales",
    "activo": "img/puck-det05.webp",
+   "miniatura": "img/puck-det05.webp",
    "detalle": "Detalle de la lámina A06.",
    "proyecto": "la-huaraca"
   },
@@ -3995,6 +4038,7 @@
    "contexto": "metodo",
    "texto": "El mismo encuentro, en obra",
    "activo": "img/puck-obra-3.webp",
+   "miniatura": "img/puck-obra-3.webp",
    "detalle": "Foto del encuentro DET05 ya ejecutado.",
    "proyecto": "la-huaraca"
   },
@@ -4004,6 +4048,7 @@
    "contexto": "metodo",
    "texto": "La estructura entregada",
    "activo": "img/puck-obra-1.webp",
+   "miniatura": "img/puck-obra-1.webp",
    "detalle": "Solo la estructura roja corresponde a este proyecto.",
    "proyecto": "la-huaraca"
   },

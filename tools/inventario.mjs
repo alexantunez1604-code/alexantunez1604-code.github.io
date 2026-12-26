@@ -18,15 +18,17 @@ const sinCodigo = (h) => h.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|sty
 
 const attr = (tag, a) => tag.match(new RegExp(`\\b${a}="([^"]*)"`))?.[1] || "";
 /* Paneles de la versión anterior que pertenecen a un proyecto concreto: sus datos conservan ese origen */
-const PANEL = { "ob-alpes": "alpes-2", "ob-lagunas": "las-lagunas", "ob-tiendas": "tiendas-3a", "ob-monte": "monte-alegre", "ac-revit": "revit-i-oasis-studio", "ac-crea": "creatividad-01-faua-uni", "ac-esan": "maestria-esan", "c-inv": "paisaje-costero-tuquillo" };
-const CORTE = /(?=<section\b|<(?:div|button)\b[^>]*\bid="(?:obt?-(?:alpes|lagunas|tiendas|monte)|ac[bp]-(?:revit|crea|esan)|c-inv|c-lam)")/;
+const PANEL = { "ob-alpes": "alpes-2", "ob-lagunas": "las-lagunas", "ob-tiendas": "tiendas-3a", "ob-monte": "monte-alegre", "ac-revit": "revit-i-oasis-studio", "ac-crea": "creatividad-01-faua-uni", "ac-esan": "maestria-esan", "c-inv": "paisaje-costero-tuquillo", "Alameda": "alameda-central-uni", "Nuevo Pabellón": "nuevo-pabellon-faua" };
+const CORTE = /(?=<section\b|<(?:div|button)\b[^>]*\bid="(?:obt?-(?:alpes|lagunas|tiendas|monte)|ac[bp]-(?:revit|crea|esan)|c-inv|c-lam)"|<h4 class="sub2">(?:Alameda|Nuevo Pabellón))/;
+/* elemento que abre una ampliación, con la imagen que muestra dentro */
+const activadores = (h) => [...h.matchAll(/<([a-z]+)\b[^>]*\bdata-lb="[^"]*"[^>]*>/g)].map((m) => [m[0], m[1] === "img" ? m[0] : h.slice(m.index + m[0].length).split(/<\/button>|data-lb=/)[0].match(/<img\b[^>]*>/)?.[0] || ""]);
 function delHtml(html) {
   const out = [], secciones = sinCodigo(html).split(CORTE); let sec = "cabecera", id = sec;
   for (const s of secciones) {
-    const n = s.match(/^<section[^>]*?\bid="([^"]+)"/)?.[1], q = s.match(/^<(?:div|button)[^>]*?\bid="([^"]+)"/)?.[1];
+    const n = s.match(/^<section[^>]*?\bid="([^"]+)"/)?.[1], q = s.match(/^<(?:div|button)[^>]*?\bid="([^"]+)"|^<h4 class="sub2">(Alameda|Nuevo Pabellón)/)?.slice(1).find(Boolean);
     if (n) id = sec = n; else if (q) id = sec + "/" + (PANEL[q.replace(/^obt-/, "ob-").replace(/^ac[bp]-/, "ac-")] || q);      // las secciones internas heredan el contexto de la ventana que las contiene
     for (const m of s.matchAll(/<img\b[^>]*>/g)) if (attr(m[0], "alt")) out.push(["alternativo", id, norm(attr(m[0], "alt")), { activo: attr(m[0], "src") }]);
-    for (const m of s.matchAll(/<[a-z]+\b[^>]*\bdata-lb="[^"]*"[^>]*>/g)) out.push(["ampliación", id, norm(attr(m[0], "data-t")), { activo: attr(m[0], "data-lb"), detalle: norm(attr(m[0], "data-d")) }]);
+    for (const [b, i] of activadores(s)) out.push(["ampliación", id, norm(attr(b, "data-t")), { activo: attr(b, "data-lb"), miniatura: attr(i, "src"), detalle: norm(attr(b, "data-d")) }]);
     for (const t of s.replace(EN_LINEA, " ").split(/<[^>]+>/)) { const n = norm(t); if (n.length > 2) out.push(["texto", id, n]); }
   }
   return out;
@@ -74,7 +76,8 @@ const DESTINO = {
 function destinos(e) {
   const propio = Object.values(PANEL).find((p) => e.contexto.endsWith("/" + p)); if (propio) return { alguna: P(propio) };
   if (e.proyecto) return e.proyecto === "perfil: cuaderno" ? { alguna: ["perfil/"] } : /^inicio|^sitio/.test(e.proyecto) ? { alguna: [""] } : e.contexto === "metodo" ? { alguna: ["", ...P("la-huaraca")] } : /bx-/.test(e.activo) ? { alguna: ["bim/"] } : { alguna: P(e.proyecto) };
-  if (e.tipo === "trayectoria" || e.tipo === "eje de diseño") return { alguna: ["perfil/"] };
+  if (e.tipo === "trayectoria") return { exigir: [`perfil/#${e.contexto}`] };
+  if (e.tipo === "eje de diseño") return { alguna: ["perfil/"] };
   if (e.tipo === "paso") return { alguna: P("edificio-bicameralidad") };
   if (e.tipo === "correlación") return { alguna: P("paisaje-costero-tuquillo") };
   if (e.tipo === "sesión") return { alguna: P("revit-i-oasis-studio") };
@@ -93,11 +96,12 @@ function comparar(dir, { html, js }, silencio) {
   const B = JSON.parse(fs.readFileSync(path.join(AUD, "inventario-base.json"), "utf8")), fx = path.join(AUD, "excepciones.json"), X = fs.existsSync(fx) ? JSON.parse(fs.readFileSync(fx, "utf8")) : { textos: [], activos: [] };
   const pag = Object.fromEntries(Object.entries(html).map(([r, h]) => [r, bolsaDe(h)]));
   for (const m of (html["bim/"] || "").matchAll(/<a\b[^>]*data-slug="([^"]+)"[\s\S]*?<\/a>/g)) pag[`bim/#${m[1]}`] = bolsaDe(m[0]);     // cada modelo se comprueba dentro de su propia tarjeta
+  for (const m of (html["perfil/"] || "").matchAll(/<article\b[^>]*data-empleador="([^"]+)"[\s\S]*?<\/article>/g)) pag[`perfil/#${ent(m[1])}`] = bolsaDe(m[0]);     // cada cargo, dentro de su experiencia
   for (const [r, h] of Object.entries(html)) for (const m of h.matchAll(/<article\b[^>]*data-modelo="([^"]+)"[\s\S]*?<\/article>/g)) pag[`${r}#${m[1]}`] = bolsaDe(m[0]);     // y dentro de su bloque en la ficha
-  /* asociaciones indivisibles por página: ruta + texto alternativo, y ruta + título + descripción de una ampliación */
+  /* asociaciones indivisibles por página: ruta + texto alternativo, y ruta + imagen que la abre + título + descripción de una ampliación */
   const ruta = (u) => u.replace(/^\//, "").replace(/-(640|1200)\.webp$/, ".webp"), par = Object.fromEntries(Object.entries(html).map(([r, h]) => { const c = sinCodigo(h).replace(ajeno, ""), P = new Set();
     for (const m of c.matchAll(/<img\b[^>]*>/g)) P.add(["alternativo", ruta(attr(m[0], "src")), clave(attr(m[0], "alt"))].join("\u0001"));
-    for (const m of c.matchAll(/<[a-z]+\b[^>]*\bdata-lb="[^"]*"[^>]*>/g)) P.add(["ampliación", ruta(attr(m[0], "data-lb")), clave(attr(m[0], "data-t")), clave(attr(m[0], "data-d"))].join("\u0001"));
+    for (const [b, i] of activadores(c)) P.add(["ampliación", ruta(attr(b, "data-lb")), clave(attr(b, "data-t")), clave(attr(b, "data-d")), ruta(attr(i, "src"))].join("\u0001"));
     return [r, P]; }));
   const codigo = clave(js), todas = Object.keys(pag), todo = Object.values(html).join("\n") + js;
   const motivoT = new Map(X.textos.flatMap((g) => g.textos.map((t) => [clave(t), g.motivo]))), motivoA = new Map(X.activos.flatMap((g) => g.rutas.map((r) => [r, g.motivo])));
@@ -105,7 +109,7 @@ function comparar(dir, { html, js }, silencio) {
   for (const e of B.elementos) {
     const D = destinos(e), en = (t) => { const k = clave(t); return D.exigir ? D.exigir.every((r) => pag[r]?.includes(k)) : (D.alguna[0] === "*" ? todas : D.alguna).some((r) => pag[r]?.includes(k)); };
     const partes = [e.texto, e.detalle].filter(Boolean), k = clave(e.texto);
-    if (e.tipo === "interacción" ? codigo.includes(k) || todas.some((r) => pag[r].includes(k)) : e.activo ? (D.alguna[0] === "*" ? Object.keys(par) : D.alguna).some((r) => par[r]?.has([e.tipo, ruta(e.activo), k, ...(e.tipo === "ampliación" ? [clave(e.detalle)] : [])].join("\u0001"))) : partes.every(en)) { traza.push([e, D.exigir ? D.exigir.map((x) => "/" + x).join(" y ") : e.tipo === "interacción" ? "interacción del gráfico" : "/" + (D.alguna[0] === "*" ? todas : D.alguna).find((x) => partes.every((t) => pag[x]?.includes(clave(t))))]); continue; }
+    if (e.tipo === "interacción" ? codigo.includes(k) || todas.some((r) => pag[r].includes(k)) : e.activo ? (D.alguna[0] === "*" ? Object.keys(par) : D.alguna).some((r) => par[r]?.has([e.tipo, ruta(e.activo), k, ...(e.tipo === "ampliación" ? [clave(e.detalle), ruta(e.miniatura)] : [])].join("\u0001"))) : partes.every(en)) { traza.push([e, D.exigir ? D.exigir.map((x) => "/" + x).join(" y ") : e.tipo === "interacción" ? "interacción del gráfico" : "/" + (D.alguna[0] === "*" ? todas : D.alguna).find((x) => partes.every((t) => pag[x]?.includes(clave(t))))]); continue; }
     /* frase resumen que se repartió en campos: solo se acepta si cada parte está en la página indicada */
     const q = eq.get(k); if (q && q.partes.every((t) => (q.en === "código" ? codigo : pag[q.en] || "").includes(clave(t)))) { repartidos.push(e); traza.push([e, q.en === "código" ? "interacción del gráfico" : `/${q.en}, en ${q.partes.length} campos`]); continue; }
     if (motivoT.has(k)) { justificados.push(e); traza.push([e, "retirado: " + motivoT.get(k)]); usados.add(k); } else faltan.push({ ...e, donde: (D.exigir || D.alguna).map((r) => "/" + r).join(", "), otra: todas.filter((r) => pag[r].includes(k)), codigo: codigo.includes(k) });
@@ -127,7 +131,10 @@ else if (modo === "comparar") { const r = comparar(arg, leerDist(arg)); process.
 else if (modo === "traza") {
   const { traza } = comparar(arg, leerDist(arg), true), c = (t) => t.replace(/\|/g, "/").slice(0, 110);
   fs.writeFileSync(path.join(AUD, "trazabilidad.md"), `# Trazabilidad del contenido\n\nGenerado por \`node tools/inventario.mjs traza dist\`. Cada elemento de la versión de referencia y la página donde se comprobó.\n\n| Id | Tipo | Contexto anterior | Texto | Destino |\n|---|---|---|---|---|\n${traza.sort((a, b) => a[0].id.localeCompare(b[0].id)).map(([e, d]) => `| ${e.id} | ${e.tipo} | ${c(e.contexto)} | ${c(e.texto)} | ${d} |`).join("\n")}\n`);
-  console.log(traza.length + " elementos con destino");
+  const { html, js } = leerDist(arg), A = JSON.parse(fs.readFileSync(path.join(AUD, "inventario-base.json"), "utf8")).activos;
+  const usa = (a) => { const n = path.basename(a.ruta), slug = n.match(/^m-(.+)\.bim$/)?.[1], en = Object.entries(html).filter(([, h]) => h.includes(n) || (slug && new RegExp(`data-(?:slug|modelo)="${slug}"`).test(h))).map(([r]) => "/" + r); return [...(en.length > 4 ? ["todas las páginas"] : en), ...(js.includes(n) ? ["desde el código"] : [])].join(", ") || "archivo público, por dirección directa"; };
+  fs.appendFileSync(path.join(AUD, "trazabilidad.md"), `\n## Activos\n\n| Archivo | Categoría | Proyecto | Dónde se usa |\n|---|---|---|---|\n${A.map((a) => `| ${a.ruta} | ${a.categoria} | ${a.proyecto} | ${usa(a)} |`).join("\n")}\n`);
+  console.log(traza.length + " elementos y " + A.length + " activos con destino");
 }
 else if (modo === "prueba") {
   const D = leerDist(arg), previo = new Set(comparar(arg, D, true).faltan.map((e) => e.id)); let bien = true;
@@ -146,7 +153,12 @@ else if (modo === "prueba") {
     ["nada, pero se intercambian las rutas de dos fotografías ampliadas", (M) => { const r = "proyectos/las-lagunas/", x = 'data-lb="/img/ob-lag-3.webp"', y = 'data-lb="/img/ob-lag-4.webp"'; M.html[r] = M.html[r].split(x).join("\u0002").split(y).join(x).split("\u0002").join(y); }, (e) => e.tipo === "ampliación" && /ob-lag-[34]/.test(e.activo)],
     ["el vínculo de ampliación de una fotografía", (M) => { const r = "proyectos/las-lagunas/"; M.html[r] = sin(M.html[r], 'data-lb="/img/ob-lag-3.webp"'); }, (e) => e.tipo === "ampliación" && /ob-lag-3/.test(e.activo)],
     ["nada, pero se intercambian dos textos alternativos", (M) => { const r = "proyectos/las-lagunas/"; const l = [...M.html[r].matchAll(/<img\b[^>]*src="\/img\/ob-lag-[34]\.webp"[^>]*>/g)].map((m) => m[0].match(/alt="[^"]*"/)[0]); M.html[r] = M.html[r].split(l[0]).join("\u0002").split(l[1]).join(l[0]).split("\u0002").join(l[1]); }, (e) => e.tipo === "alternativo" && /ob-lag-[34]/.test(e.activo)],
-    ["la explicación del metrado sobre base 100", (M) => { M.js = sin(M.js, "168.1 sobre esa base de 100"); }, (e) => e.tipo === "interacción"]
+    ["el pie de una lámina de Nuevo Pabellón, que se traslada a Alameda Central", (M) => { const a = "proyectos/nuevo-pabellon-faua/", b = "proyectos/alameda-central-uni/", t = "Sección renderizada, axonometría del conjunto, sección y cuatro vistas."; M.html[a] = sin(sin(M.html[a], t), t.slice(0, -1)); M.html[b] = M.html[b].replace("</article>", `<p>${t}</p></article>`); }, (e) => e.contexto.endsWith("/nuevo-pabellon-faua") && e.tipo === "texto"],
+    ["el rótulo «Lámina 2», solo en Nuevo Pabellón", (M) => { const a = "proyectos/nuevo-pabellon-faua/"; M.html[a] = sin(sin(M.html[a], "Lámina 2"), "lámina 2"); }, (e) => e.contexto.endsWith("/nuevo-pabellon-faua") && e.texto === "Lámina 2"],
+    ["el cargo «Coordinador de obra», solo en BERMEZ", (M) => { M.html["perfil/"] = M.html["perfil/"].replace(/<article\b[^>]*data-empleador="BERMEZ"[\s\S]*?<\/article>/, (t) => sin(t, "Coordinador de obra")); }, (e) => e.contexto === "BERMEZ"],
+    ["el cargo «Coordinador de obra», solo en Proyectos DMD", (M) => { M.html["perfil/"] = M.html["perfil/"].replace(/<article\b[^>]*data-empleador="Proyectos DMD"[\s\S]*?<\/article>/, (t) => sin(t, "Coordinador de obra")); }, (e) => e.contexto === "Proyectos DMD"],
+    ["nada, pero dos miniaturas abren la fotografía de la otra casa", (M) => { const r = "proyectos/las-lagunas/", l = [3, 4].map((n) => M.html[r].match(new RegExp(`data-lb="/img/ob-lag-${n}\\.webp" data-t="[^"]*" data-d="[^"]*"`))[0]); M.html[r] = M.html[r].split(l[0]).join("\u0002").split(l[1]).join(l[0]).split("\u0002").join(l[1]); }, (e) => e.tipo === "ampliación" && /ob-lag-[34]/.test(e.activo)],
+    ["la explicación del metrado sobre base 100", (M) => { const t = "168.1 sobre esa base de 100"; M.js = sin(M.js, t); for (const r in M.html) M.html[r] = sin(M.html[r], t); }, (e) => e.tipo === "interacción"]
   ];
   for (const [n, quitar, es] of casos) { const M = { html: { ...D.html }, js: D.js }; quitar(M); const f = comparar(arg, M, true).faltan.filter((e) => !previo.has(e.id)), ok = f.some(es); bien &&= ok; console.log(`${ok ? "detectado" : "NO DETECTADO"} · se retira ${n} → ${f.map((e) => e.id + " " + e.tipo).join(", ") || "nada"}`); }
   process.exit(bien ? 0 : 1);

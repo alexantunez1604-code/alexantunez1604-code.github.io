@@ -509,40 +509,40 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0503 | texto | w-concursos/paisaje-costero-tuquillo | Lectura de conjunto | /proyectos/paisaje-costero-tuquillo/ |
 | T0504 | texto | w-concursos/paisaje-costero-tuquillo | Pesa más lo que se construye y se complica que lo natural: los cuatro factores negativos explican entre 30 % y | /proyectos/paisaje-costero-tuquillo/ |
 | T0505 | texto | w-concursos/paisaje-costero-tuquillo | Pedir el informe completo | /proyectos/paisaje-costero-tuquillo/ |
-| T0506 | alternativo | w-concursos/c-lam | Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo ent | /proyectos/alameda-central-uni/ |
-| T0507 | alternativo | w-concursos/c-lam | Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, | /proyectos/alameda-central-uni/ |
-| T0508 | alternativo | w-concursos/c-lam | Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del  | /proyectos/alameda-central-uni/ |
-| T0509 | alternativo | w-concursos/c-lam | Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposici | /proyectos/alameda-central-uni/ |
-| T0510 | alternativo | w-concursos/c-lam | Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espaci | /proyectos/nuevo-pabellon-faua/ |
-| T0511 | alternativo | w-concursos/c-lam | Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto | /proyectos/nuevo-pabellon-faua/ |
-| T0512 | alternativo | w-concursos/c-lam | Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, | /proyectos/nuevo-pabellon-faua/ |
-| T0513 | ampliación | w-concursos/c-lam | Alameda Central UNI, lámina L01 | /proyectos/alameda-central-uni/ |
-| T0514 | ampliación | w-concursos/c-lam | Alameda Central UNI, lámina L02 | /proyectos/alameda-central-uni/ |
-| T0515 | ampliación | w-concursos/c-lam | Detalle de la lámina L01 | /proyectos/alameda-central-uni/ |
-| T0516 | ampliación | w-concursos/c-lam | Detalle de la lámina L02 | /proyectos/alameda-central-uni/ |
-| T0517 | ampliación | w-concursos/c-lam | Nuevo Pabellón FAUA, lámina 1 | /proyectos/nuevo-pabellon-faua/ |
-| T0518 | ampliación | w-concursos/c-lam | Nuevo Pabellón FAUA, lámina 2 | /proyectos/nuevo-pabellon-faua/ |
-| T0519 | ampliación | w-concursos/c-lam | Nuevo Pabellón FAUA, lámina 3 | /proyectos/nuevo-pabellon-faua/ |
-| T0520 | texto | w-concursos/c-lam | Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0521 | texto | w-concursos/c-lam | Alameda Central UNI | /proyectos/ |
-| T0522 | texto | w-concursos/c-lam | Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J. | /proyectos/ |
-| T0523 | texto | w-concursos/c-lam | Lámina L01 | /proyectos/alameda-central-uni/ |
-| T0524 | texto | w-concursos/c-lam | Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva. | /proyectos/alameda-central-uni/ |
-| T0525 | texto | w-concursos/c-lam | Lámina L02 | /proyectos/alameda-central-uni/ |
-| T0526 | texto | w-concursos/c-lam | Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas. | /proyectos/alameda-central-uni/ |
-| T0527 | texto | w-concursos/c-lam | Detalle de las láminas | /proyectos/alameda-central-uni/ |
-| T0528 | texto | w-concursos/c-lam | Detalle de L01 | /proyectos/alameda-central-uni/ |
-| T0529 | texto | w-concursos/c-lam | Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta. | /proyectos/alameda-central-uni/ |
-| T0530 | texto | w-concursos/c-lam | Detalle de L02 | /proyectos/alameda-central-uni/ |
-| T0531 | texto | w-concursos/c-lam | Axonometría de los atrios y las zonas de trabajo y de exposición. | /proyectos/alameda-central-uni/ |
-| T0532 | texto | w-concursos/c-lam | Nuevo Pabellón FAUA | /proyectos/nuevo-pabellon-faua/ |
-| T0533 | texto | w-concursos/c-lam | «Arquitectura entre patios»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI. | /proyectos/nuevo-pabellon-faua/ |
-| T0534 | texto | w-concursos/c-lam | Lámina 1 | /proyectos/nuevo-pabellon-faua/ |
-| T0535 | texto | w-concursos/c-lam | Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva. | /proyectos/nuevo-pabellon-faua/ |
-| T0536 | texto | w-concursos/c-lam | Lámina 2 | /proyectos/alameda-central-uni/ |
-| T0537 | texto | w-concursos/c-lam | Sección renderizada, axonometría del conjunto, sección y cuatro vistas. | /proyectos/nuevo-pabellon-faua/ |
-| T0538 | texto | w-concursos/c-lam | Lámina 3 | /proyectos/nuevo-pabellon-faua/ |
-| T0539 | texto | w-concursos/c-lam | Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies. | /proyectos/nuevo-pabellon-faua/ |
+| T0506 | texto | w-concursos/c-lam | Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
+| T0507 | alternativo | w-concursos/alameda-central-uni | Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo ent | /proyectos/alameda-central-uni/ |
+| T0508 | alternativo | w-concursos/alameda-central-uni | Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, | /proyectos/alameda-central-uni/ |
+| T0509 | alternativo | w-concursos/alameda-central-uni | Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del  | /proyectos/alameda-central-uni/ |
+| T0510 | alternativo | w-concursos/alameda-central-uni | Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposici | /proyectos/alameda-central-uni/ |
+| T0511 | ampliación | w-concursos/alameda-central-uni | Alameda Central UNI, lámina L01 | /proyectos/alameda-central-uni/ |
+| T0512 | ampliación | w-concursos/alameda-central-uni | Alameda Central UNI, lámina L02 | /proyectos/alameda-central-uni/ |
+| T0513 | ampliación | w-concursos/alameda-central-uni | Detalle de la lámina L01 | /proyectos/alameda-central-uni/ |
+| T0514 | ampliación | w-concursos/alameda-central-uni | Detalle de la lámina L02 | /proyectos/alameda-central-uni/ |
+| T0515 | texto | w-concursos/alameda-central-uni | Alameda Central UNI | /proyectos/alameda-central-uni/ |
+| T0516 | texto | w-concursos/alameda-central-uni | Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J. | /proyectos/alameda-central-uni/ |
+| T0517 | texto | w-concursos/alameda-central-uni | Lámina L01 | /proyectos/alameda-central-uni/ |
+| T0518 | texto | w-concursos/alameda-central-uni | Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva. | /proyectos/alameda-central-uni/ |
+| T0519 | texto | w-concursos/alameda-central-uni | Lámina L02 | /proyectos/alameda-central-uni/ |
+| T0520 | texto | w-concursos/alameda-central-uni | Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas. | /proyectos/alameda-central-uni/ |
+| T0521 | texto | w-concursos/alameda-central-uni | Detalle de las láminas | /proyectos/alameda-central-uni/ |
+| T0522 | texto | w-concursos/alameda-central-uni | Detalle de L01 | /proyectos/alameda-central-uni/ |
+| T0523 | texto | w-concursos/alameda-central-uni | Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta. | /proyectos/alameda-central-uni/ |
+| T0524 | texto | w-concursos/alameda-central-uni | Detalle de L02 | /proyectos/alameda-central-uni/ |
+| T0525 | texto | w-concursos/alameda-central-uni | Axonometría de los atrios y las zonas de trabajo y de exposición. | /proyectos/alameda-central-uni/ |
+| T0526 | alternativo | w-concursos/nuevo-pabellon-faua | Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espaci | /proyectos/nuevo-pabellon-faua/ |
+| T0527 | alternativo | w-concursos/nuevo-pabellon-faua | Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto | /proyectos/nuevo-pabellon-faua/ |
+| T0528 | alternativo | w-concursos/nuevo-pabellon-faua | Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, | /proyectos/nuevo-pabellon-faua/ |
+| T0529 | ampliación | w-concursos/nuevo-pabellon-faua | Nuevo Pabellón FAUA, lámina 1 | /proyectos/nuevo-pabellon-faua/ |
+| T0530 | ampliación | w-concursos/nuevo-pabellon-faua | Nuevo Pabellón FAUA, lámina 2 | /proyectos/nuevo-pabellon-faua/ |
+| T0531 | ampliación | w-concursos/nuevo-pabellon-faua | Nuevo Pabellón FAUA, lámina 3 | /proyectos/nuevo-pabellon-faua/ |
+| T0532 | texto | w-concursos/nuevo-pabellon-faua | Nuevo Pabellón FAUA | /proyectos/nuevo-pabellon-faua/ |
+| T0533 | texto | w-concursos/nuevo-pabellon-faua | «Arquitectura entre patios»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI. | /proyectos/nuevo-pabellon-faua/ |
+| T0534 | texto | w-concursos/nuevo-pabellon-faua | Lámina 1 | /proyectos/nuevo-pabellon-faua/ |
+| T0535 | texto | w-concursos/nuevo-pabellon-faua | Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva. | /proyectos/nuevo-pabellon-faua/ |
+| T0536 | texto | w-concursos/nuevo-pabellon-faua | Lámina 2 | /proyectos/nuevo-pabellon-faua/ |
+| T0537 | texto | w-concursos/nuevo-pabellon-faua | Sección renderizada, axonometría del conjunto, sección y cuatro vistas. | /proyectos/nuevo-pabellon-faua/ |
+| T0538 | texto | w-concursos/nuevo-pabellon-faua | Lámina 3 | /proyectos/nuevo-pabellon-faua/ |
+| T0539 | texto | w-concursos/nuevo-pabellon-faua | Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies. | /proyectos/nuevo-pabellon-faua/ |
 | T0540 | texto | w-docencia | Ventana 06 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
 | T0541 | texto | w-docencia | Docencia | /proyectos/ |
 | T0542 | texto | w-docencia | Demuestra | /proyectos/ |
@@ -746,52 +746,52 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0740 | texto | contacto | Si el botón no abre tu correo, copia el mensaje y pégalo en uno nuevo dirigido a esta dirección. | /contacto/ |
 | T0741 | texto | contacto | Alexander Abel Antúnez Meza · Coordinador BIM y de obra | /contacto/ |
 | T0742 | texto | contacto | Haz clic o toca la imagen para ver el detalle | /contacto/ |
-| T0743 | trayectoria | AOZ Arquitectos | Asistente de proyectos | /perfil/ |
-| T0744 | trayectoria | AOZ Arquitectos | 2019 a 2023, Lima | /perfil/ |
-| T0745 | trayectoria | AOZ Arquitectos | Modelado 3D, planimetría y expedientes arquitectónicos. | /perfil/ |
-| T0746 | trayectoria | AOZ Arquitectos | Presentaciones y documentación técnica. | /perfil/ |
-| T0747 | trayectoria | AOZ Arquitectos | Proyectos: FIL Lima 2019, Plaza Túpac Amaru (Cusco), Escuela de Teatro Puckllay, Las Gaviotas de Chorrillos. | /perfil/ |
-| T0748 | trayectoria | AOZ Arquitectos | Apoyo académico en cátedra universitaria (UNI y ESAN). | /perfil/ |
-| T0749 | trayectoria | SRT E.I.R.L. | Asistente de proyectos | /perfil/ |
-| T0750 | trayectoria | SRT E.I.R.L. | 2022 a 2023, Lima | /perfil/ |
-| T0751 | trayectoria | SRT E.I.R.L. | Modelado 3D y planimetría técnica. | /perfil/ |
-| T0752 | trayectoria | SRT E.I.R.L. | Renderizado de fachadas y ambientes interiores. | /perfil/ |
-| T0753 | trayectoria | SRT E.I.R.L. | Proyectos: Alpes 1, Alpes 2, Gumont, Mástil 2. | /perfil/ |
-| T0754 | trayectoria | BRAVEN E.I.R.L. | Supervisor de calidad de acabados (QA/QC) | /perfil/ |
-| T0755 | trayectoria | BRAVEN E.I.R.L. | 2023 a 2024, edificio multifamiliar Alpes 2, 11 pisos | /perfil/ |
-| T0756 | trayectoria | BRAVEN E.I.R.L. | Supervisión diaria de acabados arquitectónicos. | /perfil/ |
-| T0757 | trayectoria | BRAVEN E.I.R.L. | Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija. | /perfil/ |
-| T0758 | trayectoria | BRAVEN E.I.R.L. | Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores. | /perfil/ |
-| T0759 | trayectoria | BRAVEN E.I.R.L. | Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo. | /perfil/ |
-| T0760 | trayectoria | BERMEZ | Coordinador de obra | /perfil/ |
-| T0761 | trayectoria | BERMEZ | 2024 a 2025, Las Lagunas, La Molina | /perfil/ |
-| T0762 | trayectoria | BERMEZ | Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina. | /perfil/ |
-| T0763 | trayectoria | BERMEZ | Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctrica | /perfil/ |
-| T0764 | trayectoria | BERMEZ | Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance. | /perfil/ |
-| T0765 | trayectoria | BERMEZ | Coordinación con contratistas para evitar incompatibilidades constructivas. | /perfil/ |
-| T0766 | trayectoria | BERMEZ | Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas. | /perfil/ |
-| T0767 | trayectoria | Bienestudio Arquitectura | Coordinador de proyectos y expedientes, freelance | /perfil/ |
-| T0768 | trayectoria | Bienestudio Arquitectura | 2025 a enero de 2026, Lima | /perfil/ |
-| T0769 | trayectoria | Bienestudio Arquitectura | Coordinación integral de expedientes arquitectónicos orientados a construcción. | /perfil/ |
-| T0770 | trayectoria | Bienestudio Arquitectura | Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas. | /perfil/ |
-| T0771 | trayectoria | Bienestudio Arquitectura | Proyectos: Gocta Andes Lodge, Pumarrinri Amazon Lodge, Hotel Tucán Suites. | /perfil/ |
-| T0772 | trayectoria | Bienestudio Arquitectura | Formación de practicantes y reducción de retrabajos. | /perfil/ |
-| T0773 | trayectoria | Proyectos DMD | Coordinador de obra | /perfil/ |
-| T0774 | trayectoria | Proyectos DMD | febrero a mayo de 2026, Lima | /perfil/ |
-| T0775 | trayectoria | Proyectos DMD | Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entre | /perfil/ |
-| T0776 | trayectoria | Proyectos DMD | Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con val | /perfil/ |
-| T0777 | trayectoria | Fractal Construcciones Generales | Coordinador de proyecto | /perfil/ |
-| T0778 | trayectoria | Fractal Construcciones Generales | junio a agosto de 2026, Edificio de la Bicameralidad (Jr. Abancay) | /perfil/ |
-| T0779 | trayectoria | Fractal Construcciones Generales | Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional. | /perfil/ |
-| T0780 | trayectoria | Fractal Construcciones Generales | 12 informes técnicos de adicionales con evidencia fotográfica georreferenciada. | /perfil/ |
-| T0781 | trayectoria | Fractal Construcciones Generales | Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM. | /perfil/ |
-| T0782 | trayectoria | SolBIM | Servicios BIM, negocio propio | /perfil/ |
-| T0783 | trayectoria | SolBIM | en proceso, recibiendo proyectos | /perfil/ |
-| T0784 | trayectoria | SolBIM | Servicios de modelado y coordinación BIM, y contenido de Revit. | /perfil/ |
-| T0785 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura | /perfil/ |
-| T0786 | trayectoria | Universidad Nacional de Ingeniería | 2019 a 2024, grado otorgado en agosto de 2024 | /perfil/ |
-| T0787 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura por la UNI. | /perfil/ |
-| T0788 | trayectoria | Universidad Nacional de Ingeniería | Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey. | /perfil/ |
+| T0743 | trayectoria | AOZ Arquitectos | Asistente de proyectos | /perfil/#AOZ Arquitectos |
+| T0744 | trayectoria | AOZ Arquitectos | 2019 a 2023, Lima | /perfil/#AOZ Arquitectos |
+| T0745 | trayectoria | AOZ Arquitectos | Modelado 3D, planimetría y expedientes arquitectónicos. | /perfil/#AOZ Arquitectos |
+| T0746 | trayectoria | AOZ Arquitectos | Presentaciones y documentación técnica. | /perfil/#AOZ Arquitectos |
+| T0747 | trayectoria | AOZ Arquitectos | Proyectos: FIL Lima 2019, Plaza Túpac Amaru (Cusco), Escuela de Teatro Puckllay, Las Gaviotas de Chorrillos. | /perfil/#AOZ Arquitectos |
+| T0748 | trayectoria | AOZ Arquitectos | Apoyo académico en cátedra universitaria (UNI y ESAN). | /perfil/#AOZ Arquitectos |
+| T0749 | trayectoria | SRT E.I.R.L. | Asistente de proyectos | /perfil/#SRT E.I.R.L. |
+| T0750 | trayectoria | SRT E.I.R.L. | 2022 a 2023, Lima | /perfil/#SRT E.I.R.L. |
+| T0751 | trayectoria | SRT E.I.R.L. | Modelado 3D y planimetría técnica. | /perfil/#SRT E.I.R.L. |
+| T0752 | trayectoria | SRT E.I.R.L. | Renderizado de fachadas y ambientes interiores. | /perfil/#SRT E.I.R.L. |
+| T0753 | trayectoria | SRT E.I.R.L. | Proyectos: Alpes 1, Alpes 2, Gumont, Mástil 2. | /perfil/#SRT E.I.R.L. |
+| T0754 | trayectoria | BRAVEN E.I.R.L. | Supervisor de calidad de acabados (QA/QC) | /perfil/#BRAVEN E.I.R.L. |
+| T0755 | trayectoria | BRAVEN E.I.R.L. | 2023 a 2024, edificio multifamiliar Alpes 2, 11 pisos | /perfil/#BRAVEN E.I.R.L. |
+| T0756 | trayectoria | BRAVEN E.I.R.L. | Supervisión diaria de acabados arquitectónicos. | /perfil/#BRAVEN E.I.R.L. |
+| T0757 | trayectoria | BRAVEN E.I.R.L. | Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija. | /perfil/#BRAVEN E.I.R.L. |
+| T0758 | trayectoria | BRAVEN E.I.R.L. | Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores. | /perfil/#BRAVEN E.I.R.L. |
+| T0759 | trayectoria | BRAVEN E.I.R.L. | Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo. | /perfil/#BRAVEN E.I.R.L. |
+| T0760 | trayectoria | BERMEZ | Coordinador de obra | /perfil/#BERMEZ |
+| T0761 | trayectoria | BERMEZ | 2024 a 2025, Las Lagunas, La Molina | /perfil/#BERMEZ |
+| T0762 | trayectoria | BERMEZ | Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina. | /perfil/#BERMEZ |
+| T0763 | trayectoria | BERMEZ | Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctrica | /perfil/#BERMEZ |
+| T0764 | trayectoria | BERMEZ | Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance. | /perfil/#BERMEZ |
+| T0765 | trayectoria | BERMEZ | Coordinación con contratistas para evitar incompatibilidades constructivas. | /perfil/#BERMEZ |
+| T0766 | trayectoria | BERMEZ | Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas. | /perfil/#BERMEZ |
+| T0767 | trayectoria | Bienestudio Arquitectura | Coordinador de proyectos y expedientes, freelance | /perfil/#Bienestudio Arquitectura |
+| T0768 | trayectoria | Bienestudio Arquitectura | 2025 a enero de 2026, Lima | /perfil/#Bienestudio Arquitectura |
+| T0769 | trayectoria | Bienestudio Arquitectura | Coordinación integral de expedientes arquitectónicos orientados a construcción. | /perfil/#Bienestudio Arquitectura |
+| T0770 | trayectoria | Bienestudio Arquitectura | Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas. | /perfil/#Bienestudio Arquitectura |
+| T0771 | trayectoria | Bienestudio Arquitectura | Proyectos: Gocta Andes Lodge, Pumarrinri Amazon Lodge, Hotel Tucán Suites. | /perfil/#Bienestudio Arquitectura |
+| T0772 | trayectoria | Bienestudio Arquitectura | Formación de practicantes y reducción de retrabajos. | /perfil/#Bienestudio Arquitectura |
+| T0773 | trayectoria | Proyectos DMD | Coordinador de obra | /perfil/#Proyectos DMD |
+| T0774 | trayectoria | Proyectos DMD | febrero a mayo de 2026, Lima | /perfil/#Proyectos DMD |
+| T0775 | trayectoria | Proyectos DMD | Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entre | /perfil/#Proyectos DMD |
+| T0776 | trayectoria | Proyectos DMD | Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con val | /perfil/#Proyectos DMD |
+| T0777 | trayectoria | Fractal Construcciones Generales | Coordinador de proyecto | /perfil/#Fractal Construcciones Generales |
+| T0778 | trayectoria | Fractal Construcciones Generales | junio a agosto de 2026, Edificio de la Bicameralidad (Jr. Abancay) | /perfil/#Fractal Construcciones Generales |
+| T0779 | trayectoria | Fractal Construcciones Generales | Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional. | /perfil/#Fractal Construcciones Generales |
+| T0780 | trayectoria | Fractal Construcciones Generales | 12 informes técnicos de adicionales con evidencia fotográfica georreferenciada. | /perfil/#Fractal Construcciones Generales |
+| T0781 | trayectoria | Fractal Construcciones Generales | Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM. | /perfil/#Fractal Construcciones Generales |
+| T0782 | trayectoria | SolBIM | Servicios BIM, negocio propio | /perfil/#SolBIM |
+| T0783 | trayectoria | SolBIM | en proceso, recibiendo proyectos | /perfil/#SolBIM |
+| T0784 | trayectoria | SolBIM | Servicios de modelado y coordinación BIM, y contenido de Revit. | /perfil/#SolBIM |
+| T0785 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura | /perfil/#Universidad Nacional de Ingeniería |
+| T0786 | trayectoria | Universidad Nacional de Ingeniería | 2019 a 2024, grado otorgado en agosto de 2024 | /perfil/#Universidad Nacional de Ingeniería |
+| T0787 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura por la UNI. | /perfil/#Universidad Nacional de Ingeniería |
+| T0788 | trayectoria | Universidad Nacional de Ingeniería | Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey. | /perfil/#Universidad Nacional de Ingeniería |
 | T0789 | eje de diseño | Sobrio | Sobrio o Expresivo: 100 de 100 | /perfil/ |
 | T0790 | eje de diseño | Preciso | Preciso o Intuitivo: 9 de 100 | /perfil/ |
 | T0791 | eje de diseño | Técnico | Técnico o Poético: 51 de 100 | /perfil/ |
@@ -924,12 +924,12 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0918 | interacción | main.js | Universidad Nacional de Ingeniería | interacción del gráfico |
 | T0919 | interacción | main.js | Haz clic o toca la imagen para volver a verla entera | interacción del gráfico |
 | T0920 | interacción | main.js | Recorre el dibujo con el cursor o el dedo. | interacción del gráfico |
-| T0921 | interacción | main.js | de 12, con evidencia fotográfica georreferenciada. | interacción del gráfico |
+| T0921 | interacción | main.js | de 12, con evidencia fotográfica georreferenciada. | /proyectos/edificio-bicameralidad/, en 1 campos |
 | T0922 | interacción | main.js | Metrado contractual: es la base, 100. | interacción del gráfico |
 | T0923 | interacción | main.js | Metrado ejecutado, validado con el as-built modelado en BIM: 168.1 sobre esa base de 100. | interacción del gráfico |
 | T0924 | interacción | main.js | Lo ejecutado superó al contrato en 68.1 %. El as-built modelado sustentó la diferencia y se aprobaron los adic | interacción del gráfico |
 | T0925 | interacción | main.js | de 197 puntos verificados en campo. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0926 | interacción | main.js | de 197, contrastado con el proyecto aprobado. | interacción del gráfico |
+| T0926 | interacción | main.js | de 197, contrastado con el proyecto aprobado. | /proyectos/edificio-bicameralidad/, en 1 campos |
 | T0927 | interacción | main.js | m² controlados. Cada celda es 1 m². | interacción del gráfico |
 | T0928 | interacción | main.js | Asistencia de diseño | interacción del gráfico |
 | T0929 | interacción | main.js | Quisiera consultarte por un encargo. | interacción del gráfico |
@@ -939,7 +939,7 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0933 | interacción | main.js | Correo copiado | interacción del gráfico |
 | T0934 | interacción | main.js | Ventana abierta | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
 | T0935 | interacción | main.js | Consultarme sobre esto | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0936 | interacción | main.js | de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape. | interacción del gráfico |
+| T0936 | interacción | main.js | de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape. | /proyectos/alpes-2/, en 1 campos |
 | T0937 | interacción | main.js | Área edificada | interacción del gráfico |
 | T0938 | interacción | main.js | Intervención humana | interacción del gráfico |
 | T0939 | interacción | main.js | Terreno natural | interacción del gráfico |
@@ -972,3 +972,153 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0966 | interacción | bim.js | tipos más, con | interacción del gráfico |
 | T0967 | interacción | bim.js | elementos (terreno aparte). | interacción del gráfico |
 | T0968 | interacción | bim.js | No se pudo cargar el modelo 3D | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+
+## Activos
+
+| Archivo | Categoría | Proyecto | Dónde se usa |
+|---|---|---|---|
+| apple-touch-icon.png | icono o tarjeta social | sitio | todas las páginas |
+| favicon-32.png | icono o tarjeta social | sitio | todas las páginas |
+| favicon.ico | icono o tarjeta social | sitio | archivo público, por dirección directa |
+| favicon.svg | icono o tarjeta social | sitio | todas las páginas |
+| img/bx-casa-h.webp | miniatura de modelo | casa-h | /bim/ |
+| img/bx-casa-nilo.webp | miniatura de modelo | casa-nilo | /bim/ |
+| img/bx-casa-violeta.webp | miniatura de modelo | casa-violeta | /bim/ |
+| img/bx-gocta-1a.webp | miniatura de modelo | gocta-andes-lodge | /bim/ |
+| img/bx-gocta-1b.webp | miniatura de modelo | gocta-andes-lodge | /bim/ |
+| img/bx-hotel-tucan.webp | miniatura de modelo | hotel-tucan-suites | /bim/ |
+| img/bx-mastil-2.webp | miniatura de modelo | mastil-2 | /bim/ |
+| img/bx-plantilla-jjcc.webp | miniatura de modelo | plantilla-estructural-lod-300 | /bim/ |
+| img/bx-pumarrinri-banos.webp | miniatura de modelo | pumarrinri-amazon-lodge | /bim/ |
+| img/bx-pumarrinri-mod3a.webp | miniatura de modelo | pumarrinri-amazon-lodge | /bim/ |
+| img/co-al-1-640.webp | variante responsiva | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-1.webp | imagen original | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-2-640.webp | variante responsiva | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-2.webp | imagen original | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-3-1200.webp | variante responsiva | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-3-640.webp | variante responsiva | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-3.webp | imagen original | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-4-1200.webp | variante responsiva | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-4-640.webp | variante responsiva | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-al-4.webp | imagen original | alameda-central-uni | /proyectos/alameda-central-uni/ |
+| img/co-pb-1-640.webp | variante responsiva | nuevo-pabellon-faua | /proyectos/nuevo-pabellon-faua/ |
+| img/co-pb-1.webp | imagen original | nuevo-pabellon-faua | /proyectos/nuevo-pabellon-faua/ |
+| img/co-pb-2-640.webp | variante responsiva | nuevo-pabellon-faua | /proyectos/nuevo-pabellon-faua/ |
+| img/co-pb-2.webp | imagen original | nuevo-pabellon-faua | /proyectos/nuevo-pabellon-faua/ |
+| img/co-pb-3-640.webp | variante responsiva | nuevo-pabellon-faua | /proyectos/nuevo-pabellon-faua/ |
+| img/co-pb-3.webp | imagen original | nuevo-pabellon-faua | /proyectos/nuevo-pabellon-faua/ |
+| img/hero-3d.webp | imagen original | inicio: portada 3D | / |
+| img/ob-lag-1-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-1-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-1.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-2-1200.webp | variante responsiva | las-lagunas | todas las páginas |
+| img/ob-lag-2-640.webp | variante responsiva | las-lagunas | todas las páginas |
+| img/ob-lag-2.webp | imagen original | las-lagunas | todas las páginas |
+| img/ob-lag-3-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-3.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-4-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-4-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-4.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-5-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-5.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-6-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-6-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-6.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-7-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-7-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-7.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-8-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-8-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-8.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-9-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-9-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-lag-9.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
+| img/ob-ma-1-640.webp | variante responsiva | monte-alegre | todas las páginas |
+| img/ob-ma-1.webp | imagen original | monte-alegre | todas las páginas |
+| img/ob-ma-2-1200.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-2-640.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-2.webp | imagen original | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-3-1200.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-3-640.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-3.webp | imagen original | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-4-1200.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-4-640.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-4.webp | imagen original | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-5-1200.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-5-640.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-5.webp | imagen original | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-6-1200.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-6-640.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ma-6.webp | imagen original | monte-alegre | /proyectos/monte-alegre/ |
+| img/ob-ti-1-1200.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-1-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-1.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-2-1200.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-2-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-2.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-3-1200.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-3-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-3.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-4-1200.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-4-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-4.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-5-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-5.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-6-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-6.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-7-1200.webp | variante responsiva | tiendas-3a | todas las páginas |
+| img/ob-ti-7-640.webp | variante responsiva | tiendas-3a | todas las páginas |
+| img/ob-ti-7.webp | imagen original | tiendas-3a | todas las páginas |
+| img/ob-ti-8-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/ob-ti-8.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
+| img/pr-fr-2-640.webp | variante responsiva | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
+| img/pr-fr-2.webp | imagen original | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
+| img/pr-fr-3-1200.webp | variante responsiva | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
+| img/pr-fr-3-640.webp | variante responsiva | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
+| img/pr-fr-3.webp | imagen original | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
+| img/pr-fr-4-640.webp | variante responsiva | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
+| img/pr-fr-4.webp | imagen original | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
+| img/pr-fr-5-1200.webp | variante responsiva | edificio-bicameralidad | todas las páginas |
+| img/pr-fr-5-640.webp | variante responsiva | edificio-bicameralidad | todas las páginas |
+| img/pr-fr-5.webp | imagen original | edificio-bicameralidad | todas las páginas |
+| img/puck-boceto-1200.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-boceto-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-boceto.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-det03-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-det03.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-det05-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-det05.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-lamina-a05-1200.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-lamina-a05-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-lamina-a05.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-modelo-1200.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-modelo-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-modelo.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-obra-1-640.webp | variante responsiva | la-huaraca | todas las páginas |
+| img/puck-obra-1.webp | imagen original | la-huaraca | todas las páginas |
+| img/puck-obra-2-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-obra-2.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-obra-3-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/puck-obra-3.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
+| img/sk-elev-1200.webp | variante responsiva | perfil: cuaderno | /perfil/ |
+| img/sk-elev-640.webp | variante responsiva | perfil: cuaderno | /perfil/ |
+| img/sk-elev.webp | imagen original | perfil: cuaderno | /perfil/ |
+| img/sk-persp-640.webp | variante responsiva | perfil: cuaderno | /perfil/ |
+| img/sk-persp.webp | imagen original | perfil: cuaderno | /perfil/, desde el código |
+| img/sk-plan-640.webp | variante responsiva | perfil: cuaderno | /perfil/ |
+| img/sk-plan.webp | imagen original | perfil: cuaderno | /perfil/ |
+| img/tq-panorama-1200.webp | variante responsiva | inicio: panorama | / |
+| img/tq-panorama-640.webp | variante responsiva | inicio: panorama | / |
+| img/tq-panorama.webp | imagen original | inicio: panorama | / |
+| models/m-casa-h.bim | modelo BIM | casa-h | /bim/, /proyectos/casa-h/ |
+| models/m-casa-nilo.bim | modelo BIM | casa-nilo | /bim/, /proyectos/casa-nilo/ |
+| models/m-casa-violeta.bim | modelo BIM | casa-violeta | /bim/, /proyectos/casa-violeta/ |
+| models/m-gocta-1a.bim | modelo BIM | gocta-andes-lodge | /bim/, /proyectos/gocta-andes-lodge/ |
+| models/m-gocta-1b.bim | modelo BIM | gocta-andes-lodge | /bim/, /proyectos/gocta-andes-lodge/ |
+| models/m-hotel-tucan.bim | modelo BIM | hotel-tucan-suites | /bim/, /proyectos/hotel-tucan-suites/ |
+| models/m-mastil-2.bim | modelo BIM | mastil-2 | /bim/, /proyectos/mastil-2/ |
+| models/m-plantilla-jjcc.bim | modelo BIM | plantilla-estructural-lod-300 | /bim/, /proyectos/plantilla-estructural-lod-300/ |
+| models/m-pumarrinri-banos.bim | modelo BIM | pumarrinri-amazon-lodge | /bim/, /proyectos/pumarrinri-amazon-lodge/ |
+| models/m-pumarrinri-mod3a.bim | modelo BIM | pumarrinri-amazon-lodge | /bim/, /proyectos/pumarrinri-amazon-lodge/ |
+| models/pumarrinri-modulo.glb | modelo 3D de portada | inicio: portada 3D | desde el código |
+| og.png | icono o tarjeta social | sitio | todas las páginas |

@@ -7,6 +7,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 1 | `9ba9ac0` | Rechazada | 6.8 | 6.83 (califica la versión publicada de referencia) |
 | 1 | 2 | `badbd3b` | Rechazada | 8.1 | 6.90 (califica la versión publicada de referencia) |
 | 1 | 3 | `85a160b` | Rechazada | 8.6 | 6.90 (califica la versión publicada de referencia) |
+| 1 | 4 | `7c23777` | Rechazada | 8.8 | 6.91 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -45,3 +46,17 @@ Codex dio por resueltas E1-02, E1-03 y E1-07. Quedaron abiertas o aparecieron:
 | E1-11 | alta | El filtro de publicación no cubría referencias transversales: el Método, la portada, los enlaces de coordinación y las anclas antiguas | Atendida: los proyectos declaran `activos` y `modelo3d`; coordinación y anclas se resuelven contra lo publicado; `DEPENDENCIAS` detiene la compilación si falta La Huaraca o Pumarrinri. La prueba corre cuatro simulaciones y revisa que ningún enlace o archivo quede roto |
 | E1-12 | baja | El conteo de archivos reservados repetía rutas y el plan citaba tres controles | Atendida: lista sin repeticiones y solo con archivos existentes (15 en el caso de Gocta y Casa Nilo); plan actualizado |
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
+
+## Etapa 1 · Iteración 4
+
+Codex dio por resueltas E1-10, E1-11 y E1-12. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-01 | media | Los textos de las dos propuestas de concurso compartían contexto, y un cargo repetido en dos empleadores se daba por bueno con una sola aparición | Atendida: cada propuesta conserva su proyecto y cada dato laboral se busca dentro de la experiencia de su empleador. Cuatro controles nuevos |
+| E1-13 | alta | Al ocultar un proyecto, la trayectoria conservaba su nombre, cantidades y detalles | Atendida: las menciones se marcan `[[slug\|texto]]` y solo se escriben si el proyecto está publicado. Una comprobación automática detiene la compilación si un texto común contiene el título, una cifra o una frase de un proyecto sin marcarla. El mismo riesgo existía en el JavaScript: las lecturas de los gráficos pasaron al archivo de su proyecto y las figuras que ninguna página usa no se compilan. La prueba busca esos textos en toda la salida |
+| E1-14 | media | Una miniatura podía abrir la fotografía de otra sin que se detectara | Atendida: la imagen que abre la ampliación forma parte de la asociación comprobada. Un control nuevo |
+| E1-15 | baja | El mapa decía que la trazabilidad incluía los activos | Atendida: `trazabilidad.md` tiene la tabla de los 145 activos con su proyecto y las páginas que los usan |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
+
+Los datos laborales que no pertenecen a un solo proyecto (empleador, cargo, periodo y tareas generales) se conservan en Perfil aunque se oculte un proyecto.

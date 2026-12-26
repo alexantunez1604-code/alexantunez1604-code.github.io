@@ -9,6 +9,25 @@ const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas"
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
 const cargar = (f) => import(`${pathToFileURL(f).href}?v=${fs.statSync(f).mtimeMs}`);
 
+/* Resuelve las menciones «[[slug|texto]]» de los datos comunes contra lo publicado. Lo que queda vacío desaparece. */
+export function resolver(x, visible) {
+  const texto = (t) => t.replace(/\[\[([a-z0-9-]+)\|([\s\S]*?)\]\]/g, (_, s, c) => (visible.has(s) ? c : ""));
+  if (typeof x === "string") return texto(x);
+  if (Array.isArray(x)) return x.map((y) => resolver(y, visible)).filter((y, i) => y !== "" || x[i] === "").filter((y) => y !== undefined);
+  if (x && typeof x === "object") {
+    if (x.lista) { const l = x.lista.map(texto).filter(Boolean); return l.length ? x.antes + l.join(", ") + "." : undefined; }
+    return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, resolver(y, visible)]));
+  }
+  return x;
+}
+const textos = (x) => (typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(textos) : []);
+/* Frases que delatan a un proyecto: su título, las cifras de cuatro signos o más (un «197» suelto coincidiría con medidas y coordenadas) y todo texto largo que no comparta con otro */
+export function propias(p, otros) {
+  const suyos = [...new Set(textos({ s: p.subtitulo, r: p.resumen, a: p.participacion, d: p.datos, b: p.bloques, o: p.portada }).filter((t) => t.length > 32 && !/[/]|webp/.test(t)))], ajenos = textos(otros).join("\n");
+  const cifras = textos([p.datos, (p.bloques || []).flatMap((b) => (b.cifras || []).map((c) => c.valor))]).filter((t) => /^\W*\d[\d,.]{3,}/.test(t));
+  return [p.titulo, ...cifras, ...suyos].filter((t) => !ajenos.includes(t));
+}
+
 /* simular: { slug: "privado" | "borrador" } cambia la publicación en memoria; lo usa tools/sitio/prueba.mjs */
 export async function leer(simular = {}) {
   const sitio = await cargar(path.join(RAIZ, "contenido/sitio.mjs"));
@@ -43,11 +62,18 @@ export async function leer(simular = {}) {
   const ocultos = todos.filter((p) => !visible.has(p.slug)), sp = slugs(publicos), fp = fotos(publicos), so = [...slugs(ocultos)].filter((s) => !sp.has(s)), fo = [...fotos(ocultos)].filter((x) => !fp.has(x));
   Object.keys(modelos).filter((s) => !sp.has(s) && !so.includes(s)).forEach((s) => { throw new Error(`El modelo «${s}» no pertenece a ningún proyecto`); });
   sitio.DEPENDENCIAS.forEach(([s, que]) => { if (!visible.has(s)) throw new Error(`«${s}» no está publicado y ${que} depende de él. Cambia esa experiencia o su entrada en DEPENDENCIAS (contenido/sitio.mjs) antes de compilar.`); });
+  /* guardia: con cada proyecto oculto por separado, los datos comunes no pueden conservar nada suyo */
+  const { DEPENDENCIAS, ANCLAS, SITIO, ...comun } = { ...sitio }, fijos = new Set(DEPENDENCIAS.map(([s]) => s));
+  for (const p of publicos) if (!fijos.has(p.slug)) {
+    const sin = textos(resolver({ ...comun, COORDINACION: comun.COORDINACION.filter((c) => c[2] !== p.slug) }, new Set([...visible].filter((s) => s !== p.slug)))).join("\n");
+    const queda = propias(p, publicos.filter((q) => q !== p)).find((t) => sin.includes(t));
+    if (queda) throw new Error(`contenido/sitio.mjs menciona a «${p.titulo}» sin marcarlo: «${queda.slice(0, 90)}». Usa [[${p.slug}|…]].`);
+  }
   const variantes = (x) => [x, x.replace(".webp", "-640.webp"), x.replace(".webp", "-1200.webp")];
   const existe = (x) => fs.existsSync(path.join(RAIZ, "public", x));
   const reservados = { modelos: so, archivos: [...new Set([...ocultos.filter((p) => p.modelo3d).map((p) => "models/" + p.modelo3d), ...so.flatMap((s) => [`models/m-${s}.bim`, `img/bx-${s}.webp`, ...variantes(`cub-${s}.webp`).map((x) => "img/" + x)]), ...fo.flatMap((x) => variantes(x).map((y) => "img/" + y))])].filter(existe) };
   /* referencias transversales resueltas contra lo publicado */
   const ruta = (u) => { const m = u.match(/^\/proyectos\/([^/]+)\//); return m && !visible.has(m[1]) ? "/archivo/" : u; };
   const comunes = { ANCLAS: Object.fromEntries(Object.entries(sitio.ANCLAS).map(([k, u]) => [k, ruta(u)])), COORDINACION: sitio.COORDINACION.filter((c) => !c[2] || visible.has(c[2])) };
-  return { ...sitio, ...comunes, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados };
+  return { ...resolver({ ...sitio }, visible), ...comunes, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados };
 }

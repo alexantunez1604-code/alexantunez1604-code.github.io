@@ -18,7 +18,14 @@ export const NATURALEZAS = ["Proyecto propio", "Colaboración profesional", "Exp
 
 /* Experiencias de páginas generales que dependen de un proyecto. Si ese proyecto deja de estar publicado, la compilación
    se detiene: hay que decidir qué ocupa su lugar antes de publicar. */
-export const DEPENDENCIAS = [["la-huaraca", "el Método del inicio"], ["pumarrinri-amazon-lodge", "el modelo 3D de la portada"]];
+export const DEPENDENCIAS = [
+  ["la-huaraca", "el Método del inicio"], ["pumarrinri-amazon-lodge", "el modelo 3D de la portada"],
+  ["alameda-central-uni", "el texto y la figura de Concursos"], ["nuevo-pabellon-faua", "el texto y la figura de Concursos"], ["paisaje-costero-tuquillo", "el texto y la figura de Concursos"],
+  ["revit-i-oasis-studio", "el texto de Docencia"], ["creatividad-01-faua-uni", "el texto de Docencia"], ["maestria-esan", "el texto de Docencia"]
+];
+
+/* Menciones a un proyecto dentro de textos comunes: «[[slug|texto]]» solo se escribe si ese proyecto está publicado, y
+   { antes, lista } arma una enumeración con lo que quede. Un texto común que nombre un proyecto sin marcarlo detiene la compilación. */
 
 /* Enlaces de la versión anterior, de una sola página. Si un destino no está publicado, llevan al archivo */
 export const ANCLAS = {
@@ -56,7 +63,7 @@ export const MODALIDADES = [
 /* tema, descripción y proyecto donde ocurrió: la fila solo aparece si el proyecto está publicado */
 export const COORDINACION = [
   ["Modelo central en la nube","Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.","edificio-bicameralidad"],
-  ["Interferencias validadas en campo","Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra."],
+  ["Interferencias validadas en campo","Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra.","edificio-bicameralidad"],
   ["As-built de cuatro viviendas","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ.","las-lagunas"]
 ];
 
@@ -89,12 +96,12 @@ export const FORMACION = [
 /* n: empleador, r: cargo, sub: periodo y lugar, pts: lo hecho */
 export const TRAYECTORIA = [
  {n:'AOZ Arquitectos',r:'Asistente de proyectos',sub:'2019 a 2023, Lima',pts:['Modelado 3D, planimetría y expedientes arquitectónicos.','Presentaciones y documentación técnica.','Proyectos: FIL Lima 2019, Plaza Túpac Amaru (Cusco), Escuela de Teatro Puckllay, Las Gaviotas de Chorrillos.','Apoyo académico en cátedra universitaria (UNI y ESAN).']},
- {n:'SRT E.I.R.L.',r:'Asistente de proyectos',sub:'2022 a 2023, Lima',pts:['Modelado 3D y planimetría técnica.','Renderizado de fachadas y ambientes interiores.','Proyectos: Alpes 1, Alpes 2, Gumont, Mástil 2.']},
- {n:'BRAVEN E.I.R.L.',r:'Supervisor de calidad de acabados (QA/QC)',sub:'2023 a 2024, edificio multifamiliar Alpes 2, 11 pisos',pts:['Supervisión diaria de acabados arquitectónicos.','Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija.','Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores.','Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo.']},
- {n:'BERMEZ',r:'Coordinador de obra',sub:'2024 a 2025, Las Lagunas, La Molina',pts:['Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina.','Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctricas.','Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance.','Coordinación con contratistas para evitar incompatibilidades constructivas.','Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas.']},
- {n:'Bienestudio Arquitectura',r:'Coordinador de proyectos y expedientes, freelance',sub:'2025 a enero de 2026, Lima',pts:['Coordinación integral de expedientes arquitectónicos orientados a construcción.','Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas.','Proyectos: Gocta Andes Lodge, Pumarrinri Amazon Lodge, Hotel Tucán Suites.','Formación de practicantes y reducción de retrabajos.']},
- {n:'Proyectos DMD',r:'Coordinador de obra',sub:'febrero a mayo de 2026, Lima',pts:['Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entregada en 11 días calendario.','Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con valorización semanal.']},
- {n:'Fractal Construcciones Generales',r:'Coordinador de proyecto',sub:'junio a agosto de 2026, Edificio de la Bicameralidad (Jr. Abancay)',pts:['Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional.','12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.','Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM.']},
+ {n:'SRT E.I.R.L.',r:'Asistente de proyectos',sub:'2022 a 2023, Lima',pts:['Modelado 3D y planimetría técnica.','Renderizado de fachadas y ambientes interiores.',{antes:'Proyectos: ',lista:['Alpes 1','[[alpes-2|Alpes 2]]','Gumont','[[mastil-2|Mástil 2]]']}]},
+ {n:'BRAVEN E.I.R.L.',r:'Supervisor de calidad de acabados (QA/QC)',sub:'2023 a 2024[[alpes-2|, edificio multifamiliar Alpes 2, 11 pisos]]',pts:['Supervisión diaria de acabados arquitectónicos.','Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija.','Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores.','[[alpes-2|Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo.]]']},
+ {n:'BERMEZ',r:'Coordinador de obra',sub:'2024 a 2025[[las-lagunas|, Las Lagunas, La Molina]]',pts:['[[las-lagunas|Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina.]]','Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctricas.','[[las-lagunas|Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance.]]','Coordinación con contratistas para evitar incompatibilidades constructivas.','[[las-lagunas|Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas.]]']},
+ {n:'Bienestudio Arquitectura',r:'Coordinador de proyectos y expedientes, freelance',sub:'2025 a enero de 2026, Lima',pts:['Coordinación integral de expedientes arquitectónicos orientados a construcción.','Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas.',{antes:'Proyectos: ',lista:['[[gocta-andes-lodge|Gocta Andes Lodge]]','[[pumarrinri-amazon-lodge|Pumarrinri Amazon Lodge]]','[[hotel-tucan-suites|Hotel Tucán Suites]]']},'Formación de practicantes y reducción de retrabajos.']},
+ {n:'Proyectos DMD',r:'Coordinador de obra',sub:'febrero a mayo de 2026, Lima',pts:['[[tiendas-3a|Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entregada en 11 días calendario.]]','[[monte-alegre|Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con valorización semanal.]]']},
+ {n:'Fractal Construcciones Generales',r:'Coordinador de proyecto',sub:'junio a agosto de 2026[[edificio-bicameralidad|, Edificio de la Bicameralidad (Jr. Abancay)]]',pts:['Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional.','[[edificio-bicameralidad|12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.]]','[[edificio-bicameralidad|Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM.]]']},
  {n:'SolBIM',r:'Servicios BIM, negocio propio',sub:'en proceso, recibiendo proyectos',pts:['Servicios de modelado y coordinación BIM, y contenido de Revit.']},
  {n:'Universidad Nacional de Ingeniería',r:'Bachiller en Arquitectura',sub:'2019 a 2024, grado otorgado en agosto de 2024',pts:['Bachiller en Arquitectura por la UNI.','Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey.']}
 ];

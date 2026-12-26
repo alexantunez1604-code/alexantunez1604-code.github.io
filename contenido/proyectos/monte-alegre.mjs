@@ -17,7 +17,7 @@ export default {
   relacionados: ["alpes-2", "tiendas-3a", "las-lagunas"],
   bloques: [
     { tipo: "cifras", titulo: "Lo controlado", cifras: [
-      { clave: "ench", valor: "2,981 m²", texto: "de enchape controlados, con valorización semanal", alt: "Cuadrícula de 2,981 celdas, una por cada metro cuadrado de enchape controlado" }
+      { clave: "ench", valor: "2,981 m²", n: 2981, lecturas: { uno: "{k} m² controlados. Cada celda es 1 m²." }, texto: "de enchape controlados, con valorización semanal", alt: "Cuadrícula de 2,981 celdas, una por cada metro cuadrado de enchape controlado" }
     ] },
     { tipo: "figura", titulo: "Un milímetro", figura: "obra", rotulo: "Tolerancia máxima en juntas", cifra: "1 mm", leyenda: ["Enchape · 23 baños", "Nivel de burbuja", "Galga de 1 mm"] },
     { tipo: "ficha", titulo: "Criterios", filas: [["Criterio de aprobación", "Variabilidad de verticalidad y de espesor de juntas"], ["Tolerancia de juntas", "1 mm máximo"]] },

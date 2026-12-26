@@ -5,18 +5,21 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
-import { leer } from "./datos.mjs";
+import { leer, propias } from "./datos.mjs";
 const raiz = path.resolve(import.meta.dirname, "../..");
 const compilar = (casos, dir) => new Promise((r) => execFile(process.execPath, [path.join(raiz, "node_modules/vite/bin/vite.js"), "build", "--outDir", dir, "--emptyOutDir", "--logLevel", "error"], { cwd: raiz, env: { ...process.env, SITIO_SIMULAR: Object.entries(casos).map((x) => x.join(":")).join(",") } }, (e, so, se) => r({ bien: !e, texto: so + se })));
 const CASOS = [
   ["Gocta privado y Casa Nilo en borrador", { "gocta-andes-lodge": "privado", "casa-nilo": "borrador" }],
   ["Bicameralidad y Las Lagunas privados", { "edificio-bicameralidad": "privado", "las-lagunas": "privado" }],
   ["Un proyecto nuevo: solo se agrega su archivo", { "plantilla": "publicado" }],
+  ["Alpes 2, Mástil 2, Tiendas 3A y Monte Alegre privados", { "alpes-2": "privado", "mastil-2": "privado", "tiendas-3a": "privado", "monte-alegre": "privado" }],
+  ["Una propuesta de concurso privada", { "alameda-central-uni": "privado" }, "alameda-central-uni"],
   ["La Huaraca privada", { "la-huaraca": "privado" }, "la-huaraca"],
   ["Pumarrinri en borrador", { "pumarrinri-amazon-lodge": "borrador" }, "pumarrinri-amazon-lodge"]
 ];
+const COMPLETO = await leer();
 const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sitio-")), fallos = [], no = (c, t) => c && fallos.push(t), c = await compilar(casos, dir); let nota = "";
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sitio-")), fallos = [], no = (c, t) => c && fallos.push(t), c = await compilar(casos, dir); let nota = "", frases = 0;
   if (detiene) { no(c.bien, "la compilación debió detenerse"); no(!c.texto.includes(`«${detiene}» no está publicado`), "falta el motivo"); nota = "la compilación se detiene y explica la dependencia"; }
   else if (!c.bien) fallos.push("no compiló: " + c.texto.slice(0, 300));
   else {
@@ -27,10 +30,13 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
       no(!leerF("archivo/index.html").includes(`${D.proyectos.length} registros`), "el contador del archivo no cambió");
     }
     for (const s of Object.keys(casos).filter((x) => casos[x] !== "publicado")) { no(archivos.has(`proyectos/${s}/index.html`), `existe la página de ${s}`); no(texto.includes(`proyectos/${s}/`), `queda un enlace a ${s}`); }
+    /* ningún texto propio de un proyecto oculto, ni en las páginas ni dentro del JavaScript */
+    const plano = texto.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+    for (const p of COMPLETO.proyectos.filter((q) => casos[q.slug])) { const l = propias(p, D.proyectos); frases += l.length; for (const t of l) no(plano.includes(t), `queda un texto de ${p.slug}: «${t.slice(0, 70)}»`); }
     for (const f of D.reservados.archivos) { no(archivos.has(f), `se publicó ${f}`); no(texto.includes(path.basename(f)), `se sigue pidiendo ${f}`); }
     for (const s of D.reservados.modelos) no(new RegExp(`slug"?: ?["'\`]${s}["'\`]`).test(texto), `el registro del navegador incluye ${s}`);
     for (const f of archivos) if (f.endsWith(".html")) for (const m of leerF(f).matchAll(/(?:href|src|data-lb)="\/([^"#?]*)/g)) { const u = m[1] === "" || m[1].endsWith("/") ? m[1] + "index.html" : m[1]; no(!archivos.has(u), `${f} apunta a /${m[1]}, que no existe`); }
-    nota = `${D.proyectos.length} proyectos, ${Object.keys(D.modelos).length} modelos; ${D.reservados.archivos.length} archivos retirados`;
+    nota = `${D.proyectos.length} proyectos, ${Object.keys(D.modelos).length} modelos; ${D.reservados.archivos.length} archivos retirados; ${frases} textos propios ausentes`;
   }
   fs.rmSync(dir, { recursive: true, force: true }); return [nombre, nota, [...new Set(fallos)]];
 }));
