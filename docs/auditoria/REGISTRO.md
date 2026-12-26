@@ -229,3 +229,16 @@ El dueño aprobó la muestra (portada, ficha de Gocta y panel del Archivo, `a6a9
 - Archivo: el panel reemplaza a la miniatura; tipología, naturaleza y estado se leen en él y siguen en la lista para lectores de pantalla.
 
 Quedan para el paquete B: E2-10, E2-11 y E2-14.
+
+## Observaciones del dueño · 26 de diciembre de 2026 (abiertas, para analizar con Codex)
+Trabajo en pausa por indicación del dueño hasta que vuelva Codex. Nada de esto está resuelto.
+
+| Id | Observación | Alcance por revisar |
+|---|---|---|
+| D-01 | Hay varios errores gráficos; por ejemplo, las animaciones son negras | Color de las figuras isométricas frente al resto del sitio, que es claro |
+| D-02 | Hay modelos 3D descuadrados dentro de su rótulo | Encuadre, centrado y márgenes de cada figura y cada visor en su tarjeta |
+| D-03 | La Huaraca gustaba más con las hojas sueltas | El borrador de pestañas alineadas **no está aprobado**. La versión de hojas sueltas está en `059a9a9`. Se pide la opinión de Codex sobre ambas |
+| D-04 | «Tres trabajos del archivo» sigue sin entenderse | Si el planero debe estar en esa sección y qué comunica; cambiar el rótulo no bastó |
+| D-05 | No hay una narrativa clara en toda la navegación | Recorrido completo: qué cuenta cada página, en qué orden y cómo lleva a la siguiente |
+
+**Pedido del dueño para la auditoría 2/7:** que Codex ordene la narrativa de la navegación; las demás correcciones se deciden a partir de ese orden. La auditoría pasa de `416ea94` a la versión con el estilo nuevo, que es la que el dueño revisó.
