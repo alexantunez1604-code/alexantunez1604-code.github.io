@@ -6,6 +6,7 @@
 import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
 import { CROQUIS, FORMATOS } from "./diseno.model.mjs";
+import { fija } from "./capas.js";
 
 export const WIDTH = 400;
 export const HEIGHT = 250;
@@ -117,9 +118,12 @@ function bandeja() {
 
 /* figura: i es la marca que se está trazando (−1 ninguna; 3 o más, todas completas) y f su avance (0 a 1) */
 export const REST = { u: -50, v: 24 };          // cabezal estacionado abajo a la izquierda, lejos de las marcas
-export function bodyAt(i = FORMATOS.length, f = 1) {
+const FONDO = fija(() => caballetes() + parantes() + tablero()), FRENTE = fija(bandeja);
+/* por partes, de atrás adelante: solo cambian las marcas y el tecnígrafo */
+export function partsAt(i = FORMATOS.length, f = 1) {
   const last = FORMATOS.length - 1;
   const m = i >= 0 ? marcas(Math.min(i, last), i > last ? 1 : f) : { svg: "", tip: null };
   const [hu, hv] = i >= 0 && i <= last && m.tip ? m.tip : [REST.u, REST.v];
-  return caballetes() + parantes() + tablero() + m.svg + tecnigrafo(hu, hv) + bandeja();
+  return [FONDO(), m.svg, tecnigrafo(hu, hv), FRENTE()];
 }
+export const bodyAt = (i, f) => partsAt(i, f).join("");

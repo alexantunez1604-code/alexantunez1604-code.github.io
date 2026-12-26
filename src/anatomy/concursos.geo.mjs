@@ -5,6 +5,7 @@
 import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
 import { CAJONES } from "./concursos.model.mjs";
+import { fija } from "./capas.js";
 
 export const WIDTH = 400;
 export const HEIGHT = 250;
@@ -132,9 +133,17 @@ function cierre() {
 }
 
 /* t[i] es la apertura de cada cajón (0 a 1). Orden: mueble, cajones de abajo arriba, costado derecho y tapa. */
-export function bodyAt(t) {
-  const open = t.map((v) => v > 0.01);
-  let s = mueble(t);
-  for (let i = CAJONES.length - 1; i >= 0; i--) s += cajon(i, t[i], open[i]);
-  return s + cierre();
+const CIERRE = fija(cierre), CERRADO = CAJONES.map((_, i) => fija(() => cajon(i, 0, false)));
+const muebles = new Map();                             // solo cambia con los huecos a la vista
+function muebleDe(t) {
+  const key = t.map((v) => (v < 0.5 ? 0 : 1)).join("");
+  if (!muebles.has(key)) muebles.set(key, mueble(t));
+  return muebles.get(key);
 }
+/* por partes, de atrás adelante: solo cambia el cajón que se está moviendo */
+export function partsAt(t) {
+  const parts = [muebleDe(t)];
+  for (let i = CAJONES.length - 1; i >= 0; i--) parts.push(t[i] === 0 ? CERRADO[i]() : cajon(i, t[i], t[i] > 0.01));
+  return [...parts, CIERRE()];
+}
+export const bodyAt = (t) => partsAt(t).join("");

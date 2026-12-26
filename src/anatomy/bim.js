@@ -5,7 +5,8 @@ import "./kit/iso.css";
 import "./bim.css";
 import SVG from "./bim.gen.js";
 import U from "./union.data.js";
-import { bodyAt, viewAt, PIEZAS } from "./bim.geo.mjs";
+import { piecesAt, fondo, moveOf, viewAt, PIEZAS } from "./bim.geo.mjs";
+import { grupo } from "./capas.js";
 
 const RUN = 2.2;                         // segundos de armada a despiezada
 /* rótulos del despiece, con los nombres del plano CM-02 y las piezas de la geometría */
@@ -27,9 +28,25 @@ export function mount(stage, card, caption) {
     swap = setTimeout(() => { caption.textContent = text; caption.classList.remove("swap"); }, 180);
   };
 
+  /* cada pieza conserva su nodo: por cuadro se traslada, y solo se reordena si cambia quién tapa a quién */
+  const nodes = new Map();
+  let order = "", front = null;
+  function pinta(s) {
+    if (!front) { union.innerHTML = `<g>${fondo()}</g>`; front = union.appendChild(grupo()); }
+    const pieces = piecesAt(s), seen = pieces.map((p) => p.id).join(" ");
+    for (const { id, svg, move } of pieces) {
+      let n = nodes.get(id);
+      if (!n) nodes.set(id, (n = { g: grupo(), svg: "", move: "" }));
+      if (n.svg !== svg) { n.g.innerHTML = svg; n.svg = svg; }
+      const t = moveOf(move);
+      if (n.move !== t) { n.g.setAttribute("transform", t); n.move = t; }
+    }
+    if (seen !== order) { front.replaceChildren(...pieces.map((p) => nodes.get(p.id).g)); order = seen; }
+  }
+
   let share = 0, target = 0, last = 0, frame = 0, visible = false, drawn = 0;
   function draw() {
-    if (share !== drawn) { union.innerHTML = bodyAt(share); svg.setAttribute("viewBox", viewAt(share)); drawn = share; }
+    if (share !== drawn) { pinta(share); svg.setAttribute("viewBox", viewAt(share)); drawn = share; }
     let text = resting;
     for (const [from, t] of SAYS) if (share >= from) text = t;
     say(text);

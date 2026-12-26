@@ -115,7 +115,7 @@ body.hero-top .bar .mn{letter-spacing:.2em}
   background:linear-gradient(rgba(var(--ink-rgb),.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(var(--ink-rgb),.05) 1px,transparent 1px) 0 0/32px 32px,rgba(var(--pl-rgb),var(--cov))}
 .pl-st[data-i="0"]{--i:0;--cov:1;background:none}
 .pl-st[data-i="1"]{--i:1}.pl-st[data-i="2"]{--i:2}.pl-st[data-i="3"]{--i:3;--cov:.97}.pl-st[data-i="4"]{--i:4;--cov:.97}
-.pl-im{position:absolute;inset:46px 48px 58px;display:grid;place-items:center;min-width:0;min-height:0}
+.pl-im{position:absolute;inset:46px 48px 58px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-width:0;min-height:0}
 .pl-im img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-in;mix-blend-mode:multiply;filter:grayscale(1) brightness(.8) contrast(1.9)}
 .pl-st figcaption{position:absolute;left:48px;bottom:18px;z-index:5;display:flex;gap:12px;align-items:baseline;font-size:var(--fs-s);letter-spacing:.18em;color:var(--ink2);transition:opacity .35s}
 .pl-st figcaption b{font-weight:600;color:var(--mag-d)}
@@ -234,17 +234,25 @@ body.hero-top .bar .mn{letter-spacing:.2em}
 .pl-x::after{content:" ×";letter-spacing:0}
 .pl-x:hover,.pl-x:focus-visible{color:var(--mag)}
 
-/* pantallas de poca altura: el cajetín se compacta */
-@media (max-height:820px){
+/* el cajetín se compacta por pasos para que las cinco etapas entren siempre */
+.pl-cj>*{flex:none}
+@media (max-height:960px){
+  .pl-cj h2{font-size:var(--fs-3xl)}
+  .pl-ix button{padding:8px 0}
+  .pl-ix li.on .d p{padding-bottom:9px}
+}
+@media (max-height:880px){
   .pl-cj{padding:20px 24px 18px}
   .pl-cj h2{font-size:var(--fs-3xl);margin:10px 0 8px}
   .fg b{font-size:var(--fs-3xl)}
   .pl-cj .en{font-size:var(--fs-m);margin-bottom:8px}
-  .pl-ix button{padding:8px 0}
+  .pl-ix button{padding:5px 0}
+  .pl-ix li.on .d p{padding-bottom:6px}
   .pl-ix .t{font-size:var(--fs-l)}
   .pl-ix li.on .t{font-size:var(--fs-xl)}
 }
-@media (max-height:700px){.pl-cj .en{display:none}}
+@media (max-height:780px){.pl-cj .en{display:none}}
+@media (max-height:690px){.pl-cj .ro{display:none}.pl-cj h2{font-size:var(--fs-2xl)}.pl-ix button{padding:4px 0}.pl-more{margin-top:10px}}
 
 /* modo apilado (móvil o movimiento reducido): cajetín arriba y cada etapa debajo */
 .etp.flat .pl{display:block;height:auto;max-width:780px;margin-inline:auto;border:0;background:none}

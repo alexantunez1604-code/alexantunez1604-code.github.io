@@ -11,8 +11,16 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
    - Orbita con el puntero; no captura la rueda: el scroll sigue siendo de la página. */
 export function createHero(opts){
   var stage=opts.stage,canvas=opts.canvas,reduce=!!opts.reduce,still=!!opts.still,tipEl=opts.tip||null;
-  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+  /* sin aceleración gráfica el navegador dibujaría el 3D con el procesador, a un cuadro por segundo:
+     en ese caso no se crea el visor y queda la imagen fija */
+  var ctx=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
+  var inf=ctx&&ctx.getExtension('WEBGL_debug_renderer_info'),motor=inf?String(ctx.getParameter(inf.UNMASKED_RENDERER_WEBGL)):'';
+  if(!ctx||/swiftshader|llvmpipe|softpipe|software|basic render/i.test(motor))throw new Error('sin aceleración gráfica');
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,context:ctx,antialias:true,alpha:true});
+  renderer.debug.checkShaderErrors=!!import.meta.env.DEV; /* revisar los sombreadores obliga a esperar a la tarjeta gráfica */
+  var ratio=Math.min(window.devicePixelRatio||1,1.75);
+  renderer.setPixelRatio(ratio);
+  var full=ratio;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.NeutralToneMapping||THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
   renderer.localClippingEnabled=true;
@@ -61,13 +69,13 @@ export function createHero(opts){
 
   var groups={},hb=1,ctr=new THREE.Vector3(),size=new THREE.Vector3(),home={},ready=false;
   var ex={v:0,to:0};
-  var listeners=[];
+  var listeners=[],need=true; /* need: hay algo nuevo que dibujar */
   var lvBox=[],lvOff=[0,0,0,0],lvCtr=[0,0,0,0],foot=null,stackTop=0,lowY=0,guides=null,plates=[],pick=[],shadow=null,ring=null;
   function emit(s){listeners.forEach(function(f){f(s)})}
 
   function resize(){
     var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();fit();
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();fit();need=true;
   }
   function fit(){
     if(!ready)return;
@@ -109,7 +117,9 @@ export function createHero(opts){
             o.material=MAT[k];o.userData.lv=LOF[k];
             var em=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:0,clippingPlanes:[pLine]});
             edges[k].push({m:em,o:EDGE[k]||0});
-            if(k!=='terreno'){var e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,32),em);e.userData.edge=true;o.add(e)}
+            /* las aristas vienen calculadas en el GLB (tools/glb/optimizar.mjs) */
+            var e=root.getObjectByName(k+'_aristas');
+            if(e){e.material=em;e.userData.edge=true;o.add(e)}
             grp.add(o);pick.push(o);
           });
           scene.add(grp);groups[k]=grp;
@@ -171,7 +181,8 @@ export function createHero(opts){
         home.phi=new THREE.Spherical().setFromVector3(camera.position.clone().sub(new THREE.Vector3(ctr.x,ctr.y,ctr.z))).phi;
         controls.target.set(ctr.x,ctr.y,ctr.z);placeCamera(true);controls.update();
         applyExplode();
-        res({size:size.clone()});
+        /* los sombreadores se preparan en segundo plano, sin congelar la página */
+        renderer.compileAsync(scene,camera).then(function(){res({size:size.clone()})},rej);
       }
       function fromB64(){
         return fetch(url+'.txt').then(function(r){if(!r.ok)throw new Error('modelo no disponible');return r.text()}).then(function(t){
@@ -205,7 +216,7 @@ export function createHero(opts){
     if(ring)ring.material.opacity=.2*ease3((t-300)/1500);
     if(t>=intro.dur&&dbgT===null){
       intro=null;pLine.constant=pFill.constant=1e4;ORDER.forEach(function(k){if(groups[k])paint(k)});
-      controls.autoRotateSpeed=.7;emit({intro:'done'});
+      controls.autoRotateSpeed=.7;wake();emit({intro:'done'});
     }
     return true;
   }
@@ -219,6 +230,7 @@ export function createHero(opts){
     if(!intro)(edges[k]||[]).forEach(function(x){x.m.opacity=x.o*f});
   }
   function focus(i){
+    wake();
     i=(i===null||i===undefined)?null:i;
     if(i===focusOn)return;
     focusOn=i;
@@ -252,7 +264,7 @@ export function createHero(opts){
     }
   }
   function setExplode(v){
-    v=v<0?0:v>1?1:v;ex.to=v;
+    v=v<0?0:v>1?1:v;ex.to=v;wake();need=true;
     if(reduce){ex.v=v;applyExplode();placeCamera(true);controls.update()}
     emit({explode:v});
   }
@@ -284,7 +296,7 @@ export function createHero(opts){
   canvas.addEventListener('pointermove',function(e){
     ptr.x=e.clientX;ptr.y=e.clientY;ptr.touch=e.pointerType!=='mouse';
     if(ptr.touch)return;
-    ptr.in=true;ptr.dirty=true;placeTip();
+    ptr.in=true;ptr.dirty=true;wake();placeTip();
   });
   canvas.addEventListener('pointerleave',function(){ptr.in=false;ptr.dirty=false;if(hoverLv!==null){hoverLv=null;focus(null);tip(null)}});
   var down=null;
@@ -307,22 +319,48 @@ export function createHero(opts){
   function closeFocus(){if(!open()){hoverLv=null;if(focusOn!==null)focus(null);tip(null)}}
 
   /* ---- bucle ---- */
-  var vis=true,hid=false,last=0,raf=0,autoOK=!reduce;
+  /* Solo se dibuja cuando algo cambia. El giro automático descansa tras REST ms sin actividad y vuelve al
+     mover el cursor sobre el modelo o al regresar a la portada. Si los cuadros salen lentos, baja la
+     resolución por pasos y, si no alcanza, deja de girar solo; al quedar quieto se redibuja una vez en alta. */
+  var REST=20000;
+  var vis=true,hid=false,last=0,raf=0,autoOK=!reduce,awake=0,slow=false,prev=0,sum=0,cnt=0;
+  var crisp=true;
+  function res(r){renderer.setPixelRatio(r);resize()}
+  function wake(){awake=performance.now()}
+  function pace(now){
+    var d=now-prev;prev=now;
+    if(d>400){sum=cnt=0;return} /* pausa, no lentitud */
+    sum+=d;if(++cnt<24)return;
+    var avg=sum/cnt;sum=cnt=0;
+    if(avg<30)return;
+    if(ratio>.75){ratio=Math.max(.75,ratio*.75);crisp=false;res(ratio)}
+    else slow=true;
+  }
   function frame(now){
     raf=requestAnimationFrame(frame);
     if(!ready||!vis||hid)return;
-    stepIntro(now);stepFocus();stepHover(now);
+    if(stepIntro(now))need=true;
+    if(stepFocus())need=true;
+    stepHover(now);
+    if(ex.to!==ex.v)need=true;
     if(Math.abs(ex.to-ex.v)>.0008){ex.v+=(ex.to-ex.v)*Math.min(1,.1*(now-last||16)/16);applyExplode();placeCamera(false);closeFocus()}
     else if(ex.v!==ex.to){ex.v=ex.to;applyExplode();placeCamera(false);closeFocus()}
-    if(!intro)controls.autoRotate=autoOK&&ex.v<.03&&focusOn===null;
-    controls.update();renderer.render(scene,camera);last=now;
+    if(!intro)controls.autoRotate=autoOK&&!slow&&ex.v<.03&&focusOn===null&&now-awake<REST;
+    if(controls.update()||controls.autoRotate)need=true;
+    last=now;
+    if(!need){
+      if(!crisp&&now-prev>300){crisp=true;res(full);need=false;renderer.render(scene,camera)}
+      return;
+    }
+    if(crisp&&ratio<full){crisp=false;res(ratio)}
+    need=false;renderer.render(scene,camera);pace(now);
   }
-  new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(stage);
-  document.addEventListener('visibilitychange',function(){hid=document.hidden});
+  new IntersectionObserver(function(en){vis=en[en.length-1].isIntersecting;if(vis){wake();need=true}}).observe(stage);
+  document.addEventListener('visibilitychange',function(){hid=document.hidden;if(!hid){wake();need=true}});
   window.addEventListener('resize',resize);
   var rt=0;
   controls.addEventListener('start',function(){dragging=true;autoOK=false;clearTimeout(rt)});
-  controls.addEventListener('end',function(){dragging=false;ptr.dirty=ptr.in;clearTimeout(rt);if(!reduce)rt=setTimeout(function(){autoOK=true},3600)});
+  controls.addEventListener('end',function(){dragging=false;ptr.dirty=ptr.in;clearTimeout(rt);if(!reduce)rt=setTimeout(function(){autoOK=true;wake()},3600)});
   resize();raf=requestAnimationFrame(frame);
 
   return {load:load,intro:startIntro,setExplode:setExplode,focus:focus,levels:LV,on:function(f){listeners.push(f)},

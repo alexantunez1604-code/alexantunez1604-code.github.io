@@ -149,51 +149,78 @@ function paint(items) {
     // un ciclo residual se rompe por la pieza más lejana, nunca mandándola al frente
     if (!ready.length) ready.push(items.map((_, i) => i).filter((i) => !done[i]).sort((a, b) => depth[a] - depth[b])[0]);
     ready.sort((a, b) => depth[a] - depth[b]);
-    const i = ready.shift(); done[i] = true; out.push(items[i].svg);
+    const i = ready.shift(); done[i] = true; out.push(items[i]);
     for (const j of after[i]) if (--need[j] === 0 && !done[j]) ready.push(j);
   }
-  return out.join("");
+  return out;
 }
 
-export function bodyAt(s) {
+/* La proyección es ortográfica: mover una pieza en el espacio es moverla en pantalla. Cada pieza se
+   dibuja una sola vez, en su sitio de armado, y el despiece solo la traslada. Las barras se redibujan
+   únicamente cuando cambia el tramo que se ve. */
+const ORIGEN = k.iso([0, 0, 0], P);
+const enPantalla = (d) => { const p = k.iso(W(d), P); return [p[0] - ORIGEN[0], p[1] - ORIGEN[1]]; };
+const dibujos = new Map();
+function dibujo(id, make, sig = "") {
+  const c = dibujos.get(id);
+  if (c && c.sig === sig) return c.svg;
+  const svg = make();
+  dibujos.set(id, { sig, svg });
+  return svg;
+}
+const QUIETA = [0, 0, 0];
+
+/* piezas en orden de pintado: { id, svg, move: [dx, dy] en pantalla } */
+export function piecesAt(s) {
   const m = moves(s);
   const items = [];
-  const put = (box, svg) => items.push({ box, svg });
+  const put = (id, box, d, make, sig) => items.push({ id, box, svg: dibujo(id, make, sig), move: d === QUIETA ? QUIETA : enPantalla(d) });
   const rod = (x, y, z, r) => ({ x, y: [y - r, y + r], z: [z - r, z + r] });
 
   const columnas = COLUMNAS.map((b) => shift(b, m.columna(Math.sign(b.x[0]))));
   const alas = ALAS.map((b) => shift(b, m.ala(Math.sign(b.x[0] + b.x[1]))));
   const centro = shift(CENTRO, m.centro);
   const platina = shift(PLATINA, m.platina);
-  columnas.forEach((b) => put(b, madera(b)));
-  put(centro, madera(centro));
-  put(platina, slab(platina, STEEL, 2, 0.3));
-  alas.forEach((b) => put(b, slab(b, STEEL, 1, 0)));
+  columnas.forEach((b, i) => put("columna" + i, b, m.columna(Math.sign(COLUMNAS[i].x[0])), () => madera(COLUMNAS[i])));
+  put("centro", centro, m.centro, () => madera(CENTRO));
+  put("platina", platina, m.platina, () => slab(PLATINA, STEEL, 2, 0.3));
+  alas.forEach((b, i) => put("ala" + i, b, m.ala(Math.sign(ALAS[i].x[0] + ALAS[i].x[1])), () => slab(ALAS[i], STEEL, 1, 0)));
 
   // varillas de anclaje: embebidas en el podio; sobre él, partidas por la platina que atraviesan
   const tA = m.tuercaAnclaje;
-  for (const v of VARILLAS) {
+  VARILLAS.forEach((v, j) => {
     const pierced = Math.abs(v.x) < platina.x[1] && Math.abs(v.y) < platina.y[1];
-    spans([TOP, v.z[1]], pierced ? [platina.z] : []).forEach(([z0, z1]) => put({ x: [v.x - VARILLA_R, v.x + VARILLA_R], y: [v.y - VARILLA_R, v.y + VARILLA_R], z: [z0, z1] }, S(k.cylinder(v.x / MM, v.y / MM, VARILLA_R / MM, z0 / MM, (z1 - z0) / MM, P, 16), { ...STEEL, crease: "none" })));
-    let z = PLATINA.z[1] + tA[2];
-    put({ x: [v.x - WASH34.r, v.x + WASH34.r], y: [v.y - WASH34.r, v.y + WASH34.r], z: [z, z + WASH34.h] }, S(k.cylinder(v.x / MM, v.y / MM, WASH34.r / MM, z / MM, WASH34.h / MM, P, 22), STEEL));
+    spans([TOP, v.z[1]], pierced ? [platina.z] : []).forEach(([z0, z1], n) => put(`varilla${j}-${n}`, { x: [v.x - VARILLA_R, v.x + VARILLA_R], y: [v.y - VARILLA_R, v.y + VARILLA_R], z: [z0, z1] }, QUIETA, () => S(k.cylinder(v.x / MM, v.y / MM, VARILLA_R / MM, z0 / MM, (z1 - z0) / MM, P, 16), { ...STEEL, crease: "none" }), `${z0} ${z1}`));
+    let z = PLATINA.z[1];                                // cota de armado; la caja lleva además el desplazamiento
+    const box = (r, h) => ({ x: [v.x - r, v.x + r], y: [v.y - r, v.y + r], z: [z + tA[2], z + tA[2] + h] });
+    { const z0 = z; put("arandela34-" + j, box(WASH34.r, WASH34.h), tA, () => S(k.cylinder(v.x / MM, v.y / MM, WASH34.r / MM, z0 / MM, WASH34.h / MM, P, 22), STEEL)); }
     z += WASH34.h;
     const half = NUT34.af / Math.sqrt(3);
-    for (let n = 0; n < 2; n++, z += NUT34.h) put({ x: [v.x - half, v.x + half], y: [v.y - half, v.y + half], z: [z, z + NUT34.h] }, S(k.extrude(hexRing(v.x, v.y, NUT34.af), z / MM, NUT34.h / MM, P), STEEL));
-  }
+    for (let n = 0; n < 2; n++, z += NUT34.h) { const z0 = z; put(`tuerca34-${j}-${n}`, box(half, NUT34.h), tA, () => S(k.extrude(hexRing(v.x, v.y, NUT34.af), z0 / MM, NUT34.h / MM, P), STEEL)); }
+  });
 
   // pernos pasantes: cabeza a −x; arandela y tuerca a +x; vástago visible fuera de la madera y las alas
-  for (const p of PERNOS) {
+  PERNOS.forEach((p, j) => {
     const y = p.y, z = p.z + m.perno[2], dx = m.perno[0];
     const blocks = [...columnas, ...alas, centro].filter((o) => crosses(y, z, PERNO_R, o)).map((o) => o.x);
     const head = [COLUMNAS[0].x[0] - HEAD58.h + dx, COLUMNAS[0].x[0] + dx];
-    spans([head[1], p.x[1] + dx], blocks).forEach(([x0, x1]) => put(rod([x0, x1], y, z, PERNO_R), discX(x0, x1, y, z, PERNO_R)));
-    put(rod(head, y, z, HEAD58.af / Math.sqrt(3)), hexAlongX(head[0], head[1], y, z, HEAD58.af));
+    spans([head[1], p.x[1] + dx], blocks).forEach(([x0, x1], n) => {
+      const a = +(x0 - dx).toFixed(2), b = +(x1 - dx).toFixed(2);   // tramo medido sobre el propio perno
+      put(`vastago${j}-${n}`, rod([x0, x1], y, z, PERNO_R), m.perno, () => discX(a, b, y, p.z, PERNO_R), `${a} ${b}`);
+    });
+    put("cabeza" + j, rod(head, y, z, HEAD58.af / Math.sqrt(3)), m.perno, () => hexAlongX(head[0] - dx, head[1] - dx, y, p.z, HEAD58.af));
     const x0 = COLUMNAS[1].x[1] + m.tuercaPerno[0];
-    put(rod([x0, x0 + WASH58.h], y, z, WASH58.r), discX(x0, x0 + WASH58.h, y, z, WASH58.r));
-    put(rod([x0 + WASH58.h, x0 + WASH58.h + NUT58.h], y, z, NUT58.af / Math.sqrt(3)), hexAlongX(x0 + WASH58.h, x0 + WASH58.h + NUT58.h, y, z, NUT58.af));
-  }
-  return podio() + paint(items);
+    const xa = COLUMNAS[1].x[1], xb = xa + WASH58.h;     // cotas de armado
+    put("arandela58-" + j, rod([x0, x0 + WASH58.h], y, z, WASH58.r), m.tuercaPerno, () => discX(xa, xb, y, p.z, WASH58.r));
+    put("tuerca58-" + j, rod([x0 + WASH58.h, x0 + WASH58.h + NUT58.h], y, z, NUT58.af / Math.sqrt(3)), m.tuercaPerno, () => hexAlongX(xb, xb + NUT58.h, y, p.z, NUT58.af));
+  });
+  return paint(items);
+}
+export const fondo = () => podio();
+
+export const moveOf = ([dx, dy]) => (dx || dy ? `translate(${dx.toFixed(2)} ${dy.toFixed(2)})` : "");
+export function bodyAt(s) {
+  return fondo() + piecesAt(s).map(({ svg, move }) => (moveOf(move) ? `<g transform="${moveOf(move)}">${svg}</g>` : svg)).join("");
 }
 
 /* piezas, para la leyenda y la narración */

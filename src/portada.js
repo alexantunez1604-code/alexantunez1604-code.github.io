@@ -20,11 +20,9 @@ export function initHero(o){
     window.addEventListener('scroll',function(){if(!mnu.hidden&&!body.classList.contains('hero-top'))mnuSet(false)},{passive:true});
   }
 
-  /* sin WebGL se queda el póster */
-  var gl=null;try{var t=document.createElement('canvas');gl=t.getContext('webgl2')||t.getContext('webgl')}catch(e){}
-  function off(){stage.classList.remove('gl');stage.classList.add('off');if(barEl)barEl.hidden=true}
-  if(!gl){off();return}
-  stage.classList.add('gl');
+  /* sin WebGL, sin aceleración gráfica o con el ahorro de datos activo queda la imagen fija, que solo se descarga en ese caso */
+  function off(){var p=$('h3poster');if(p&&!p.getAttribute('src'))p.src=p.dataset.src;stage.classList.add('off');if(barEl)barEl.hidden=true}
+  if(!window.WebGL2RenderingContext||(navigator.connection&&navigator.connection.saveData)){off();return}
 
   /* barra vertical: arrastrarla hacia arriba abre el modelo */
   function setV(x,fromUser){

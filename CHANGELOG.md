@@ -2,6 +2,13 @@
 
 Registro de las tandas de trabajo. Las entradas más antiguas (v0.9 a v1.9) describen recursos que ya no están en el sitio (vidrio, papel arrugado, letra manuscrita, texturas); se conservan solo como historia.
 
+## Sin versión: fallos visuales y rendimiento en equipos lentos
+- Método: el boceto entra completo en su hoja (escritorio) y su rótulo ya no cae encima (celular); las cinco etapas y «Ficha completa» entran en pantallas de poca altura.
+- Presupuestos: los 197 puntos ya no quedan tapados por su indicación. BIM en celular: el rótulo de dos líneas no toca el podio.
+- Portada: el GLB pasa de 175 mil a 65 mil triángulos (cubierta simplificada, error máximo de 5 mm) y trae sus aristas calculadas (`tools/glb/optimizar.mjs`). Solo se dibuja cuando algo cambia, el giro descansa a los 20 s y la resolución baja sola si el equipo va lento. Sin tarjeta gráfica o con ahorro de datos queda la imagen fija.
+- Tarjetas BIM, Diseño, Concursos y Docencia: por cuadro solo se actualiza lo que se mueve (`src/anatomy/capas.js`).
+- Fotos y láminas con tamaños de 640 y 1200 px (`tools/img/tamanos.mjs`) y `srcset`; la vista ampliada usa el original.
+
 ## v2.12 (tanda 7: claridad de textos)
 Revisión punto por punto de todos los textos del sitio (31 puntos, aprobados por Alexander el 12/10/2026), para que el mensaje sea el mismo de principio a fin.
 - Posicionamiento: el título, la descripción, los datos de compartir (og.png incluido), el encabezado y el pie pasan de «Arquitecto y coordinador BIM» a «Coordinador BIM y de obra»; la formación («bachiller en Arquitectura por la UNI, en proceso de titulación») se dice una sola vez, en «Sobre mí».

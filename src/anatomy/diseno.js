@@ -4,7 +4,8 @@
 import "./kit/iso.css";
 import "./diseno.css";
 import SVG from "./diseno.gen.js";
-import { bodyAt } from "./diseno.geo.mjs";
+import { partsAt } from "./diseno.geo.mjs";
+import { capas } from "./capas.js";
 import { FORMATOS, dice } from "./diseno.model.mjs";
 
 const PAUSE = 0.4, DRAW = 1.1, HOLD = 0.55, EACH = DRAW + HOLD;
@@ -12,7 +13,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 
 export function mount(stage, card, caption) {
   stage.innerHTML = SVG;
-  const tablero = stage.querySelector('[data-part="tablero"]');
+  const pinta = capas(stage.querySelector('[data-part="tablero"]'));
   const resting = caption ? caption.textContent : "";
   let said = resting, swap = 0;
   const say = (text) => {
@@ -25,11 +26,11 @@ export function mount(stage, card, caption) {
 
   let clock = -1, last = 0, frame = 0, visible = false;
   function draw() {
-    if (clock < 0) { tablero.innerHTML = bodyAt(); say(resting); return; }
+    if (clock < 0) { pinta(partsAt()); say(resting); return; }
     const u = clock - PAUSE;
-    if (u < 0) { tablero.innerHTML = bodyAt(-1); return; }
+    if (u < 0) { pinta(partsAt(-1)); return; }
     const i = Math.floor(u / EACH), f = Math.min(1, (u - i * EACH) / DRAW);
-    tablero.innerHTML = bodyAt(i, smooth(f));
+    pinta(partsAt(i, smooth(f)));
     say(dice(Math.min(i, FORMATOS.length - 1)));
   }
   function tick(now) {

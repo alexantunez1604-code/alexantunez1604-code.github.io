@@ -4,7 +4,8 @@
 import "./kit/iso.css";
 import "./concursos.css";
 import SVG from "./concursos.gen.js";
-import { bodyAt, viewAt } from "./concursos.geo.mjs";
+import { partsAt, viewAt } from "./concursos.geo.mjs";
+import { capas } from "./capas.js";
 import { CAJONES, dice } from "./concursos.model.mjs";
 
 const OPEN = 0.6, HOLD = 1.1, CLOSE = 0.45, EACH = OPEN + HOLD + CLOSE;
@@ -12,7 +13,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 
 export function mount(stage, card, caption) {
   stage.innerHTML = SVG;
-  const svg = stage.querySelector("svg"), planero = stage.querySelector('[data-part="planero"]');
+  const svg = stage.querySelector("svg"), pinta = capas(stage.querySelector('[data-part="planero"]'));
   const resting = caption ? caption.textContent : "";
   let said = resting, swap = 0;
   const say = (text) => {
@@ -32,7 +33,7 @@ export function mount(stage, card, caption) {
       t[i] = u < OPEN ? smooth(u / OPEN) : u < OPEN + HOLD ? 1 : 1 - smooth((u - OPEN - HOLD) / CLOSE);
       say(dice(CAJONES[i]));
     } else say(resting);
-    planero.innerHTML = bodyAt(t);
+    pinta(partsAt(t));
     svg.setAttribute("viewBox", viewAt(Math.max(...t)));
   }
   function tick(now) {

@@ -4,7 +4,8 @@
 import "./kit/iso.css";
 import "./docencia.css";
 import SVG from "./docencia.gen.js";
-import { bodyAt } from "./docencia.geo.mjs";
+import { partsAt } from "./docencia.geo.mjs";
+import { capas } from "./capas.js";
 import { SESIONES, dice } from "./docencia.model.mjs";
 
 const TURN = 0.38, HOLD = 0.75, EACH = TURN + HOLD;
@@ -12,7 +13,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 
 export function mount(stage, card, caption) {
   stage.innerHTML = SVG;
-  const aula = stage.querySelector('[data-part="aula"]');
+  const pinta = capas(stage.querySelector('[data-part="aula"]'));
   const resting = caption ? caption.textContent : "";
   let said = resting, swap = 0;
   const say = (text) => {
@@ -34,7 +35,7 @@ export function mount(stage, card, caption) {
       say(dice(i));
     } else say(resting);
     const key = n + ":" + turn.toFixed(3);
-    if (key !== drawn) { aula.innerHTML = bodyAt(n, turn); drawn = key; }
+    if (key !== drawn) { pinta(partsAt(n, turn)); drawn = key; }
   }
   function tick(now) {
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;

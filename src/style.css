@@ -373,7 +373,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .v-met.hd .diff{transform:scaleY(1.28)}
 .v-met .row.r1.hv .mbar,.v-met .row.r2.hv .base{filter:brightness(1.18)}
 /* 197 puntos */
-.v-dre{display:grid;grid-template-columns:repeat(20,1fr);grid-auto-rows:1fr;align-content:center;gap:0}
+.v-dre{height:auto;min-height:150px;display:grid;grid-template-columns:repeat(20,1fr);grid-auto-rows:1fr;align-content:center;gap:0}
 .v-dre i{position:relative;display:block;aspect-ratio:1}
 .v-dre i::before{content:"";position:absolute;inset:27%;border-radius:50%;border:1.2px solid rgba(var(--ink-rgb),.38);background:transparent;transition:background-color .3s,border-color .3s,transform .4s var(--out)}
 .v-dre i.ok::before{background:var(--mag);border-color:var(--mag)}

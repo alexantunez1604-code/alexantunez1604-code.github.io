@@ -4,6 +4,7 @@
 import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
 import { SESIONES } from "./docencia.model.mjs";
+import { fija } from "./capas.js";
 
 export const WIDTH = 400;
 export const HEIGHT = 250;
@@ -146,7 +147,10 @@ function carrusel(turn, current) {
 }
 
 /* figura completa: sesión n (1 a 7; 0 en reposo, con la vivienda completa y sin luz) y giro del carrusel hacia la siguiente (0 a 1) */
-export function bodyAt(n, turn = 0) {
+const FIJO = { mesa: fija(mesa), pantalla: fija(pantalla), proyector: fija(proyector), haz: fija(() => haz(true)) };
+/* por partes, de atrás adelante: solo cambian el haz, la vivienda y el carrusel */
+export function partsAt(n, turn = 0) {
   const current = Math.max(0, n - 1);
-  return mesa() + haz(n > 0) + pantalla() + `<g class="img">${vivienda(n || N)}</g>` + proyector() + carrusel((-turn * 2 * Math.PI) / N, current);
+  return [FIJO.mesa(), n > 0 ? FIJO.haz() : "", FIJO.pantalla(), `<g class="img">${vivienda(n || N)}</g>`, FIJO.proyector(), carrusel((-turn * 2 * Math.PI) / N, current)];
 }
+export const bodyAt = (n, turn) => partsAt(n, turn).join("");
