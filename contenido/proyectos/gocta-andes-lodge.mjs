@@ -1,0 +1,22 @@
+export default {
+  slug: "gocta-andes-lodge",
+  titulo: "Gocta Andes Lodge",
+  subtitulo: "Módulos 1A y 1B",
+  periodo: { inicio: 2025, fin: 2025, etiqueta: "2025" },
+  lugar: null,
+  disciplinas: ["BIM"],
+  tipologia: "Hotelería",
+  naturaleza: "Colaboración profesional",
+  estado: null,
+  destacado: 3,
+  resumen: "Dos módulos del conjunto: el 1B, con pilares y vigas en acero, concreto y madera y 351 uniones metálicas modeladas como elementos propios; y el 1A, que separa por fase lo existente de lo nuevo.",
+  participacion: { cargo: null, alcance: "Modelado y coordinación BIM. Coordinación con JJCC Ingenieros para resolver incompatibilidades." },
+  creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],
+  datos: [],
+  portada: { src: "cub-gocta-1b.webp", alt: "Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura." },
+  relacionados: ["pumarrinri-amazon-lodge","plantilla-estructural-lod-300","hotel-tucan-suites"],
+  bloques: [
+    { tipo: "modelos", titulo: "Modelos del conjunto", slugs: ["gocta-1b","gocta-1a"] },
+    { tipo: "figura", titulo: "Una unión, pieza por pieza", figura: "bim", rotulo: "Metálicas, modeladas como elementos propios · Gocta 1B", cifra: "351 uniones", leyenda: ["Podio de concreto", "Madera quinilla: CM2-A y CM2-B", "Acero A36: 13 piezas + pernería"] }
+  ]
+};

@@ -1,0 +1,28 @@
+export default {
+  slug: "la-huaraca",
+  titulo: "La Huaraca",
+  subtitulo: "Estructura metálica del patio-teatro",
+  periodo: { inicio: 2023, fin: 2023, etiqueta: "Febrero de 2023" },
+  lugar: "Lomas de Carabayllo, Lima Norte",
+  disciplinas: ["Diseño", "BIM", "Obra"],
+  tipologia: "Equipamiento",
+  naturaleza: "Colaboración profesional",
+  estado: "Ejecutada",
+  destacado: 1,
+  resumen: "Cubrir todo el patio-teatro, como primera etapa para techarlo después. Estructura nueva, anclada sobre las columnas y los muros existentes.",
+  participacion: { cargo: null, alcance: "Diseño, modelado, documentación, coordinación y supervisión de la ejecución." },
+  creditos: [["Institución", "Escuela de Teatro Puckllay"], ["Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado"]],
+  datos: [["12 m", "de alto"], ["3 t", "de acero"], ["1.5 meses", "del encargo al montaje"]],
+  portada: { src: "puck-obra-1.webp", alt: "Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela.", encuadre: "50% 35%", pie: "Solo la estructura roja corresponde a este proyecto." },
+  relacionados: ["pumarrinri-amazon-lodge", "gocta-andes-lodge", "alameda-central-uni"],
+  bloques: [
+    { tipo: "metodo" },
+    { tipo: "ficha", titulo: "El encargo", filas: [
+      ["Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas."],
+      ["Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte"],
+      ["Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay"],
+      ["Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura"],
+      ["Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado"]
+    ] }
+  ]
+};

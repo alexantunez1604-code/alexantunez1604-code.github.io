@@ -26,7 +26,20 @@ Documento de trabajo del rediseño. Rama: `rediseno/archivo-tectonico`. La versi
 | H06 | `main.js` escribe 0 en cada cifra y la cuenta hasta su valor, cada vez que entra en pantalla |
 | H09 | El bloque queda fijado durante 5 × 750 px de desplazamiento; además Lenis intercepta la rueda en todo el sitio |
 
-**Inventario.** `docs/auditoria/inventario-base.json` guarda 443 textos, 59 recursos y 57 textos alternativos de la versión publicada, más lo que genera `main.js` (trayectoria, 7 sesiones de Revit, 6 pasos, 8 correlaciones, 8 ejes). `tools/inventario.mjs` lo compara contra el sitio nuevo en cada etapa: nada puede faltar sin quedar justificado en el registro.
+**Inventario.** `node tools/inventario.mjs base 35300b9` lee la versión publicada desde git y guarda en `docs/auditoria/inventario-base.json` 785 elementos de contenido con identificador, tipo y contexto: textos por sección, textos alternativos, pies de ampliación y los datos que `main.js` y `bimreg.js` arman al ejecutarse (trayectoria, ocho ejes con su valor, seis pasos, ocho correlaciones con coeficiente y lectura, siete sesiones, diez modelos con crédito y cifras). También clasifica los 145 activos de `public/`: originales, 72 variantes con su original, miniaturas, diez `.bim`, el `.glb` de portada e iconos, cada uno con su proyecto y su uso.
+
+- `node tools/inventario.mjs comparar dist` busca cada elemento en el sitio compilado y termina con error si falta alguno. Las ausencias aceptadas se escriben con su motivo en `docs/auditoria/excepciones.json`.
+- `node tools/inventario.mjs prueba dist` quita una sesión, un coeficiente y un crédito y comprueba que los tres se detectan.
+- Un dato que el código compone en el navegador no aparece en el HTML compilado y cuenta como ausente. En la versión de referencia pasa con los ejes y los coeficientes: 17 de 785. En el sitio nuevo todo queda escrito en el HTML, así que la comparación los cubre.
+
+**Mediciones de referencia** (`base-mediciones.json`, compilación exacta de `35300b9`, Chrome sin ventana, servidor local con gzip, siete segundos por página).
+
+| | LCP | CLS | Bloqueo | Descarga | Alto de página |
+|---|---|---|---|---|---|
+| Escritorio 1440 × 900 | 996 ms | 0.002 | 649 ms | 1,013 KB | 10,968 px |
+| Celular 390 × 844, procesador 4 veces más lento | 1,904 ms | 0 | 1,902 ms | 1,039 KB | 10,509 px |
+
+Son mediciones de laboratorio en un solo equipo: sirven para comparar antes y después, no como dato de campo.
 
 ## 2. Arquitectura de información
 
@@ -43,11 +56,27 @@ El proyecto es la entidad central. Las disciplinas pasan a ser filtros.
 | `/contacto/` | Correo directo y cajetín |
 | `/404.html` | Página de error con salida al archivo |
 
-**Registros (20).** Proyecto y modelos: La Huaraca, Gocta Andes Lodge (1A y 1B), Pumarrinri Amazon Lodge (3A y baños), Hotel Tucán Suites, Plantilla estructural LOD 300, Casa Violeta, Casa Nilo, Casa H, Mástil 2. Obra: Edificio de la Bicameralidad, Las Lagunas, Tiendas 3A, Monte Alegre, Alpes 2. Concursos e investigación: Alameda Central UNI, Nuevo Pabellón FAUA, Paisaje costero de Tuquillo. Docencia: Revit I, Creatividad 01, Maestría en ESAN.
+**Registros (20).** El origen, el destino, la clasificación, los créditos y la evidencia de cada uno están en [MAPA_CONTENIDO.md](MAPA_CONTENIDO.md), junto con los contenidos transversales.
 
 **Navegación.** Una sola cabecera, igual en todas las páginas: marca, Proyectos, Archivo, Perfil, Contacto. En celular, un botón Menú.
 
-**Enlaces antiguos.** `/#bim`, `#biblioteca`, `#visor` → `/bim/`; `#obra`, `#concursos`, `#docencia` → `/archivo/?disciplina=…`; `#presupuestos` → ficha de la Bicameralidad; `#diseno` → `/perfil/#criterio`; `#quien`, `#presentacion` → `/perfil/`; `#ventanas` → `/proyectos/`; `#metodo` y `#contacto` siguen en el inicio.
+**Enlaces antiguos.**
+
+| Ancla | Destino | Nota |
+|---|---|---|
+| `#inicio`, `#metodo`, `#contacto`, `#paisaje` | misma ancla en el inicio | siguen existiendo |
+| `#presentacion` | `/#metodo` | hoy es el arranque de esa sección |
+| `#bim`, `#biblioteca` | `/bim/` | |
+| `#visor` | `/bim/#visor` | |
+| `#modalidades`, `#coord-bim` | `/bim/#modalidades`, `/bim/#coord-bim` | las dos subsecciones pasan completas |
+| `#obra`, `#docencia` | `/archivo/?disciplina=obra`, `…=docencia` | |
+| `#concursos` | `/archivo/?disciplina=concursos` | la investigación de Tuquillo lleva las dos disciplinas, así que aparece aquí |
+| `#presupuestos` | `/proyectos/edificio-bicameralidad/` | |
+| `#diseno` | `/perfil/#criterio` | |
+| `#quien` | `/perfil/` | |
+| `#ventanas` | `/proyectos/` | |
+
+Se resuelven en el inicio, al cargar y en cada cambio de fragmento, con `location.replace`: la entrada antigua no queda en el historial y volver atrás no entra en bucle.
 
 ## 3. Estrategia técnica
 
@@ -55,7 +84,9 @@ El proyecto es la entidad central. Las disciplinas pasan a ser filtros.
 - **Una sola fuente.** Cada registro es un archivo en `contenido/proyectos/`. Un complemento de Vite (`tools/sitio/`) valida los campos y genera como HTML estático la portada, la galería, el archivo, las fichas, los metadatos sociales y el `sitemap.xml`. Agregar un proyecto es agregar un archivo. Un campo desconocido, un recurso inexistente o un dato obligatorio ausente detienen la compilación.
 - **HTML completo sin JavaScript.** Todo el contenido llega escrito; los scripts solo añaden interacción.
 - **Carga por página.** El visor, la portada 3D y las figuras se piden cuando hacen falta.
-- **Lenis se retira** porque intercepta la rueda. El Método pasa a posición `sticky` nativa con un tramo más corto. GSAP se retira si el Método queda idéntico sin él.
+- **Lenis se retira** porque intercepta la rueda. El Método pasa a posición `sticky` nativa con un tramo más corto.
+- **GSAP, componente por componente.** Fijación y barrido del Método: `sticky` y un cálculo por cuadro con la misma función `render(s)`; se conserva GSAP si las cinco hojas no quedan iguales. Conteo de cifras: se elimina, el valor final se ve siempre. Dibujos de las cifras (hojas, barras, puntos, celdas): transiciones CSS y un bucle propio para el lienzo. Entrada de portada, revelados, barras de trayectoria y panorama: CSS o nada. Si algún componente pierde calidad, GSAP vuelve solo en la página que lo usa.
+- **Datos editoriales y datos medidos.** Título, resumen, créditos, participación, disciplinas y relaciones se escriben en `contenido/proyectos/`. Elementos, tipos, niveles y peso los calcula `tools/bim/registry.py` desde cada `.bim` y los deja en `src/bimreg.js`. En la etapa 2 ese guion deja de escribir en `index.html`: las tarjetas de modelos las arma solo la plantilla del sitio.
 - **Estilos** en módulos por componente con un solo juego de variables, sin capas de corrección.
 
 ## 4. Riesgos
@@ -63,18 +94,24 @@ El proyecto es la entidad central. Las disciplinas pasan a ser filtros.
 | Riesgo | Medida |
 |---|---|
 | Perder contenido al repartirlo | Comparación automática contra el inventario base |
-| Atribuir autoría ajena | Campo `naturaleza` y bloque de créditos obligatorios; los modelos de terceros dicen quién proyectó |
-| Datos sin confirmar | El campo se omite. Los concursos no llevan año ni resultado; no se escribe ninguna fecha deducida |
+| Atribuir autoría ajena | `naturaleza` obligatoria en todo registro; créditos obligatorios en las colaboraciones; los modelos de terceros dicen quién proyectó |
+| Datos sin confirmar | El campo queda en `null` y la ficha no lo muestra: ni se rellena ni se deduce |
+| Decisiones del propietario | El grado es «bachiller en Arquitectura»; ningún cargo laboral en presente; concursos solo como «propuesta presentada a concurso», sin año, rol ni resultado. SolBIM no es un cargo: es un negocio propio, y su texto lo fijó el propietario |
+| Publicar material reservado | `publicacion: "borrador"` o `"privado"` sale del conjunto antes de generar páginas, índices, búsqueda, relacionados y `sitemap.xml` |
 | Romper el Método | Captura de las cinco etapas antes y después |
 | Rutas en GitHub Pages | Carpetas con `index.html`; recarga directa probada en servidor estático |
 | Proyectos sin fotografía (Alpes 2, docencia) | Portada dibujada con sus propios datos, nunca una imagen genérica |
 
 ## 5. Etapas y criterios de aceptación
 
-1. **Diagnóstico y arquitectura.** Este documento, inventario y fallos reproducidos.
-2. **Navegación, fichas y archivo.** AC01, AC02, AC03, AC04 y AC11: rutas, enlaces antiguos, filtros y contenido completo.
+1. **Diagnóstico y arquitectura.** Este documento, el mapa de contenido, el inventario comprobable y los fallos reproducidos.
+2. **Navegación, fichas y archivo.** AC01, AC02, AC03 y AC04: rutas, enlaces antiguos, filtros y contenido completo.
 3. **Sistema visual.** Variables, retícula de 12 columnas, jerarquía y reducción de rótulos. AC08.
 4. **Portada, fichas y biblioteca BIM.** AC06 y AC07.
 5. **La Huaraca.** AC05 y los siete criterios propios de la animación.
-6. **Celular, accesibilidad y rendimiento.** AC09 y AC10: 360 a 1920 px, teclado, movimiento reducido, mediciones antes y después.
+6. **Celular, accesibilidad y rendimiento.** AC09 y AC10: 360 a 1920 px, teclado, movimiento reducido, mediciones contra la referencia.
 7. **Auditoría integral.** Meta: 9.5 general y ningún criterio por debajo de 9, otorgados por Codex.
+
+**Comprobación mínima en cada etapa, desde la 2.** El Método recorre sus cinco hojas, marca los pares DET03 y DET05, acepta la selección directa y suelta la página al salir. El visor abre un modelo con WebGL y conserva ficha, imagen y crédito sin WebGL. El inventario no tiene ausencias sin justificar.
+
+**AC11, progresivo y obligatorio al cierre.** En cada etapa: compilación sin avisos, rutas y recursos sin errores 404, créditos presentes. En la etapa 7 se repite completo: compilación limpia desde el repositorio, todas las rutas, recarga directa, recursos, créditos, publicación y la guía para agregar un proyecto.

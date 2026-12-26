@@ -1,568 +1,5914 @@
 {
- "archivos": 1,
- "textos": [
-  "Alexander Antúnez · Coordinador BIM y de obra",
-  "Alexander Antúnez",
-  "BIM Obra Presupuestos Diseño Concursos Docencia Método Quién soy Contacto",
-  "Mi trabajo",
-  "BIM Obra Presupuestos Diseño Concursos Docencia Método Quién soy",
-  "Coordinador BIM y de obra · Lima, Perú",
-  "Escríbeme",
-  "Módulo 3A · Pumarrinri Amazon Lodge Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
-  "Despiece",
-  "Ventanas",
-  "Seis frentes. Cada uno reúne lo que puedo demostrar, con sus datos y sus pruebas.",
-  "Hoja 01 / 06 BIM 351 uniones Podio de concreto Madera quinilla: CM2-A y CM2-B Acero A36: 13 piezas + pernería metálicas, modeladas como elementos propios · Gocta 1B",
-  "Modelado y coordinación BIM",
-  "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha. Aquí viven los modelos 3D que puedes recorrer Abrir ventana Hoja 02 / 06 Obra 1 mm Enchape · 23 baños Nivel de burbuja Galga de 1 mm tolerancia máxima en juntas",
-  "Supervisión y coordinación de obra",
-  "He llevado obras con calidad: acabados, avance, contratistas y detalles resueltos en campo. Abrir ventana Hoja 03 / 06 Presupuestos +68.1 % Metrado contractual Metrado ejecutado ejecutado sobre el contractual",
-  "Presupuestos y adicionales",
-  "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado. Lo logrado en Fractal, con datos. Abrir ventana Hoja 04 / 06 Diseño 3 formatos Croquis a mano Observaciones Tablero con tecnígrafo Dibujo para entender el lugar",
-  "Diseño y asistencia",
-  "De profesional a profesional o a estudiante: crítica de proyecto, apoyo en modelos y consultas a medida. Abrir ventana Hoja 05 / 06 Concursos 2 propuestas Láminas: 2 + 3 Informe: 42 páginas Un cajón por trabajo presentadas a concurso · y una investigación",
-  "Concursos e investigación",
-  "Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el paisaje costero de Tuquillo. Abrir ventana Hoja 06 / 06 Docencia 21 horas Diapositiva: sesión de 3 h Sesión en pantalla Un proyecto: vivienda Revit I · Oasis Studio · 7 sesiones",
-  "Docencia",
-  "Cátedra universitaria y curso de Revit: lo que enseñé y lo que aprendí enseñando. Abrir ventana",
-  "01 BIM",
-  "02 Obra",
-  "03 Presupuestos",
-  "04 Diseño",
-  "05 Concursos",
-  "06 Docencia",
-  "Cerrar ventana",
-  "Ventana 01 de 06",
-  "Demuestra",
-  "Rigor de modelado y coordinación entre especialidades",
-  "Modalidades",
-  "Desde cero · integrándome a un modelo en marcha",
-  "Herramientas",
-  "Revit · IFC · Autodesk Construction Cloud",
-  "Entrega",
-  "Modelos 3D, metrados y expedientes coordinados",
-  "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha.",
-  "Aquí viven los modelos 3D que puedes recorrer",
-  "Biblioteca de modelos",
-  "Diez modelos de Revit. Elige uno y recórrelo en 3D.",
-  "Grupo 1 de 3 · 5 modelos",
-  "Modelos de información BIM",
-  "Cinco modelos con lo que necesita quien construye: cada elemento lleva su familia, tipo, nivel, fase de obra y cantidades, y se recorren por sistema, nivel y material.",
-  "Módulo 1B Gocta Andes Lodge 2,181 elementos 130 tipos 6 niveles Bienestudio 2025 Abrir modelo",
-  "Módulo 1A Gocta Andes Lodge 1,546 elementos 161 tipos 6 niveles Bienestudio 2025 Abrir modelo",
-  "Hotel Tucán Suites Levantamiento 3D en BIM 2,394 elementos 76 tipos 6 niveles Bienestudio 2025 Abrir modelo",
-  "Módulo 3A Pumarrinri Amazon Lodge 752 elementos 65 tipos 4 niveles Bienestudio 2025 Abrir modelo",
-  "Baños de recepción Pumarrinri Amazon Lodge 709 elementos 55 tipos 3 niveles Bienestudio 2025 Abrir modelo",
-  "Grupo 2 de 3 · 1 modelo",
-  "Plantilla de muestra",
-  "Una plantilla estructural para ingeniería: el modelo base sobre el que un estudio empieza a trabajar en BIM.",
-  "Plantilla estructural LOD 300 Acero y concreto 1,799 elementos 49 tipos 3 niveles Modelo de muestra Abrir modelo",
-  "Grupo 3 de 3 · 4 modelos",
-  "Modelos de diseño",
-  "Modelos para decidir forma y distribución. El detalle constructivo llega después, en los modelos de información.",
-  "Casa Violeta Casa habitación en Huarmey 88 elementos 38 tipos 2 niveles 2022 Abrir modelo",
-  "Casa H Encargo particular 424 elementos 63 tipos 6 niveles 2024 Abrir modelo",
-  "Casa Nilo Proyecto para BERMEZ 804 elementos 76 tipos 6 niveles 2022 Abrir modelo",
-  "Mástil 2 Proyecto con BERMEZ y SRT 841 elementos 50 tipos 7 niveles 2024 Abrir modelo",
-  "Cargando modelo",
-  "Natural",
-  "Sistemas",
-  "Material",
-  "Nivel",
-  "Fase",
-  "Ver ficha",
-  "Quitar",
-  "arrastra para girar · toca un elemento",
-  "Giro automático",
-  "Reiniciar vista",
-  "Girar con un dedo",
-  "Modelo",
-  "Elige un modelo",
-  "Ficha",
-  "Metrados",
-  "Calidad",
-  "Corte",
-  "Niveles",
-  "Materiales",
-  "Fases",
-  "Por nivel",
-  "Por sistema",
-  "Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y todas las propiedades que trae el IFC.",
-  "Composición por sistema",
-  "Caja de corte Apagado",
-  "Largo",
-  "Ancho",
-  "Altura",
-  "Activar corte",
-  "Planta",
-  "Corte longitudinal",
-  "Corte transversal",
-  "Restablecer",
-  "Arrastra las flechas en el modelo, o usa las barras, para cortarlo en planta o en sección. La cara cortada se achura para leer el espesor de cada elemento.",
-  "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
-  "Los modelos se exportaron de Revit a IFC y se comprimieron para la web. Las cifras salen del propio archivo IFC, y la pestaña Calidad muestra qué tan completa está la información de cada modelo.",
-  "Modalidades de trabajo",
-  "Desde cero",
-  "Armé modelos con el detalle que necesita quien construye",
-  "Modelado en Revit de proyectos y de lo construido",
-  "Levantamiento 3D de edificaciones existentes",
-  "Metrados que salen del propio modelo",
-  "Integrándome a un modelo en marcha",
-  "Coordiné con los especialistas sobre lo que ya existía",
-  "Detección de incompatibilidades entre especialidades",
-  "Propuesta de soluciones constructivas con los especialistas",
-  "Formación de practicantes y reducción de retrabajos",
-  "Coordinación sobre el modelo",
-  "Modelo central en la nube",
-  "Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.",
-  "Interferencias validadas en campo",
-  "Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra.",
-  "As-built de cuatro viviendas",
-  "Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ.",
-  "Ventana 02 de 06",
-  "Obra llevada con calidad: acabados, avance y contratistas",
-  "Frentes",
-  "Calidad de acabados · coordinación de partidas · control de avance",
-  "Obras",
-  "Alpes 2 · Las Lagunas · Tiendas 3A · Monte Alegre",
-  "Evidencia",
-  "Datos de control y fotografías de obra",
-  "Elige una obra para ver mi cargo, lo que controlé, sus cifras y lo que exigió.",
-  "Obra 01 / 04 Alpes 2 Edificio multifamiliar de 11 pisos · 2023 a 2024",
-  "Obra 02 / 04 Las Lagunas Cuatro viviendas en La Molina · 2024 a 2025",
-  "Obra 03 / 04 Tiendas 3A Tienda para Grupo AJE · feb. a mar. 2026",
-  "Obra 04 / 04 Monte Alegre Enchape de 23 baños, Surco · abr. a may. 2026",
-  "Cargo",
-  "Supervisor de calidad de acabados (QA/QC)",
-  "Empresa",
-  "BRAVEN E.I.R.L.",
-  "Lugar",
-  "Lima",
-  "24 departamentos controlados",
-  "≈ 25 actas de observaciones corregidas en dos semanas de trabajo",
-  "Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno.",
-  "Lo que se controló",
-  "144 ml de mueblería de melamina 6 ml por departamento × 24",
-  "144 puertas 6 por departamento × 24",
-  "360 m² de enchape en baños y cocinas 15 m² por departamento × 24",
-  "Los totales son el producto de las cantidades por departamento por los 24 departamentos.",
-  "Alcance",
-  "Mueblería de melamina, puertas y enchapes de baños y cocinas en cada departamento.",
-  "Observaciones registradas en acta y levantadas de forma continua.",
-  "El cargo incluía además ventanas, pintura y luminarias, con supervisión diaria de acabados.",
-  "Lo que exigió",
-  "Un control repetitivo y sostenido: las mismas tres líneas de control en 24 departamentos, con observaciones que se levantaban de forma continua.",
-  "Coordinador de obra",
-  "BERMEZ",
-  "La Molina, Lima",
-  "4 viviendas de dos pisos y azotea, cada una con piscina",
-  "1,275 m² de área construida, suma de las cuatro viviendas",
-  "Casa 1 320 m²",
-  "Casa 2 345 m²",
-  "Casa 3 370 m²",
-  "Casa 4 240 m²",
-  "Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea.",
-  "Coordinación de las obras de excavación, concreto, albañilería de ladrillo y ladrillo pastelero, tarrajeo, piscinas e instalaciones sanitarias y eléctricas.",
-  "Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance.",
-  "Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas.",
-  "Cuatro viviendas de áreas construidas distintas, de 240 a 370 m², cada una con piscina, y todos sus frentes de obra por coordinar. La casa 3 salvaba una luz de 7.8 m en su sala. La casa 4, la de menor área, sumaba una complejidad propia: una piscina en la azotea.",
-  "Registro en obra",
-  "Casa 3 Muro de contención de concreto.",
-  "Casa 3 Encofrado de techo.",
-  "Casa 1 Piscina, en construcción.",
-  "Casa 2 Piscina, en construcción.",
-  "Casa 3 Vaso de la piscina, antes del revestimiento.",
-  "Casa 4 Piscina en la azotea.",
-  "Estructura Losa aligerada con ladrillo pastelero, antes del vaciado.",
-  "Obra gruesa Escalera de concreto en una de las viviendas.",
-  "Acabados Sala y cocina en etapa de acabados.",
-  "Fotografías del registro de obra, publicadas con autorización. Se difuminaron los rostros de quienes aparecen.",
-  "Coordinador adjunto del residente",
-  "Proyectos DMD",
-  "Cliente",
-  "Grupo AJE",
-  "La Victoria, Lima",
-  "11 días calendario de ejecución, en horarios extendidos",
-  "20 operarios a cargo, en seis partidas",
-  "Seis partidas, 20 operarios a cargo Drywall Sanitarias Eléctricas Albañilería Pintura Enchapes",
-  "Arriba, los once días calendario hasta la entrega. Abajo, las partidas con operarios a cargo.",
-  "Coordinación de los 20 operarios de las seis partidas.",
-  "Coordinación con la partida eléctrica.",
-  "Del levantamiento de medidas a la entrega final.",
-  "Ejecutar en once días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la mudanza de sus productos.",
-  "Fachada Trabajos en la fachada, con andamio.",
-  "Interior Interior de la tienda con el mobiliario en montaje.",
-  "Mobiliario Góndolas instaladas en la sala de ventas.",
-  "Mobiliario Góndolas de la sala de ventas, vista hacia el ingreso.",
-  "Entrega Pasillo con la mercadería colocada.",
-  "Entrega Sala de ventas con la mercadería colocada.",
-  "Entrega Fachada terminada, el día de la apertura.",
-  "Entrega Fachada terminada, de noche.",
-  "Fotografías del registro de obra, publicadas con autorización.",
-  "Asistente de Gerencia y Coordinador de Obra",
-  "Surco, Lima",
-  "23 baños enchapados, 46 ambientes",
-  "9 departamentos, en 3 niveles",
-  "Criterio de aprobación",
-  "Variabilidad de verticalidad y de espesor de juntas",
-  "Tolerancia de juntas",
-  "1 mm máximo",
-  "2,981 m² de enchape controlados, con valorización semanal",
-  "Edificio Monte Alegre, Surco",
-  "Repetir",
-  "Coordinación y supervisión del enchape de 23 baños (46 ambientes) en 9 departamentos y 3 niveles.",
-  "Control de 2,981 m² con valorización semanal durante cerca de dos meses.",
-  "Aprobar las partidas de 23 baños con criterios de verticalidad y de espesor de juntas, con una tolerancia máxima de 1 mm en las juntas.",
-  "Juntas Revestimiento con crucetas en la esquina: control del espesor de juntas.",
-  "Esquinas Encuentro en esquina, con juntas alineadas en ambos planos.",
-  "Pisos Piso de formato grande, con junta fina y continua.",
-  "Patrones Muro en espiga: arranque del patrón y corte en la parte alta.",
-  "Patrones Muro en espiga, con juntas continuas.",
-  "Pisos Piso decorativo con su zócalo, junto al mueble de baño.",
-  "Ventana 03 de 06",
-  "Sustento de costos, metrados y adicionales",
-  "Obra",
-  "Edificio de la Bicameralidad (Jr. Abancay)",
-  "Fractal Construcciones Generales",
-  "Comitente",
-  "Unidad Ejecutora de la Bicameralidad (UEB)",
-  "Drywall · acabados · instalaciones sanitarias",
-  "Informes técnicos de adicionales, metrados, presupuestos",
-  "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado ante el comitente. Aquí está lo que logré en Fractal, con datos.",
-  "12 informes técnicos de adicionales sustentados ante el comitente",
-  "Edificio de la Bicameralidad",
-  "+68.1 % de metrado ejecutado sobre el contractual, validado con el as-built modelado en BIM",
-  "197 puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado",
-  "El proceso, paso a paso",
-  "Ver el proceso",
-  "En obra Frente a los paños de vidrio de la fachada.",
-  "Escalera Caja de escalera con barandas de vidrio, en acabados.",
-  "Escalera Caja de escalera en ejecución, con andamios y cinta de seguridad.",
-  "Fachada Trabajos en la fachada desde andamio.",
-  "Fotografías de obra del Edificio de la Bicameralidad.",
-  "Ventana 04 de 06",
-  "Criterio de proyecto y capacidad de apoyar a otros",
-  "Para",
-  "Profesionales y estudiantes de arquitectura",
-  "Formatos",
-  "Crítica de proyecto · apoyo en modelos · consultas a medida",
-  "Revit · AutoCAD · SketchUp",
-  "Un servicio de profesional a profesional, o a estudiante: crítica de proyecto, apoyo en tus modelos y consultas a medida sobre tu proyecto.",
-  "Crítica de proyecto",
-  "Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución.",
-  "Apoyo en tus modelos",
-  "Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD.",
-  "Consultas a medida",
-  "Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance.",
-  "Consultar por asistencia",
-  "Mi criterio de diseño",
-  "Dibujo para entender el lugar; modelo para comprobar que se construye.",
-  "Así ubico mi criterio en ocho ejes. Cada eje va de un polo al otro; el punto marca dónde me ubico.",
-  "Criterio de diseño",
-  "Del cuaderno",
-  "Láminas de mi cuaderno: toca una para verla completa.",
-  "Perspectiva a línea Volumen largo y bajo, con vegetación",
-  "Elevación estructural Arcos y cubierta continua, con escala gráfica",
-  "Planta de zonificación Usos, humedal y áreas verdes en una planta",
-  "Ventana 05 de 06",
-  "Rigor y método, con mirada propia",
-  "Concursos",
-  "Alameda Central UNI · Nuevo Pabellón FAUA",
-  "Investigación",
-  "Paisaje costero de Tuquillo, Huarmey, 2008 a 2023",
-  "Formato",
-  "Informe de 42 páginas",
-  "Láminas de concursos",
-  "Investigación · disertación",
-  "Variación de los indicadores visuales y su impacto en las preferencias del paisaje costero de Tuquillo, Huarmey (2008 a 2023)",
-  "Presentada al concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, categoría Disertación. Es el mismo sitio de mi proyecto de titulación.",
-  "Pregunta",
-  "La playa de Tuquillo cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales a lo que prefieren ver los estudiantes (muestra estándar) y los residentes de Huarmey?",
-  "Método",
-  "Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 100 estudiantes (muestra estándar) y 20 residentes de Huarmey. Análisis con el coeficiente de correlación de Pearson.",
-  "Resultado",
-  "Los residentes prefieren más su propio paisaje que la muestra estándar, pero ambos grupos bajaron su preferencia a lo largo de los años.",
-  "Conclusión",
-  "La preferencia del paisaje de Tuquillo disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios en los indicadores visuales evaluados.",
-  "Correlación con la preferencia del paisaje Muestra estándar, coeficiente de Pearson (r). «Explica» es r al cuadrado: la parte de la variación de la preferencia que acompaña a cada factor. Toca o pasa el cursor por una fila.",
-  "Cada barra mide cuánto sube o baja la preferencia cuando cambia un indicador visual. A la izquierda, la preferencia baja; a la derecha, sube.",
-  "Lectura de conjunto",
-  "Pesa más lo que se construye y se complica que lo natural: los cuatro factores negativos explican entre 30 % y 46 % de la preferencia; el mejor factor positivo, 10 %. Coincide con la conclusión del informe: la preferencia por la playa bajó entre 2008 y 2023 al alterarse sus indicadores visuales. Son correlaciones: muestran asociación, no prueban causa.",
-  "Pedir el informe completo",
-  "Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla.",
-  "Alameda Central UNI",
-  "Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J.",
-  "Lámina L01 Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva.",
-  "Lámina L02 Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
-  "Detalle de las láminas",
-  "Detalle de L01 Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta.",
-  "Detalle de L02 Axonometría de los atrios y las zonas de trabajo y de exposición.",
-  "Nuevo Pabellón FAUA",
-  "«Arquitectura entre patios»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI.",
-  "Lámina 1 Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva.",
-  "Lámina 2 Sección renderizada, axonometría del conjunto, sección y cuatro vistas.",
-  "Lámina 3 Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies.",
-  "Ventana 06 de 06",
-  "Capacidad de transmitir lo que hago",
-  "Roles",
-  "Docente principal · asistente principal de cátedra",
-  "Instituciones",
-  "Oasis Studio · FAUA-UNI · ESAN",
-  "Enfoque",
-  "Aprender haciendo, sobre un proyecto real",
-  "Fui docente principal del curso Revit I en Oasis Studio y asistente principal de cátedra de Augusto Ortiz de Zevallos, en la FAUA-UNI y en ESAN. Aquí está lo que enseñé y cómo lo enseñé.",
-  "Oasis Studio Docente principal Curso Revit I · nivel básico a intermedio",
-  "Básico a intermedio",
-  "Modalidad",
-  "Virtual",
-  "Duración",
-  "21 horas en 4 semanas, 3 horas por sesión",
-  "Proyecto",
-  "Un solo proyecto: vivienda unifamiliar",
-  "Sesión por sesión",
-  "FAUA-UNI Asistente principal de cátedra Creatividad 01",
-  "Docente",
-  "Augusto Ortiz de Zevallos",
-  "Ciclos",
-  "2023-1 y 2023-2",
-  "A cargo",
-  "53 alumnos en cada ciclo",
-  "Cierre de ciclo",
-  "EXPO FAUA 2023-1 y 2023-2",
-  "Funciones",
-  "Organicé las críticas y las evaluaciones, di crítica a los alumnos y los guié en sus primeros pasos en la arquitectura.",
-  "Pese a ser de primer ciclo, el curso obtuvo en la EXPO FAUA 2023-1 y 2023-2 la mejor experiencia y calificación en relación con su ciclo.",
-  "Lo que aprendí",
-  "Aprendí a organizar las ideas de forma directa y a trabajar el discurso. El curso recorrió distintas formas de arte, del cine a la pintura.",
-  "Lo que dejó en mi práctica",
-  "Aprecio el estudio de la arquitectura y su enseñanza sin sesgos. Conservo un criterio propio, sin dejar de influir en el de otros.",
-  "ESAN Asistente principal de cátedra Maestría en Gestión y Desarrollo Inmobiliario",
-  "Periodo",
-  "2023-2, de agosto a diciembre de 2023",
-  "Organicé la clase, las presentaciones y las notas del docente, y participé activamente en el desarrollo de las sesiones y en su lluvia de ideas.",
-  "Aprendí a revisar y validar ideas de rentabilidad inmobiliaria y a sacar adelante proyectos con propuestas rentables, partiendo del análisis de la realidad peruana.",
-  "Un proyecto, cinco etapas",
-  "Estructura metálica del patio-teatro La Huaraca",
-  "Escuela de Teatro Puckllay · Lomas de Carabayllo, Lima Norte",
-  "12 m de alto",
-  "3 t de acero",
-  "1.5 meses del encargo al montaje",
-  "Cubrir todo el patio-teatro, como primera etapa para techarlo después. Estructura nueva, anclada sobre las columnas y los muros existentes.",
-  "Mi rol Diseño, modelado, documentación, coordinación y supervisión de la ejecución.",
-  "01 Pensar",
-  "Boceto a escala 1:100 de la estructura y sus nudos.",
-  "02 Modelar",
-  "Modelo BIM de la estructura en su entorno, base de las láminas.",
-  "03 Documentar",
-  "Láminas a escala 1:50: cerchas, correas y detalles DET01 a DET06.",
-  "04 Comprobar en obra",
-  "Cada encuentro construido, contrastado con su detalle.",
-  "05 Entrega",
-  "La estructura roja, montada sobre las columnas y los muros existentes.",
-  "Ficha completa",
-  "Cerrar",
-  "Encargo",
-  "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas.",
-  "Escuela",
-  "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte",
-  "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay",
-  "Plazo y recursos",
-  "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura",
-  "Equipo",
-  "AOZ Arquitectos, coordinado con un equipo independiente privado",
-  "Hoja 01 / 05 Boceto · escala 1:100",
-  "Hoja 02 / 05 Modelo BIM · isométrica",
-  "Hoja 03 / 05 Lámina A05 · escala 1:50",
-  "Plano · DET03",
-  "Plano · DET05",
-  "Hoja 04 / 05 Plano frente a obra",
-  "Estructura roja",
-  "Estructura",
-  "Metálica, pintada de rojo",
-  "12 m",
-  "Acero",
-  "3 t",
-  "Apoyo",
-  "Columnas y muros existentes",
-  "Solo la estructura roja corresponde a este proyecto.",
-  "Hoja 05 / 05 Entrega",
-  "Ejecutada · febrero de 2023",
-  "Perfil y recorrido",
-  "Quién soy",
-  "Mi forma de pensar, mi recorrido y con qué trabajo.",
-  "Perfil",
-  "Trayectoria",
-  "Formación y herramientas",
-  "Hoja 01 / 03",
-  "Primero que funcione.",
-  "«La gracia, más bella aún que la belleza.» Jean de La Fontaine, Adonis",
-  "Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima. Empecé en estudios de arquitectura, modelando y desarrollando planimetría; después pasé a la supervisión de calidad y a la coordinación de obra. Por eso leo un proyecto desde los dos lados: cómo se dibuja y cómo se construye.",
-  "Pienso con la mano antes que con la computadora: dibujo, corrijo y recién entonces paso a Revit.",
-  "Rigor",
-  "Las decisiones se toman con datos: lo ejecutado se contrasta con el proyecto aprobado y cada diferencia se clasifica y se cuantifica.",
-  "Trazabilidad",
-  "Cada adicional y cada observación se sustentan con evidencia fotográfica georreferenciada y verificación cruzada contra los planos aprobados.",
-  "Control",
-  "Metrados, avance y valorización llevados con hojas de control propias y seguimiento semanal, para que el cliente sepa en todo momento dónde está su obra.",
-  "Puesto",
-  "Formación",
-  "Bachiller en Arquitectura Universidad Nacional de Ingeniería, 2019 a 2024. Grado otorgado en agosto de 2024.",
-  "Titulación en proceso Proyecto arquitectónico sensible al paisaje, Tuquillo, Huarmey.",
-  "Idiomas Español nativo. Inglés intermedio.",
-  "Certificaciones",
-  "Residencia y Supervisión de Obras (QA/QC) IED Stratton, Colegio de Ingenieros del Perú. 150 horas.",
-  "Especialista Coordinador BIM Autodesk ATC, Revit 2026. 120 horas.",
-  "Proyectos BIM, nivel coordinador Autodesk ATC, Revit 2026.",
-  "Coordinación, análisis y simulación BIM Autodesk ATC, Navisworks Manage 2026.",
-  "Entorno Común de Datos (ECD) Autodesk ATC, BIM 360 Cloud.",
-  "Herramientas avanzadas de modelamiento Autodesk ATC, Revit 2026.",
-  "Revit Avanzado",
-  "AutoCAD Avanzado",
-  "SketchUp Avanzado",
-  "Navisworks Manage y D5 Render",
-  "Photoshop, Microsoft Office y Google Drive Avanzado",
-  "Metodologías BIM, Lean Construction y Last Planner.",
-  "Primero el lugar. Render de paisaje",
-  "Cuéntame tu proyecto",
-  "Completa el cajetín con el tipo de encargo, la ubicación y el plazo previsto. El mensaje se arma solo: lo abres en tu correo o lo copias.",
-  "Cajetín de encargo Lima, Perú",
-  "Tipo de encargo",
-  "BIM",
-  "Presupuestos",
-  "Diseño",
-  "Ubicación",
-  "Plazo previsto",
-  "Tu nombre",
-  "Detalle",
-  "Asunto Consulta de proyecto",
-  "Copiar asunto",
-  "Mensaje",
-  "Abrir en mi correo",
-  "Copiar mensaje",
-  "alexantunez1604@gmail.com",
-  "Copiar correo",
-  "Si el botón no abre tu correo, copia el mensaje y pégalo en uno nuevo dirigido a esta dirección.",
-  "Alexander Abel Antúnez Meza · Coordinador BIM y de obra",
-  "Haz clic o toca la imagen para ver el detalle"
+ "referencia": "35300b9",
+ "resumen": {
+  "texto": 474,
+  "alternativo": 57,
+  "ampliación": 82,
+  "trayectoria": 46,
+  "eje de diseño": 8,
+  "paso": 12,
+  "correlación": 24,
+  "sesión": 42,
+  "modelo": 30,
+  "crédito": 10,
+  "activo: icono o tarjeta social": 5,
+  "activo: miniatura de modelo": 10,
+  "activo: variante responsiva": 72,
+  "activo: imagen original": 47,
+  "activo: modelo BIM": 10,
+  "activo: modelo 3D de portada": 1
+ },
+ "modelos": [
+  {
+   "slug": "gocta-1b",
+   "credito": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
+   "elementos": 2181,
+   "visibles": 2099,
+   "tipos": 130,
+   "niveles": 6,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "gocta-1a",
+   "credito": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
+   "elementos": 1546,
+   "visibles": 1424,
+   "tipos": 161,
+   "niveles": 6,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "hotel-tucan",
+   "credito": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
+   "elementos": 2394,
+   "visibles": 2048,
+   "tipos": 76,
+   "niveles": 6,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "pumarrinri-mod3a",
+   "credito": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
+   "elementos": 752,
+   "visibles": 740,
+   "tipos": 65,
+   "niveles": 4,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "pumarrinri-banos",
+   "credito": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
+   "elementos": 709,
+   "visibles": 686,
+   "tipos": 55,
+   "niveles": 3,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "plantilla-jjcc",
+   "credito": "Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra",
+   "elementos": 1799,
+   "visibles": 1302,
+   "tipos": 49,
+   "niveles": 3,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "casa-violeta",
+   "credito": "Proyecto y modelo: Alexander Antúnez, 2022",
+   "elementos": 88,
+   "visibles": 85,
+   "tipos": 38,
+   "niveles": 2,
+   "origen": "Revit 2026 → IFC2X3"
+  },
+  {
+   "slug": "casa-h",
+   "credito": "Proyecto y modelo: Alexander Antúnez, 2024",
+   "elementos": 424,
+   "visibles": 342,
+   "tipos": 63,
+   "niveles": 6,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "casa-nilo",
+   "credito": "Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ",
+   "elementos": 804,
+   "visibles": 600,
+   "tipos": 76,
+   "niveles": 6,
+   "origen": "Revit 2026 → IFC4"
+  },
+  {
+   "slug": "mastil-2",
+   "credito": "Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación",
+   "elementos": 841,
+   "visibles": 683,
+   "tipos": 50,
+   "niveles": 7,
+   "origen": "Revit 2026 → IFC4"
+  }
  ],
- "recursos": [
-  "apple-touch-icon.png",
-  "bx-casa-h.webp",
-  "bx-casa-nilo.webp",
-  "bx-casa-violeta.webp",
-  "bx-gocta-1a.webp",
-  "bx-gocta-1b.webp",
-  "bx-hotel-tucan.webp",
-  "bx-mastil-2.webp",
-  "bx-plantilla-jjcc.webp",
-  "bx-pumarrinri-banos.webp",
-  "bx-pumarrinri-mod3a.webp",
-  "co-al-1.webp",
-  "co-al-2.webp",
-  "co-al-3.webp",
-  "co-al-4.webp",
-  "co-pb-1.webp",
-  "co-pb-2.webp",
-  "co-pb-3.webp",
-  "favicon-32.png",
-  "hero-3d.webp",
-  "ob-lag-1.webp",
-  "ob-lag-2.webp",
-  "ob-lag-3.webp",
-  "ob-lag-4.webp",
-  "ob-lag-5.webp",
-  "ob-lag-6.webp",
-  "ob-lag-7.webp",
-  "ob-lag-8.webp",
-  "ob-lag-9.webp",
-  "ob-ma-1.webp",
-  "ob-ma-2.webp",
-  "ob-ma-3.webp",
-  "ob-ma-4.webp",
-  "ob-ma-5.webp",
-  "ob-ma-6.webp",
-  "ob-ti-1.webp",
-  "ob-ti-2.webp",
-  "ob-ti-3.webp",
-  "ob-ti-4.webp",
-  "ob-ti-5.webp",
-  "ob-ti-6.webp",
-  "ob-ti-7.webp",
-  "ob-ti-8.webp",
-  "pr-fr-2.webp",
-  "pr-fr-3.webp",
-  "pr-fr-4.webp",
-  "pr-fr-5.webp",
-  "puck-boceto.webp",
-  "puck-det03.webp",
-  "puck-det05.webp",
-  "puck-lamina-a05.webp",
-  "puck-modelo.webp",
-  "puck-obra-1.webp",
-  "puck-obra-2.webp",
-  "puck-obra-3.webp",
-  "sk-elev.webp",
-  "sk-persp.webp",
-  "sk-plan.webp",
-  "tq-panorama.webp"
+ "elementos": [
+  {
+   "id": "T0001",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Alexander Antúnez · Coordinador BIM y de obra"
+  },
+  {
+   "id": "T0002",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Alexander Antúnez"
+  },
+  {
+   "id": "T0003",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "BIM Obra Presupuestos Diseño Concursos Docencia Método Quién soy Contacto"
+  },
+  {
+   "id": "T0004",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Mi trabajo"
+  },
+  {
+   "id": "T0005",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "BIM Obra Presupuestos Diseño Concursos Docencia Método Quién soy"
+  },
+  {
+   "id": "T0006",
+   "tipo": "alternativo",
+   "contexto": "inicio",
+   "texto": "Módulo 3A del Pumarrinri Amazon Lodge, de tres habitaciones: edificación de madera sobre terreno en pendiente, con cubierta a dos aguas y un camino de acceso."
+  },
+  {
+   "id": "T0007",
+   "tipo": "texto",
+   "contexto": "inicio",
+   "texto": "Coordinador BIM y de obra · Lima, Perú"
+  },
+  {
+   "id": "T0008",
+   "tipo": "texto",
+   "contexto": "inicio",
+   "texto": "Alexander Antúnez"
+  },
+  {
+   "id": "T0009",
+   "tipo": "texto",
+   "contexto": "inicio",
+   "texto": "Escríbeme"
+  },
+  {
+   "id": "T0010",
+   "tipo": "texto",
+   "contexto": "inicio",
+   "texto": "Módulo 3A · Pumarrinri Amazon Lodge Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez"
+  },
+  {
+   "id": "T0011",
+   "tipo": "texto",
+   "contexto": "inicio",
+   "texto": "Despiece"
+  },
+  {
+   "id": "T0012",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Ventanas"
+  },
+  {
+   "id": "T0013",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Mi trabajo"
+  },
+  {
+   "id": "T0014",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Seis frentes. Cada uno reúne lo que puedo demostrar, con sus datos y sus pruebas."
+  },
+  {
+   "id": "T0015",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Hoja 01 / 06 BIM 351 uniones Podio de concreto Madera quinilla: CM2-A y CM2-B Acero A36: 13 piezas + pernería metálicas, modeladas como elementos propios · Gocta 1B"
+  },
+  {
+   "id": "T0016",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Modelado y coordinación BIM"
+  },
+  {
+   "id": "T0017",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha. Aquí viven los modelos 3D que puedes recorrer Abrir ventana Hoja 02 / 06 Obra 1 mm Enchape · 23 baños Nivel de burbuja Galga de 1 mm tolerancia máxima en juntas"
+  },
+  {
+   "id": "T0018",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Supervisión y coordinación de obra"
+  },
+  {
+   "id": "T0019",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "He llevado obras con calidad: acabados, avance, contratistas y detalles resueltos en campo. Abrir ventana Hoja 03 / 06 Presupuestos +68.1 % Metrado contractual Metrado ejecutado ejecutado sobre el contractual"
+  },
+  {
+   "id": "T0020",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Presupuestos y adicionales"
+  },
+  {
+   "id": "T0021",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado. Lo logrado en Fractal, con datos. Abrir ventana Hoja 04 / 06 Diseño 3 formatos Croquis a mano Observaciones Tablero con tecnígrafo Dibujo para entender el lugar"
+  },
+  {
+   "id": "T0022",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Diseño y asistencia"
+  },
+  {
+   "id": "T0023",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "De profesional a profesional o a estudiante: crítica de proyecto, apoyo en modelos y consultas a medida. Abrir ventana Hoja 05 / 06 Concursos 2 propuestas Láminas: 2 + 3 Informe: 42 páginas Un cajón por trabajo presentadas a concurso · y una investigación"
+  },
+  {
+   "id": "T0024",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Concursos e investigación"
+  },
+  {
+   "id": "T0025",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el paisaje costero de Tuquillo. Abrir ventana Hoja 06 / 06 Docencia 21 horas Diapositiva: sesión de 3 h Sesión en pantalla Un proyecto: vivienda Revit I · Oasis Studio · 7 sesiones"
+  },
+  {
+   "id": "T0026",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Docencia"
+  },
+  {
+   "id": "T0027",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Cátedra universitaria y curso de Revit: lo que enseñé y lo que aprendí enseñando. Abrir ventana"
+  },
+  {
+   "id": "T0028",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "01 BIM"
+  },
+  {
+   "id": "T0029",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "02 Obra"
+  },
+  {
+   "id": "T0030",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "03 Presupuestos"
+  },
+  {
+   "id": "T0031",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "04 Diseño"
+  },
+  {
+   "id": "T0032",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "05 Concursos"
+  },
+  {
+   "id": "T0033",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "06 Docencia"
+  },
+  {
+   "id": "T0034",
+   "tipo": "texto",
+   "contexto": "ventanas",
+   "texto": "Cerrar ventana"
+  },
+  {
+   "id": "T0035",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Ventana 01 de 06"
+  },
+  {
+   "id": "T0036",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Modelado y coordinación BIM"
+  },
+  {
+   "id": "T0037",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Demuestra"
+  },
+  {
+   "id": "T0038",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Rigor de modelado y coordinación entre especialidades"
+  },
+  {
+   "id": "T0039",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Modalidades"
+  },
+  {
+   "id": "T0040",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Desde cero · integrándome a un modelo en marcha"
+  },
+  {
+   "id": "T0041",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Herramientas"
+  },
+  {
+   "id": "T0042",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Revit · IFC · Autodesk Construction Cloud"
+  },
+  {
+   "id": "T0043",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Entrega"
+  },
+  {
+   "id": "T0044",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Modelos 3D, metrados y expedientes coordinados"
+  },
+  {
+   "id": "T0045",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha."
+  },
+  {
+   "id": "T0046",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Aquí viven los modelos 3D que puedes recorrer"
+  },
+  {
+   "id": "T0047",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Biblioteca de modelos"
+  },
+  {
+   "id": "T0048",
+   "tipo": "texto",
+   "contexto": "w-bim",
+   "texto": "Diez modelos de Revit. Elige uno y recórrelo en 3D."
+  },
+  {
+   "id": "T0049",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Módulo 1B (Gocta Andes Lodge), coloreado por sistemas constructivos."
+  },
+  {
+   "id": "T0050",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Módulo 1A (Gocta Andes Lodge), coloreado por sistemas constructivos."
+  },
+  {
+   "id": "T0051",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Hotel Tucán Suites (Levantamiento 3D en BIM), coloreado por sistemas constructivos."
+  },
+  {
+   "id": "T0052",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Módulo 3A (Pumarrinri Amazon Lodge), coloreado por sistemas constructivos."
+  },
+  {
+   "id": "T0053",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Baños de recepción (Pumarrinri Amazon Lodge), coloreado por sistemas constructivos."
+  },
+  {
+   "id": "T0054",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Grupo 1 de 3 · 5 modelos"
+  },
+  {
+   "id": "T0055",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelos de información BIM"
+  },
+  {
+   "id": "T0056",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Cinco modelos con lo que necesita quien construye: cada elemento lleva su familia, tipo, nivel, fase de obra y cantidades, y se recorren por sistema, nivel y material."
+  },
+  {
+   "id": "T0057",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Módulo 1B Gocta Andes Lodge 2,181 elementos 130 tipos 6 niveles Bienestudio 2025 Abrir modelo"
+  },
+  {
+   "id": "T0058",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Módulo 1A Gocta Andes Lodge 1,546 elementos 161 tipos 6 niveles Bienestudio 2025 Abrir modelo"
+  },
+  {
+   "id": "T0059",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Hotel Tucán Suites Levantamiento 3D en BIM 2,394 elementos 76 tipos 6 niveles Bienestudio 2025 Abrir modelo"
+  },
+  {
+   "id": "T0060",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Módulo 3A Pumarrinri Amazon Lodge 752 elementos 65 tipos 4 niveles Bienestudio 2025 Abrir modelo"
+  },
+  {
+   "id": "T0061",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Baños de recepción Pumarrinri Amazon Lodge 709 elementos 55 tipos 3 niveles Bienestudio 2025 Abrir modelo"
+  },
+  {
+   "id": "T0062",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Plantilla estructural LOD 300 (Acero y concreto), coloreado por sistemas constructivos."
+  },
+  {
+   "id": "T0063",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Grupo 2 de 3 · 1 modelo"
+  },
+  {
+   "id": "T0064",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Plantilla de muestra"
+  },
+  {
+   "id": "T0065",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Una plantilla estructural para ingeniería: el modelo base sobre el que un estudio empieza a trabajar en BIM."
+  },
+  {
+   "id": "T0066",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Plantilla estructural LOD 300 Acero y concreto 1,799 elementos 49 tipos 3 niveles Modelo de muestra Abrir modelo"
+  },
+  {
+   "id": "T0067",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Casa Violeta (Casa habitación en Huarmey), coloreado por sistemas."
+  },
+  {
+   "id": "T0068",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Casa H (Encargo particular), coloreado por sistemas."
+  },
+  {
+   "id": "T0069",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Casa Nilo (Proyecto para BERMEZ), coloreado por sistemas."
+  },
+  {
+   "id": "T0070",
+   "tipo": "alternativo",
+   "contexto": "cabecera",
+   "texto": "Vista 3D del modelo Mástil 2 (Proyecto con BERMEZ y SRT), coloreado por sistemas."
+  },
+  {
+   "id": "T0071",
+   "tipo": "ampliación",
+   "contexto": "cabecera",
+   "texto": "mod"
+  },
+  {
+   "id": "T0072",
+   "tipo": "ampliación",
+   "contexto": "cabecera",
+   "texto": "fic"
+  },
+  {
+   "id": "T0073",
+   "tipo": "ampliación",
+   "contexto": "cabecera",
+   "texto": "met"
+  },
+  {
+   "id": "T0074",
+   "tipo": "ampliación",
+   "contexto": "cabecera",
+   "texto": "cal"
+  },
+  {
+   "id": "T0075",
+   "tipo": "ampliación",
+   "contexto": "cabecera",
+   "texto": "cor"
+  },
+  {
+   "id": "T0076",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Grupo 3 de 3 · 4 modelos"
+  },
+  {
+   "id": "T0077",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelos de diseño"
+  },
+  {
+   "id": "T0078",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelos para decidir forma y distribución. El detalle constructivo llega después, en los modelos de información."
+  },
+  {
+   "id": "T0079",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Casa Violeta Casa habitación en Huarmey 88 elementos 38 tipos 2 niveles 2022 Abrir modelo"
+  },
+  {
+   "id": "T0080",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Casa H Encargo particular 424 elementos 63 tipos 6 niveles 2024 Abrir modelo"
+  },
+  {
+   "id": "T0081",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Casa Nilo Proyecto para BERMEZ 804 elementos 76 tipos 6 niveles 2022 Abrir modelo"
+  },
+  {
+   "id": "T0082",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Mástil 2 Proyecto con BERMEZ y SRT 841 elementos 50 tipos 7 niveles 2024 Abrir modelo"
+  },
+  {
+   "id": "T0083",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Cargando modelo"
+  },
+  {
+   "id": "T0084",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Natural"
+  },
+  {
+   "id": "T0085",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Sistemas"
+  },
+  {
+   "id": "T0086",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Material"
+  },
+  {
+   "id": "T0087",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Nivel"
+  },
+  {
+   "id": "T0088",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Fase"
+  },
+  {
+   "id": "T0089",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Ver ficha"
+  },
+  {
+   "id": "T0090",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Quitar"
+  },
+  {
+   "id": "T0091",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "arrastra para girar · toca un elemento"
+  },
+  {
+   "id": "T0092",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Giro automático"
+  },
+  {
+   "id": "T0093",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Reiniciar vista"
+  },
+  {
+   "id": "T0094",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Girar con un dedo"
+  },
+  {
+   "id": "T0095",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelo"
+  },
+  {
+   "id": "T0096",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Elige un modelo"
+  },
+  {
+   "id": "T0097",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Ficha"
+  },
+  {
+   "id": "T0098",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Metrados"
+  },
+  {
+   "id": "T0099",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Calidad"
+  },
+  {
+   "id": "T0100",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Corte"
+  },
+  {
+   "id": "T0101",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Niveles"
+  },
+  {
+   "id": "T0102",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Materiales"
+  },
+  {
+   "id": "T0103",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Fases"
+  },
+  {
+   "id": "T0104",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Despiece"
+  },
+  {
+   "id": "T0105",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Por nivel"
+  },
+  {
+   "id": "T0106",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Por sistema"
+  },
+  {
+   "id": "T0107",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y todas las propiedades que trae el IFC."
+  },
+  {
+   "id": "T0108",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Composición por sistema"
+  },
+  {
+   "id": "T0109",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Caja de corte Apagado"
+  },
+  {
+   "id": "T0110",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Largo"
+  },
+  {
+   "id": "T0111",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Ancho"
+  },
+  {
+   "id": "T0112",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Altura"
+  },
+  {
+   "id": "T0113",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Activar corte"
+  },
+  {
+   "id": "T0114",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Planta"
+  },
+  {
+   "id": "T0115",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Corte longitudinal"
+  },
+  {
+   "id": "T0116",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Corte transversal"
+  },
+  {
+   "id": "T0117",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Restablecer"
+  },
+  {
+   "id": "T0118",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Arrastra las flechas en el modelo, o usa las barras, para cortarlo en planta o en sección. La cara cortada se achura para leer el espesor de cada elemento."
+  },
+  {
+   "id": "T0119",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez"
+  },
+  {
+   "id": "T0120",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Los modelos se exportaron de Revit a IFC y se comprimieron para la web. Las cifras salen del propio archivo IFC, y la pestaña Calidad muestra qué tan completa está la información de cada modelo."
+  },
+  {
+   "id": "T0121",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modalidades de trabajo"
+  },
+  {
+   "id": "T0122",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Desde cero"
+  },
+  {
+   "id": "T0123",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Armé modelos con el detalle que necesita quien construye"
+  },
+  {
+   "id": "T0124",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelado en Revit de proyectos y de lo construido"
+  },
+  {
+   "id": "T0125",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Levantamiento 3D de edificaciones existentes"
+  },
+  {
+   "id": "T0126",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Metrados que salen del propio modelo"
+  },
+  {
+   "id": "T0127",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Integrándome a un modelo en marcha"
+  },
+  {
+   "id": "T0128",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Coordiné con los especialistas sobre lo que ya existía"
+  },
+  {
+   "id": "T0129",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Detección de incompatibilidades entre especialidades"
+  },
+  {
+   "id": "T0130",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Propuesta de soluciones constructivas con los especialistas"
+  },
+  {
+   "id": "T0131",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Formación de practicantes y reducción de retrabajos"
+  },
+  {
+   "id": "T0132",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Coordinación sobre el modelo"
+  },
+  {
+   "id": "T0133",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelo central en la nube"
+  },
+  {
+   "id": "T0134",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built."
+  },
+  {
+   "id": "T0135",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Interferencias validadas en campo"
+  },
+  {
+   "id": "T0136",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra."
+  },
+  {
+   "id": "T0137",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "As-built de cuatro viviendas"
+  },
+  {
+   "id": "T0138",
+   "tipo": "texto",
+   "contexto": "cabecera",
+   "texto": "Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ."
+  },
+  {
+   "id": "T0139",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Muro de contención de concreto armado en una excavación, con aceros de espera, cerco verde y cerros al fondo."
+  },
+  {
+   "id": "T0140",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Encofrado de techo con puntales y vigas de madera y acero de refuerzo, sobre columnas de concreto y muros de ladrillo."
+  },
+  {
+   "id": "T0141",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Encofrado de madera y acero de refuerzo con concreto fresco, junto a un vaso de piscina con agua, visto desde arriba."
+  },
+  {
+   "id": "T0142",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Vaso de piscina de concreto frente a un muro de ladrillo con andamios, junto a una vivienda en obra gruesa."
+  },
+  {
+   "id": "T0143",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Vaso de piscina de concreto con superficie lisa, sumideros en el fondo y una muestra de mosaico sobre el borde, visto desde arriba."
+  },
+  {
+   "id": "T0144",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Vaso de piscina de concreto en la azotea, con tuberías en los muros y vista a las viviendas vecinas y a los cerros."
+  },
+  {
+   "id": "T0145",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Losa aligerada de ladrillo pastelero y acero antes del vaciado, vista desde arriba con casas vecinas al fondo."
+  },
+  {
+   "id": "T0146",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Escalera de concreto en obra gruesa, con muros de concreto visto y una escalera de tijera."
+  },
+  {
+   "id": "T0147",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Sala y cocina amplias con piso brillante, cielo raso de drywall y ventanales."
+  },
+  {
+   "id": "T0148",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Obreros trabajando en la fachada de la tienda, sobre un andamio."
+  },
+  {
+   "id": "T0149",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Interior de la tienda con columnas pintadas, góndolas y refrigeradores en montaje."
+  },
+  {
+   "id": "T0150",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Pasillo de la sala de ventas con góndolas blancas ya instaladas y piso terminado."
+  },
+  {
+   "id": "T0151",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Pasillo entre góndolas vacías, con el ingreso de la tienda al fondo."
+  },
+  {
+   "id": "T0152",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Pasillo de la tienda con la mercadería colocada y piso brillante."
+  },
+  {
+   "id": "T0153",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Sala de ventas con productos exhibidos, refrigeradora y pantalla."
+  },
+  {
+   "id": "T0154",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Fachada de la tienda terminada, con letrero y arco de globos en el ingreso."
+  },
+  {
+   "id": "T0155",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Fachada de la tienda de noche, con el letrero iluminado."
+  },
+  {
+   "id": "T0156",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Esquina de un baño con revestimiento colocado con crucetas entre las piezas."
+  },
+  {
+   "id": "T0157",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Esquina interior de un baño donde las juntas de los dos muros se encuentran alineadas."
+  },
+  {
+   "id": "T0158",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Piso de piezas de formato grande con una junta fina y continua."
+  },
+  {
+   "id": "T0159",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Muro revestido en patrón espiga, con el borde superior cortado en zigzag."
+  },
+  {
+   "id": "T0160",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Detalle de piezas rectangulares colocadas en espiga, con juntas continuas."
+  },
+  {
+   "id": "T0161",
+   "tipo": "alternativo",
+   "contexto": "w-obra",
+   "texto": "Piso decorativo con zócalo del mismo diseño, junto a un mueble de baño."
+  },
+  {
+   "id": "T0162",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Muro de contención, casa 3"
+  },
+  {
+   "id": "T0163",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Encofrado de techo, casa 3"
+  },
+  {
+   "id": "T0164",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Piscina de la casa 1"
+  },
+  {
+   "id": "T0165",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Piscina de la casa 2"
+  },
+  {
+   "id": "T0166",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Piscina de la casa 3"
+  },
+  {
+   "id": "T0167",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Piscina de la casa 4, en la azotea"
+  },
+  {
+   "id": "T0168",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Losa aligerada con ladrillo pastelero"
+  },
+  {
+   "id": "T0169",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Escalera de concreto"
+  },
+  {
+   "id": "T0170",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Sala y cocina en acabados"
+  },
+  {
+   "id": "T0171",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Fachada en obra"
+  },
+  {
+   "id": "T0172",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Interior en montaje"
+  },
+  {
+   "id": "T0173",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Góndolas instaladas"
+  },
+  {
+   "id": "T0174",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Góndolas, vista del pasillo"
+  },
+  {
+   "id": "T0175",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Pasillo con mercadería"
+  },
+  {
+   "id": "T0176",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Sala de ventas"
+  },
+  {
+   "id": "T0177",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Fachada terminada"
+  },
+  {
+   "id": "T0178",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Fachada de noche"
+  },
+  {
+   "id": "T0179",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Crucetas en la esquina"
+  },
+  {
+   "id": "T0180",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Encuentro en esquina"
+  },
+  {
+   "id": "T0181",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Piso de formato grande"
+  },
+  {
+   "id": "T0182",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Muro en espiga, arranque"
+  },
+  {
+   "id": "T0183",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Muro en espiga, detalle"
+  },
+  {
+   "id": "T0184",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Piso decorativo y zócalo"
+  },
+  {
+   "id": "T0185",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Las Lagunas, La Molina."
+  },
+  {
+   "id": "T0186",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Las Lagunas, La Molina. Los rostros se difuminaron."
+  },
+  {
+   "id": "T0187",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Las Lagunas, La Molina. Antes del vaciado."
+  },
+  {
+   "id": "T0188",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Las Lagunas, La Molina. Obra gruesa."
+  },
+  {
+   "id": "T0189",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Tiendas 3A, La Victoria."
+  },
+  {
+   "id": "T0190",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Monte Alegre, Surco. Control del espesor de juntas."
+  },
+  {
+   "id": "T0191",
+   "tipo": "ampliación",
+   "contexto": "w-obra",
+   "texto": "Monte Alegre, Surco."
+  },
+  {
+   "id": "T0192",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Ventana 02 de 06"
+  },
+  {
+   "id": "T0193",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Supervisión y coordinación de obra"
+  },
+  {
+   "id": "T0194",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Demuestra"
+  },
+  {
+   "id": "T0195",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Obra llevada con calidad: acabados, avance y contratistas"
+  },
+  {
+   "id": "T0196",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Frentes"
+  },
+  {
+   "id": "T0197",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Calidad de acabados · coordinación de partidas · control de avance"
+  },
+  {
+   "id": "T0198",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Obras"
+  },
+  {
+   "id": "T0199",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Alpes 2 · Las Lagunas · Tiendas 3A · Monte Alegre"
+  },
+  {
+   "id": "T0200",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Evidencia"
+  },
+  {
+   "id": "T0201",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Datos de control y fotografías de obra"
+  },
+  {
+   "id": "T0202",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Elige una obra para ver mi cargo, lo que controlé, sus cifras y lo que exigió."
+  },
+  {
+   "id": "T0203",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Obra 01 / 04 Alpes 2 Edificio multifamiliar de 11 pisos · 2023 a 2024"
+  },
+  {
+   "id": "T0204",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Obra 02 / 04 Las Lagunas Cuatro viviendas en La Molina · 2024 a 2025"
+  },
+  {
+   "id": "T0205",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Obra 03 / 04 Tiendas 3A Tienda para Grupo AJE · feb. a mar. 2026"
+  },
+  {
+   "id": "T0206",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Obra 04 / 04 Monte Alegre Enchape de 23 baños, Surco · abr. a may. 2026"
+  },
+  {
+   "id": "T0207",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Cargo"
+  },
+  {
+   "id": "T0208",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Supervisor de calidad de acabados (QA/QC)"
+  },
+  {
+   "id": "T0209",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Empresa"
+  },
+  {
+   "id": "T0210",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "BRAVEN E.I.R.L."
+  },
+  {
+   "id": "T0211",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Lugar"
+  },
+  {
+   "id": "T0212",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Lima"
+  },
+  {
+   "id": "T0213",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "24 departamentos controlados"
+  },
+  {
+   "id": "T0214",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "≈ 25 actas de observaciones corregidas en dos semanas de trabajo"
+  },
+  {
+   "id": "T0215",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno."
+  },
+  {
+   "id": "T0216",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Lo que se controló"
+  },
+  {
+   "id": "T0217",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "144 ml de mueblería de melamina 6 ml por departamento × 24"
+  },
+  {
+   "id": "T0218",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "144 puertas 6 por departamento × 24"
+  },
+  {
+   "id": "T0219",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "360 m² de enchape en baños y cocinas 15 m² por departamento × 24"
+  },
+  {
+   "id": "T0220",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Los totales son el producto de las cantidades por departamento por los 24 departamentos."
+  },
+  {
+   "id": "T0221",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Alcance"
+  },
+  {
+   "id": "T0222",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Mueblería de melamina, puertas y enchapes de baños y cocinas en cada departamento."
+  },
+  {
+   "id": "T0223",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Observaciones registradas en acta y levantadas de forma continua."
+  },
+  {
+   "id": "T0224",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "El cargo incluía además ventanas, pintura y luminarias, con supervisión diaria de acabados."
+  },
+  {
+   "id": "T0225",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Lo que exigió"
+  },
+  {
+   "id": "T0226",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Un control repetitivo y sostenido: las mismas tres líneas de control en 24 departamentos, con observaciones que se levantaban de forma continua."
+  },
+  {
+   "id": "T0227",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Coordinador de obra"
+  },
+  {
+   "id": "T0228",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "BERMEZ"
+  },
+  {
+   "id": "T0229",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "La Molina, Lima"
+  },
+  {
+   "id": "T0230",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "4 viviendas de dos pisos y azotea, cada una con piscina"
+  },
+  {
+   "id": "T0231",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "1,275 m² de área construida, suma de las cuatro viviendas"
+  },
+  {
+   "id": "T0232",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 1 320 m²"
+  },
+  {
+   "id": "T0233",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 2 345 m²"
+  },
+  {
+   "id": "T0234",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 3 370 m²"
+  },
+  {
+   "id": "T0235",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 4 240 m²"
+  },
+  {
+   "id": "T0236",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea."
+  },
+  {
+   "id": "T0237",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Coordinación de las obras de excavación, concreto, albañilería de ladrillo y ladrillo pastelero, tarrajeo, piscinas e instalaciones sanitarias y eléctricas."
+  },
+  {
+   "id": "T0238",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance."
+  },
+  {
+   "id": "T0239",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas."
+  },
+  {
+   "id": "T0240",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Cuatro viviendas de áreas construidas distintas, de 240 a 370 m², cada una con piscina, y todos sus frentes de obra por coordinar. La casa 3 salvaba una luz de 7.8 m en su sala. La casa 4, la de menor área, sumaba una complejidad propia: una piscina en la azotea."
+  },
+  {
+   "id": "T0241",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Registro en obra"
+  },
+  {
+   "id": "T0242",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 3 Muro de contención de concreto."
+  },
+  {
+   "id": "T0243",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 3 Encofrado de techo."
+  },
+  {
+   "id": "T0244",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 1 Piscina, en construcción."
+  },
+  {
+   "id": "T0245",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 2 Piscina, en construcción."
+  },
+  {
+   "id": "T0246",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 3 Vaso de la piscina, antes del revestimiento."
+  },
+  {
+   "id": "T0247",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Casa 4 Piscina en la azotea."
+  },
+  {
+   "id": "T0248",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Estructura Losa aligerada con ladrillo pastelero, antes del vaciado."
+  },
+  {
+   "id": "T0249",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Obra gruesa Escalera de concreto en una de las viviendas."
+  },
+  {
+   "id": "T0250",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Acabados Sala y cocina en etapa de acabados."
+  },
+  {
+   "id": "T0251",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Fotografías del registro de obra, publicadas con autorización. Se difuminaron los rostros de quienes aparecen."
+  },
+  {
+   "id": "T0252",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Coordinador adjunto del residente"
+  },
+  {
+   "id": "T0253",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Proyectos DMD"
+  },
+  {
+   "id": "T0254",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Cliente"
+  },
+  {
+   "id": "T0255",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Grupo AJE"
+  },
+  {
+   "id": "T0256",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "La Victoria, Lima"
+  },
+  {
+   "id": "T0257",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "11 días calendario de ejecución, en horarios extendidos"
+  },
+  {
+   "id": "T0258",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "20 operarios a cargo, en seis partidas"
+  },
+  {
+   "id": "T0259",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Seis partidas, 20 operarios a cargo Drywall Sanitarias Eléctricas Albañilería Pintura Enchapes"
+  },
+  {
+   "id": "T0260",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Arriba, los once días calendario hasta la entrega. Abajo, las partidas con operarios a cargo."
+  },
+  {
+   "id": "T0261",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Coordinación de los 20 operarios de las seis partidas."
+  },
+  {
+   "id": "T0262",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Coordinación con la partida eléctrica."
+  },
+  {
+   "id": "T0263",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Del levantamiento de medidas a la entrega final."
+  },
+  {
+   "id": "T0264",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Ejecutar en once días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la mudanza de sus productos."
+  },
+  {
+   "id": "T0265",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Fachada Trabajos en la fachada, con andamio."
+  },
+  {
+   "id": "T0266",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Interior Interior de la tienda con el mobiliario en montaje."
+  },
+  {
+   "id": "T0267",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Mobiliario Góndolas instaladas en la sala de ventas."
+  },
+  {
+   "id": "T0268",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Mobiliario Góndolas de la sala de ventas, vista hacia el ingreso."
+  },
+  {
+   "id": "T0269",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Entrega Pasillo con la mercadería colocada."
+  },
+  {
+   "id": "T0270",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Entrega Sala de ventas con la mercadería colocada."
+  },
+  {
+   "id": "T0271",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Entrega Fachada terminada, el día de la apertura."
+  },
+  {
+   "id": "T0272",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Entrega Fachada terminada, de noche."
+  },
+  {
+   "id": "T0273",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Fotografías del registro de obra, publicadas con autorización."
+  },
+  {
+   "id": "T0274",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Asistente de Gerencia y Coordinador de Obra"
+  },
+  {
+   "id": "T0275",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Surco, Lima"
+  },
+  {
+   "id": "T0276",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "23 baños enchapados, 46 ambientes"
+  },
+  {
+   "id": "T0277",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "9 departamentos, en 3 niveles"
+  },
+  {
+   "id": "T0278",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Criterio de aprobación"
+  },
+  {
+   "id": "T0279",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Variabilidad de verticalidad y de espesor de juntas"
+  },
+  {
+   "id": "T0280",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Tolerancia de juntas"
+  },
+  {
+   "id": "T0281",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "1 mm máximo"
+  },
+  {
+   "id": "T0282",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "2,981 m² de enchape controlados, con valorización semanal"
+  },
+  {
+   "id": "T0283",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Edificio Monte Alegre, Surco"
+  },
+  {
+   "id": "T0284",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Repetir"
+  },
+  {
+   "id": "T0285",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Coordinación y supervisión del enchape de 23 baños (46 ambientes) en 9 departamentos y 3 niveles."
+  },
+  {
+   "id": "T0286",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Control de 2,981 m² con valorización semanal durante cerca de dos meses."
+  },
+  {
+   "id": "T0287",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Aprobar las partidas de 23 baños con criterios de verticalidad y de espesor de juntas, con una tolerancia máxima de 1 mm en las juntas."
+  },
+  {
+   "id": "T0288",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Juntas Revestimiento con crucetas en la esquina: control del espesor de juntas."
+  },
+  {
+   "id": "T0289",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Esquinas Encuentro en esquina, con juntas alineadas en ambos planos."
+  },
+  {
+   "id": "T0290",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Pisos Piso de formato grande, con junta fina y continua."
+  },
+  {
+   "id": "T0291",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Patrones Muro en espiga: arranque del patrón y corte en la parte alta."
+  },
+  {
+   "id": "T0292",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Patrones Muro en espiga, con juntas continuas."
+  },
+  {
+   "id": "T0293",
+   "tipo": "texto",
+   "contexto": "w-obra",
+   "texto": "Pisos Piso decorativo con su zócalo, junto al mueble de baño."
+  },
+  {
+   "id": "T0294",
+   "tipo": "alternativo",
+   "contexto": "w-presupuestos",
+   "texto": "Alexander Antúnez con casco y chaleco de Fractal junto a los paños de vidrio de la fachada, con el Palacio Legislativo y una bandera del Perú al fondo."
+  },
+  {
+   "id": "T0295",
+   "tipo": "alternativo",
+   "contexto": "w-presupuestos",
+   "texto": "Vista cenital de una caja de escalera de planta poligonal, con barandas de vidrio y piso gris; arriba a la izquierda, personal de obra con chalecos naranjas."
+  },
+  {
+   "id": "T0296",
+   "tipo": "alternativo",
+   "contexto": "w-presupuestos",
+   "texto": "Vista cenital de una caja de escalera en ejecución, con andamios, cinta amarilla de seguridad y dos operarios con casco azul trabajando en un descanso."
+  },
+  {
+   "id": "T0297",
+   "tipo": "alternativo",
+   "contexto": "w-presupuestos",
+   "texto": "Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vidrio en el último nivel."
+  },
+  {
+   "id": "T0298",
+   "tipo": "ampliación",
+   "contexto": "w-presupuestos",
+   "texto": "En obra, frente a los paños de vidrio"
+  },
+  {
+   "id": "T0299",
+   "tipo": "ampliación",
+   "contexto": "w-presupuestos",
+   "texto": "Caja de escalera con barandas de vidrio"
+  },
+  {
+   "id": "T0300",
+   "tipo": "ampliación",
+   "contexto": "w-presupuestos",
+   "texto": "Caja de escalera en ejecución"
+  },
+  {
+   "id": "T0301",
+   "tipo": "ampliación",
+   "contexto": "w-presupuestos",
+   "texto": "Trabajos en fachada desde andamio"
+  },
+  {
+   "id": "T0302",
+   "tipo": "ampliación",
+   "contexto": "w-presupuestos",
+   "texto": "Edificio de la Bicameralidad, Fractal."
+  },
+  {
+   "id": "T0303",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Ventana 03 de 06"
+  },
+  {
+   "id": "T0304",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Presupuestos y adicionales"
+  },
+  {
+   "id": "T0305",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Demuestra"
+  },
+  {
+   "id": "T0306",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Sustento de costos, metrados y adicionales"
+  },
+  {
+   "id": "T0307",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Obra"
+  },
+  {
+   "id": "T0308",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Edificio de la Bicameralidad (Jr. Abancay)"
+  },
+  {
+   "id": "T0309",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Empresa"
+  },
+  {
+   "id": "T0310",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Fractal Construcciones Generales"
+  },
+  {
+   "id": "T0311",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Comitente"
+  },
+  {
+   "id": "T0312",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Unidad Ejecutora de la Bicameralidad (UEB)"
+  },
+  {
+   "id": "T0313",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Frentes"
+  },
+  {
+   "id": "T0314",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Drywall · acabados · instalaciones sanitarias"
+  },
+  {
+   "id": "T0315",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Entrega"
+  },
+  {
+   "id": "T0316",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Informes técnicos de adicionales, metrados, presupuestos"
+  },
+  {
+   "id": "T0317",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado ante el comitente. Aquí está lo que logré en Fractal, con datos."
+  },
+  {
+   "id": "T0318",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "12 informes técnicos de adicionales sustentados ante el comitente"
+  },
+  {
+   "id": "T0319",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Edificio de la Bicameralidad"
+  },
+  {
+   "id": "T0320",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Repetir"
+  },
+  {
+   "id": "T0321",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "+68.1 % de metrado ejecutado sobre el contractual, validado con el as-built modelado en BIM"
+  },
+  {
+   "id": "T0322",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "197 puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado"
+  },
+  {
+   "id": "T0323",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "El proceso, paso a paso"
+  },
+  {
+   "id": "T0324",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Ver el proceso"
+  },
+  {
+   "id": "T0325",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Registro en obra"
+  },
+  {
+   "id": "T0326",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "En obra Frente a los paños de vidrio de la fachada."
+  },
+  {
+   "id": "T0327",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Escalera Caja de escalera con barandas de vidrio, en acabados."
+  },
+  {
+   "id": "T0328",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Escalera Caja de escalera en ejecución, con andamios y cinta de seguridad."
+  },
+  {
+   "id": "T0329",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Fachada Trabajos en la fachada desde andamio."
+  },
+  {
+   "id": "T0330",
+   "tipo": "texto",
+   "contexto": "w-presupuestos",
+   "texto": "Fotografías de obra del Edificio de la Bicameralidad."
+  },
+  {
+   "id": "T0331",
+   "tipo": "alternativo",
+   "contexto": "w-diseno",
+   "texto": "Boceto a línea en perspectiva de un volumen largo y bajo con vegetación."
+  },
+  {
+   "id": "T0332",
+   "tipo": "alternativo",
+   "contexto": "w-diseno",
+   "texto": "Elevación a marcador de una estructura de arcos que sostiene una cubierta continua, con escala gráfica."
+  },
+  {
+   "id": "T0333",
+   "tipo": "alternativo",
+   "contexto": "w-diseno",
+   "texto": "Planta a marcador con zonificación: centro de alto rendimiento, patio de comidas, humedal artificial y áreas verdes."
+  },
+  {
+   "id": "T0334",
+   "tipo": "ampliación",
+   "contexto": "w-diseno",
+   "texto": "Perspectiva a línea"
+  },
+  {
+   "id": "T0335",
+   "tipo": "ampliación",
+   "contexto": "w-diseno",
+   "texto": "Elevación estructural"
+  },
+  {
+   "id": "T0336",
+   "tipo": "ampliación",
+   "contexto": "w-diseno",
+   "texto": "Planta de zonificación"
+  },
+  {
+   "id": "T0337",
+   "tipo": "ampliación",
+   "contexto": "w-diseno",
+   "texto": "Boceto a línea en perspectiva: un volumen largo y bajo, con vegetación al fondo."
+  },
+  {
+   "id": "T0338",
+   "tipo": "ampliación",
+   "contexto": "w-diseno",
+   "texto": "Marcador sobre papel, con escala gráfica: una estructura de arcos que sostiene una cubierta continua."
+  },
+  {
+   "id": "T0339",
+   "tipo": "ampliación",
+   "contexto": "w-diseno",
+   "texto": "Centro de alto rendimiento, patio de comidas, humedal artificial y áreas verdes, dibujados en una sola planta."
+  },
+  {
+   "id": "T0340",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Ventana 04 de 06"
+  },
+  {
+   "id": "T0341",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Diseño y asistencia"
+  },
+  {
+   "id": "T0342",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Demuestra"
+  },
+  {
+   "id": "T0343",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Criterio de proyecto y capacidad de apoyar a otros"
+  },
+  {
+   "id": "T0344",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Para"
+  },
+  {
+   "id": "T0345",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Profesionales y estudiantes de arquitectura"
+  },
+  {
+   "id": "T0346",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Formatos"
+  },
+  {
+   "id": "T0347",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Crítica de proyecto · apoyo en modelos · consultas a medida"
+  },
+  {
+   "id": "T0348",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Herramientas"
+  },
+  {
+   "id": "T0349",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Revit · AutoCAD · SketchUp"
+  },
+  {
+   "id": "T0350",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Un servicio de profesional a profesional, o a estudiante: crítica de proyecto, apoyo en tus modelos y consultas a medida sobre tu proyecto."
+  },
+  {
+   "id": "T0351",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Crítica de proyecto"
+  },
+  {
+   "id": "T0352",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución."
+  },
+  {
+   "id": "T0353",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Apoyo en tus modelos"
+  },
+  {
+   "id": "T0354",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD."
+  },
+  {
+   "id": "T0355",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Consultas a medida"
+  },
+  {
+   "id": "T0356",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance."
+  },
+  {
+   "id": "T0357",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Consultar por asistencia"
+  },
+  {
+   "id": "T0358",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Mi criterio de diseño"
+  },
+  {
+   "id": "T0359",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Dibujo para entender el lugar; modelo para comprobar que se construye."
+  },
+  {
+   "id": "T0360",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Así ubico mi criterio en ocho ejes. Cada eje va de un polo al otro; el punto marca dónde me ubico."
+  },
+  {
+   "id": "T0361",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Criterio de diseño"
+  },
+  {
+   "id": "T0362",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Repetir"
+  },
+  {
+   "id": "T0363",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Del cuaderno"
+  },
+  {
+   "id": "T0364",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Láminas de mi cuaderno: toca una para verla completa."
+  },
+  {
+   "id": "T0365",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Perspectiva a línea Volumen largo y bajo, con vegetación"
+  },
+  {
+   "id": "T0366",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Elevación estructural Arcos y cubierta continua, con escala gráfica"
+  },
+  {
+   "id": "T0367",
+   "tipo": "texto",
+   "contexto": "w-diseno",
+   "texto": "Planta de zonificación Usos, humedal y áreas verdes en una planta"
+  },
+  {
+   "id": "T0368",
+   "tipo": "alternativo",
+   "contexto": "w-concursos",
+   "texto": "Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles."
+  },
+  {
+   "id": "T0369",
+   "tipo": "alternativo",
+   "contexto": "w-concursos",
+   "texto": "Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales."
+  },
+  {
+   "id": "T0370",
+   "tipo": "alternativo",
+   "contexto": "w-concursos",
+   "texto": "Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del eje de bicicletas, ahora y en la propuesta."
+  },
+  {
+   "id": "T0371",
+   "tipo": "alternativo",
+   "contexto": "w-concursos",
+   "texto": "Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposición."
+  },
+  {
+   "id": "T0372",
+   "tipo": "alternativo",
+   "contexto": "w-concursos",
+   "texto": "Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espacial, la evolución volumétrica y una perspectiva del edificio entre los pabellones del campus."
+  },
+  {
+   "id": "T0373",
+   "tipo": "alternativo",
+   "contexto": "w-concursos",
+   "texto": "Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto, sección en rojo y cuatro vistas de los patios y las fachadas."
+  },
+  {
+   "id": "T0374",
+   "tipo": "alternativo",
+   "contexto": "w-concursos",
+   "texto": "Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, isometría de flujos, recorrido solar y selección de especies vegetales."
+  },
+  {
+   "id": "T0375",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Alameda Central UNI, lámina L01"
+  },
+  {
+   "id": "T0376",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Alameda Central UNI, lámina L02"
+  },
+  {
+   "id": "T0377",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Detalle de la lámina L01"
+  },
+  {
+   "id": "T0378",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Detalle de la lámina L02"
+  },
+  {
+   "id": "T0379",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Nuevo Pabellón FAUA, lámina 1"
+  },
+  {
+   "id": "T0380",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Nuevo Pabellón FAUA, lámina 2"
+  },
+  {
+   "id": "T0381",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Nuevo Pabellón FAUA, lámina 3"
+  },
+  {
+   "id": "T0382",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Movilidad entre la ciudad y la UNI, planta del tramo FAUA, FIC y Pabellón J, lecturas del sitio y perspectiva."
+  },
+  {
+   "id": "T0383",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas."
+  },
+  {
+   "id": "T0384",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Sistema de movilidad de la UNI, con la alameda, el eje vehicular y el de bicicletas, ahora y en la propuesta."
+  },
+  {
+   "id": "T0385",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Axonometría de los atrios y las zonas de trabajo y de exposición de la alameda."
+  },
+  {
+   "id": "T0386",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva."
+  },
+  {
+   "id": "T0387",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Sección renderizada, axonometría del conjunto, sección y cuatro vistas de los patios."
+  },
+  {
+   "id": "T0388",
+   "tipo": "ampliación",
+   "contexto": "w-concursos",
+   "texto": "Detalles de fachada y paisajismo: isometría, detalles A y B, alzados, recorrido solar y selección de especies."
+  },
+  {
+   "id": "T0389",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Ventana 05 de 06"
+  },
+  {
+   "id": "T0390",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Concursos e investigación"
+  },
+  {
+   "id": "T0391",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Demuestra"
+  },
+  {
+   "id": "T0392",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Rigor y método, con mirada propia"
+  },
+  {
+   "id": "T0393",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Concursos"
+  },
+  {
+   "id": "T0394",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Alameda Central UNI · Nuevo Pabellón FAUA"
+  },
+  {
+   "id": "T0395",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Investigación"
+  },
+  {
+   "id": "T0396",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Paisaje costero de Tuquillo, Huarmey, 2008 a 2023"
+  },
+  {
+   "id": "T0397",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Formato"
+  },
+  {
+   "id": "T0398",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Informe de 42 páginas"
+  },
+  {
+   "id": "T0399",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Láminas de concursos"
+  },
+  {
+   "id": "T0400",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Investigación · disertación"
+  },
+  {
+   "id": "T0401",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Variación de los indicadores visuales y su impacto en las preferencias del paisaje costero de Tuquillo, Huarmey (2008 a 2023)"
+  },
+  {
+   "id": "T0402",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Presentada al concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, categoría Disertación. Es el mismo sitio de mi proyecto de titulación."
+  },
+  {
+   "id": "T0403",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Pregunta"
+  },
+  {
+   "id": "T0404",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "La playa de Tuquillo cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales a lo que prefieren ver los estudiantes (muestra estándar) y los residentes de Huarmey?"
+  },
+  {
+   "id": "T0405",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Método"
+  },
+  {
+   "id": "T0406",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 100 estudiantes (muestra estándar) y 20 residentes de Huarmey. Análisis con el coeficiente de correlación de Pearson."
+  },
+  {
+   "id": "T0407",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Resultado"
+  },
+  {
+   "id": "T0408",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Los residentes prefieren más su propio paisaje que la muestra estándar, pero ambos grupos bajaron su preferencia a lo largo de los años."
+  },
+  {
+   "id": "T0409",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Conclusión"
+  },
+  {
+   "id": "T0410",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "La preferencia del paisaje de Tuquillo disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios en los indicadores visuales evaluados."
+  },
+  {
+   "id": "T0411",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Correlación con la preferencia del paisaje Muestra estándar, coeficiente de Pearson (r). «Explica» es r al cuadrado: la parte de la variación de la preferencia que acompaña a cada factor. Toca o pasa el cursor por una fila."
+  },
+  {
+   "id": "T0412",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Cada barra mide cuánto sube o baja la preferencia cuando cambia un indicador visual. A la izquierda, la preferencia baja; a la derecha, sube."
+  },
+  {
+   "id": "T0413",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Lectura de conjunto"
+  },
+  {
+   "id": "T0414",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Pesa más lo que se construye y se complica que lo natural: los cuatro factores negativos explican entre 30 % y 46 % de la preferencia; el mejor factor positivo, 10 %. Coincide con la conclusión del informe: la preferencia por la playa bajó entre 2008 y 2023 al alterarse sus indicadores visuales. Son correlaciones: muestran asociación, no prueban causa."
+  },
+  {
+   "id": "T0415",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Pedir el informe completo"
+  },
+  {
+   "id": "T0416",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla."
+  },
+  {
+   "id": "T0417",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Alameda Central UNI"
+  },
+  {
+   "id": "T0418",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J."
+  },
+  {
+   "id": "T0419",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Lámina L01 Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva."
+  },
+  {
+   "id": "T0420",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Lámina L02 Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas."
+  },
+  {
+   "id": "T0421",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Detalle de las láminas"
+  },
+  {
+   "id": "T0422",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Detalle de L01 Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta."
+  },
+  {
+   "id": "T0423",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Detalle de L02 Axonometría de los atrios y las zonas de trabajo y de exposición."
+  },
+  {
+   "id": "T0424",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Nuevo Pabellón FAUA"
+  },
+  {
+   "id": "T0425",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "«Arquitectura entre patios»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI."
+  },
+  {
+   "id": "T0426",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Lámina 1 Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva."
+  },
+  {
+   "id": "T0427",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Lámina 2 Sección renderizada, axonometría del conjunto, sección y cuatro vistas."
+  },
+  {
+   "id": "T0428",
+   "tipo": "texto",
+   "contexto": "w-concursos",
+   "texto": "Lámina 3 Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies."
+  },
+  {
+   "id": "T0429",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Ventana 06 de 06"
+  },
+  {
+   "id": "T0430",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Docencia"
+  },
+  {
+   "id": "T0431",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Demuestra"
+  },
+  {
+   "id": "T0432",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Capacidad de transmitir lo que hago"
+  },
+  {
+   "id": "T0433",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Roles"
+  },
+  {
+   "id": "T0434",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Docente principal · asistente principal de cátedra"
+  },
+  {
+   "id": "T0435",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Instituciones"
+  },
+  {
+   "id": "T0436",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Oasis Studio · FAUA-UNI · ESAN"
+  },
+  {
+   "id": "T0437",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Enfoque"
+  },
+  {
+   "id": "T0438",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Aprender haciendo, sobre un proyecto real"
+  },
+  {
+   "id": "T0439",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Fui docente principal del curso Revit I en Oasis Studio y asistente principal de cátedra de Augusto Ortiz de Zevallos, en la FAUA-UNI y en ESAN. Aquí está lo que enseñé y cómo lo enseñé."
+  },
+  {
+   "id": "T0440",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Oasis Studio Docente principal Curso Revit I · nivel básico a intermedio"
+  },
+  {
+   "id": "T0441",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Nivel"
+  },
+  {
+   "id": "T0442",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Básico a intermedio"
+  },
+  {
+   "id": "T0443",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Modalidad"
+  },
+  {
+   "id": "T0444",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Virtual"
+  },
+  {
+   "id": "T0445",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Duración"
+  },
+  {
+   "id": "T0446",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "21 horas en 4 semanas, 3 horas por sesión"
+  },
+  {
+   "id": "T0447",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Proyecto"
+  },
+  {
+   "id": "T0448",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Un solo proyecto: vivienda unifamiliar"
+  },
+  {
+   "id": "T0449",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Sesión por sesión"
+  },
+  {
+   "id": "T0450",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "FAUA-UNI Asistente principal de cátedra Creatividad 01"
+  },
+  {
+   "id": "T0451",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Docente"
+  },
+  {
+   "id": "T0452",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Augusto Ortiz de Zevallos"
+  },
+  {
+   "id": "T0453",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Ciclos"
+  },
+  {
+   "id": "T0454",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "2023-1 y 2023-2"
+  },
+  {
+   "id": "T0455",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "A cargo"
+  },
+  {
+   "id": "T0456",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "53 alumnos en cada ciclo"
+  },
+  {
+   "id": "T0457",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Cierre de ciclo"
+  },
+  {
+   "id": "T0458",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "EXPO FAUA 2023-1 y 2023-2"
+  },
+  {
+   "id": "T0459",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Funciones"
+  },
+  {
+   "id": "T0460",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Organicé las críticas y las evaluaciones, di crítica a los alumnos y los guié en sus primeros pasos en la arquitectura."
+  },
+  {
+   "id": "T0461",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Resultado"
+  },
+  {
+   "id": "T0462",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Pese a ser de primer ciclo, el curso obtuvo en la EXPO FAUA 2023-1 y 2023-2 la mejor experiencia y calificación en relación con su ciclo."
+  },
+  {
+   "id": "T0463",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Lo que aprendí"
+  },
+  {
+   "id": "T0464",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Aprendí a organizar las ideas de forma directa y a trabajar el discurso. El curso recorrió distintas formas de arte, del cine a la pintura."
+  },
+  {
+   "id": "T0465",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Lo que dejó en mi práctica"
+  },
+  {
+   "id": "T0466",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Aprecio el estudio de la arquitectura y su enseñanza sin sesgos. Conservo un criterio propio, sin dejar de influir en el de otros."
+  },
+  {
+   "id": "T0467",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "ESAN Asistente principal de cátedra Maestría en Gestión y Desarrollo Inmobiliario"
+  },
+  {
+   "id": "T0468",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Periodo"
+  },
+  {
+   "id": "T0469",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "2023-2, de agosto a diciembre de 2023"
+  },
+  {
+   "id": "T0470",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Organicé la clase, las presentaciones y las notas del docente, y participé activamente en el desarrollo de las sesiones y en su lluvia de ideas."
+  },
+  {
+   "id": "T0471",
+   "tipo": "texto",
+   "contexto": "w-docencia",
+   "texto": "Aprendí a revisar y validar ideas de rentabilidad inmobiliaria y a sacar adelante proyectos con propuestas rentables, partiendo del análisis de la realidad peruana."
+  },
+  {
+   "id": "T0472",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Boceto a mano, a escala 1:100, de la estructura de la cobertura y sus nudos."
+  },
+  {
+   "id": "T0473",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Vista isométrica del modelo BIM de la estructura metálica dentro de su entorno, con los detalles DET01 a DET06 marcados."
+  },
+  {
+   "id": "T0474",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Lámina A05, cerchas transversales: correas, cercha tipo y tres detalles de encuentros, a escala 1:50."
+  },
+  {
+   "id": "T0475",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Detalle DET03 del plano: encuentro de diagonales."
+  },
+  {
+   "id": "T0476",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Fotografía del encuentro de diagonales DET03 ya ejecutado, en acero pintado de rojo."
+  },
+  {
+   "id": "T0477",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Detalle DET05 del plano: encuentro de diagonales."
+  },
+  {
+   "id": "T0478",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Fotografía del encuentro de diagonales DET05 ya ejecutado, con su plancha de unión."
+  },
+  {
+   "id": "T0479",
+   "tipo": "alternativo",
+   "contexto": "metodo",
+   "texto": "Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela."
+  },
+  {
+   "id": "T0480",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Boceto, escala 1:100"
+  },
+  {
+   "id": "T0481",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Modelo BIM en isométrica"
+  },
+  {
+   "id": "T0482",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Lámina A05 · Cerchas transversales"
+  },
+  {
+   "id": "T0483",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "DET03 · Encuentro de diagonales"
+  },
+  {
+   "id": "T0484",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "El mismo encuentro, en obra"
+  },
+  {
+   "id": "T0485",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "DET05 · Encuentro de diagonales"
+  },
+  {
+   "id": "T0486",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "La estructura entregada"
+  },
+  {
+   "id": "T0487",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "1"
+  },
+  {
+   "id": "T0488",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Del cuaderno: la forma de la cobertura y cómo se encuentran sus piezas."
+  },
+  {
+   "id": "T0489",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "La estructura en su entorno, con los seis encuentros marcados (DET01 a DET06)."
+  },
+  {
+   "id": "T0490",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Escala 1:50, con los detalles DET01 a DET03 de los encuentros."
+  },
+  {
+   "id": "T0491",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Detalle de la lámina A05."
+  },
+  {
+   "id": "T0492",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Foto del encuentro DET03 ya ejecutado."
+  },
+  {
+   "id": "T0493",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Detalle de la lámina A06."
+  },
+  {
+   "id": "T0494",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Foto del encuentro DET05 ya ejecutado."
+  },
+  {
+   "id": "T0495",
+   "tipo": "ampliación",
+   "contexto": "metodo",
+   "texto": "Solo la estructura roja corresponde a este proyecto."
+  },
+  {
+   "id": "T0496",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Método"
+  },
+  {
+   "id": "T0497",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Un proyecto, cinco etapas"
+  },
+  {
+   "id": "T0498",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Estructura metálica del patio-teatro La Huaraca"
+  },
+  {
+   "id": "T0499",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Escuela de Teatro Puckllay · Lomas de Carabayllo, Lima Norte"
+  },
+  {
+   "id": "T0500",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "12 m de alto"
+  },
+  {
+   "id": "T0501",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "3 t de acero"
+  },
+  {
+   "id": "T0502",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "1.5 meses del encargo al montaje"
+  },
+  {
+   "id": "T0503",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Cubrir todo el patio-teatro, como primera etapa para techarlo después. Estructura nueva, anclada sobre las columnas y los muros existentes."
+  },
+  {
+   "id": "T0504",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Mi rol Diseño, modelado, documentación, coordinación y supervisión de la ejecución."
+  },
+  {
+   "id": "T0505",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "01 Pensar"
+  },
+  {
+   "id": "T0506",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Boceto a escala 1:100 de la estructura y sus nudos."
+  },
+  {
+   "id": "T0507",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "02 Modelar"
+  },
+  {
+   "id": "T0508",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Modelo BIM de la estructura en su entorno, base de las láminas."
+  },
+  {
+   "id": "T0509",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "03 Documentar"
+  },
+  {
+   "id": "T0510",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Láminas a escala 1:50: cerchas, correas y detalles DET01 a DET06."
+  },
+  {
+   "id": "T0511",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "04 Comprobar en obra"
+  },
+  {
+   "id": "T0512",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Cada encuentro construido, contrastado con su detalle."
+  },
+  {
+   "id": "T0513",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "05 Entrega"
+  },
+  {
+   "id": "T0514",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "La estructura roja, montada sobre las columnas y los muros existentes."
+  },
+  {
+   "id": "T0515",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Ficha completa"
+  },
+  {
+   "id": "T0516",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Cerrar"
+  },
+  {
+   "id": "T0517",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Encargo"
+  },
+  {
+   "id": "T0518",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas."
+  },
+  {
+   "id": "T0519",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Escuela"
+  },
+  {
+   "id": "T0520",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte"
+  },
+  {
+   "id": "T0521",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Alcance"
+  },
+  {
+   "id": "T0522",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay"
+  },
+  {
+   "id": "T0523",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Plazo y recursos"
+  },
+  {
+   "id": "T0524",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura"
+  },
+  {
+   "id": "T0525",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Equipo"
+  },
+  {
+   "id": "T0526",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "AOZ Arquitectos, coordinado con un equipo independiente privado"
+  },
+  {
+   "id": "T0527",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Hoja 01 / 05 Boceto · escala 1:100"
+  },
+  {
+   "id": "T0528",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Hoja 02 / 05 Modelo BIM · isométrica"
+  },
+  {
+   "id": "T0529",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Hoja 03 / 05 Lámina A05 · escala 1:50"
+  },
+  {
+   "id": "T0530",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Plano · DET03"
+  },
+  {
+   "id": "T0531",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Obra"
+  },
+  {
+   "id": "T0532",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Plano · DET05"
+  },
+  {
+   "id": "T0533",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Hoja 04 / 05 Plano frente a obra"
+  },
+  {
+   "id": "T0534",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Estructura roja"
+  },
+  {
+   "id": "T0535",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Estructura"
+  },
+  {
+   "id": "T0536",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Metálica, pintada de rojo"
+  },
+  {
+   "id": "T0537",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Altura"
+  },
+  {
+   "id": "T0538",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "12 m"
+  },
+  {
+   "id": "T0539",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Acero"
+  },
+  {
+   "id": "T0540",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "3 t"
+  },
+  {
+   "id": "T0541",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Apoyo"
+  },
+  {
+   "id": "T0542",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Columnas y muros existentes"
+  },
+  {
+   "id": "T0543",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Solo la estructura roja corresponde a este proyecto."
+  },
+  {
+   "id": "T0544",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Hoja 05 / 05 Entrega"
+  },
+  {
+   "id": "T0545",
+   "tipo": "texto",
+   "contexto": "metodo",
+   "texto": "Ejecutada · febrero de 2023"
+  },
+  {
+   "id": "T0546",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Perfil y recorrido"
+  },
+  {
+   "id": "T0547",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Quién soy"
+  },
+  {
+   "id": "T0548",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Mi forma de pensar, mi recorrido y con qué trabajo."
+  },
+  {
+   "id": "T0549",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Perfil"
+  },
+  {
+   "id": "T0550",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Trayectoria"
+  },
+  {
+   "id": "T0551",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Formación y herramientas"
+  },
+  {
+   "id": "T0552",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Hoja 01 / 03"
+  },
+  {
+   "id": "T0553",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Primero que funcione."
+  },
+  {
+   "id": "T0554",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "«La gracia, más bella aún que la belleza.» Jean de La Fontaine, Adonis"
+  },
+  {
+   "id": "T0555",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima. Empecé en estudios de arquitectura, modelando y desarrollando planimetría; después pasé a la supervisión de calidad y a la coordinación de obra. Por eso leo un proyecto desde los dos lados: cómo se dibuja y cómo se construye."
+  },
+  {
+   "id": "T0556",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Pienso con la mano antes que con la computadora: dibujo, corrijo y recién entonces paso a Revit."
+  },
+  {
+   "id": "T0557",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Rigor"
+  },
+  {
+   "id": "T0558",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Las decisiones se toman con datos: lo ejecutado se contrasta con el proyecto aprobado y cada diferencia se clasifica y se cuantifica."
+  },
+  {
+   "id": "T0559",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Trazabilidad"
+  },
+  {
+   "id": "T0560",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Cada adicional y cada observación se sustentan con evidencia fotográfica georreferenciada y verificación cruzada contra los planos aprobados."
+  },
+  {
+   "id": "T0561",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Control"
+  },
+  {
+   "id": "T0562",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Metrados, avance y valorización llevados con hojas de control propias y seguimiento semanal, para que el cliente sepa en todo momento dónde está su obra."
+  },
+  {
+   "id": "T0563",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Puesto"
+  },
+  {
+   "id": "T0564",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Formación"
+  },
+  {
+   "id": "T0565",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Bachiller en Arquitectura Universidad Nacional de Ingeniería, 2019 a 2024. Grado otorgado en agosto de 2024."
+  },
+  {
+   "id": "T0566",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Titulación en proceso Proyecto arquitectónico sensible al paisaje, Tuquillo, Huarmey."
+  },
+  {
+   "id": "T0567",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Idiomas Español nativo. Inglés intermedio."
+  },
+  {
+   "id": "T0568",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Certificaciones"
+  },
+  {
+   "id": "T0569",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Residencia y Supervisión de Obras (QA/QC) IED Stratton, Colegio de Ingenieros del Perú. 150 horas."
+  },
+  {
+   "id": "T0570",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Especialista Coordinador BIM Autodesk ATC, Revit 2026. 120 horas."
+  },
+  {
+   "id": "T0571",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Proyectos BIM, nivel coordinador Autodesk ATC, Revit 2026."
+  },
+  {
+   "id": "T0572",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Coordinación, análisis y simulación BIM Autodesk ATC, Navisworks Manage 2026."
+  },
+  {
+   "id": "T0573",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Entorno Común de Datos (ECD) Autodesk ATC, BIM 360 Cloud."
+  },
+  {
+   "id": "T0574",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Herramientas avanzadas de modelamiento Autodesk ATC, Revit 2026."
+  },
+  {
+   "id": "T0575",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Herramientas"
+  },
+  {
+   "id": "T0576",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Revit Avanzado"
+  },
+  {
+   "id": "T0577",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "AutoCAD Avanzado"
+  },
+  {
+   "id": "T0578",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "SketchUp Avanzado"
+  },
+  {
+   "id": "T0579",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Navisworks Manage y D5 Render"
+  },
+  {
+   "id": "T0580",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Photoshop, Microsoft Office y Google Drive Avanzado"
+  },
+  {
+   "id": "T0581",
+   "tipo": "texto",
+   "contexto": "quien",
+   "texto": "Metodologías BIM, Lean Construction y Last Planner."
+  },
+  {
+   "id": "T0582",
+   "tipo": "alternativo",
+   "contexto": "paisaje",
+   "texto": "Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al fondo, con el trazo a línea superpuesto."
+  },
+  {
+   "id": "T0583",
+   "tipo": "texto",
+   "contexto": "paisaje",
+   "texto": "Primero el lugar. Render de paisaje"
+  },
+  {
+   "id": "T0584",
+   "tipo": "ampliación",
+   "contexto": "contacto",
+   "texto": "Modelado y coordinación BIM"
+  },
+  {
+   "id": "T0585",
+   "tipo": "ampliación",
+   "contexto": "contacto",
+   "texto": "Supervisión y coordinación de obra"
+  },
+  {
+   "id": "T0586",
+   "tipo": "ampliación",
+   "contexto": "contacto",
+   "texto": "Presupuestos y adicionales"
+  },
+  {
+   "id": "T0587",
+   "tipo": "ampliación",
+   "contexto": "contacto",
+   "texto": "Asistencia de diseño"
+  },
+  {
+   "id": "T0588",
+   "tipo": "ampliación",
+   "contexto": "contacto",
+   "texto": "Concursos e investigación"
+  },
+  {
+   "id": "T0589",
+   "tipo": "ampliación",
+   "contexto": "contacto",
+   "texto": "Docencia"
+  },
+  {
+   "id": "T0590",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Cuéntame tu proyecto"
+  },
+  {
+   "id": "T0591",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Completa el cajetín con el tipo de encargo, la ubicación y el plazo previsto. El mensaje se arma solo: lo abres en tu correo o lo copias."
+  },
+  {
+   "id": "T0592",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Cajetín de encargo Lima, Perú"
+  },
+  {
+   "id": "T0593",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Tipo de encargo"
+  },
+  {
+   "id": "T0594",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "BIM"
+  },
+  {
+   "id": "T0595",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Obra"
+  },
+  {
+   "id": "T0596",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Presupuestos"
+  },
+  {
+   "id": "T0597",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Diseño"
+  },
+  {
+   "id": "T0598",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Concursos"
+  },
+  {
+   "id": "T0599",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Docencia"
+  },
+  {
+   "id": "T0600",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Ubicación"
+  },
+  {
+   "id": "T0601",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Plazo previsto"
+  },
+  {
+   "id": "T0602",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Tu nombre"
+  },
+  {
+   "id": "T0603",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Detalle"
+  },
+  {
+   "id": "T0604",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Asunto Consulta de proyecto"
+  },
+  {
+   "id": "T0605",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Copiar asunto"
+  },
+  {
+   "id": "T0606",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Mensaje"
+  },
+  {
+   "id": "T0607",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Abrir en mi correo"
+  },
+  {
+   "id": "T0608",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Copiar mensaje"
+  },
+  {
+   "id": "T0609",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "alexantunez1604@gmail.com"
+  },
+  {
+   "id": "T0610",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Copiar correo"
+  },
+  {
+   "id": "T0611",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Si el botón no abre tu correo, copia el mensaje y pégalo en uno nuevo dirigido a esta dirección."
+  },
+  {
+   "id": "T0612",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Alexander Abel Antúnez Meza · Coordinador BIM y de obra"
+  },
+  {
+   "id": "T0613",
+   "tipo": "texto",
+   "contexto": "contacto",
+   "texto": "Haz clic o toca la imagen para ver el detalle"
+  },
+  {
+   "id": "T0614",
+   "tipo": "trayectoria",
+   "contexto": "AOZ Arquitectos",
+   "texto": "Asistente de proyectos"
+  },
+  {
+   "id": "T0615",
+   "tipo": "trayectoria",
+   "contexto": "AOZ Arquitectos",
+   "texto": "2019 a 2023, Lima"
+  },
+  {
+   "id": "T0616",
+   "tipo": "trayectoria",
+   "contexto": "AOZ Arquitectos",
+   "texto": "Modelado 3D, planimetría y expedientes arquitectónicos."
+  },
+  {
+   "id": "T0617",
+   "tipo": "trayectoria",
+   "contexto": "AOZ Arquitectos",
+   "texto": "Presentaciones y documentación técnica."
+  },
+  {
+   "id": "T0618",
+   "tipo": "trayectoria",
+   "contexto": "AOZ Arquitectos",
+   "texto": "Proyectos: FIL Lima 2019, Plaza Túpac Amaru (Cusco), Escuela de Teatro Puckllay, Las Gaviotas de Chorrillos."
+  },
+  {
+   "id": "T0619",
+   "tipo": "trayectoria",
+   "contexto": "AOZ Arquitectos",
+   "texto": "Apoyo académico en cátedra universitaria (UNI y ESAN)."
+  },
+  {
+   "id": "T0620",
+   "tipo": "trayectoria",
+   "contexto": "SRT E.I.R.L.",
+   "texto": "Asistente de proyectos"
+  },
+  {
+   "id": "T0621",
+   "tipo": "trayectoria",
+   "contexto": "SRT E.I.R.L.",
+   "texto": "2022 a 2023, Lima"
+  },
+  {
+   "id": "T0622",
+   "tipo": "trayectoria",
+   "contexto": "SRT E.I.R.L.",
+   "texto": "Modelado 3D y planimetría técnica."
+  },
+  {
+   "id": "T0623",
+   "tipo": "trayectoria",
+   "contexto": "SRT E.I.R.L.",
+   "texto": "Renderizado de fachadas y ambientes interiores."
+  },
+  {
+   "id": "T0624",
+   "tipo": "trayectoria",
+   "contexto": "SRT E.I.R.L.",
+   "texto": "Proyectos: Alpes 1, Alpes 2, Gumont, Mástil 2."
+  },
+  {
+   "id": "T0625",
+   "tipo": "trayectoria",
+   "contexto": "BRAVEN E.I.R.L.",
+   "texto": "Supervisor de calidad de acabados (QA/QC)"
+  },
+  {
+   "id": "T0626",
+   "tipo": "trayectoria",
+   "contexto": "BRAVEN E.I.R.L.",
+   "texto": "2023 a 2024, edificio multifamiliar Alpes 2, 11 pisos"
+  },
+  {
+   "id": "T0627",
+   "tipo": "trayectoria",
+   "contexto": "BRAVEN E.I.R.L.",
+   "texto": "Supervisión diaria de acabados arquitectónicos."
+  },
+  {
+   "id": "T0628",
+   "tipo": "trayectoria",
+   "contexto": "BRAVEN E.I.R.L.",
+   "texto": "Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija."
+  },
+  {
+   "id": "T0629",
+   "tipo": "trayectoria",
+   "contexto": "BRAVEN E.I.R.L.",
+   "texto": "Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores."
+  },
+  {
+   "id": "T0630",
+   "tipo": "trayectoria",
+   "contexto": "BRAVEN E.I.R.L.",
+   "texto": "Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo."
+  },
+  {
+   "id": "T0631",
+   "tipo": "trayectoria",
+   "contexto": "BERMEZ",
+   "texto": "Coordinador de obra"
+  },
+  {
+   "id": "T0632",
+   "tipo": "trayectoria",
+   "contexto": "BERMEZ",
+   "texto": "2024 a 2025, Las Lagunas, La Molina"
+  },
+  {
+   "id": "T0633",
+   "tipo": "trayectoria",
+   "contexto": "BERMEZ",
+   "texto": "Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina."
+  },
+  {
+   "id": "T0634",
+   "tipo": "trayectoria",
+   "contexto": "BERMEZ",
+   "texto": "Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctricas."
+  },
+  {
+   "id": "T0635",
+   "tipo": "trayectoria",
+   "contexto": "BERMEZ",
+   "texto": "Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance."
+  },
+  {
+   "id": "T0636",
+   "tipo": "trayectoria",
+   "contexto": "BERMEZ",
+   "texto": "Coordinación con contratistas para evitar incompatibilidades constructivas."
+  },
+  {
+   "id": "T0637",
+   "tipo": "trayectoria",
+   "contexto": "BERMEZ",
+   "texto": "Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas."
+  },
+  {
+   "id": "T0638",
+   "tipo": "trayectoria",
+   "contexto": "Bienestudio Arquitectura",
+   "texto": "Coordinador de proyectos y expedientes, freelance"
+  },
+  {
+   "id": "T0639",
+   "tipo": "trayectoria",
+   "contexto": "Bienestudio Arquitectura",
+   "texto": "2025 a enero de 2026, Lima"
+  },
+  {
+   "id": "T0640",
+   "tipo": "trayectoria",
+   "contexto": "Bienestudio Arquitectura",
+   "texto": "Coordinación integral de expedientes arquitectónicos orientados a construcción."
+  },
+  {
+   "id": "T0641",
+   "tipo": "trayectoria",
+   "contexto": "Bienestudio Arquitectura",
+   "texto": "Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas."
+  },
+  {
+   "id": "T0642",
+   "tipo": "trayectoria",
+   "contexto": "Bienestudio Arquitectura",
+   "texto": "Proyectos: Gocta Andes Lodge, Pumarrinri Amazon Lodge, Hotel Tucán Suites."
+  },
+  {
+   "id": "T0643",
+   "tipo": "trayectoria",
+   "contexto": "Bienestudio Arquitectura",
+   "texto": "Formación de practicantes y reducción de retrabajos."
+  },
+  {
+   "id": "T0644",
+   "tipo": "trayectoria",
+   "contexto": "Proyectos DMD",
+   "texto": "Coordinador de obra"
+  },
+  {
+   "id": "T0645",
+   "tipo": "trayectoria",
+   "contexto": "Proyectos DMD",
+   "texto": "febrero a mayo de 2026, Lima"
+  },
+  {
+   "id": "T0646",
+   "tipo": "trayectoria",
+   "contexto": "Proyectos DMD",
+   "texto": "Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entregada en 11 días calendario."
+  },
+  {
+   "id": "T0647",
+   "tipo": "trayectoria",
+   "contexto": "Proyectos DMD",
+   "texto": "Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con valorización semanal."
+  },
+  {
+   "id": "T0648",
+   "tipo": "trayectoria",
+   "contexto": "Fractal Construcciones Generales",
+   "texto": "Coordinador de proyecto"
+  },
+  {
+   "id": "T0649",
+   "tipo": "trayectoria",
+   "contexto": "Fractal Construcciones Generales",
+   "texto": "junio a agosto de 2026, Edificio de la Bicameralidad (Jr. Abancay)"
+  },
+  {
+   "id": "T0650",
+   "tipo": "trayectoria",
+   "contexto": "Fractal Construcciones Generales",
+   "texto": "Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional."
+  },
+  {
+   "id": "T0651",
+   "tipo": "trayectoria",
+   "contexto": "Fractal Construcciones Generales",
+   "texto": "12 informes técnicos de adicionales con evidencia fotográfica georreferenciada."
+  },
+  {
+   "id": "T0652",
+   "tipo": "trayectoria",
+   "contexto": "Fractal Construcciones Generales",
+   "texto": "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM."
+  },
+  {
+   "id": "T0653",
+   "tipo": "trayectoria",
+   "contexto": "SolBIM",
+   "texto": "Servicios BIM, negocio propio"
+  },
+  {
+   "id": "T0654",
+   "tipo": "trayectoria",
+   "contexto": "SolBIM",
+   "texto": "en proceso, recibiendo proyectos"
+  },
+  {
+   "id": "T0655",
+   "tipo": "trayectoria",
+   "contexto": "SolBIM",
+   "texto": "Servicios de modelado y coordinación BIM, y contenido de Revit."
+  },
+  {
+   "id": "T0656",
+   "tipo": "trayectoria",
+   "contexto": "Universidad Nacional de Ingeniería",
+   "texto": "Bachiller en Arquitectura"
+  },
+  {
+   "id": "T0657",
+   "tipo": "trayectoria",
+   "contexto": "Universidad Nacional de Ingeniería",
+   "texto": "2019 a 2024, grado otorgado en agosto de 2024"
+  },
+  {
+   "id": "T0658",
+   "tipo": "trayectoria",
+   "contexto": "Universidad Nacional de Ingeniería",
+   "texto": "Bachiller en Arquitectura por la UNI."
+  },
+  {
+   "id": "T0659",
+   "tipo": "trayectoria",
+   "contexto": "Universidad Nacional de Ingeniería",
+   "texto": "Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey."
+  },
+  {
+   "id": "T0660",
+   "tipo": "eje de diseño",
+   "contexto": "Sobrio",
+   "texto": "Sobrio o Expresivo: 100 de 100"
+  },
+  {
+   "id": "T0661",
+   "tipo": "eje de diseño",
+   "contexto": "Preciso",
+   "texto": "Preciso o Intuitivo: 9 de 100"
+  },
+  {
+   "id": "T0662",
+   "tipo": "eje de diseño",
+   "contexto": "Técnico",
+   "texto": "Técnico o Poético: 51 de 100"
+  },
+  {
+   "id": "T0663",
+   "tipo": "eje de diseño",
+   "contexto": "Silencioso",
+   "texto": "Silencioso o Manifiesto: 92 de 100"
+  },
+  {
+   "id": "T0664",
+   "tipo": "eje de diseño",
+   "contexto": "Luminoso",
+   "texto": "Luminoso o Sombrío: 79 de 100"
+  },
+  {
+   "id": "T0665",
+   "tipo": "eje de diseño",
+   "contexto": "Orden",
+   "texto": "Orden o Gesto: 78 de 100"
+  },
+  {
+   "id": "T0666",
+   "tipo": "eje de diseño",
+   "contexto": "Futuro",
+   "texto": "Futuro o Tierra: 13 de 100"
+  },
+  {
+   "id": "T0667",
+   "tipo": "eje de diseño",
+   "contexto": "Colectivo",
+   "texto": "Colectivo o De autor: 87 de 100"
+  },
+  {
+   "id": "T0668",
+   "tipo": "paso",
+   "contexto": "Hallazgo en campo",
+   "texto": "Hallazgo en campo"
+  },
+  {
+   "id": "T0669",
+   "tipo": "paso",
+   "contexto": "Hallazgo en campo",
+   "texto": "Se identifica en obra una partida, un metrado o una condición que difiere de lo contratado."
+  },
+  {
+   "id": "T0670",
+   "tipo": "paso",
+   "contexto": "Evidencia fotográfica",
+   "texto": "Evidencia fotográfica"
+  },
+  {
+   "id": "T0671",
+   "tipo": "paso",
+   "contexto": "Evidencia fotográfica",
+   "texto": "Se registra con fotografías georreferenciadas, para que cada hallazgo se pueda ubicar y comprobar."
+  },
+  {
+   "id": "T0672",
+   "tipo": "paso",
+   "contexto": "Contraste con el proyecto",
+   "texto": "Contraste con el proyecto"
+  },
+  {
+   "id": "T0673",
+   "tipo": "paso",
+   "contexto": "Contraste con el proyecto",
+   "texto": "Se compara lo encontrado con los planos aprobados y se clasifica y cuantifica cada diferencia."
+  },
+  {
+   "id": "T0674",
+   "tipo": "paso",
+   "contexto": "Metrado en BIM",
+   "texto": "Metrado en BIM"
+  },
+  {
+   "id": "T0675",
+   "tipo": "paso",
+   "contexto": "Metrado en BIM",
+   "texto": "Se modela y se mide la partida en el modelo, para dar respaldo a la cantidad."
+  },
+  {
+   "id": "T0676",
+   "tipo": "paso",
+   "contexto": "APU y presupuesto",
+   "texto": "APU y presupuesto"
+  },
+  {
+   "id": "T0677",
+   "tipo": "paso",
+   "contexto": "APU y presupuesto",
+   "texto": "Se costea con análisis de precios unitarios y se arma el presupuesto del adicional."
+  },
+  {
+   "id": "T0678",
+   "tipo": "paso",
+   "contexto": "Informe técnico",
+   "texto": "Informe técnico"
+  },
+  {
+   "id": "T0679",
+   "tipo": "paso",
+   "contexto": "Informe técnico",
+   "texto": "Se sustenta ante el comitente con un informe que reúne la evidencia, el metrado y el costo."
+  },
+  {
+   "id": "T0680",
+   "tipo": "correlación",
+   "contexto": "Complejidad",
+   "texto": "Complejidad · r = −0.677 · explica 46 %"
+  },
+  {
+   "id": "T0681",
+   "tipo": "correlación",
+   "contexto": "Complejidad",
+   "texto": "Cuantos más elementos distintos hay en la imagen, menos se prefiere. Es el factor que más pesa: explica cerca de la mitad de la variación de la preferencia."
+  },
+  {
+   "id": "T0682",
+   "tipo": "correlación",
+   "contexto": "Complejidad",
+   "texto": "negativa fuerte"
+  },
+  {
+   "id": "T0683",
+   "tipo": "correlación",
+   "contexto": "Área edificada",
+   "texto": "Área edificada · r = −0.673 · explica 45 %"
+  },
+  {
+   "id": "T0684",
+   "tipo": "correlación",
+   "contexto": "Área edificada",
+   "texto": "Cuanto más área construida se ve, menos se prefiere el paisaje. Junto con la complejidad, es uno de los dos factores dominantes."
+  },
+  {
+   "id": "T0685",
+   "tipo": "correlación",
+   "contexto": "Área edificada",
+   "texto": "negativa fuerte"
+  },
+  {
+   "id": "T0686",
+   "tipo": "correlación",
+   "contexto": "Intervención humana",
+   "texto": "Intervención humana · r = −0.624 · explica 39 %"
+  },
+  {
+   "id": "T0687",
+   "tipo": "correlación",
+   "contexto": "Intervención humana",
+   "texto": "Movimiento de tierras, cercos, sombrillas y estacionamientos, sin contar edificios, también restan preferencia."
+  },
+  {
+   "id": "T0688",
+   "tipo": "correlación",
+   "contexto": "Intervención humana",
+   "texto": "negativa fuerte"
+  },
+  {
+   "id": "T0689",
+   "tipo": "correlación",
+   "contexto": "Imaginabilidad",
+   "texto": "Imaginabilidad · r = −0.544 · explica 30 %"
+  },
+  {
+   "id": "T0690",
+   "tipo": "correlación",
+   "contexto": "Imaginabilidad",
+   "texto": "Las vistas que más se recuerdan son las más intervenidas, y son las menos preferidas: lo memorable no es lo preferido. El informe la señala como la medición menos estandarizada del estudio."
+  },
+  {
+   "id": "T0691",
+   "tipo": "correlación",
+   "contexto": "Imaginabilidad",
+   "texto": "negativa fuerte"
+  },
+  {
+   "id": "T0692",
+   "tipo": "correlación",
+   "contexto": "Terreno natural",
+   "texto": "Terreno natural · r = +0.31 · explica 10 %"
+  },
+  {
+   "id": "T0693",
+   "tipo": "correlación",
+   "contexto": "Terreno natural",
+   "texto": "Es el atributo positivo más asociado a la preferencia, pero explica solo una décima parte. Asociación débil: por sí sola no permite concluir un efecto."
+  },
+  {
+   "id": "T0694",
+   "tipo": "correlación",
+   "contexto": "Terreno natural",
+   "texto": "positiva débil"
+  },
+  {
+   "id": "T0695",
+   "tipo": "correlación",
+   "contexto": "Cuerpo de agua",
+   "texto": "Cuerpo de agua · r = +0.276 · explica 8 %"
+  },
+  {
+   "id": "T0696",
+   "tipo": "correlación",
+   "contexto": "Cuerpo de agua",
+   "texto": "Más agua visible, algo más de preferencia. Explica menos del 10 %: asociación débil, no concluyente."
+  },
+  {
+   "id": "T0697",
+   "tipo": "correlación",
+   "contexto": "Cuerpo de agua",
+   "texto": "positiva débil"
+  },
+  {
+   "id": "T0698",
+   "tipo": "correlación",
+   "contexto": "Terreno abierto",
+   "texto": "Terreno abierto · r = +0.249 · explica 6 %"
+  },
+  {
+   "id": "T0699",
+   "tipo": "correlación",
+   "contexto": "Terreno abierto",
+   "texto": "Asociación débil. Importa sobre todo por su relación inversa con el área construida: cuando una sube, la otra baja."
+  },
+  {
+   "id": "T0700",
+   "tipo": "correlación",
+   "contexto": "Terreno abierto",
+   "texto": "positiva débil"
+  },
+  {
+   "id": "T0701",
+   "tipo": "correlación",
+   "contexto": "Vegetación",
+   "texto": "Vegetación · r = +0.054 · explica 0.3 %"
+  },
+  {
+   "id": "T0702",
+   "tipo": "correlación",
+   "contexto": "Vegetación",
+   "texto": "Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, así que este indicador no mide bien su efecto."
+  },
+  {
+   "id": "T0703",
+   "tipo": "correlación",
+   "contexto": "Vegetación",
+   "texto": "sin relación"
+  },
+  {
+   "id": "T0704",
+   "tipo": "sesión",
+   "contexto": "Sesión 1",
+   "texto": "Introducción a Revit y estructura del proyecto arquitectónico"
+  },
+  {
+   "id": "T0705",
+   "tipo": "sesión",
+   "contexto": "Sesión 1",
+   "texto": "Configuración inicial del archivo, unidades, niveles y ejes."
+  },
+  {
+   "id": "T0706",
+   "tipo": "sesión",
+   "contexto": "Sesión 1",
+   "texto": "Vistas básicas: plantas, cortes y 3D."
+  },
+  {
+   "id": "T0707",
+   "tipo": "sesión",
+   "contexto": "Sesión 1",
+   "texto": "Navegación eficiente y primeros atajos."
+  },
+  {
+   "id": "T0708",
+   "tipo": "sesión",
+   "contexto": "Sesión 1",
+   "texto": "Comprensión estructural del sistema, evitando el modelado prematuro: primero se entiende cómo piensa Revit."
+  },
+  {
+   "id": "T0709",
+   "tipo": "sesión",
+   "contexto": "Sesión 1",
+   "texto": "El estudiante comprende la lógica base del programa y estructura correctamente un archivo arquitectónico desde cero."
+  },
+  {
+   "id": "T0710",
+   "tipo": "sesión",
+   "contexto": "Sesión 2",
+   "texto": "Muros y configuración espacial básica"
+  },
+  {
+   "id": "T0711",
+   "tipo": "sesión",
+   "contexto": "Sesión 2",
+   "texto": "Muros perimetrales e interiores de la vivienda."
+  },
+  {
+   "id": "T0712",
+   "tipo": "sesión",
+   "contexto": "Sesión 2",
+   "texto": "Alturas y restricciones de los muros."
+  },
+  {
+   "id": "T0713",
+   "tipo": "sesión",
+   "contexto": "Sesión 2",
+   "texto": "Revisión del proyecto con cortes automáticos."
+  },
+  {
+   "id": "T0714",
+   "tipo": "sesión",
+   "contexto": "Sesión 2",
+   "texto": "Aprendizaje espacial y no gráfico: entender el proyecto en sección y volumen, no solo en planta."
+  },
+  {
+   "id": "T0715",
+   "tipo": "sesión",
+   "contexto": "Sesión 2",
+   "texto": "El estudiante modela la envolvente básica del proyecto y comprende cómo las decisiones en planta afectan el espacio tridimensional."
+  },
+  {
+   "id": "T0716",
+   "tipo": "sesión",
+   "contexto": "Sesión 3",
+   "texto": "Vanos y losas: construcción del espacio habitable"
+  },
+  {
+   "id": "T0717",
+   "tipo": "sesión",
+   "contexto": "Sesión 3",
+   "texto": "Inserción y ajuste de puertas y ventanas."
+  },
+  {
+   "id": "T0718",
+   "tipo": "sesión",
+   "contexto": "Sesión 3",
+   "texto": "Losas de entrepiso y de techo."
+  },
+  {
+   "id": "T0719",
+   "tipo": "sesión",
+   "contexto": "Sesión 3",
+   "texto": "Revisión espacial del proyecto en 3D."
+  },
+  {
+   "id": "T0720",
+   "tipo": "sesión",
+   "contexto": "Sesión 3",
+   "texto": "Aprendizaje contextualizado: cada herramienta responde a una necesidad arquitectónica real."
+  },
+  {
+   "id": "T0721",
+   "tipo": "sesión",
+   "contexto": "Sesión 3",
+   "texto": "El estudiante configura espacios habitables coherentes y empieza a leer su proyecto como un conjunto funcional y espacial."
+  },
+  {
+   "id": "T0722",
+   "tipo": "sesión",
+   "contexto": "Sesión 4",
+   "texto": "Lectura espacial y coordinación del proyecto"
+  },
+  {
+   "id": "T0723",
+   "tipo": "sesión",
+   "contexto": "Sesión 4",
+   "texto": "Importación de un plano DWG como referencia."
+  },
+  {
+   "id": "T0724",
+   "tipo": "sesión",
+   "contexto": "Sesión 4",
+   "texto": "Correcciones a partir de cortes y vistas 3D."
+  },
+  {
+   "id": "T0725",
+   "tipo": "sesión",
+   "contexto": "Sesión 4",
+   "texto": "Organización del navegador de proyecto."
+  },
+  {
+   "id": "T0726",
+   "tipo": "sesión",
+   "contexto": "Sesión 4",
+   "texto": "Retroalimentación visual: usar el modelo para tomar decisiones arquitectónicas informadas."
+  },
+  {
+   "id": "T0727",
+   "tipo": "sesión",
+   "contexto": "Sesión 4",
+   "texto": "El estudiante usa Revit como herramienta de control espacial y de coordinación básica del proyecto."
+  },
+  {
+   "id": "T0728",
+   "tipo": "sesión",
+   "contexto": "Sesión 5",
+   "texto": "Circulación vertical y cubiertas"
+  },
+  {
+   "id": "T0729",
+   "tipo": "sesión",
+   "contexto": "Sesión 5",
+   "texto": "Escaleras con criterios arquitectónicos."
+  },
+  {
+   "id": "T0730",
+   "tipo": "sesión",
+   "contexto": "Sesión 5",
+   "texto": "Ajuste de niveles y conexiones verticales."
+  },
+  {
+   "id": "T0731",
+   "tipo": "sesión",
+   "contexto": "Sesión 5",
+   "texto": "Cubiertas simples y corrección de conflictos."
+  },
+  {
+   "id": "T0732",
+   "tipo": "sesión",
+   "contexto": "Sesión 5",
+   "texto": "Resolución de problemas: se enfrentan de forma guiada las herramientas más complejas del software."
+  },
+  {
+   "id": "T0733",
+   "tipo": "sesión",
+   "contexto": "Sesión 5",
+   "texto": "El estudiante resuelve la circulación vertical y completa la volumetría general del proyecto."
+  },
+  {
+   "id": "T0734",
+   "tipo": "sesión",
+   "contexto": "Sesión 6",
+   "texto": "Documentación arquitectónica básica"
+  },
+  {
+   "id": "T0735",
+   "tipo": "sesión",
+   "contexto": "Sesión 6",
+   "texto": "Acotado, textos y etiquetas."
+  },
+  {
+   "id": "T0736",
+   "tipo": "sesión",
+   "contexto": "Sesión 6",
+   "texto": "Organización de vistas para presentación."
+  },
+  {
+   "id": "T0737",
+   "tipo": "sesión",
+   "contexto": "Sesión 6",
+   "texto": "Hojas con planos arquitectónicos."
+  },
+  {
+   "id": "T0738",
+   "tipo": "sesión",
+   "contexto": "Sesión 6",
+   "texto": "Práctica profesional: claridad, legibilidad y orden."
+  },
+  {
+   "id": "T0739",
+   "tipo": "sesión",
+   "contexto": "Sesión 6",
+   "texto": "El estudiante produce un set básico de planos arquitectónicos correctamente organizados."
+  },
+  {
+   "id": "T0740",
+   "tipo": "sesión",
+   "contexto": "Sesión 7",
+   "texto": "Integración final y cierre del proyecto"
+  },
+  {
+   "id": "T0741",
+   "tipo": "sesión",
+   "contexto": "Sesión 7",
+   "texto": "Revisión integral del proyecto."
+  },
+  {
+   "id": "T0742",
+   "tipo": "sesión",
+   "contexto": "Sesión 7",
+   "texto": "Ajustes finales del modelo y de los planos."
+  },
+  {
+   "id": "T0743",
+   "tipo": "sesión",
+   "contexto": "Sesión 7",
+   "texto": "Presentación del proyecto completo."
+  },
+  {
+   "id": "T0744",
+   "tipo": "sesión",
+   "contexto": "Sesión 7",
+   "texto": "Aprendizaje integrador: se consolida lo trabajado sesión a sesión en un solo resultado coherente."
+  },
+  {
+   "id": "T0745",
+   "tipo": "sesión",
+   "contexto": "Sesión 7",
+   "texto": "El estudiante entrega un proyecto arquitectónico básico, técnicamente coherente y documentado en Revit."
+  },
+  {
+   "id": "T0746",
+   "tipo": "modelo",
+   "contexto": "gocta-1b",
+   "texto": "Módulo 1B"
+  },
+  {
+   "id": "T0747",
+   "tipo": "modelo",
+   "contexto": "gocta-1b",
+   "texto": "Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades."
+  },
+  {
+   "id": "T0748",
+   "tipo": "crédito",
+   "contexto": "gocta-1b",
+   "texto": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez"
+  },
+  {
+   "id": "T0749",
+   "tipo": "modelo",
+   "contexto": "gocta-1b",
+   "texto": "2,181 elementos · 130 tipos · 6 niveles"
+  },
+  {
+   "id": "T0750",
+   "tipo": "modelo",
+   "contexto": "gocta-1a",
+   "texto": "Módulo 1A"
+  },
+  {
+   "id": "T0751",
+   "tipo": "modelo",
+   "contexto": "gocta-1a",
+   "texto": "Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra."
+  },
+  {
+   "id": "T0752",
+   "tipo": "crédito",
+   "contexto": "gocta-1a",
+   "texto": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez"
+  },
+  {
+   "id": "T0753",
+   "tipo": "modelo",
+   "contexto": "gocta-1a",
+   "texto": "1,546 elementos · 161 tipos · 6 niveles"
+  },
+  {
+   "id": "T0754",
+   "tipo": "modelo",
+   "contexto": "hotel-tucan",
+   "texto": "Hotel Tucán Suites"
+  },
+  {
+   "id": "T0755",
+   "tipo": "modelo",
+   "contexto": "hotel-tucan",
+   "texto": "Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana."
+  },
+  {
+   "id": "T0756",
+   "tipo": "crédito",
+   "contexto": "hotel-tucan",
+   "texto": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez"
+  },
+  {
+   "id": "T0757",
+   "tipo": "modelo",
+   "contexto": "hotel-tucan",
+   "texto": "2,394 elementos · 76 tipos · 6 niveles"
+  },
+  {
+   "id": "T0758",
+   "tipo": "modelo",
+   "contexto": "pumarrinri-mod3a",
+   "texto": "Módulo 3A"
+  },
+  {
+   "id": "T0759",
+   "tipo": "modelo",
+   "contexto": "pumarrinri-mod3a",
+   "texto": "Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC."
+  },
+  {
+   "id": "T0760",
+   "tipo": "crédito",
+   "contexto": "pumarrinri-mod3a",
+   "texto": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez"
+  },
+  {
+   "id": "T0761",
+   "tipo": "modelo",
+   "contexto": "pumarrinri-mod3a",
+   "texto": "752 elementos · 65 tipos · 4 niveles"
+  },
+  {
+   "id": "T0762",
+   "tipo": "modelo",
+   "contexto": "pumarrinri-banos",
+   "texto": "Baños de recepción"
+  },
+  {
+   "id": "T0763",
+   "tipo": "modelo",
+   "contexto": "pumarrinri-banos",
+   "texto": "Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera."
+  },
+  {
+   "id": "T0764",
+   "tipo": "crédito",
+   "contexto": "pumarrinri-banos",
+   "texto": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez"
+  },
+  {
+   "id": "T0765",
+   "tipo": "modelo",
+   "contexto": "pumarrinri-banos",
+   "texto": "709 elementos · 55 tipos · 3 niveles"
+  },
+  {
+   "id": "T0766",
+   "tipo": "modelo",
+   "contexto": "plantilla-jjcc",
+   "texto": "Plantilla estructural LOD 300"
+  },
+  {
+   "id": "T0767",
+   "tipo": "modelo",
+   "contexto": "plantilla-jjcc",
+   "texto": "Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros."
+  },
+  {
+   "id": "T0768",
+   "tipo": "crédito",
+   "contexto": "plantilla-jjcc",
+   "texto": "Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra"
+  },
+  {
+   "id": "T0769",
+   "tipo": "modelo",
+   "contexto": "plantilla-jjcc",
+   "texto": "1,799 elementos · 49 tipos · 3 niveles"
+  },
+  {
+   "id": "T0770",
+   "tipo": "modelo",
+   "contexto": "casa-violeta",
+   "texto": "Casa Violeta"
+  },
+  {
+   "id": "T0771",
+   "tipo": "modelo",
+   "contexto": "casa-violeta",
+   "texto": "Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda."
+  },
+  {
+   "id": "T0772",
+   "tipo": "crédito",
+   "contexto": "casa-violeta",
+   "texto": "Proyecto y modelo: Alexander Antúnez, 2022"
+  },
+  {
+   "id": "T0773",
+   "tipo": "modelo",
+   "contexto": "casa-violeta",
+   "texto": "88 elementos · 38 tipos · 2 niveles"
+  },
+  {
+   "id": "T0774",
+   "tipo": "modelo",
+   "contexto": "casa-h",
+   "texto": "Casa H"
+  },
+  {
+   "id": "T0775",
+   "tipo": "modelo",
+   "contexto": "casa-h",
+   "texto": "Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles."
+  },
+  {
+   "id": "T0776",
+   "tipo": "crédito",
+   "contexto": "casa-h",
+   "texto": "Proyecto y modelo: Alexander Antúnez, 2024"
+  },
+  {
+   "id": "T0777",
+   "tipo": "modelo",
+   "contexto": "casa-h",
+   "texto": "424 elementos · 63 tipos · 6 niveles"
+  },
+  {
+   "id": "T0778",
+   "tipo": "modelo",
+   "contexto": "casa-nilo",
+   "texto": "Casa Nilo"
+  },
+  {
+   "id": "T0779",
+   "tipo": "modelo",
+   "contexto": "casa-nilo",
+   "texto": "Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles."
+  },
+  {
+   "id": "T0780",
+   "tipo": "crédito",
+   "contexto": "casa-nilo",
+   "texto": "Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ"
+  },
+  {
+   "id": "T0781",
+   "tipo": "modelo",
+   "contexto": "casa-nilo",
+   "texto": "804 elementos · 76 tipos · 6 niveles"
+  },
+  {
+   "id": "T0782",
+   "tipo": "modelo",
+   "contexto": "mastil-2",
+   "texto": "Mástil 2"
+  },
+  {
+   "id": "T0783",
+   "tipo": "modelo",
+   "contexto": "mastil-2",
+   "texto": "Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles."
+  },
+  {
+   "id": "T0784",
+   "tipo": "crédito",
+   "contexto": "mastil-2",
+   "texto": "Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación"
+  },
+  {
+   "id": "T0785",
+   "tipo": "modelo",
+   "contexto": "mastil-2",
+   "texto": "841 elementos · 50 tipos · 7 niveles"
+  }
  ],
- "alts": [
-  "Módulo 3A del Pumarrinri Amazon Lodge, de tres habitaciones: edificación de madera sobre terreno en pendiente, con cubierta a dos aguas y un camino de acceso.",
-  "Vista 3D del modelo Módulo 1B (Gocta Andes Lodge), coloreado por sistemas constructivos.",
-  "Vista 3D del modelo Módulo 1A (Gocta Andes Lodge), coloreado por sistemas constructivos.",
-  "Vista 3D del modelo Hotel Tucán Suites (Levantamiento 3D en BIM), coloreado por sistemas constructivos.",
-  "Vista 3D del modelo Módulo 3A (Pumarrinri Amazon Lodge), coloreado por sistemas constructivos.",
-  "Vista 3D del modelo Baños de recepción (Pumarrinri Amazon Lodge), coloreado por sistemas constructivos.",
-  "Vista 3D del modelo Plantilla estructural LOD 300 (Acero y concreto), coloreado por sistemas constructivos.",
-  "Vista 3D del modelo Casa Violeta (Casa habitación en Huarmey), coloreado por sistemas.",
-  "Vista 3D del modelo Casa H (Encargo particular), coloreado por sistemas.",
-  "Vista 3D del modelo Casa Nilo (Proyecto para BERMEZ), coloreado por sistemas.",
-  "Vista 3D del modelo Mástil 2 (Proyecto con BERMEZ y SRT), coloreado por sistemas.",
-  "Muro de contención de concreto armado en una excavación, con aceros de espera, cerco verde y cerros al fondo.",
-  "Encofrado de techo con puntales y vigas de madera y acero de refuerzo, sobre columnas de concreto y muros de ladrillo.",
-  "Encofrado de madera y acero de refuerzo con concreto fresco, junto a un vaso de piscina con agua, visto desde arriba.",
-  "Vaso de piscina de concreto frente a un muro de ladrillo con andamios, junto a una vivienda en obra gruesa.",
-  "Vaso de piscina de concreto con superficie lisa, sumideros en el fondo y una muestra de mosaico sobre el borde, visto desde arriba.",
-  "Vaso de piscina de concreto en la azotea, con tuberías en los muros y vista a las viviendas vecinas y a los cerros.",
-  "Losa aligerada de ladrillo pastelero y acero antes del vaciado, vista desde arriba con casas vecinas al fondo.",
-  "Escalera de concreto en obra gruesa, con muros de concreto visto y una escalera de tijera.",
-  "Sala y cocina amplias con piso brillante, cielo raso de drywall y ventanales.",
-  "Obreros trabajando en la fachada de la tienda, sobre un andamio.",
-  "Interior de la tienda con columnas pintadas, góndolas y refrigeradores en montaje.",
-  "Pasillo de la sala de ventas con góndolas blancas ya instaladas y piso terminado.",
-  "Pasillo entre góndolas vacías, con el ingreso de la tienda al fondo.",
-  "Pasillo de la tienda con la mercadería colocada y piso brillante.",
-  "Sala de ventas con productos exhibidos, refrigeradora y pantalla.",
-  "Fachada de la tienda terminada, con letrero y arco de globos en el ingreso.",
-  "Fachada de la tienda de noche, con el letrero iluminado.",
-  "Esquina de un baño con revestimiento colocado con crucetas entre las piezas.",
-  "Esquina interior de un baño donde las juntas de los dos muros se encuentran alineadas.",
-  "Piso de piezas de formato grande con una junta fina y continua.",
-  "Muro revestido en patrón espiga, con el borde superior cortado en zigzag.",
-  "Detalle de piezas rectangulares colocadas en espiga, con juntas continuas.",
-  "Piso decorativo con zócalo del mismo diseño, junto a un mueble de baño.",
-  "Alexander Antúnez con casco y chaleco de Fractal junto a los paños de vidrio de la fachada, con el Palacio Legislativo y una bandera del Perú al fondo.",
-  "Vista cenital de una caja de escalera de planta poligonal, con barandas de vidrio y piso gris; arriba a la izquierda, personal de obra con chalecos naranjas.",
-  "Vista cenital de una caja de escalera en ejecución, con andamios, cinta amarilla de seguridad y dos operarios con casco azul trabajando en un descanso.",
-  "Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vidrio en el último nivel.",
-  "Boceto a línea en perspectiva de un volumen largo y bajo con vegetación.",
-  "Elevación a marcador de una estructura de arcos que sostiene una cubierta continua, con escala gráfica.",
-  "Planta a marcador con zonificación: centro de alto rendimiento, patio de comidas, humedal artificial y áreas verdes.",
-  "Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles.",
-  "Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales.",
-  "Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del eje de bicicletas, ahora y en la propuesta.",
-  "Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposición.",
-  "Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espacial, la evolución volumétrica y una perspectiva del edificio entre los pabellones del campus.",
-  "Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto, sección en rojo y cuatro vistas de los patios y las fachadas.",
-  "Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, isometría de flujos, recorrido solar y selección de especies vegetales.",
-  "Boceto a mano, a escala 1:100, de la estructura de la cobertura y sus nudos.",
-  "Vista isométrica del modelo BIM de la estructura metálica dentro de su entorno, con los detalles DET01 a DET06 marcados.",
-  "Lámina A05, cerchas transversales: correas, cercha tipo y tres detalles de encuentros, a escala 1:50.",
-  "Detalle DET03 del plano: encuentro de diagonales.",
-  "Fotografía del encuentro de diagonales DET03 ya ejecutado, en acero pintado de rojo.",
-  "Detalle DET05 del plano: encuentro de diagonales.",
-  "Fotografía del encuentro de diagonales DET05 ya ejecutado, con su plancha de unión.",
-  "Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela.",
-  "Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al fondo, con el trazo a línea superpuesto."
+ "activos": [
+  {
+   "ruta": "apple-touch-icon.png",
+   "bytes": 3868,
+   "categoria": "icono o tarjeta social",
+   "proyecto": "sitio",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "favicon-32.png",
+   "bytes": 738,
+   "categoria": "icono o tarjeta social",
+   "proyecto": "sitio",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "favicon.ico",
+   "bytes": 3580,
+   "categoria": "icono o tarjeta social",
+   "proyecto": "sitio",
+   "uso": "sin referencia"
+  },
+  {
+   "ruta": "favicon.svg",
+   "bytes": 153,
+   "categoria": "icono o tarjeta social",
+   "proyecto": "sitio",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-casa-h.webp",
+   "bytes": 16946,
+   "categoria": "miniatura de modelo",
+   "proyecto": "casa-h",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-casa-nilo.webp",
+   "bytes": 21770,
+   "categoria": "miniatura de modelo",
+   "proyecto": "casa-nilo",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-casa-violeta.webp",
+   "bytes": 8564,
+   "categoria": "miniatura de modelo",
+   "proyecto": "casa-violeta",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-gocta-1a.webp",
+   "bytes": 18322,
+   "categoria": "miniatura de modelo",
+   "proyecto": "gocta-andes-lodge",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-gocta-1b.webp",
+   "bytes": 20312,
+   "categoria": "miniatura de modelo",
+   "proyecto": "gocta-andes-lodge",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-hotel-tucan.webp",
+   "bytes": 19240,
+   "categoria": "miniatura de modelo",
+   "proyecto": "hotel-tucan-suites",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-mastil-2.webp",
+   "bytes": 15592,
+   "categoria": "miniatura de modelo",
+   "proyecto": "mastil-2",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-plantilla-jjcc.webp",
+   "bytes": 52398,
+   "categoria": "miniatura de modelo",
+   "proyecto": "plantilla-estructural-lod-300",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-pumarrinri-banos.webp",
+   "bytes": 15280,
+   "categoria": "miniatura de modelo",
+   "proyecto": "pumarrinri-amazon-lodge",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/bx-pumarrinri-mod3a.webp",
+   "bytes": 21244,
+   "categoria": "miniatura de modelo",
+   "proyecto": "pumarrinri-amazon-lodge",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-1-640.webp",
+   "bytes": 86744,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-al-1.webp",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-1.webp",
+   "bytes": 342456,
+   "categoria": "imagen original",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-2-640.webp",
+   "bytes": 96236,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-al-2.webp",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-2.webp",
+   "bytes": 390788,
+   "categoria": "imagen original",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-3-1200.webp",
+   "bytes": 102854,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-al-3.webp",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-3-640.webp",
+   "bytes": 34168,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-al-3.webp",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-3.webp",
+   "bytes": 201866,
+   "categoria": "imagen original",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-4-1200.webp",
+   "bytes": 84518,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-al-4.webp",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-4-640.webp",
+   "bytes": 25922,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-al-4.webp",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-al-4.webp",
+   "bytes": 143514,
+   "categoria": "imagen original",
+   "proyecto": "alameda-central-uni",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-pb-1-640.webp",
+   "bytes": 60630,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-pb-1.webp",
+   "proyecto": "nuevo-pabellon-faua",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-pb-1.webp",
+   "bytes": 171592,
+   "categoria": "imagen original",
+   "proyecto": "nuevo-pabellon-faua",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-pb-2-640.webp",
+   "bytes": 58382,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-pb-2.webp",
+   "proyecto": "nuevo-pabellon-faua",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-pb-2.webp",
+   "bytes": 138164,
+   "categoria": "imagen original",
+   "proyecto": "nuevo-pabellon-faua",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-pb-3-640.webp",
+   "bytes": 39428,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/co-pb-3.webp",
+   "proyecto": "nuevo-pabellon-faua",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/co-pb-3.webp",
+   "bytes": 109328,
+   "categoria": "imagen original",
+   "proyecto": "nuevo-pabellon-faua",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/hero-3d.webp",
+   "bytes": 95720,
+   "categoria": "imagen original",
+   "proyecto": "inicio: portada 3D",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-1-1200.webp",
+   "bytes": 217100,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-1.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-1-640.webp",
+   "bytes": 65878,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-1.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-1.webp",
+   "bytes": 325264,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-2-1200.webp",
+   "bytes": 128176,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-2.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-2-640.webp",
+   "bytes": 44746,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-2.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-2.webp",
+   "bytes": 196300,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-3-640.webp",
+   "bytes": 119320,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-3.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-3.webp",
+   "bytes": 370762,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-4-1200.webp",
+   "bytes": 145354,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-4.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-4-640.webp",
+   "bytes": 49240,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-4.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-4.webp",
+   "bytes": 232698,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-5-640.webp",
+   "bytes": 37502,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-5.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-5.webp",
+   "bytes": 132392,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-6-1200.webp",
+   "bytes": 81176,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-6.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-6-640.webp",
+   "bytes": 29706,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-6.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-6.webp",
+   "bytes": 125816,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-7-1200.webp",
+   "bytes": 183326,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-7.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-7-640.webp",
+   "bytes": 65508,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-7.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-7.webp",
+   "bytes": 262386,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-8-1200.webp",
+   "bytes": 89684,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-8.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-8-640.webp",
+   "bytes": 33814,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-8.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-8.webp",
+   "bytes": 135946,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-9-1200.webp",
+   "bytes": 50714,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-9.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-9-640.webp",
+   "bytes": 19742,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-lag-9.webp",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-lag-9.webp",
+   "bytes": 76106,
+   "categoria": "imagen original",
+   "proyecto": "las-lagunas",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-1-640.webp",
+   "bytes": 23610,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-1.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-1.webp",
+   "bytes": 61072,
+   "categoria": "imagen original",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-2-1200.webp",
+   "bytes": 30318,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-2.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-2-640.webp",
+   "bytes": 15024,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-2.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-2.webp",
+   "bytes": 40774,
+   "categoria": "imagen original",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-3-1200.webp",
+   "bytes": 87616,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-3.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-3-640.webp",
+   "bytes": 34882,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-3.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-3.webp",
+   "bytes": 133326,
+   "categoria": "imagen original",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-4-1200.webp",
+   "bytes": 31678,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-4.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-4-640.webp",
+   "bytes": 13848,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-4.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-4.webp",
+   "bytes": 51200,
+   "categoria": "imagen original",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-5-1200.webp",
+   "bytes": 25246,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-5.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-5-640.webp",
+   "bytes": 12054,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-5.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-5.webp",
+   "bytes": 34148,
+   "categoria": "imagen original",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-6-1200.webp",
+   "bytes": 42730,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-6.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-6-640.webp",
+   "bytes": 19606,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ma-6.webp",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ma-6.webp",
+   "bytes": 57898,
+   "categoria": "imagen original",
+   "proyecto": "monte-alegre",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-1-1200.webp",
+   "bytes": 118110,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-1.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-1-640.webp",
+   "bytes": 44058,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-1.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-1.webp",
+   "bytes": 213062,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-2-1200.webp",
+   "bytes": 51082,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-2.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-2-640.webp",
+   "bytes": 20980,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-2.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-2.webp",
+   "bytes": 81428,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-3-1200.webp",
+   "bytes": 26342,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-3.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-3-640.webp",
+   "bytes": 12398,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-3.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-3.webp",
+   "bytes": 40584,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-4-1200.webp",
+   "bytes": 51198,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-4.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-4-640.webp",
+   "bytes": 20378,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-4.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-4.webp",
+   "bytes": 87626,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-5-640.webp",
+   "bytes": 63480,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-5.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-5.webp",
+   "bytes": 118478,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-6-640.webp",
+   "bytes": 68654,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-6.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-6.webp",
+   "bytes": 130164,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-7-1200.webp",
+   "bytes": 116070,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-7.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-7-640.webp",
+   "bytes": 45410,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-7.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-7.webp",
+   "bytes": 189406,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-8-640.webp",
+   "bytes": 32264,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/ob-ti-8.webp",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/ob-ti-8.webp",
+   "bytes": 94552,
+   "categoria": "imagen original",
+   "proyecto": "tiendas-3a",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-2-640.webp",
+   "bytes": 38346,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/pr-fr-2.webp",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-2.webp",
+   "bytes": 121078,
+   "categoria": "imagen original",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-3-1200.webp",
+   "bytes": 57130,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/pr-fr-3.webp",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-3-640.webp",
+   "bytes": 24986,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/pr-fr-3.webp",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-3.webp",
+   "bytes": 80014,
+   "categoria": "imagen original",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-4-640.webp",
+   "bytes": 102904,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/pr-fr-4.webp",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-4.webp",
+   "bytes": 159782,
+   "categoria": "imagen original",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-5-1200.webp",
+   "bytes": 115266,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/pr-fr-5.webp",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-5-640.webp",
+   "bytes": 46638,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/pr-fr-5.webp",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/pr-fr-5.webp",
+   "bytes": 161186,
+   "categoria": "imagen original",
+   "proyecto": "edificio-bicameralidad",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-boceto-1200.webp",
+   "bytes": 181124,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-boceto.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-boceto-640.webp",
+   "bytes": 72696,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-boceto.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-boceto.webp",
+   "bytes": 294012,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-det03-640.webp",
+   "bytes": 30644,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-det03.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-det03.webp",
+   "bytes": 76146,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-det05-640.webp",
+   "bytes": 18546,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-det05.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-det05.webp",
+   "bytes": 45562,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-lamina-a05-1200.webp",
+   "bytes": 55072,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-lamina-a05.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-lamina-a05-640.webp",
+   "bytes": 18460,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-lamina-a05.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-lamina-a05.webp",
+   "bytes": 212248,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-modelo-1200.webp",
+   "bytes": 57274,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-modelo.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-modelo-640.webp",
+   "bytes": 18636,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-modelo.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-modelo.webp",
+   "bytes": 269960,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-obra-1-640.webp",
+   "bytes": 93122,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-obra-1.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-obra-1.webp",
+   "bytes": 239174,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-obra-2-640.webp",
+   "bytes": 31770,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-obra-2.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-obra-2.webp",
+   "bytes": 45904,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-obra-3-640.webp",
+   "bytes": 22360,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/puck-obra-3.webp",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/puck-obra-3.webp",
+   "bytes": 31388,
+   "categoria": "imagen original",
+   "proyecto": "la-huaraca",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/sk-elev-1200.webp",
+   "bytes": 110414,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/sk-elev.webp",
+   "proyecto": "perfil: cuaderno",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/sk-elev-640.webp",
+   "bytes": 42584,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/sk-elev.webp",
+   "proyecto": "perfil: cuaderno",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/sk-elev.webp",
+   "bytes": 155590,
+   "categoria": "imagen original",
+   "proyecto": "perfil: cuaderno",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/sk-persp-640.webp",
+   "bytes": 41334,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/sk-persp.webp",
+   "proyecto": "perfil: cuaderno",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/sk-persp.webp",
+   "bytes": 70690,
+   "categoria": "imagen original",
+   "proyecto": "perfil: cuaderno",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/sk-plan-640.webp",
+   "bytes": 203560,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/sk-plan.webp",
+   "proyecto": "perfil: cuaderno",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/sk-plan.webp",
+   "bytes": 523426,
+   "categoria": "imagen original",
+   "proyecto": "perfil: cuaderno",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/tq-panorama-1200.webp",
+   "bytes": 18490,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/tq-panorama.webp",
+   "proyecto": "inicio: panorama",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/tq-panorama-640.webp",
+   "bytes": 8200,
+   "categoria": "variante responsiva",
+   "derivado_de": "img/tq-panorama.webp",
+   "proyecto": "inicio: panorama",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "img/tq-panorama.webp",
+   "bytes": 42194,
+   "categoria": "imagen original",
+   "proyecto": "inicio: panorama",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "models/m-casa-h.bim",
+   "bytes": 155619,
+   "categoria": "modelo BIM",
+   "proyecto": "casa-h",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-casa-nilo.bim",
+   "bytes": 95898,
+   "categoria": "modelo BIM",
+   "proyecto": "casa-nilo",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-casa-violeta.bim",
+   "bytes": 44951,
+   "categoria": "modelo BIM",
+   "proyecto": "casa-violeta",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-gocta-1a.bim",
+   "bytes": 259849,
+   "categoria": "modelo BIM",
+   "proyecto": "gocta-andes-lodge",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-gocta-1b.bim",
+   "bytes": 210412,
+   "categoria": "modelo BIM",
+   "proyecto": "gocta-andes-lodge",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-hotel-tucan.bim",
+   "bytes": 643726,
+   "categoria": "modelo BIM",
+   "proyecto": "hotel-tucan-suites",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-mastil-2.bim",
+   "bytes": 103009,
+   "categoria": "modelo BIM",
+   "proyecto": "mastil-2",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-plantilla-jjcc.bim",
+   "bytes": 290601,
+   "categoria": "modelo BIM",
+   "proyecto": "plantilla-estructural-lod-300",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-pumarrinri-banos.bim",
+   "bytes": 83891,
+   "categoria": "modelo BIM",
+   "proyecto": "pumarrinri-amazon-lodge",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/m-pumarrinri-mod3a.bim",
+   "bytes": 217889,
+   "categoria": "modelo BIM",
+   "proyecto": "pumarrinri-amazon-lodge",
+   "uso": "por slug desde bimreg.js"
+  },
+  {
+   "ruta": "models/pumarrinri-modulo.glb",
+   "bytes": 1489644,
+   "categoria": "modelo 3D de portada",
+   "proyecto": "inicio: portada 3D",
+   "uso": "referenciado"
+  },
+  {
+   "ruta": "og.png",
+   "bytes": 58770,
+   "categoria": "icono o tarjeta social",
+   "proyecto": "sitio",
+   "uso": "referenciado"
+  }
  ]
 }
