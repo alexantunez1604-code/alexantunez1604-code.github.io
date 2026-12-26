@@ -9,11 +9,11 @@ export default {
   naturaleza: "Proyecto propio",
   estado: null,
   destacado: null,
-  resumen: "Proyecto desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.",
+  resumen: "Proyecto desarrollado para {{credito:Para}}, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.",
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
   creditos: [["Proyecto y modelo","Alexander Antúnez"],["Para","BERMEZ"]],
   datos: [],
-  portada: { src: "cub-casa-nilo.webp", alt: "Modelo de diseño de Casa Nilo." },
+  portada: { src: "cub-casa-nilo.webp", alt: "Modelo de diseño de {{titulo}}." },
   relacionados: ["casa-violeta","casa-h","las-lagunas"],
   bloques: [
     { tipo: "modelos", titulo: "Modelo BIM", slugs: ["casa-nilo"] }

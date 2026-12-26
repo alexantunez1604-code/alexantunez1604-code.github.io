@@ -20,11 +20,11 @@ export default {
   bloques: [
     { tipo: "metodo" },
     { tipo: "ficha", titulo: "El encargo", filas: [
-      ["Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas."],
+      ["Encargo", "La escuela necesitaba una estructura que cubriera todo {{titulo}}, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas."],
       ["Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte"],
       ["Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay"],
       ["Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura"],
-      ["Equipo", { credito: "Equipo" }]
+      ["Equipo", "{{credito:Equipo}}"]
     ] }
   ]
 };

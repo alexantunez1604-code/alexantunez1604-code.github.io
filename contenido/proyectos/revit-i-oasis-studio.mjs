@@ -1,7 +1,7 @@
 export default {
   slug: "revit-i-oasis-studio",
   titulo: "Revit I",
-  subtitulo: "Curso de Oasis Studio",
+  subtitulo: "Curso de {{credito:Institución}}",
   periodo: null,
   lugar: null,
   disciplinas: ["Docencia"],
@@ -9,14 +9,14 @@ export default {
   naturaleza: "Docencia",
   estado: null,
   destacado: null,
-  resumen: "Curso Revit I, de nivel básico a intermedio: aprender haciendo, sobre un proyecto real.",
+  resumen: "Curso {{titulo}}, de nivel básico a intermedio: aprender haciendo, sobre un proyecto real.",
   participacion: { cargo: "Docente principal", alcance: "Nivel básico a intermedio, virtual, sobre un solo proyecto: vivienda unifamiliar." },
   creditos: [["Institución","Oasis Studio"]],
   datos: [["21","horas en 4 semanas, 3 horas por sesión"],["7","sesiones"]],
   portada: { dibujo: "sesiones", n: 7, rotulo: "7 sesiones de 3 horas", alt: "Siete láminas, una por cada sesión del curso" },
   relacionados: ["creatividad-01-faua-uni","maestria-esan","plantilla-estructural-lod-300"],
   bloques: [
-    { tipo: "figura", titulo: "Una sesión en pantalla", figura: "docencia", rotulo: "Revit I · Oasis Studio · 7 sesiones", cifra: "21 horas", leyenda: ["Diapositiva: sesión de 3 h", "Sesión en pantalla", "Un proyecto: vivienda"] },
+    { tipo: "figura", titulo: "Una sesión en pantalla", figura: "docencia", rotulo: "{{titulo}} · {{credito:Institución}} · 7 sesiones", cifra: "21 horas", leyenda: ["Diapositiva: sesión de 3 h", "Sesión en pantalla", "Un proyecto: vivienda"] },
     { tipo: "sesiones", titulo: "Sesión por sesión", nota: "Siete sesiones de tres horas.", sesiones: [
       ['Estructura','Introducción a Revit y estructura del proyecto arquitectónico',['Configuración inicial del archivo, unidades, niveles y ejes.','Vistas básicas: plantas, cortes y 3D.','Navegación eficiente y primeros atajos.'],'Comprensión estructural del sistema, evitando el modelado prematuro: primero se entiende cómo piensa Revit.','El estudiante comprende la lógica base del programa y estructura correctamente un archivo arquitectónico desde cero.'],
       ['Muros','Muros y configuración espacial básica',['Muros perimetrales e interiores de la vivienda.','Alturas y restricciones de los muros.','Revisión del proyecto con cortes automáticos.'],'Aprendizaje espacial y no gráfico: entender el proyecto en sección y volumen, no solo en planta.','El estudiante modela la envolvente básica del proyecto y comprende cómo las decisiones en planta afectan el espacio tridimensional.'],

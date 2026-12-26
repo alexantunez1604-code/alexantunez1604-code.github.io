@@ -18,7 +18,7 @@ function mostrar(l) {
   const c = l.querySelector(".ar-i").cloneNode(true); c.querySelectorAll("img").forEach((i) => { i.loading = "eager"; i.sizes = "300px"; }); zona.replaceChildren(c);
 }
 ["pointerover", "focusin"].forEach((t) => ol.addEventListener(t, (e) => { const l = e.target.closest(".ar"); if (l) mostrar(l); }));
-cabe.addEventListener("change", () => mostrar(vista || ol.querySelector(".ar:not([hidden])")));
+cabe.addEventListener("change", () => mostrar(vista && !vista.hidden ? vista : ol.querySelector(".ar:not([hidden])")));
 function aplicar(guardar) {
   const pal = plano(E.q).split(/\s+/).filter(Boolean); let n = 0;
   filas.forEach((l) => { const d = l.dataset, ok = (!E.disciplina || d.dis.split(" ").includes(E.disciplina)) && (!E.tipologia || d.tip === E.tipologia) && (!E.naturaleza || d.nat === E.naturaleza) && (!E.anio || d.anios.split(" ").includes(E.anio)) && pal.every((w) => l._q.includes(w)); l.hidden = !ok; n += ok; });

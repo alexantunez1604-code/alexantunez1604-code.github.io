@@ -7,6 +7,7 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { leer, propias, llano } from "./datos.mjs";
 import { rutas } from "../../src/plantillas/rutas.mjs";
+import { esc } from "../../src/plantillas/base.mjs";
 const raiz = path.resolve(import.meta.dirname, "../..");
 const compilar = (casos, dir) => new Promise((r) => execFile(process.execPath, [path.join(raiz, "node_modules/vite/bin/vite.js"), "build", "--outDir", dir, "--emptyOutDir", "--logLevel", "error"], { cwd: raiz, env: { ...process.env, SITIO_SIMULAR: Object.entries(casos).map((x) => x.join(":")).join(",") } }, (e, so, se) => r({ bien: !e, texto: so + se })));
 const CASOS = [
@@ -62,7 +63,18 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
   quiere("proyectos/pumarrinri-amazon-lodge/index.html", "Estudio Prueba", 3); quiere("proyectos/pumarrinri-amazon-lodge/index.html", B, 0); quiere("bim/index.html", "Proyecto: Estudio Prueba", 2); quiere("bim/index.html", "<small>Lodge Prueba</small>", 2); quiere("bim/index.html", "<small>Pumarrinri Amazon Lodge</small>", 0); quiere("bim/index.html", B, n(antes["bim/index.html"], B) - 2); quiere("index.html", "Estudio Prueba", 1); quiere("index.html", B, 0);
   for (const r of ["proyectos/gocta-andes-lodge/index.html", "proyectos/hotel-tucan-suites/index.html"]) if (n(w[r], B) !== n(antes[r], B)) g.push(`${r} cambió y no debía`);
   salida.push(["Un cambio de estudio en Pumarrinri", "llega a la portada, su ficha, sus dos modelos y la biblioteca, sin tocar otros proyectos", g]);
-  { const e = await leer({}, igual, (p) => (p.slug === "la-huaraca" ? { ...p, creditos: [["Institución", "Escuela"]] } : p)).then(() => "", (x) => x.message); salida.push(["Una fila cita un crédito que no existe", "la compilación se rechaza", /cita el crédito/.test(e) ? [] : [e || "se aceptó"]]); }
+  /* cambiar título, créditos o año de cualquier proyecto no deja el valor anterior en su ficha, en sus modelos ni en la biblioteca */
+  const viejos = [], base = COMPLETO.proyectos; let cambios = 0;
+  const trozos = (w, p) => { const t = [w[`proyectos/${p.slug}/index.html`].match(/<article>[\s\S]*?(?=<aside)/)[0]], s = p.bloques.flatMap((b) => b.slugs || []); for (const x of s) t.push(w["bim/index.html"].match(new RegExp(`<li><a class="bl" href="/bim/\\?modelo=${x}#[\\s\\S]*?</li>`))[0]); return t; };
+  for (const p of base) {
+    const nuevos = p.creditos.map((c, i) => [c[0], `Crédito Nuevo ${i}`]), propio = p.naturaleza === "Proyecto propio" && /^\d{4}$/.test(p.periodo?.etiqueta || "");
+    const W = rutas(await leer({}, igual, (q) => (q.slug === p.slug ? { ...q, titulo: "Obra Nueva", creditos: nuevos, ...(propio ? { periodo: { inicio: 1999, fin: 1999, etiqueta: "1999" } } : {}) } : q)));
+    const antesT = trozos(antes, p), ahora = trozos(W, p);
+    for (const v of [p.titulo, ...p.creditos.map((c) => c[1]), ...(propio ? [p.periodo.etiqueta] : [])]) { cambios++; const re = new RegExp(`(?<![\\p{L}\\d])${esc(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d])`, "u"); ahora.forEach((h, i) => { if (re.test(h)) viejos.push(`${p.slug}, ${i ? "tarjeta de modelo " + i : "ficha"}: queda «${v}» (${h.match(re).index})`); }); if (!antesT.some((h) => re.test(h))) viejos.push(`${p.slug}: la comprobación no encontraba «${v}» ni antes`); }
+  }
+  salida.push(["Cambio de título, créditos y año, proyecto por proyecto", `${cambios} datos cambiados; ninguno anterior queda en fichas, modelos ni biblioteca`, viejos]);
+  { const e = await leer({}, igual, (p) => (p.slug === "mastil-2" ? { ...p, bloques: [...p.bloques, { tipo: "modelos", titulo: "Otro", slugs: ["gocta-1b"] }] } : p)).then(() => "", (x) => x.message); salida.push(["Un modelo reclamado por dos proyectos", "la compilación se rechaza y nombra a ambos", /gocta-1b/.test(e) && /mastil-2/.test(e) && /gocta-andes-lodge/.test(e) ? [] : [e || "se aceptó"]]); }
+  { const e = await leer({}, igual, (p) => (p.slug === "la-huaraca" ? { ...p, creditos: [["Institución", "Escuela"]] } : p)).then(() => "", (x) => x.message); salida.push(["Una fila cita un crédito que no existe", "la compilación se rechaza", /cita \{\{credito:Equipo\}\}/.test(e) ? [] : [e || "se aceptó"]]); }
 }
 /* una mención escrita sin marcar se rechaza, esté el proyecto publicado, privado o en borrador */
 for (const estado of ["publicado", "privado", "borrador"]) {

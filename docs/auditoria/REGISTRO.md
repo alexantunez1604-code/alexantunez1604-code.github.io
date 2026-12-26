@@ -16,6 +16,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 10 | `c0ce540` | **Aprobada** | 9.6 | 7.00 (califica la versión publicada de referencia) |
 | 2 | 1 | `a43919f` | Rechazada | 8.6 | 8.56 (primera nota del rediseño) |
 | 2 | 2 | `cdf8ea3` | Rechazada | 9.0 | 8.83 |
+| 2 | 3 | `6d0852c` | Rechazada | 9.2 | 8.94 |
 
 ## Etapa 1 · Iteración 1
 
@@ -165,3 +166,14 @@ Codex dio por resueltas E2-01, E2-02, E2-03, E2-04, E2-05, E2-07 y E2-08. Quedar
 | E2-16 | media | El crédito de los modelos BIM se escribía en `registry.py` y no seguía al del proyecto | Atendida: crédito y nombre del conjunto salen del proyecto. `src/bimreg.js` se regeneró con su guion |
 | E2-17 | baja | Tras una búsqueda vacía quedaban dos filas señaladas | Atendida, con prueba |
 | E2-09 a E2-14 | baja | Ver iteración 1 | Corresponden a las etapas 3 a 6 |
+
+## Etapa 2 · Iteración 3
+
+Codex dio por resueltas E2-06, E2-15 y E2-17. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E2-16 | media | Las descripciones de los modelos repetían nombres, años y autorías escritos a mano | Atendida de raíz: fichas y modelos citan esos datos (`{{titulo}}`, `{{periodo}}`, `{{credito:Para}}`). La prueba cambia título, créditos y año de los 20 proyectos, uno por uno, y exige que no quede ningún valor anterior |
+| E2-18 | baja | Dos proyectos podían reclamar el mismo modelo | Atendida: la compilación se detiene y nombra a ambos |
+| E2-19 | baja | Al recuperar el ancho podía quedar la imagen de un registro oculto | Atendida, con prueba |
+| E2-09 a E2-14 | baja | Ver iteraciones 1 y 2 | Corresponden a las etapas 3 a 6 |

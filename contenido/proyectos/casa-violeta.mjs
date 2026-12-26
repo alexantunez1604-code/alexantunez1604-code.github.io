@@ -13,7 +13,7 @@ export default {
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
   creditos: [["Proyecto y modelo","Alexander Antúnez"]],
   datos: [],
-  portada: { src: "cub-casa-violeta.webp", alt: "Modelo de diseño de Casa Violeta." },
+  portada: { src: "cub-casa-violeta.webp", alt: "Modelo de diseño de {{titulo}}." },
   relacionados: ["casa-nilo","casa-h","mastil-2"],
   bloques: [
     { tipo: "modelos", titulo: "Modelo BIM", slugs: ["casa-violeta"] }

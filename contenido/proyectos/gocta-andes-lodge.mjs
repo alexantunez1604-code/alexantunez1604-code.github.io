@@ -13,7 +13,7 @@ export default {
   participacion: { cargo: null, alcance: "Modelado y coordinación BIM. Coordinación con JJCC Ingenieros para resolver incompatibilidades." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],
   datos: [],
-  portada: { src: "cub-gocta-1b.webp", alt: "Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura." },
+  portada: { src: "cub-gocta-1b.webp", alt: "Modelo BIM del Módulo 1B de {{titulo}}, con cubierta, muros y estructura." },
   relacionados: ["pumarrinri-amazon-lodge","plantilla-estructural-lod-300","hotel-tucan-suites"],
   bloques: [
     { tipo: "modelos", titulo: "Modelos del conjunto", slugs: ["gocta-1b","gocta-1a"] },

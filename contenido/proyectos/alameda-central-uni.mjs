@@ -13,16 +13,16 @@ export default {
   participacion: null,
   creditos: [],
   datos: [],
-  portada: { src: "por-alameda.webp", titulo: "Alameda Central UNI", detalle: "Render de la lámina 2.", alt: "Render de la alameda: una plaza de piso rojizo con estudiantes, árboles altos y, al fondo, un pabellón de ladrillo con celosía." },
+  portada: { src: "por-alameda.webp", titulo: "{{titulo}}", detalle: "Render de la lámina 2.", alt: "Render de la alameda: una plaza de piso rojizo con estudiantes, árboles altos y, al fondo, un pabellón de ladrillo con celosía." },
   relacionados: ["nuevo-pabellon-faua","paisaje-costero-tuquillo","la-huaraca"],
   bloques: [
     { tipo: "laminas", titulo: "Láminas", fotos: [
       { src: "co-al-1.webp", rotulo: "Lámina L01", pie: "Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva.",
-        titulo: "Alameda Central UNI, lámina L01", detalle: "Movilidad entre la ciudad y la UNI, planta del tramo FAUA, FIC y Pabellón J, lecturas del sitio y perspectiva.",
-        alt: "Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles." },
+        titulo: "{{titulo}}, lámina L01", detalle: "Movilidad entre la ciudad y la UNI, planta del tramo FAUA, FIC y Pabellón J, lecturas del sitio y perspectiva.",
+        alt: "Lámina L01 de la propuesta {{titulo}}: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles." },
       { src: "co-al-2.webp", rotulo: "Lámina L02", pie: "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
-        titulo: "Alameda Central UNI, lámina L02", detalle: "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
-        alt: "Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales." }
+        titulo: "{{titulo}}, lámina L02", detalle: "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
+        alt: "Lámina L02 de la propuesta {{titulo}}: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales." }
     ] },
     { tipo: "laminas", ancho: true, titulo: "Detalle de las láminas", fotos: [
       { src: "co-al-3.webp", rotulo: "Detalle de L01", pie: "Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta.",

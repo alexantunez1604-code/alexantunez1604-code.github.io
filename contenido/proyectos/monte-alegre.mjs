@@ -17,7 +17,7 @@ export default {
   relacionados: ["alpes-2", "tiendas-3a", "las-lagunas"],
   /* frases de este proyecto que se citan en Perfil */
   menciones: {
-    monte: "Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con valorización semanal."
+    monte: "{{titulo}} (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con valorización semanal."
   },
   bloques: [
     { tipo: "cifras", titulo: "Lo controlado", cifras: [
@@ -28,22 +28,22 @@ export default {
     { tipo: "alcance", titulo: "Alcance", items: ["Coordinación y supervisión del enchape de 23 baños (46 ambientes) en 9 departamentos y 3 niveles.", "Control de 2,981 m² con valorización semanal durante cerca de dos meses."], exigio: "Aprobar las partidas de 23 baños con criterios de verticalidad y de espesor de juntas, con una tolerancia máxima de 1 mm en las juntas." },
     { tipo: "galeria", titulo: "Registro en obra", nota: "Fotografías del registro de obra, publicadas con autorización.", fotos: [
       { src: "ob-ma-5.webp", rotulo: "Juntas", pie: "Revestimiento con crucetas en la esquina: control del espesor de juntas.",
-        titulo: "Crucetas en la esquina", detalle: "Monte Alegre, Surco. Control del espesor de juntas.",
+        titulo: "Crucetas en la esquina", detalle: "{{titulo}}, Surco. Control del espesor de juntas.",
         alt: "Esquina de un baño con revestimiento colocado con crucetas entre las piezas." },
       { src: "ob-ma-4.webp", rotulo: "Esquinas", pie: "Encuentro en esquina, con juntas alineadas en ambos planos.",
-        titulo: "Encuentro en esquina", detalle: "Monte Alegre, Surco.",
+        titulo: "Encuentro en esquina", detalle: "{{titulo}}, Surco.",
         alt: "Esquina interior de un baño donde las juntas de los dos muros se encuentran alineadas." },
       { src: "ob-ma-3.webp", rotulo: "Pisos", pie: "Piso de formato grande, con junta fina y continua.",
-        titulo: "Piso de formato grande", detalle: "Monte Alegre, Surco.",
+        titulo: "Piso de formato grande", detalle: "{{titulo}}, Surco.",
         alt: "Piso de piezas de formato grande con una junta fina y continua." },
       { src: "ob-ma-1.webp", rotulo: "Patrones", pie: "Muro en espiga: arranque del patrón y corte en la parte alta.",
-        titulo: "Muro en espiga, arranque", detalle: "Monte Alegre, Surco.",
+        titulo: "Muro en espiga, arranque", detalle: "{{titulo}}, Surco.",
         alt: "Muro revestido en patrón espiga, con el borde superior cortado en zigzag." },
       { src: "ob-ma-2.webp", rotulo: "Patrones", pie: "Muro en espiga, con juntas continuas.",
-        titulo: "Muro en espiga, detalle", detalle: "Monte Alegre, Surco.",
+        titulo: "Muro en espiga, detalle", detalle: "{{titulo}}, Surco.",
         alt: "Detalle de piezas rectangulares colocadas en espiga, con juntas continuas." },
       { src: "ob-ma-6.webp", rotulo: "Pisos", pie: "Piso decorativo con su zócalo, junto al mueble de baño.",
-        titulo: "Piso decorativo y zócalo", detalle: "Monte Alegre, Surco.",
+        titulo: "Piso decorativo y zócalo", detalle: "{{titulo}}, Surco.",
         alt: "Piso decorativo con zócalo del mismo diseño, junto a un mueble de baño." }
     ] }
   ]

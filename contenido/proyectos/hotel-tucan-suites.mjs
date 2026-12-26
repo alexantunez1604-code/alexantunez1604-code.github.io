@@ -13,7 +13,7 @@ export default {
   participacion: { cargo: null, alcance: "Levantamiento 3D y modelado BIM." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],
   datos: [],
-  portada: { src: "cub-hotel-tucan.webp", alt: "Modelo BIM del Hotel Tucán Suites, de varios niveles, sobre su terreno." },
+  portada: { src: "cub-hotel-tucan.webp", alt: "Modelo BIM del {{titulo}}, de varios niveles, sobre su terreno." },
   relacionados: ["gocta-andes-lodge","pumarrinri-amazon-lodge","mastil-2"],
   bloques: [
     { tipo: "modelos", titulo: "Modelo BIM", slugs: ["hotel-tucan"] }

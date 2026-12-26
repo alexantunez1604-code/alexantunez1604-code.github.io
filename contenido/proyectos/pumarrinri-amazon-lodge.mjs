@@ -13,7 +13,7 @@ export default {
   participacion: { cargo: null, alcance: "Modelado y coordinación BIM." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],
   datos: [],
-  portada: { src: "cub-pumarrinri-mod3a.webp", alt: "Modelo BIM del Módulo 3A de Pumarrinri Amazon Lodge: edificación de madera sobre terreno en pendiente." },
+  portada: { src: "cub-pumarrinri-mod3a.webp", alt: "Modelo BIM del Módulo 3A de {{titulo}}: edificación de madera sobre terreno en pendiente." },
   relacionados: ["gocta-andes-lodge","la-huaraca","hotel-tucan-suites"],
   /* modelo y vista fija de la portada del sitio */
   activos: ["hero-3d.webp"], modelo3d: "pumarrinri-modulo.glb",

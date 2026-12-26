@@ -17,7 +17,7 @@ export default {
   relacionados: ["las-lagunas", "monte-alegre", "gocta-andes-lodge"],
   /* frases de este proyecto que se citan en Perfil */
   menciones: {
-    edificio: "Edificio de la Bicameralidad (Jr. Abancay)",
+    edificio: "{{titulo}} (Jr. Abancay)",
     informes: "12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.",
     diferencia: "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM."
   },
@@ -40,18 +40,18 @@ export default {
       ["Modelo central en la nube", "Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built."],
       ["Interferencias validadas en campo", "Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra."]
     ] },
-    { tipo: "galeria", titulo: "Registro en obra", nota: "Fotografías de obra del Edificio de la Bicameralidad.", fotos: [
+    { tipo: "galeria", titulo: "Registro en obra", nota: "Fotografías de obra del {{titulo}}.", fotos: [
       { src: "pr-fr-2.webp", rotulo: "En obra", pie: "Frente a los paños de vidrio de la fachada.",
-        titulo: "En obra, frente a los paños de vidrio", detalle: "Edificio de la Bicameralidad, Fractal.",
+        titulo: "En obra, frente a los paños de vidrio", detalle: "{{titulo}}, Fractal.",
         alt: "Alexander Antúnez con casco y chaleco de Fractal junto a los paños de vidrio de la fachada, con el Palacio Legislativo y una bandera del Perú al fondo.", encuadre: "60% 40%" },
       { src: "pr-fr-3.webp", rotulo: "Escalera", pie: "Caja de escalera con barandas de vidrio, en acabados.",
-        titulo: "Caja de escalera con barandas de vidrio", detalle: "Edificio de la Bicameralidad, Fractal.",
+        titulo: "Caja de escalera con barandas de vidrio", detalle: "{{titulo}}, Fractal.",
         alt: "Vista cenital de una caja de escalera de planta poligonal, con barandas de vidrio y piso gris; arriba a la izquierda, personal de obra con chalecos naranjas.", encuadre: "35% 50%" },
       { src: "pr-fr-4.webp", rotulo: "Escalera", pie: "Caja de escalera en ejecución, con andamios y cinta de seguridad.",
-        titulo: "Caja de escalera en ejecución", detalle: "Edificio de la Bicameralidad, Fractal.",
+        titulo: "Caja de escalera en ejecución", detalle: "{{titulo}}, Fractal.",
         alt: "Vista cenital de una caja de escalera en ejecución, con andamios, cinta amarilla de seguridad y dos operarios con casco azul trabajando en un descanso.", encuadre: "50% 30%" },
       { src: "pr-fr-5.webp", rotulo: "Fachada", pie: "Trabajos en la fachada desde andamio.",
-        titulo: "Trabajos en fachada desde andamio", detalle: "Edificio de la Bicameralidad, Fractal.",
+        titulo: "Trabajos en fachada desde andamio", detalle: "{{titulo}}, Fractal.",
         alt: "Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vidrio en el último nivel.", encuadre: "45% 40%" }
     ] }
   ]

@@ -7,12 +7,12 @@ import { leer } from "./datos.mjs";
 const RAIZ = path.resolve(import.meta.dirname, "../..").replace(/\\/g, "/");
 
 const SIMULAR = Object.fromEntries((process.env.SITIO_SIMULAR || "").split(",").filter(Boolean).map((x) => x.split(":")));
-let reservados = { modelos: [], archivos: [] };
+let reservados = { modelos: [], archivos: [] }, modelos = {};
 async function paginas() {
   const dir = `${RAIZ}/src/plantillas`, v = Math.max(...fs.readdirSync(dir).map((f) => fs.statSync(`${dir}/${f}`).mtimeMs));
   const { rutas } = await import(`${pathToFileURL(`${dir}/rutas.mjs`).href}?v=${v}`);
   const D = await leer(SIMULAR);
-  reservados = D.reservados;
+  reservados = D.reservados; modelos = D.modelos;
   return D.revisar(rutas(D));
 }
 
@@ -30,11 +30,11 @@ export default function sitio() {
     load(s) { const r = s.replace(/\\/g, "/"); if (r.startsWith(RAIZ + "/") && r.endsWith(".html")) return mapa[r.slice(RAIZ.length + 1)]; },
     configResolved(c) { salida = path.resolve(c.root, c.build.outDir); },
     /* Las figuras de proyectos no publicados no llegan al navegador: se quita su importación si ninguna página la usa */
-    /* el registro BIM que llega al navegador solo contiene los modelos publicados */
+    /* el registro BIM que llega al navegador solo contiene los modelos publicados, con sus citas resueltas */
     transform(t, s) {
       if (s.replace(/\\/g, "/").endsWith("src/js/figuras.js")) { const todo = Object.values(mapa).join(""); return t.replace(/(\w+): \(\) => import\("\.\.\/anatomy\/\w+\.js"\),?/g, (m, k) => (todo.includes(`data-fig="${k}"`) ? m : "")); }
-      if (!reservados.modelos.length || !s.replace(/\\/g, "/").endsWith("src/bimreg.js")) return;
-      const R = Function(t.replace(/^[\s\S]*?export default/, "return "))(); R.models = R.models.filter((m) => !reservados.modelos.includes(m.slug));
+      if (!s.replace(/\\/g, "/").endsWith("src/bimreg.js")) return;
+      const R = Function(t.replace(/^[\s\S]*?export default/, "return "))(); R.models = R.models.filter((m) => modelos[m.slug]).map((m) => modelos[m.slug]);
       return "export default " + JSON.stringify(R);
     },
     closeBundle() { for (const f of reservados.archivos) fs.rmSync(path.join(salida, f), { force: true }); },

@@ -1,7 +1,7 @@
 export default {
   slug: "creatividad-01-faua-uni",
   titulo: "Creatividad 01",
-  subtitulo: "Cátedra en la FAUA-UNI",
+  subtitulo: "Cátedra en la {{credito:Institución}}",
   periodo: { inicio: 2023, fin: 2023, etiqueta: "Ciclos 2023-1 y 2023-2" },
   lugar: null,
   disciplinas: ["Docencia"],
@@ -9,7 +9,7 @@ export default {
   naturaleza: "Docencia",
   estado: null,
   destacado: null,
-  resumen: "Asistencia principal de la cátedra de Augusto Ortiz de Zevallos, en el primer ciclo de la carrera.",
+  resumen: "Asistencia principal de la cátedra de {{credito:Docente}}, en el primer ciclo de la carrera.",
   participacion: { cargo: "Asistente principal de cátedra", alcance: "Críticas, evaluaciones y acompañamiento de los alumnos." },
   creditos: [["Docente","Augusto Ortiz de Zevallos"],["Institución","FAUA-UNI"]],
   datos: [["53","alumnos en cada ciclo"],["2","cierres de ciclo: EXPO FAUA 2023-1 y 2023-2"]],

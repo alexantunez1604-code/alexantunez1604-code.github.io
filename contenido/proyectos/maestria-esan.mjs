@@ -1,7 +1,7 @@
 export default {
   slug: "maestria-esan",
   titulo: "Maestría en Gestión y Desarrollo Inmobiliario",
-  subtitulo: "Cátedra en ESAN",
+  subtitulo: "Cátedra en {{credito:Institución}}",
   periodo: { inicio: "2023-08", fin: "2023-12", etiqueta: "2023-2, de agosto a diciembre de 2023" },
   lugar: null,
   disciplinas: ["Docencia"],
@@ -9,7 +9,7 @@ export default {
   naturaleza: "Docencia",
   estado: null,
   destacado: null,
-  resumen: "Asistencia principal de la cátedra de Augusto Ortiz de Zevallos en la maestría.",
+  resumen: "Asistencia principal de la cátedra de {{credito:Docente}} en la maestría.",
   participacion: { cargo: "Asistente principal de cátedra", alcance: "Organización de la clase, las presentaciones y las notas del docente." },
   creditos: [["Docente","Augusto Ortiz de Zevallos"],["Institución","ESAN"]],
   datos: [],

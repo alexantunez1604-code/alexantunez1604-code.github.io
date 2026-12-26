@@ -19,6 +19,12 @@ export function creditoModelo(p) {
   const l = c.map(([a, b], i) => `${a}: ${b}${!i && p.naturaleza === "Proyecto propio" && p.periodo ? `, ${p.periodo.etiqueta}` : ""}`);
   return [...l, ...(para ? [`para ${para}`] : [])].join(" · ");
 }
+/* Citas dentro de una ficha y en las descripciones de sus modelos: {{titulo}}, {{subtitulo}}, {{lugar}}, {{periodo}} o {{credito:Rótulo}}. Así un nombre,
+   una fecha o una atribución se escriben una sola vez */
+export function citar(x, p, mal) {
+  const de = (t) => t.replace(/\{\{([^}]*)\}\}/g, (m, k) => { const v = k.startsWith("credito:") ? p.creditos.find((c) => c[0] === k.slice(8))?.[1] : { titulo: p.titulo, subtitulo: p.subtitulo, lugar: p.lugar, periodo: p.periodo?.etiqueta }[k]; if (!v) { mal(`cita ${m}, que no existe en contenido/proyectos/${p.slug}.mjs`); return ""; } return v.includes("{{") ? de(v) : v; });
+  return typeof x === "string" ? de(x) : Array.isArray(x) ? x.map((y) => citar(y, p, mal)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, citar(y, p, mal)])) : x;
+}
 const mes = (f, sin) => { const [a, m] = String(f).split("-"); return a * 12 + (Number(m) || sin); };
 export const clave = (p) => (p.periodo ? mes(p.periodo.fin, 12) * 1e5 + mes(p.periodo.inicio, 1) : 0);
 export const anios = (p) => { if (!p.periodo) return []; const [a, b] = [p.periodo.inicio, p.periodo.fin].map((f) => parseInt(f, 10)); return Array.from({ length: b - a + 1 }, (_, i) => a + i); };
@@ -86,11 +92,11 @@ export function delata(p, texto, compartidos, modelos, vistas = []) {
 /* alterar y alterarFicha: cambian los datos comunes o una ficha en memoria; también son solo para esa prueba */
 export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) => p) {
   const sitio = alterar({ ...(await cargar(path.join(RAIZ, "contenido/sitio.mjs"))) });
-  const dir = path.join(RAIZ, "contenido/proyectos"), todos = [], fallos = [];
+  const dir = path.join(RAIZ, "contenido/proyectos"), todos = [], fallos = [], dueno = {};
   const { default: REG } = await cargar(path.join(RAIZ, "src/bimreg.js"));
   const modelos = Object.fromEntries(REG.models.map(({ credit, ...m }) => [m.slug, m]));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && (!x.startsWith("_") || simular[x.slice(1, -4)]))) {
-    const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), p = simular[o.slug] ? { ...o, publicacion: simular[o.slug] } : o, mal = (t) => fallos.push(`${f}: ${t}`);
+    const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), mal = (t) => fallos.push(`${f}: ${t}`), p = { ...citar(o, o, mal), ...(simular[o.slug] ? { publicacion: simular[o.slug] } : {}) };
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
     OBLIGATORIOS.forEach((k) => o[k] || mal(`falta «${k}»`));
     if (p.slug + ".mjs" !== f.replace(/^_/, "")) mal("el nombre del archivo debe ser igual al slug");
@@ -101,12 +107,12 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
     ["disciplinas", "creditos", "datos", "relacionados", "activos", "bloques"].forEach((k) => p[k] && !Array.isArray(p[k]) && mal(`«${k}» debe ser una lista`));
     if (p.publicacion && !["publicado", "borrador", "privado"].includes(p.publicacion)) mal("publicacion debe ser publicado, borrador o privado");
     if (p.naturaleza === "Colaboración profesional" && !(p.creditos || []).length) mal("una colaboración debe llevar créditos");
-    p.bloques = (p.bloques || []).map((b) => (b.tipo === "ficha" ? { ...b, filas: b.filas.map(([t, v]) => { if (!v?.credito) return [t, v]; const c = p.creditos.find((x) => x[0] === v.credito); if (!c) mal(`la fila «${t}» cita el crédito «${v.credito}», que no existe`); return [t, c?.[1] || ""]; }) } : b));
     const fotos = [p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])].filter((x) => x && x.src);
     (p.activos || []).forEach((x) => { try { medidas(x); } catch (e) { mal(e.message); } });
     fotos.forEach((x) => { try { medidas(x.src); } catch (e) { mal(e.message); } if (!x.alt) mal(`${x.src} sin texto alternativo`); });
     (p.bloques || []).flatMap((b) => b.slugs || []).forEach((s) => modelos[s] || mal(`modelo BIM «${s}» inexistente`));
-    p.bloques.flatMap((b) => b.slugs || []).forEach((s) => { if (modelos[s]) Object.assign(modelos[s], { credit: creditoModelo(p), proj: modelos[s].proj || p.titulo }); });
+    /* cada modelo tiene un solo proyecto dueño, y de él salen su crédito y las citas de sus textos */
+    for (const s of new Set((p.bloques || []).flatMap((b) => b.slugs || []))) { const m = modelos[s]; if (!m) continue; if (dueno[s]) { mal(`el modelo «${s}» ya pertenece a contenido/proyectos/${dueno[s]}.mjs; un modelo solo puede tener un proyecto`); continue; } dueno[s] = p.slug; modelos[s] = { ...citar({ ...m, proj: m.proj || "{{titulo}}" }, p, (t) => mal(`modelo «${s}» (tools/bim/registry.py): ${t}`)), credit: creditoModelo(p) }; }
     todos.push(p);
   }
   const publicos = todos.filter((p) => (p.publicacion || "publicado") === "publicado"), ids = new Set(todos.map((p) => p.slug));

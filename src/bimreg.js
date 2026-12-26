@@ -8,7 +8,7 @@ export default {
    "tags": [
     "Bienestudio 2025"
    ],
-   "lede": "Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.",
+   "lede": "Módulo 1B del {{titulo}}: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.",
    "n": 2181,
    "shown": 2099,
    "types": 130,
@@ -25,7 +25,7 @@ export default {
    "tags": [
     "Bienestudio 2025"
    ],
-   "lede": "Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.",
+   "lede": "Módulo 1A del {{titulo}}. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.",
    "n": 1546,
    "shown": 1424,
    "types": 161,
@@ -38,12 +38,12 @@ export default {
   {
    "slug": "hotel-tucan",
    "g": "inf",
-   "title": "Hotel Tucán Suites",
-   "proj": "Levantamiento 3D en BIM",
+   "title": "{{titulo}}",
+   "proj": "{{subtitulo}}",
    "tags": [
     "Bienestudio 2025"
    ],
-   "lede": "Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.",
+   "lede": "Levantamiento 3D en BIM del {{titulo}}, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.",
    "n": 2394,
    "shown": 2048,
    "types": 76,
@@ -60,7 +60,7 @@ export default {
    "tags": [
     "Bienestudio 2025"
    ],
-   "lede": "Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.",
+   "lede": "Módulo 3A del {{titulo}}, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.",
    "n": 752,
    "shown": 740,
    "types": 65,
@@ -77,7 +77,7 @@ export default {
    "tags": [
     "Bienestudio 2025"
    ],
-   "lede": "Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera.",
+   "lede": "Baños nuevos de la recepción del {{titulo}}, con estructura de madera.",
    "n": 709,
    "shown": 686,
    "types": 55,
@@ -90,12 +90,12 @@ export default {
   {
    "slug": "plantilla-jjcc",
    "g": "mue",
-   "title": "Plantilla estructural LOD 300",
-   "proj": "Acero y concreto",
+   "title": "{{titulo}}",
+   "proj": "{{subtitulo}}",
    "tags": [
     "Modelo de muestra"
    ],
-   "lede": "Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros.",
+   "lede": "{{titulo}} en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para {{credito:Para}}.",
    "n": 1799,
    "shown": 1302,
    "types": 49,
@@ -108,12 +108,12 @@ export default {
   {
    "slug": "casa-violeta",
    "g": "dis",
-   "title": "Casa Violeta",
-   "proj": "Casa habitación en Huarmey",
+   "title": "{{titulo}}",
+   "proj": "{{subtitulo}} en {{lugar}}",
    "tags": [
     "2022"
    ],
-   "lede": "Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda.",
+   "lede": "{{subtitulo}} en {{lugar}}, sobre un lote de 10×20 m. Proyecto y modelo de {{credito:Proyecto y modelo}}, {{periodo}}. El entorno se recortó a 5 m alrededor de la vivienda.",
    "n": 88,
    "shown": 85,
    "types": 38,
@@ -126,12 +126,12 @@ export default {
   {
    "slug": "casa-h",
    "g": "dis",
-   "title": "Casa H",
-   "proj": "Encargo particular",
+   "title": "{{titulo}}",
+   "proj": "{{subtitulo}}",
    "tags": [
     "2024"
    ],
-   "lede": "Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.",
+   "lede": "{{titulo}}, encargo independiente de {{periodo}} para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.",
    "n": 424,
    "shown": 342,
    "types": 63,
@@ -144,12 +144,12 @@ export default {
   {
    "slug": "casa-nilo",
    "g": "dis",
-   "title": "Casa Nilo",
-   "proj": "Proyecto para BERMEZ",
+   "title": "{{titulo}}",
+   "proj": "Proyecto para {{credito:Para}}",
    "tags": [
     "2022"
    ],
-   "lede": "Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.",
+   "lede": "{{titulo}}, proyecto de {{periodo}} desarrollado para {{credito:Para}}, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.",
    "n": 804,
    "shown": 600,
    "types": 76,
@@ -162,12 +162,12 @@ export default {
   {
    "slug": "mastil-2",
    "g": "dis",
-   "title": "Mástil 2",
-   "proj": "Proyecto con BERMEZ y SRT",
+   "title": "{{titulo}}",
+   "proj": "{{subtitulo}}",
    "tags": [
     "2024"
    ],
-   "lede": "Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.",
+   "lede": "{{titulo}}, proyecto de {{periodo}} desarrollado para {{credito:Para}}, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.",
    "n": 841,
    "shown": 683,
    "types": 50,
