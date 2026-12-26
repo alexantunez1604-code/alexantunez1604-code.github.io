@@ -98,11 +98,17 @@ const G = {
   /* lo que narran las figuras sale de la ficha; la cifra grande no cambia mientras se mueven */
   async figuras() {
     const p = await open(1440, 900);
+    for (const n of [175, 197, 215]) {
+      const { identifier } = await p.send("Page.addScriptToEvaluateOnNewDocument", { source: `document.addEventListener('readystatechange',()=>{const e=document.querySelector('[data-k=dre]');if(e)e.dataset.total=${n}})` });
+      await ir(p, "/proyectos/edificio-bicameralidad/"); await espera(p, "!!document.querySelector('.v-dre i')");
+      const v = JSON.parse(await p.ev("(()=>{const z=document.querySelector('.v-dre'),c=[...z.querySelectorAll('i.ok')],t=z.parentNode.querySelector('.vd'),l=[];z.scrollIntoView({block:'center'});for(const i of [0,99,c.length-1]){const b=c[i].getBoundingClientRect();z.dispatchEvent(new PointerEvent('pointermove',{clientX:b.x+b.width/2,clientY:b.y+b.height/2,bubbles:true}));l.push([i+1,t.textContent])}return JSON.stringify({n:c.length,l})})()"));
+      ok("figuras", `matriz de ${n} puntos: cada celda se lee a sí misma`, v.n === n && v.l.every(([k, x]) => x.startsWith(`Punto ${k} de ${n},`)), JSON.stringify(v)); await p.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
+    }
     for (const [r, k, n, ms] of [["/", "concursos", "los tres cajones con sus láminas y páginas", 7500], ["/proyectos/revit-i-oasis-studio/", "docencia", "las siete sesiones de la ficha", 9500], ["/proyectos/edificio-bicameralidad/", "balanza", "el porcentaje de la ficha", 5200], ["/proyectos/monte-alegre/", "obra", "la tolerancia de la ficha", 5600]]) {
       await ir(p, r); await p.send("Emulation.setFocusEmulationEnabled", { enabled: true });
       await p.ev(`document.querySelector('[data-fig=${k}]').scrollIntoView({block:'center'})`); await espera(p, `!!document.querySelector('[data-fig=${k}] .iso svg')`); await sleep(300);
       const v = JSON.parse(await p.ev(`(async()=>{const e=document.querySelector('[data-fig=${k}]'),c=e.querySelector('.m-fig'),l=e.querySelector('.lbl'),b=e.querySelector('.big'),s=new Set([l.textContent]),g=new Set([b.textContent]);c.dispatchEvent(new PointerEvent('pointerenter'));const t=performance.now();while(performance.now()-t<${ms}){await new Promise(r=>setTimeout(r,60));s.add(l.textContent);g.add(b.textContent)}return JSON.stringify({s:[...s],g:[...g],l:JSON.parse(e.dataset.l)})})()`));
-      const pide = k === "concursos" ? v.l.map((x) => x.dice) : k === "docencia" ? v.l.map((x, i) => `Sesión ${i + 1} de ${v.l.length} · ${x}`) : k === "balanza" ? ["Contractual = ejecutado", `+${v.l.exceso} % de metrado adicional`] : [v.l.galga];
+      const pide = k === "concursos" ? v.l.map((x) => x.dice) : k === "docencia" ? v.l.map((x, i) => `Sesión ${i + 1} de ${v.l.length} · ${x}`) : k === "balanza" ? ["Base contractual, antes del adicional", `+${v.l.exceso} % de metrado adicional`] : [v.l.galga];
       ok("figuras", `${k}: narra ${n}`, pide.length && pide.every((x) => v.s.includes(x)), JSON.stringify(v.s)); ok("figuras", `${k}: la cifra principal permanece`, v.g.length === 1, v.g.join(" | "));
     }
     await p.close();

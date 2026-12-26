@@ -19,6 +19,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 2 | 3 | `6d0852c` | Rechazada | 9.2 | 8.94 |
 | 2 | 4 | `4ce6285` | Rechazada | 9.3 | 9.02 |
 | 2 | 5 | `89ebfdb` | Rechazada | 9.3 | 9.10 |
+| 2 | 6 | `077ad91` | Rechazada | 8.9 | 8.92 |
 
 ## Etapa 1 · Iteración 1
 
@@ -201,4 +202,17 @@ Codex dio por resueltas E2-16 y E2-21. Quedaron abiertas o aparecieron:
 | E2-22 | media | Cifras breves, multiplicaciones, totales y alternativos repetidos | Atendida: cada cifra vive una vez en «cantidades»; totales y productos se calculan, también en letras; lo enumerado debe coincidir con lo declarado |
 | E2-23 | baja | Una parte inexistente devolvía la última | Atendida: detiene la compilación y nombra proyecto y cita |
 | E2-24 | baja | La balanza y las barras tenían 68.1 fijo; la lectura del fiel pisaba la cifra | Atendida antes de su etapa: geometría y proporciones salen de la ficha y la cifra principal permanece |
+| E2-09 a E2-14 | baja | Ver iteraciones 1 a 3 | Corresponden a las etapas 3 a 6 |
+
+## Etapa 2 · Iteración 6
+
+La nota bajó de 9.3 a 8.9: Codex amplió sus simulaciones. Dio por resueltas E2-20, E2-23 y E2-24. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E2-22 | media | «Un milímetro», «Un mes y medio», extremos y número de las casas, «dos semanas» | Atendida: listas con suma, mínimo, máximo y cuenta; medidas en letras calculadas; correlaciones derivadas del coeficiente |
+| E2-25 | media | Coordinación de Bicameralidad, lote de Casa Violeta y habitaciones del Módulo 3A escritos en dos archivos | Atendida: campo «frases» y menciones; una prueba rechaza cinco palabras seguidas repetidas entre una ficha y los datos comunes, el registro BIM o las plantillas |
+| E2-26 | media | El planero contaba todas las propuestas y mostraba dos fijas | Atendida: los cajones se eligen de la colección y dicen de cuántas son; Proyectos cuenta todas |
+| E2-27 | baja | Matriz de puntos con diez filas fijas | Atendida antes de su etapa |
+| E2-28 | baja | «Contractual = ejecutado» podía leerse como resultado | Atendida: «Base contractual, antes del adicional» |
 | E2-09 a E2-14 | baja | Ver iteraciones 1 a 3 | Corresponden a las etapas 3 a 6 |

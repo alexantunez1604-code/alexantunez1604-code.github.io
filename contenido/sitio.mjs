@@ -44,14 +44,15 @@ export const ANCLAS = {
   ventanas: "/proyectos/", presentacion: "/#metodo", quien: "/perfil/"
 };
 
+/* {propuestas}: cuántas hay publicadas y para dónde; lo cuenta tools/sitio/datos.mjs */
 export const FRENTES = [
   { titulo: "Modelado y coordinación BIM", disciplina: "BIM", lead: "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha.",
     datos: [["Demuestra", "Rigor de modelado y coordinación entre especialidades"], ["Entrega", "Modelos 3D, metrados y expedientes coordinados"], ["Herramientas", "Revit · IFC · Autodesk Construction Cloud"]] },
   { titulo: "Supervisión y coordinación de obra", disciplina: "Obra", lead: "He llevado obras con calidad: acabados, avance, contratistas y detalles resueltos en campo.",
     datos: [["Demuestra", "Obra llevada con calidad: acabados, avance y contratistas"], ["Frentes", "Calidad de acabados · coordinación de partidas · control de avance"], ["Evidencia", "Datos de control y fotografías de obra"]] },
-  { titulo: "Presupuestos y adicionales", disciplina: "Gestión y presupuestos", lead: "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado.",
+  { titulo: "Presupuestos y adicionales", disciplina: "Gestión y presupuestos", lead: "[[edificio-bicameralidad:giro]].",
     datos: [["Demuestra", "Sustento de costos, metrados y adicionales"], ["Frentes", "Drywall · acabados · instalaciones sanitarias"], ["Entrega", "Informes técnicos de adicionales, metrados, presupuestos"]] },
-  { titulo: "Concursos e investigación", disciplina: "Concursos", lead: "Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el [[paisaje-costero-tuquillo:tema]].",
+  { titulo: "Concursos e investigación", disciplina: "Concursos", lead: "{propuestas} y una investigación sobre el [[paisaje-costero-tuquillo:tema]].",
     datos: [["Demuestra", "Rigor y método, con mirada propia"], ["Formato", "Láminas de concursos · Informe de [[paisaje-costero-tuquillo:paginas]]"]] },
   { titulo: "Docencia", disciplina: "Docencia", lead: "Cátedra universitaria y curso de Revit: lo que enseñé y lo que aprendí enseñando.",
     datos: [["Demuestra", "Capacidad de transmitir lo que hago"], ["Rol", "Docente principal · asistente principal de cátedra"], ["Instituciones", "[[revit-i-oasis-studio:institucion]] · [[creatividad-01-faua-uni:institucion]] · [[maestria-esan:institucion]]"]] }
@@ -71,9 +72,9 @@ export const MODALIDADES = [
 ];
 /* tema, descripción y proyecto donde ocurrió: la fila solo aparece si el proyecto está publicado */
 export const COORDINACION = [
-  ["Modelo central en la nube","Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.","edificio-bicameralidad"],
-  ["Interferencias validadas en campo","Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra.","edificio-bicameralidad"],
-  ["As-built de [[las-lagunas:viviendas]]","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las [[las-lagunas:viviendas]] de [[las-lagunas:empresa]].","las-lagunas"]
+  ["[[edificio-bicameralidad:nube]]","[[edificio-bicameralidad:nubedetalle]]","edificio-bicameralidad"],
+  ["[[edificio-bicameralidad:interferencias]]","[[edificio-bicameralidad:interferenciasdetalle]]","edificio-bicameralidad"],
+  ["As-built de [[las-lagunas:viviendas]]","Modelado en Revit de [[las-lagunas:especialidades]] de las [[las-lagunas:viviendas]] de [[las-lagunas:empresa]].","las-lagunas"]
 ];
 
 export const SERVICIOS = {
@@ -96,8 +97,9 @@ export const CUADERNO = [
   { src: "sk-plan.webp", titulo: "Planta de zonificación", rotulo: "Planta de zonificación", pie: "Usos, humedal y áreas verdes en una planta", detalle: "Centro de alto rendimiento, patio de comidas, humedal artificial y áreas verdes, dibujados en una sola planta.", alt: "Planta a marcador con zonificación: centro de alto rendimiento, patio de comidas, humedal artificial y áreas verdes." }
 ];
 
+const GRADO = { estudios: "2019 a 2024", fecha: "agosto de 2024" };
 export const FORMACION = [
-  ["Formación", [["Bachiller en Arquitectura", "Universidad Nacional de Ingeniería, 2019 a 2024. Grado otorgado en agosto de 2024."], ["Titulación en proceso", "Proyecto arquitectónico sensible al paisaje, Tuquillo, Huarmey."], ["Idiomas", "Español nativo. Inglés intermedio."]]],
+  ["Formación", [["Bachiller en Arquitectura", `Universidad Nacional de Ingeniería, ${GRADO.estudios}. Grado otorgado en ${GRADO.fecha}.`], ["Titulación en proceso", "Proyecto arquitectónico sensible al paisaje, Tuquillo, Huarmey."], ["Idiomas", "Español nativo. Inglés intermedio."]]],
   ["Certificaciones", [["Residencia y Supervisión de Obras (QA/QC)", "IED Stratton, Colegio de Ingenieros del Perú. 150 horas."], ["Especialista Coordinador BIM", "Autodesk ATC, Revit 2026. 120 horas."], ["Proyectos BIM, nivel coordinador", "Autodesk ATC, Revit 2026."], ["Coordinación, análisis y simulación BIM", "Autodesk ATC, Navisworks Manage 2026."], ["Entorno Común de Datos (ECD)", "Autodesk ATC, BIM 360 Cloud."], ["Herramientas avanzadas de modelamiento", "Autodesk ATC, Revit 2026."]]],
   ["Herramientas", [["Revit", "Avanzado"], ["AutoCAD", "Avanzado"], ["SketchUp", "Avanzado"], ["Navisworks Manage y D5 Render", ""], ["Photoshop, Microsoft Office y Google Drive", "Avanzado"], ["Metodologías", "BIM, Lean Construction y Last Planner."]]]
 ];
@@ -112,17 +114,20 @@ export const TRAYECTORIA = [
  {n:'Proyectos DMD',r:'Coordinador de obra',sub:'febrero a mayo de 2026, Lima',pts:['[[tiendas-3a:tiendas]]','[[monte-alegre:monte]]']},
  {n:'Fractal Construcciones Generales',r:'Coordinador de proyecto',sub:'junio a agosto de 2026[[edificio-bicameralidad:edificio|, ]]',pts:['Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional.','[[edificio-bicameralidad:informes]]','[[edificio-bicameralidad:diferencia]]']},
  {n:'SolBIM',r:'Servicios BIM, negocio propio',sub:'en proceso, recibiendo proyectos',pts:['Servicios de modelado y coordinación BIM, y contenido de Revit.']},
- {n:'Universidad Nacional de Ingeniería',r:'Bachiller en Arquitectura',sub:'2019 a 2024, grado otorgado en agosto de 2024',pts:['Bachiller en Arquitectura por la UNI.','Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey.']}
+ {n:'Universidad Nacional de Ingeniería',r:'Bachiller en Arquitectura',sub:`${GRADO.estudios}, grado otorgado en ${GRADO.fecha}`,pts:['Bachiller en Arquitectura por la UNI.','Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey.']}
 ];
 
+/* Coeficiente de Pearson de cada indicador con la preferencia, y su interpretación. El signo, la lectura y lo que explica (r al cuadrado) se calculan */
+const PEARSON = [
+  ["Complejidad", -0.677, "Cuantos más elementos distintos hay en la imagen, menos se prefiere. Es el factor que más pesa: explica cerca de la mitad de la variación de la preferencia."],
+  ["Área edificada", -0.673, "Cuanto más área construida se ve, menos se prefiere el paisaje. Junto con la complejidad, es uno de los dos factores dominantes."],
+  ["Intervención humana", -0.624, "Movimiento de tierras, cercos, sombrillas y estacionamientos, sin contar edificios, también restan preferencia."],
+  ["Imaginabilidad", -0.544, "Las vistas que más se recuerdan son las más intervenidas, y son las menos preferidas: lo memorable no es lo preferido. El informe la señala como la medición menos estandarizada del estudio."],
+  ["Terreno natural", 0.31, "Es el atributo positivo más asociado a la preferencia, pero explica solo una décima parte. Asociación débil: por sí sola no permite concluir un efecto."],
+  ["Cuerpo de agua", 0.276, "Más agua visible, algo más de preferencia. Explica menos del 10 %: asociación débil, no concluyente."],
+  ["Terreno abierto", 0.249, "Asociación débil. Importa sobre todo por su relación inversa con el área construida: cuando una sube, la otra baja."],
+  ["Vegetación", 0.054, "Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, así que este indicador no mide bien su efecto."]
+];
+const parte = (x) => `${x < 1 ? x.toFixed(1) : Math.round(x)} %`;
 /* factor, r, lectura, r numérico, parte que explica, interpretación */
-export const CORRELACIONES = [
-      ['Complejidad','−0.677','negativa fuerte',-0.677,'46 %','Cuantos más elementos distintos hay en la imagen, menos se prefiere. Es el factor que más pesa: explica cerca de la mitad de la variación de la preferencia.'],
-      ['Área edificada','−0.673','negativa fuerte',-0.673,'45 %','Cuanto más área construida se ve, menos se prefiere el paisaje. Junto con la complejidad, es uno de los dos factores dominantes.'],
-      ['Intervención humana','−0.624','negativa fuerte',-0.624,'39 %','Movimiento de tierras, cercos, sombrillas y estacionamientos, sin contar edificios, también restan preferencia.'],
-      ['Imaginabilidad','−0.544','negativa fuerte',-0.544,'30 %','Las vistas que más se recuerdan son las más intervenidas, y son las menos preferidas: lo memorable no es lo preferido. El informe la señala como la medición menos estandarizada del estudio.'],
-      ['Terreno natural','+0.31','positiva débil',0.31,'10 %','Es el atributo positivo más asociado a la preferencia, pero explica solo una décima parte. Asociación débil: por sí sola no permite concluir un efecto.'],
-      ['Cuerpo de agua','+0.276','positiva débil',0.276,'8 %','Más agua visible, algo más de preferencia. Explica menos del 10 %: asociación débil, no concluyente.'],
-      ['Terreno abierto','+0.249','positiva débil',0.249,'6 %','Asociación débil. Importa sobre todo por su relación inversa con el área construida: cuando una sube, la otra baja.'],
-      ['Vegetación','+0.054','sin relación',0.054,'0.3 %','Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, así que este indicador no mide bien su efecto.']
-    ];
+export const CORRELACIONES = PEARSON.map(([f, r, t]) => [f, `${r < 0 ? "−" : "+"}${Math.abs(r)}`, Math.abs(r) < 0.1 ? "sin relación" : `${r < 0 ? "negativa" : "positiva"} ${Math.abs(r) < 0.5 ? "débil" : "fuerte"}`, r, parte(r * r * 100), t]);

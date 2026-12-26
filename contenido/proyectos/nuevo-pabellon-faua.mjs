@@ -18,7 +18,7 @@ export default {
   bloques: [
     { tipo: "laminas", titulo: "Láminas", fotos: [
       { src: "co-pb-1.webp", rotulo: "Lámina 1", pie: "Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva.",
-        titulo: "{{titulo}}, lámina 1", detalle: "Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva.",
+        titulo: "{{titulo}}, lámina 1",
         alt: "Lámina 1 de «{{subtitulo}}»: planta y secciones en rojo, tres axonometrías de la concepción espacial, la evolución volumétrica y una perspectiva del edificio entre los pabellones del campus." },
       { src: "co-pb-2.webp", rotulo: "Lámina 2", pie: "Sección renderizada, axonometría del conjunto, sección y cuatro vistas.",
         titulo: "{{titulo}}, lámina 2", detalle: "Sección renderizada, axonometría del conjunto, sección y cuatro vistas de los patios.",

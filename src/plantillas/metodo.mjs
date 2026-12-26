@@ -1,15 +1,15 @@
 /* Método: un proyecto, cinco etapas (La Huaraca). Se usa en el inicio y en la ficha del proyecto.
    Título, lugar, cifras, encargo, rol, estado, fecha y ficha salen de contenido/proyectos/la-huaraca.mjs; aquí solo queda lo propio de las hojas. */
 import { esc, si } from "./base.mjs";
-const ETAPAS = [
+const HOJAS = [
   ["Pensar", "Boceto a escala 1:100 de la estructura y sus nudos."],
   ["Modelar", "Modelo BIM de la estructura en su entorno, base de las láminas."],
   ["Documentar", "Láminas a escala 1:50: cerchas, correas y detalles DET01 a DET06."],
   ["Comprobar en obra", "Cada encuentro construido, contrastado con su detalle."],
-  ["Entrega", "La estructura roja, montada sobre las columnas y los muros existentes."]
+  ["Entrega", "La estructura roja, montada {{anclaje}}."]
 ];
-const d = (i) => `<p class="pl-d">${ETAPAS[i][1]}</p>`;
 export function metodo(p) {
+  const ETAPAS = HOJAS.map(([t, x]) => [t, esc(x.replace("{{anclaje}}", p.frases.anclaje))]), d = (i) => `<p class="pl-d">${ETAPAS[i][1]}</p>`;
   const falta = (q) => { throw new Error(`contenido/proyectos/${p.slug}.mjs: el Método necesita ${q}`); };
   const dato = (r) => p.datos.find((x) => x[1] === r)?.[0] || falta(`el dato «${r}»`), escuela = p.creditos.find((c) => c[0] === "Institución")?.[1] || falta("el crédito «Institución»");
   const filas = p.bloques.find((b) => b.tipo === "ficha")?.filas || falta("un bloque de ficha");

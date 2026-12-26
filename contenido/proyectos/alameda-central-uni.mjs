@@ -21,7 +21,7 @@ export default {
         titulo: "{{titulo}}, lámina L01", detalle: "Movilidad entre la ciudad y la UNI, planta del {{subtitulo|min}}, lecturas del sitio y perspectiva.",
         alt: "Lámina L01 de la propuesta {{titulo}}: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles." },
       { src: "co-al-2.webp", rotulo: "Lámina L02", pie: "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
-        titulo: "{{titulo}}, lámina L02", detalle: "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
+        titulo: "{{titulo}}, lámina L02",
         alt: "Lámina L02 de la propuesta {{titulo}}: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales." }
     ] },
     { tipo: "laminas", ancho: true, titulo: "Detalle de las láminas", fotos: [

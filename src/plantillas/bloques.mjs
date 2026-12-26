@@ -1,5 +1,6 @@
 /* Bloques de contenido de las fichas de proyecto. Un tipo desconocido detiene la compilación. */
 import { esc, img, amp, si } from "./base.mjs";
+import { enLetras } from "../../tools/sitio/datos.mjs";
 const sec = (t, h, c = "", nota = "") => `<section class="blo ${c}"><div class="blo-t">${si(t, `<h2>${esc(t)}</h2>`)}${si(nota, `<p>${esc(nota)}</p>`)}</div><div class="blo-c">${h}</div></section>`;
 const defs = (f) => `<dl class="dl">${f.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
 export const foto = (f, sizes) => `<figure class="ft"><button type="button" class="ft-b" ${amp(f)} aria-label="Ampliar: ${esc(f.titulo || f.rotulo)}">${img(f, { sizes })}</button><figcaption><b>${esc(f.rotulo)}.</b> ${esc(f.pie)}</figcaption></figure>`;
@@ -31,7 +32,7 @@ const T = {
       <div class="cscale" aria-hidden="true"><span></span><div><span>−1</span><span>0</span><span>+1</span></div><span class="tech">r</span><span class="tech">explica</span></div>
       ${D.CORRELACIONES.map((c, i) => `<button type="button" class="cr" data-i="${i}" data-n="${esc(`${c[0]} · r = ${c[1]} · explica ${c[4]}`)}" data-x="${esc(c[5])}"><span class="cn">${c[0]}<small>correlación ${c[2]}</small></span><span class="ct"><b class="${c[3] < 0 ? "neg" : "pos"}" style="--a:${Math.abs(c[3])};--i:${i}"></b></span><span class="cv">${c[1]}</span><span class="cx">${c[4]}</span></button>`).join("")}</div>
       <p class="corr-d" id="corrD" aria-live="polite">${esc(b.guia)}</p>
-      <details class="corr-l"><summary>Leer la interpretación de los ocho indicadores</summary><dl class="dl">${D.CORRELACIONES.map((c) => `<div><dt>${c[0]}, r = ${c[1]}</dt><dd>${esc(c[5])}</dd></div>`).join("")}</dl></details></div>`, "blo-a", b.nota),
+      <details class="corr-l"><summary>Leer la interpretación de los ${enLetras(D.CORRELACIONES.length)} indicadores</summary><dl class="dl">${D.CORRELACIONES.map((c) => `<div><dt>${c[0]}, r = ${c[1]}</dt><dd>${esc(c[5])}</dd></div>`).join("")}</dl></details></div>`, "blo-a", b.nota),
   lectura: (b) => sec(b.titulo, `<p class="lead">${esc(b.texto)}</p>${si(b.enlace, () => `<p class="acc"><a class="bot" href="${b.enlace[1]}">${esc(b.enlace[0])}</a></p>`)}`),
   metodo: () => ""
 };

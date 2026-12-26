@@ -6,10 +6,10 @@ import { pathToFileURL } from "node:url";
 import { medidas } from "./recursos.mjs";
 import { filas } from "../hechos.mjs";
 const RAIZ = path.resolve(import.meta.dirname, "../..");
-const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "cantidades", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "bloques"];
+const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "cantidades", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "frases", "bloques"];
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
 /* Un campo opcional que falta equivale a vacío, en publicados y en borradores: ninguna plantilla tiene que comprobarlo */
-const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", destacado: null, participacion: null, creditos: [], cantidades: {}, datos: [], relacionados: [], activos: [], menciones: {} };
+const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", destacado: null, participacion: null, creditos: [], cantidades: {}, datos: [], relacionados: [], activos: [], menciones: {}, frases: {} };
 const completar = (o) => ({ ...VACIOS, ...Object.fromEntries(Object.entries(o).filter(([k, v]) => v != null || !(k in VACIOS))) });
 /* Clave temporal en meses. Sin mes confirmado, el año entero: empieza en enero y termina en diciembre. Se ordena por el final y luego por el inicio */
 /* El crédito de un modelo sale de su proyecto: nadie lo escribe dos veces. En los propios se agrega el año, y «Para» cierra la línea */
@@ -23,8 +23,10 @@ export function creditoModelo(p) {
      {{titulo}} {{subtitulo}} {{lugar}} {{periodo}}   el campo completo; con :0 o :1, solo esa parte entre comas ({{lugar:0}})
      {{credito:Rótulo}} {{entidad:Rótulo}} {{corto:Rótulo}}   el crédito con su precisión, solo el nombre, o el nombre corto
      {{cantidad:clave}}                               una cifra de «cantidades», también con sumas y productos: {{cantidad:viviendas*area+patio}}
+     {{suma:lista}} {{minimo:lista}} {{maximo:lista}} {{cuenta:lista}}   lo mismo, cuando la cantidad es una lista: casas: [320, 345]
+     {{rotulo:0}} {{alt:foto.webp}} {{frase:clave}}   el rótulo de un dato, el alternativo de una foto de la ficha, y un texto de «frases» o «menciones»
      {{meses}}                                        cuántos meses abarca el periodo
-   Variantes al final, una o varias: |min y |may (primera letra), |letras (once), |palabra (la primera).
+   Variantes al final, una o varias: |min y |may (primera letra), |letras (once), |palabra (la primera), |de:mes (un mes, dos meses, un mes y medio).
    Una cita que no se puede resolver, incluida una parte que no existe, detiene la compilación. */
 const LETRAS = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte".split(" ");
 export const enLetras = (n) => LETRAS[n] || String(n);
@@ -33,17 +35,21 @@ const VARIANTE = { min: (v) => v[0].toLowerCase() + v.slice(1), may: (v) => v[0]
 const entidad = (c) => c && (typeof c[1] === "object" ? c[1] : { nombre: c[1] });
 const credito = (c) => c && [entidad(c).nombre, entidad(c).precision].filter(Boolean).join(", ");
 /* suma y producto de cifras con nombre; un texto («2008») solo se cita tal cual */
+const LISTA = { suma: (l) => l.reduce((a, b) => a + b, 0), minimo: (l) => Math.min(...l), maximo: (l) => Math.max(...l), cuenta: (l) => l.length };
+/* «un mes», «dos meses», «un mes y medio» */
+const contar = (v, s) => { const n = cifra(v), e = Math.floor(n), m = n - e; return ![0, 0.5].includes(m) ? undefined : `${e === 1 ? "un" : enLetras(e)} ${e === 1 ? s : s + (/[aeiou]$/.test(s) ? "s" : "es")}${m ? " y medio" : ""}`; };
 const calcular = (e, q) => { if (typeof q[e] === "string") return q[e]; const v = e.split("+").reduce((s, t) => s + t.split("*").reduce((m, f) => m * (/^[\d.]+$/.test(f) ? Number(f) : typeof q[f] === "number" ? q[f] : NaN), 1), 0); return Number.isFinite(v) ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : undefined; };
 export function citar(x, p, mal) {
   const valor = (k) => {
     const [, t, r] = k.match(/^([a-z]+)(?::(.+))?$/) || [], c = (p.creditos || []).find((y) => y[0] === r);
     if (t === "credito") return credito(c); if (t === "entidad") return entidad(c)?.nombre; if (t === "corto") return entidad(c)?.corto || entidad(c)?.nombre;
-    if (t === "cantidad") return calcular(r || "", p.cantidades || {}); if (t === "meses") return p.periodo && /-/.test(p.periodo.inicio) && /-/.test(p.periodo.fin) ? String(mes(p.periodo.fin) - mes(p.periodo.inicio) + 1) : undefined;
+    if (t === "cantidad") return calcular(r || "", { ...p.cantidades, ...p.calculadas }); if (LISTA[t]) return Array.isArray(p.cantidades?.[r]) ? LISTA[t](p.cantidades[r]).toLocaleString("en-US") : undefined;
+    if (t === "frase") return p.frases?.[r] ?? p.menciones?.[r]; if (t === "rotulo") return p.datos?.[r]?.[1]; if (t === "alt") return (p.bloques || []).flatMap((b) => b.fotos || []).find((f) => f.src === r)?.alt; if (t === "meses") return p.periodo && /-/.test(p.periodo.inicio) && /-/.test(p.periodo.fin) ? String(mes(p.periodo.fin) - mes(p.periodo.inicio) + 1) : undefined;
     const v = { titulo: p.titulo, subtitulo: p.subtitulo, lugar: p.lugar, periodo: p.periodo?.etiqueta }[t]; if (!v || r == null) return v;
     const l = v.split(", "); return /^\d$/.test(r) ? l[r] : undefined;
   };
-  const de = (t) => t.replace(/\{\{([^}|]*)((?:\|[a-z]+)*)\}\}/g, (m, k, f) => { let v = valor(k); if (v?.includes("{{")) v = de(v); for (const x of f.split("|").slice(1)) v = v && VARIANTE[x]?.(v); if (!v) { mal(`cita ${m}, que no existe en contenido/proyectos/${p.slug}.mjs`); return ""; } return v; });
-  return typeof x === "string" ? de(x) : Array.isArray(x) ? x.map((y) => citar(y, p, mal)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => { const v = citar(y, p, mal); return [k, (k === "n" || k === "dias" || k === "cuenta") && typeof v === "string" ? cifra(v) : k === "barras" ? v.map(([t, n]) => [t, cifra(n)]) : v]; })) : x;      // el total de un gráfico es el mismo dato, como número
+  const de = (t) => t.replace(/\{\{([^}|]*)((?:\|[a-z]+(?::\p{L}+)?)*)\}\}/gu, (m, k, f) => { let v = valor(k); if (v?.includes("{{")) v = de(v); for (const x of f.split("|").slice(1)) v = v && (x.startsWith("de:") ? contar(v, x.slice(3)) : VARIANTE[x]?.(v)); if (!v) { mal(`cita ${m}, que no existe en contenido/proyectos/${p.slug}.mjs`); return ""; } return v; });
+  return typeof x === "string" ? de(x) : Array.isArray(x) ? x.map((y) => citar(y, p, mal)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => { const v = citar(y, p, mal); return [k, (k === "n" || k === "dias" || k === "cuenta") && typeof v === "string" ? cifra(v) : v]; })) : x;      // el total de un gráfico es el mismo dato, como número
 }
 const mes = (f, sin) => { const [a, m] = String(f).split("-"); return a * 12 + (Number(m) || sin); };
 export const clave = (p) => (p.periodo ? mes(p.periodo.fin, 12) * 1e5 + mes(p.periodo.inicio, 1) : 0);
@@ -116,10 +122,14 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const { default: REG } = await cargar(path.join(RAIZ, "src/bimreg.js"));
   const modelos = Object.fromEntries(REG.models.map(({ credit, ...m }) => [m.slug, m]));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && (!x.startsWith("_") || simular[x.slice(1, -4)]))) {
-    const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), mal = (t) => fallos.push(`${f}: ${t}`), p = { ...citar(o, o, mal), ...(simular[o.slug] ? { publicacion: simular[o.slug] } : {}) };
+    const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), mal = (t) => fallos.push(`${f}: ${t}`);
+    /* resúmenes de la tabla de correlaciones, para citarlos como cantidades */
+    if ((o.bloques || []).some((b) => b.tipo === "correlaciones")) { const C = sitio.CORRELACIONES, por = (s) => C.filter((c) => Math.sign(c[3]) === s).map((c) => parseFloat(c[4])); Object.defineProperty(o, "calculadas", { value: { indicadores: C.length, negativos: por(-1).length, negativomin: Math.min(...por(-1)), negativomax: Math.max(...por(-1)), positivomax: Math.max(...por(1)) } }); }
+    const p = { ...citar(o, o, mal), ...(simular[o.slug] ? { publicacion: simular[o.slug] } : {}) };
     p.creditos = p.creditos.map((c) => [c[0], credito(c)]);
     /* cada cifra se escribe una vez, en «cantidades»; aquí solo se cita. Y lo que se cuenta debe coincidir con lo que se enumera */
     o.datos.forEach(([v]) => /\d/.test(v.replace(/\{\{[^}]*\}\}/g, "")) && mal(`«datos» lleva la cifra «${v}» escrita; guárdala en «cantidades» y cítala con {{cantidad:clave}}`));
+    p.bloques?.forEach((b) => { if (typeof b.barras !== "string") return; const l = p.cantidades[b.barras]; if (!Array.isArray(l)) return mal(`«${b.titulo}» necesita la lista «${b.barras}» en «cantidades»`); if (b.menor && l.indexOf(Math.min(...l)) !== b.menor - 1) mal(`el texto dice que la ${b.nombre.toLowerCase()} ${b.menor} es la menor, y ya no lo es`); b.barras = l.map((n, i) => [`${b.nombre} ${i + 1}`, n]); });
     p.bloques?.forEach((b) => { const l = b.barras || b.partidas || b.sesiones; if (b.cuenta != null && l && b.cuenta !== l.length) mal(`«${b.titulo}» enumera ${l.length} y la cantidad declarada es ${b.cuenta}`); });
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
     OBLIGATORIOS.forEach((k) => o[k] || mal(`falta «${k}»`));
@@ -175,5 +185,9 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   /* referencias transversales resueltas contra lo publicado */
   const ruta = (u) => { const m = u.match(/^\/proyectos\/([^/]+)\//); return m && !visible.has(m[1]) ? "/archivo/" : u; }, hayCoord = sitio.COORDINACION.some((c) => !c[2] || visible.has(c[2]));
   const comunes = { ANCLAS: Object.fromEntries(Object.entries(sitio.ANCLAS).map(([k, u]) => [k, !hayCoord && u === "/bim/#coord-bim" ? "/bim/" : ruta(u)])), COORDINACION: resolver(sitio.COORDINACION.filter((c) => !c[2] || visible.has(c[2])), visible) };
+  /* las propuestas se cuentan; el destino se nombra solo si es el mismo para todas */
+  const con = lista.filter((p) => p.naturaleza === "Propuesta presentada a concurso"), donde = [...new Set(con.map((p) => p.lugar?.split(", ")[0]))], s = con.length === 1 ? "" : "s";
+  const propuestas = `${con.length === 1 ? "Una" : VARIANTE.may(enLetras(con.length))} propuesta${s} presentada${s} a concurso${donde.length === 1 && donde[0] ? ` para el ${VARIANTE.min(donde[0])}` : ""}`;
+  comunes.FRENTES = resolver(sitio.FRENTES, visible).map((f) => ({ ...f, lead: f.lead.replace("{propuestas}", propuestas) }));
   return { ...resolver({ ...sitio }, visible), ...comunes, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados, revisar };
 }

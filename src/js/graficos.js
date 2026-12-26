@@ -28,7 +28,7 @@ const V = {
     const p = Array.from({ length: Math.ceil(n / 20) * 20 }, (_, i) => { const e = crear("i", i < n ? "ok" : "z"); viz.append(e); return e; }); viz.classList.add("done"); let cur = -1;
     const cerca = (k) => [k - 1, k + 1, k - 20, k + 20].filter((j) => j >= 0 && j < n);
     const ver = (k) => { if (k === cur) return; if (cur >= 0) { p[cur].classList.remove("hv"); cerca(cur).forEach((j) => p[j].classList.remove("nr")); } cur = k; if (k >= 0) { p[k].classList.add("hv"); cerca(k).forEach((j) => p[j].classList.add("nr")); } vd.textContent = k < 0 ? REPOSO : leer(L.uno, k + 1, n); };
-    seguir(viz, (e) => { const b = viz.getBoundingClientRect(), c = Math.floor(((e.clientX - b.left) / b.width) * 20), r = Math.floor(((e.clientY - b.top) / b.height) * 10), k = Math.max(0, Math.min(19, c)) + 20 * Math.max(0, Math.min(9, r)); ver(k < n ? k : -1); }, () => ver(-1));
+    seguir(viz, (e) => { const b = viz.getBoundingClientRect(), c = Math.floor(((e.clientX - b.left) / b.width) * 20), r = Math.floor(((e.clientY - b.top) / b.height) * (p.length / 20)), k = Math.max(0, Math.min(19, c)) + 20 * Math.max(0, Math.min(p.length / 20 - 1, r)); ver(k < n ? k : -1); }, () => ver(-1));
   },
   /* una celda por metro cuadrado */
   ench(viz, vd, TOT, L) {

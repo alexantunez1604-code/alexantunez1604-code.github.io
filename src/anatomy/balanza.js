@@ -19,7 +19,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 export function mount(stage, card, caption, { exceso: cifra }) {
   /* Rótulo de cada fase; en reposo vuelve el texto de la tarjeta. La cifra grande no cambia: es el dato, no la lectura del fiel */
   const PHI_TARGET = phiOf(Number(cifra)), mas = `+${cifra} % de metrado adicional`;
-  const SAYS = { lift: "Contractual = ejecutado", equal: "Contractual = ejecutado", drop: mas, swing: mas };
+  const SAYS = { lift: "Base contractual, antes del adicional", equal: "Base contractual, antes del adicional", drop: mas, swing: mas };
   const resting = caption ? caption.textContent : "";
   let said = resting, swap = 0;
   const say = (text) => {

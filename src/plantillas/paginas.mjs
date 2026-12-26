@@ -13,14 +13,16 @@ const cuenta = (D, campo) => { const c = new Map(); D.proyectos.forEach((p) => [
 
 /* ---------- inicio ---------- */
 export function inicio(D) {
-  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), nCon = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso").length, inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo").menciones;
-  const caj = ["alameda-central-uni", "nuevo-pabellon-faua"].map((s) => D.proyectos.find((p) => p.slug === s)).map((p) => ({ titulo: p.titulo, laminas: p.bloques.find((b) => b.tipo === "laminas" && !b.ancho).fotos.length }));
+  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo").menciones;
+  /* planero: tres cajones, con las dos primeras propuestas (por destaque y fecha) y la investigación. La cifra y la leyenda cuentan lo que hay en los cajones */
+  const con = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso"), hojas = (p) => p.bloques.filter((b) => b.tipo === "laminas" && !b.ancho).flatMap((b) => b.fotos).length;
+  const caj = con.filter(hojas).sort((a, b) => (a.destacado || 99) - (b.destacado || 99)).slice(0, 2).map((p) => ({ titulo: p.titulo, laminas: hojas(p) }));
   /* composición: anchos distintos por fila, según el formato de cada imagen */
   const cl = ["s7", "s5", "s5", "s7", "s6", "s6"], sz = { s7: "(max-width:800px) 92vw, 56vw", s5: "(max-width:800px) 92vw, 40vw", s6: "(max-width:800px) 92vw, 48vw" };
   return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
 <section class="hero hx" aria-label="Presentación">
   <figure class="hx-stage" id="h3stage"><div class="hx-view" id="h3view">
-    <img class="hx-poster" src="/img/hero-3d.webp" width="1600" height="1000" fetchpriority="high" alt="Módulo 3A del ${esc(pum.titulo)}, de tres habitaciones: edificación de madera sobre terreno en pendiente, con cubierta a dos aguas y un camino de acceso.">
+    <img class="hx-poster" src="/img/hero-3d.webp" width="1600" height="1000" fetchpriority="high" alt="Módulo 3A del ${esc(`${pum.titulo}, ${pum.frases.habitaciones}: ${pum.frases.terreno}`)}, con cubierta a dos aguas y un camino de acceso.">
     <canvas id="h3cv" aria-label="Modelo 3D del Módulo 3A. Se puede girar arrastrando; la barra vertical lo abre en cuatro niveles." role="img"></canvas>
     <div class="hx-tip" id="h3tip" hidden><b></b><span></span></div>
   </div></figure>
@@ -51,7 +53,7 @@ export function inicio(D) {
 
 <section class="sec acc-arch" aria-labelledby="t-arc"><div class="ancho rej">
   <div class="aa-t"><h2 id="t-arc">Archivo permanente</h2><p class="lead">${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p class="acc"><a class="bot" href="/archivo/">Abrir el archivo</a></p>
-    ${figura({ figura: "concursos", cifra: `${nCon} propuestas`, rotulo: "presentadas a concurso · y una investigación", lecturas: [...caj.map((c) => ({ dice: `${c.titulo} · ${c.laminas} láminas`, laminas: c.laminas })), { dice: inf.cajon, paginas: Number(inf.hojas) }], leyenda: [`Láminas: ${caj.map((c) => c.laminas).join(" + ")}`, `Informe: ${inf.paginas}`, "Un cajón por trabajo"] })}</div>
+    ${figura({ figura: "concursos", cifra: `${caj.length} propuestas`, rotulo: con.length > caj.length ? `en los cajones, de ${con.length} presentadas a concurso · y una investigación` : "presentadas a concurso · y una investigación", lecturas: [...caj.map((c) => ({ dice: `${c.titulo} · ${c.laminas} láminas`, laminas: c.laminas })), { dice: inf.cajon, paginas: Number(inf.hojas) }], leyenda: [`Láminas: ${caj.map((c) => c.laminas).join(" + ")}`, `Informe: ${inf.paginas}`, "Un cajón por trabajo"] })}</div>
   <nav class="aa-l" aria-label="Archivo por disciplina"><ul>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}<li><a href="/bim/"><span>Biblioteca de modelos BIM</span><i>${Object.keys(D.modelos).length}</i></a></li></ul></nav>
 </div></section>
 
@@ -136,7 +138,7 @@ export function bim(D) {
   const li = (m) => `<li><a class="bl" href="/bim/?modelo=${m.slug}#visor" data-slug="${m.slug}" data-k="${KIND[m.g]}" data-t="${esc(m.title + (m.g === "inf" ? " · " + m.proj : ""))}" data-l="${esc(m.lede)}" data-c="${esc(m.credit)}" data-o="${esc(`${m.app} → ${m.schema}`)}" data-n="${N(m.n)}" data-s="${N(m.shown)}" data-y="${N(m.types)}" data-v="${m.levels}" data-kb="${m.kb}" data-p="/proyectos/${reg[m.slug].slug}/">
     <img src="/img/bx-${m.slug}.webp" width="640" height="420" alt="Vista 3D del modelo ${esc(m.title)} (${esc(m.proj)}), coloreado por sistemas${m.g === "dis" ? "" : " constructivos"}." loading="lazy" decoding="async"><span><b>${esc(m.title)}</b><small>${esc(m.proj)}</small><em>${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</em></span></a></li>`;
   return pagina(D, { ruta: "/bim/", titulo: "Biblioteca BIM", actual: "/archivo/", clase: "p-bim", js: "bim-pagina", descripcion: mayus(letras(M.length)) + " modelos de Revit para recorrer en 3D: sistemas, niveles, materiales, fases, fichas de elemento, metrados, calidad del IFC y cortes.", migas: [["Inicio", "/"], ["Archivo", "/archivo/"], ["Biblioteca BIM"]], cuerpo: `
-${cab("Biblioteca BIM", "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha. Aquí se pueden recorrer " + letras(M.length) + ", en 3D.")}
+${cab("Biblioteca BIM", D.FRENTES[0].lead + " Aquí se pueden recorrer " + letras(M.length) + ", en 3D.")}
 <div class="ancho">
 <section class="vz" id="visor" aria-label="Visor de modelos"><div class="bxv" id="bxv" data-estado="ficha">
 ${visor().replace('<div class="bxload"', `<div class="bxp0" id="bxp0"><img id="bxImg" src="/img/cub-${M[0].slug}.webp" width="1600" height="1200" alt="Vista del modelo ${esc(M[0].title)}"><div class="bxp0-c"><p id="bxAviso" role="status" hidden></p><button class="bot bot-c" type="button" id="bxAbrir">Recorrer en 3D</button><small id="bxPeso"></small></div></div>\n        <div class="bxload off"`)}
