@@ -36,9 +36,18 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
     for (const f of D.reservados.archivos) { no(archivos.has(f), `se publicó ${f}`); no(texto.includes(path.basename(f)), `se sigue pidiendo ${f}`); }
     for (const s of D.reservados.modelos) no(new RegExp(`slug"?: ?["'\`]${s}["'\`]`).test(texto), `el registro del navegador incluye ${s}`);
     for (const f of archivos) if (f.endsWith(".html")) for (const m of leerF(f).matchAll(/(?:href|src|data-lb)="\/([^"#?]*)/g)) { const u = m[1] === "" || m[1].endsWith("/") ? m[1] + "index.html" : m[1]; no(!archivos.has(u), `${f} apunta a /${m[1]}, que no existe`); }
+    for (const f of archivos) if (f.endsWith(".html")) no(/undefined|NaN|\[\[|\[object/.test(leerF(f).replace(/<script[\s\S]*?<\/script>/g, "")), `${f} muestra un valor sin resolver`);
+    { const h = leerF("bim/index.html"), n = ["cero", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"], g = h.match(/bg-inf[\s\S]*?<\/section>/)?.[0] || "", c = (g.match(/data-slug=/g) || []).length; no(c && !new RegExp(`<p>${n[c]} modelos? `, "i").test(g), `la biblioteca anuncia una cantidad distinta de ${c}`); no(Object.keys(D.modelos).length !== (h.match(/data-slug=/g) || []).length, "modelos y tarjetas no coinciden"); }
+    { const h = leerF("proyectos/index.html"), a = leerF("archivo/index.html"); for (const m of h.matchAll(/archivo\/\?disciplina=([a-z-]+)/g)) no(!a.includes(`data-d="${m[1]}"`), `Proyectos enlaza a la disciplina ausente ${m[1]}`); }
     nota = `${D.proyectos.length} proyectos, ${Object.keys(D.modelos).length} modelos; ${D.reservados.archivos.length} archivos retirados; ${frases} textos propios ausentes`;
   }
   fs.rmSync(dir, { recursive: true, force: true }); return [nombre, nota, [...new Set(fallos)]];
 }));
+/* una mención escrita sin marcar se rechaza, esté el proyecto publicado, privado o en borrador */
+for (const estado of ["publicado", "privado", "borrador"]) {
+  const literal = (s) => ({ ...s, TRAYECTORIA: s.TRAYECTORIA.map((j) => (j.n === "Bienestudio Arquitectura" ? { ...j, pts: [...j.pts, "Proyecto: Gocta Andes Lodge."] } : j)) });
+  const e = await leer({ "gocta-andes-lodge": estado }, literal).then(() => "", (x) => x.message);
+  salida.push([`Mención sin marcar, con Gocta ${estado}`, "la compilación se rechaza", /Gocta Andes Lodge/.test(e) && /marca/.test(e) ? [] : ["se aceptó"]]);
+}
 for (const [n, nota, f] of salida) console.log(f.length ? `FALLA ${n}\n - ${f.slice(0, 8).join("\n - ")}` : `bien  ${n}: ${nota}`);
 process.exit(salida.some((x) => x[2].length) ? 1 : 0);

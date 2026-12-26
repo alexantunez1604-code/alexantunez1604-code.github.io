@@ -8,6 +8,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 2 | `badbd3b` | Rechazada | 8.1 | 6.90 (califica la versión publicada de referencia) |
 | 1 | 3 | `85a160b` | Rechazada | 8.6 | 6.90 (califica la versión publicada de referencia) |
 | 1 | 4 | `7c23777` | Rechazada | 8.8 | 6.91 (califica la versión publicada de referencia) |
+| 1 | 5 | `9731230` | Rechazada | 8.9 | 6.91 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -60,3 +61,15 @@ Codex dio por resueltas E1-10, E1-11 y E1-12. Quedaron abiertas o aparecieron:
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
 
 Los datos laborales que no pertenecen a un solo proyecto (empleador, cargo, periodo y tareas generales) se conservan en Perfil aunque se oculte un proyecto.
+
+## Etapa 1 · Iteración 5
+
+Codex dio por resueltas E1-01, E1-13 y E1-14. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-16 | media | Dentro de una misma ficha se podía perder un total, cambiar un 12 por un 11 o intercambiar valores entre filas sin que se detectara | Atendida: `docs/auditoria/hechos.json` guarda 357 filas completas (rótulo, valor, unidad, lectura y total del gráfico) con su respaldo en la versión de referencia, y `comparar` las exige enteras. Las cuatro alteraciones de Codex y una más son controles negativos |
+| E1-17 | media | La guardia de menciones no revisaba proyectos que ya eran privados | Atendida: también se comprueba cada privado y borrador contra los datos comunes finales y las fichas publicadas. Tres pruebas con una mención literal: publicado, privado y borrador |
+| E1-15 | baja | Trece activos decían «todas las páginas» sin serlo | Atendida: se enumeran las rutas; el total solo se usa cuando coincide |
+| E1-18 | baja | Al ocultar proyectos aparecían «undefined registros», un enlace a una disciplina sin filtro y «Cinco modelos» con tres | Atendida: frentes y grupos vacíos se omiten y las cantidades se cuentan. La prueba lo comprueba en todas las simulaciones |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |

@@ -73,7 +73,7 @@ ${cab("Proyectos", "Una selección que cubre todo el recorrido: diseño, modelo,
   <div class="pr-t"><h2><a href="/proyectos/${p.slug}/">${esc(p.titulo)}</a></h2><p class="tj-s">${esc(p.subtitulo)}</p><p class="pr-r">${esc(p.resumen)}</p>
   <dl class="pr-d">${[["Disciplinas", p.disciplinas.join(", ")], ["Lugar", p.lugar], ["Fecha", p.periodo?.etiqueta], ["Naturaleza", p.naturaleza]].filter((x) => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div></article>`).join("")}</div>
 <section class="sec"><div class="ancho"><header class="st"><h2>Por frente de trabajo</h2><a class="mas" href="/archivo/">Ver los ${D.proyectos.length} registros del archivo</a></header>
-  <ul class="fre">${D.FRENTES.map((f) => `<li><h3><a href="/archivo/?disciplina=${slug(f.disciplina)}">${f.titulo}</a></h3><p>${f.lead}</p><dl class="fre-d">${f.datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><p class="fre-n"><a href="/archivo/?disciplina=${slug(f.disciplina)}">${dis.get(f.disciplina)} ${dis.get(f.disciplina) === 1 ? "registro" : "registros"}</a></p></li>`).join("")}</ul></div></section>
+  <ul class="fre">${D.FRENTES.filter((f) => dis.get(f.disciplina)).map((f) => `<li><h3><a href="/archivo/?disciplina=${slug(f.disciplina)}">${f.titulo}</a></h3><p>${f.lead}</p><dl class="fre-d">${f.datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><p class="fre-n"><a href="/archivo/?disciplina=${slug(f.disciplina)}">${dis.get(f.disciplina)} ${dis.get(f.disciplina) === 1 ? "registro" : "registros"}</a></p></li>`).join("")}</ul></div></section>
 ${cierre()}` });
 }
 
@@ -138,7 +138,7 @@ ${cab("Biblioteca BIM", "He armado y coordinado modelos desde cero, y me he inte
 ${visor().replace('<div class="bxload"', `<div class="bxp0" id="bxp0"><img id="bxImg" src="/img/cub-${M[0].slug}.webp" width="1600" height="1200" alt="Vista del modelo ${esc(M[0].title)}"><div class="bxp0-c"><p id="bxAviso" role="status" hidden></p><button class="bot bot-c" type="button" id="bxAbrir">Recorrer en 3D</button><small id="bxPeso"></small></div></div>\n        <div class="bxload off"`)}
 </div>
 <p class="cap" id="bxCred"></p></section>
-<section class="bib" id="biblioteca" aria-labelledby="t-bib"><h2 class="vh" id="t-bib">Modelos</h2>${G.map((g) => { const ms = M.filter((m) => m.g === g); return `<section class="bg bg-${g}"><header><h3>${D.grupos[g][0]}</h3><p>${D.grupos[g][1]}</p></header><ul class="bls">${ms.map(li).join("")}</ul></section>`; }).join("")}</section>
+<section class="bib" id="biblioteca" aria-labelledby="t-bib"><h2 class="vh" id="t-bib">Modelos</h2>${G.map((g) => { const ms = M.filter((m) => m.g === g); return !ms.length ? "" : `<section class="bg bg-${g}"><header><h3>${D.grupos[g][0]}</h3><p>${D.grupos[g][1].replace(/^Cinco modelos/, ms.length === 1 ? "Un modelo" : `${mayus(letras(ms.length))} modelos`)}</p></header><ul class="bls">${ms.map(li).join("")}</ul></section>`; }).join("")}</section>
 <p class="cap bib-n">Los modelos se exportaron de Revit a IFC y se comprimieron para la web. Las cifras salen del propio archivo IFC, y la pestaña Calidad muestra qué tan completa está la información de cada modelo.</p>
 <section class="blo" id="modalidades"><div class="blo-t"><h2>Modalidades de trabajo</h2></div><div class="blo-c dos">
   ${D.MODALIDADES.map(([t, l, i]) => `<div><h3>${t}</h3><p class="lead">${l}</p><ul class="lis">${i.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>

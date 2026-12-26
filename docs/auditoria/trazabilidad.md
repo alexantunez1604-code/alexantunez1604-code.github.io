@@ -977,10 +977,10 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 
 | Archivo | Categoría | Proyecto | Dónde se usa |
 |---|---|---|---|
-| apple-touch-icon.png | icono o tarjeta social | sitio | todas las páginas |
-| favicon-32.png | icono o tarjeta social | sitio | todas las páginas |
+| apple-touch-icon.png | icono o tarjeta social | sitio | las 27 páginas |
+| favicon-32.png | icono o tarjeta social | sitio | las 27 páginas |
 | favicon.ico | icono o tarjeta social | sitio | archivo público, por dirección directa |
-| favicon.svg | icono o tarjeta social | sitio | todas las páginas |
+| favicon.svg | icono o tarjeta social | sitio | las 27 páginas |
 | img/bx-casa-h.webp | miniatura de modelo | casa-h | /bim/ |
 | img/bx-casa-nilo.webp | miniatura de modelo | casa-nilo | /bim/ |
 | img/bx-casa-violeta.webp | miniatura de modelo | casa-violeta | /bim/ |
@@ -1011,9 +1011,9 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | img/ob-lag-1-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
 | img/ob-lag-1-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
 | img/ob-lag-1.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
-| img/ob-lag-2-1200.webp | variante responsiva | las-lagunas | todas las páginas |
-| img/ob-lag-2-640.webp | variante responsiva | las-lagunas | todas las páginas |
-| img/ob-lag-2.webp | imagen original | las-lagunas | todas las páginas |
+| img/ob-lag-2-1200.webp | variante responsiva | las-lagunas | /archivo/, /, /proyectos/alpes-2/, /proyectos/casa-nilo/, /proyectos/edificio-bicameralidad/, /proyectos/, /proyectos/las-lagunas/, /proyectos/mastil-2/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
+| img/ob-lag-2-640.webp | variante responsiva | las-lagunas | /archivo/, /, /proyectos/alpes-2/, /proyectos/casa-nilo/, /proyectos/edificio-bicameralidad/, /proyectos/, /proyectos/las-lagunas/, /proyectos/mastil-2/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
+| img/ob-lag-2.webp | imagen original | las-lagunas | /archivo/, /, /proyectos/alpes-2/, /proyectos/casa-nilo/, /proyectos/edificio-bicameralidad/, /proyectos/, /proyectos/las-lagunas/, /proyectos/mastil-2/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
 | img/ob-lag-3-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
 | img/ob-lag-3.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
 | img/ob-lag-4-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
@@ -1033,8 +1033,8 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | img/ob-lag-9-1200.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
 | img/ob-lag-9-640.webp | variante responsiva | las-lagunas | /proyectos/las-lagunas/ |
 | img/ob-lag-9.webp | imagen original | las-lagunas | /proyectos/las-lagunas/ |
-| img/ob-ma-1-640.webp | variante responsiva | monte-alegre | todas las páginas |
-| img/ob-ma-1.webp | imagen original | monte-alegre | todas las páginas |
+| img/ob-ma-1-640.webp | variante responsiva | monte-alegre | /archivo/, /proyectos/alpes-2/, /proyectos/edificio-bicameralidad/, /proyectos/las-lagunas/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
+| img/ob-ma-1.webp | imagen original | monte-alegre | /archivo/, /proyectos/alpes-2/, /proyectos/edificio-bicameralidad/, /proyectos/las-lagunas/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
 | img/ob-ma-2-1200.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
 | img/ob-ma-2-640.webp | variante responsiva | monte-alegre | /proyectos/monte-alegre/ |
 | img/ob-ma-2.webp | imagen original | monte-alegre | /proyectos/monte-alegre/ |
@@ -1066,9 +1066,9 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | img/ob-ti-5.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
 | img/ob-ti-6-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
 | img/ob-ti-6.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
-| img/ob-ti-7-1200.webp | variante responsiva | tiendas-3a | todas las páginas |
-| img/ob-ti-7-640.webp | variante responsiva | tiendas-3a | todas las páginas |
-| img/ob-ti-7.webp | imagen original | tiendas-3a | todas las páginas |
+| img/ob-ti-7-1200.webp | variante responsiva | tiendas-3a | /archivo/, /proyectos/alpes-2/, /proyectos/las-lagunas/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
+| img/ob-ti-7-640.webp | variante responsiva | tiendas-3a | /archivo/, /proyectos/alpes-2/, /proyectos/las-lagunas/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
+| img/ob-ti-7.webp | imagen original | tiendas-3a | /archivo/, /proyectos/alpes-2/, /proyectos/las-lagunas/, /proyectos/monte-alegre/, /proyectos/tiendas-3a/ |
 | img/ob-ti-8-640.webp | variante responsiva | tiendas-3a | /proyectos/tiendas-3a/ |
 | img/ob-ti-8.webp | imagen original | tiendas-3a | /proyectos/tiendas-3a/ |
 | img/pr-fr-2-640.webp | variante responsiva | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
@@ -1078,9 +1078,9 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | img/pr-fr-3.webp | imagen original | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
 | img/pr-fr-4-640.webp | variante responsiva | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
 | img/pr-fr-4.webp | imagen original | edificio-bicameralidad | /proyectos/edificio-bicameralidad/ |
-| img/pr-fr-5-1200.webp | variante responsiva | edificio-bicameralidad | todas las páginas |
-| img/pr-fr-5-640.webp | variante responsiva | edificio-bicameralidad | todas las páginas |
-| img/pr-fr-5.webp | imagen original | edificio-bicameralidad | todas las páginas |
+| img/pr-fr-5-1200.webp | variante responsiva | edificio-bicameralidad | /archivo/, /, /proyectos/edificio-bicameralidad/, /proyectos/, /proyectos/maestria-esan/, /proyectos/plantilla-estructural-lod-300/ |
+| img/pr-fr-5-640.webp | variante responsiva | edificio-bicameralidad | /archivo/, /, /proyectos/edificio-bicameralidad/, /proyectos/, /proyectos/maestria-esan/, /proyectos/plantilla-estructural-lod-300/ |
+| img/pr-fr-5.webp | imagen original | edificio-bicameralidad | /archivo/, /, /proyectos/edificio-bicameralidad/, /proyectos/, /proyectos/maestria-esan/, /proyectos/plantilla-estructural-lod-300/ |
 | img/puck-boceto-1200.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
 | img/puck-boceto-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
 | img/puck-boceto.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
@@ -1094,8 +1094,8 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | img/puck-modelo-1200.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
 | img/puck-modelo-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
 | img/puck-modelo.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
-| img/puck-obra-1-640.webp | variante responsiva | la-huaraca | todas las páginas |
-| img/puck-obra-1.webp | imagen original | la-huaraca | todas las páginas |
+| img/puck-obra-1-640.webp | variante responsiva | la-huaraca | /archivo/, /, /proyectos/alameda-central-uni/, /proyectos/, /proyectos/la-huaraca/, /proyectos/pumarrinri-amazon-lodge/ |
+| img/puck-obra-1.webp | imagen original | la-huaraca | /archivo/, /, /proyectos/alameda-central-uni/, /proyectos/, /proyectos/la-huaraca/, /proyectos/pumarrinri-amazon-lodge/ |
 | img/puck-obra-2-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
 | img/puck-obra-2.webp | imagen original | la-huaraca | /, /proyectos/la-huaraca/ |
 | img/puck-obra-3-640.webp | variante responsiva | la-huaraca | /, /proyectos/la-huaraca/ |
@@ -1121,4 +1121,4 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | models/m-pumarrinri-banos.bim | modelo BIM | pumarrinri-amazon-lodge | /bim/, /proyectos/pumarrinri-amazon-lodge/ |
 | models/m-pumarrinri-mod3a.bim | modelo BIM | pumarrinri-amazon-lodge | /bim/, /proyectos/pumarrinri-amazon-lodge/ |
 | models/pumarrinri-modulo.glb | modelo 3D de portada | inicio: portada 3D | desde el código |
-| og.png | icono o tarjeta social | sitio | todas las páginas |
+| og.png | icono o tarjeta social | sitio | las 27 páginas |

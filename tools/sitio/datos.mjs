@@ -29,8 +29,9 @@ export function propias(p, otros) {
 }
 
 /* simular: { slug: "privado" | "borrador" } cambia la publicación en memoria; lo usa tools/sitio/prueba.mjs */
-export async function leer(simular = {}) {
-  const sitio = await cargar(path.join(RAIZ, "contenido/sitio.mjs"));
+/* alterar: cambia los datos comunes en memoria; también es solo para esa prueba */
+export async function leer(simular = {}, alterar = (s) => s) {
+  const sitio = alterar({ ...(await cargar(path.join(RAIZ, "contenido/sitio.mjs"))) });
   const dir = path.join(RAIZ, "contenido/proyectos"), todos = [], fallos = [];
   const { default: REG } = await cargar(path.join(RAIZ, "src/bimreg.js"));
   const modelos = Object.fromEntries(REG.models.map((m) => [m.slug, m]));
@@ -68,6 +69,12 @@ export async function leer(simular = {}) {
     const sin = textos(resolver({ ...comun, COORDINACION: comun.COORDINACION.filter((c) => c[2] !== p.slug) }, new Set([...visible].filter((s) => s !== p.slug)))).join("\n");
     const queda = propias(p, publicos.filter((q) => q !== p)).find((t) => sin.includes(t));
     if (queda) throw new Error(`contenido/sitio.mjs menciona a «${p.titulo}» sin marcarlo: «${queda.slice(0, 90)}». Usa [[${p.slug}|…]].`);
+  }
+  /* y nada de lo que ya no se publica puede quedar escrito en los datos comunes ni en la ficha de otro proyecto */
+  const final = textos(resolver({ ...comun, COORDINACION: comun.COORDINACION.filter((c) => !c[2] || visible.has(c[2])) }, visible)).concat(textos(publicos.map(({ relacionados, slug, ...p }) => p))).join("\n");
+  for (const p of todos.filter((q) => !visible.has(q.slug))) {
+    const queda = [p.titulo, ...propias(p, publicos)].find((t) => (t === p.titulo ? new RegExp(`(^|[^\\p{L}\\d])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\d])`, "u").test(final) : final.includes(t)));
+    if (queda) throw new Error(`«${p.titulo}» no está publicado, pero sus datos siguen escritos en otro lugar sin marcar: «${queda.slice(0, 90)}». En contenido/sitio.mjs usa [[${p.slug}|…]].`);
   }
   const variantes = (x) => [x, x.replace(".webp", "-640.webp"), x.replace(".webp", "-1200.webp")];
   const existe = (x) => fs.existsSync(path.join(RAIZ, "public", x));

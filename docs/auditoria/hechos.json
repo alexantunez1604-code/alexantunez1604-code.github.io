@@ -1,0 +1,1439 @@
+{
+ "referencia": "35300b9",
+ "respaldo": {
+  "fila": "la versión de referencia ya reunía estos datos", "valores": "los datos estaban en la referencia, en lugares distintos", "nuevo": "clasificación o redacción añadida por la nueva estructura"
+ },
+ "resumen": {
+  "fila": 233, "valores": 18, "nuevo": 106
+ },
+ "paginas": { "": [
+   {
+    "respaldo": "fila",
+    "fila": [ "data-c=12", "12", "m", "de alto" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-c=3", "3", "t", "de acero" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-c=1.5", "1.5", "meses", "del encargo al montaje" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Estructura", "Metálica, pintada de rojo" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Altura", "12 m" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Acero", "3 t" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Apoyo", "Columnas y muros existentes" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "aria-label=2 propuestas. presentadas a concurso · y una investigación", "2 propuestas", "Láminas: 2 + 3", "Informe: 42 páginas", "Un cajón por trabajo", "presentadas a concurso · y una investigación" ]
+   } ], "bim/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.", "data-n=2,181", "data-s=2,099", "data-y=130", "data-v=6", "data-kb=205", "data-o=Revit 2026 → IFC4", "data-c=Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "data-t=Módulo 1B · Gocta Andes Lodge", "Módulo 1B", "Gocta Andes Lodge", "2,181 elementos · 130 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.", "data-n=1,546", "data-s=1,424", "data-y=161", "data-v=6", "data-kb=254", "data-o=Revit 2026 → IFC4", "data-c=Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "data-t=Módulo 1A · Gocta Andes Lodge", "Módulo 1A", "Gocta Andes Lodge", "1,546 elementos · 161 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.", "data-n=2,394", "data-s=2,048", "data-y=76", "data-v=6", "data-kb=629", "data-o=Revit 2026 → IFC4", "data-c=Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "data-t=Hotel Tucán Suites · Levantamiento 3D en BIM", "Hotel Tucán Suites", "Levantamiento 3D en BIM", "2,394 elementos · 76 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.", "data-n=752", "data-s=740", "data-y=65", "data-v=4", "data-kb=213", "data-o=Revit 2026 → IFC4", "data-c=Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "data-t=Módulo 3A · Pumarrinri Amazon Lodge", "Módulo 3A", "Pumarrinri Amazon Lodge", "752 elementos · 65 tipos · 4 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera.", "data-n=709", "data-s=686", "data-y=55", "data-v=3", "data-kb=82", "data-o=Revit 2026 → IFC4", "data-c=Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "data-t=Baños de recepción · Pumarrinri Amazon Lodge", "Baños de recepción", "Pumarrinri Amazon Lodge", "709 elementos · 55 tipos · 3 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros.", "data-n=1,799", "data-s=1,302", "data-y=49", "data-v=3", "data-kb=284", "data-o=Revit 2026 → IFC4", "data-c=Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra", "data-t=Plantilla estructural LOD 300", "Plantilla estructural LOD 300", "Acero y concreto", "1,799 elementos · 49 tipos · 3 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda.", "data-n=88", "data-s=85", "data-y=38", "data-v=2", "data-kb=44", "data-o=Revit 2026 → IFC2X3", "data-c=Proyecto y modelo: Alexander Antúnez, 2022", "data-t=Casa Violeta", "Casa Violeta", "Casa habitación en Huarmey", "88 elementos · 38 tipos · 2 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.", "data-n=424", "data-s=342", "data-y=63", "data-v=6", "data-kb=152", "data-o=Revit 2026 → IFC4", "data-c=Proyecto y modelo: Alexander Antúnez, 2024", "data-t=Casa H", "Casa H", "Encargo particular", "424 elementos · 63 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.", "data-n=804", "data-s=600", "data-y=76", "data-v=6", "data-kb=94", "data-o=Revit 2026 → IFC4", "data-c=Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ", "data-t=Casa Nilo", "Casa Nilo", "Proyecto para BERMEZ", "804 elementos · 76 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-l=Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.", "data-n=841", "data-s=683", "data-y=50", "data-v=7", "data-kb=101", "data-o=Revit 2026 → IFC4", "data-c=Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación", "data-t=Mástil 2", "Mástil 2", "Proyecto con BERMEZ y SRT", "841 elementos · 50 tipos · 7 niveles" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "Modelo central en la nube", "Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.", "Edificio de la Bicameralidad" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "Interferencias validadas en campo", "Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra.", "Edificio de la Bicameralidad" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "As-built de cuatro viviendas", "Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ.", "Las Lagunas" ]
+   } ], "perfil/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Rigor", "Las decisiones se toman con datos: lo ejecutado se contrasta con el proyecto aprobado y cada diferencia se clasifica y se cuantifica." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Trazabilidad", "Cada adicional y cada observación se sustentan con evidencia fotográfica georreferenciada y verificación cruzada contra los planos aprobados." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Control", "Metrados, avance y valorización llevados con hojas de control propias y seguimiento semanal, para que el cliente sepa en todo momento dónde está su obra." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Servicios BIM, negocio propio", "SolBIM", "en proceso, recibiendo proyectos", "Servicios de modelado y coordinación BIM, y contenido de Revit." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Coordinador de proyecto", "Fractal Construcciones Generales", "junio a agosto de 2026, Edificio de la Bicameralidad (Jr. Abancay)", "Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional.", "12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.", "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Coordinador de obra", "Proyectos DMD", "febrero a mayo de 2026, Lima", "Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entregada en 11 días calendario.", "Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con valorización semanal." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Coordinador de proyectos y expedientes, freelance", "Bienestudio Arquitectura", "2025 a enero de 2026, Lima", "Coordinación integral de expedientes arquitectónicos orientados a construcción.", "Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas.", "Proyectos: Gocta Andes Lodge, Pumarrinri Amazon Lodge, Hotel Tucán Suites.", "Formación de practicantes y reducción de retrabajos." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Coordinador de obra", "BERMEZ", "2024 a 2025, Las Lagunas, La Molina", "Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina.", "Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctricas.", "Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance.", "Coordinación con contratistas para evitar incompatibilidades constructivas.", "Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Supervisor de calidad de acabados (QA/QC)", "BRAVEN E.I.R.L.", "2023 a 2024, edificio multifamiliar Alpes 2, 11 pisos", "Supervisión diaria de acabados arquitectónicos.", "Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija.", "Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores.", "Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Asistente de proyectos", "SRT E.I.R.L.", "2022 a 2023, Lima", "Modelado 3D y planimetría técnica.", "Renderizado de fachadas y ambientes interiores.", "Proyectos: Alpes 1, Alpes 2, Gumont, Mástil 2." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Asistente de proyectos", "AOZ Arquitectos", "2019 a 2023, Lima", "Modelado 3D, planimetría y expedientes arquitectónicos.", "Presentaciones y documentación técnica.", "Proyectos: FIL Lima 2019, Plaza Túpac Amaru (Cusco), Escuela de Teatro Puckllay, Las Gaviotas de Chorrillos.", "Apoyo académico en cátedra universitaria (UNI y ESAN)." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Bachiller en Arquitectura", "Universidad Nacional de Ingeniería", "2019 a 2024, grado otorgado en agosto de 2024", "Bachiller en Arquitectura por la UNI.", "Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Sobrio", "medida=left:96%", "Expresivo", "Sobrio o Expresivo: 100 de 100" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Preciso", "medida=left:9%", "Intuitivo", "Preciso o Intuitivo: 9 de 100" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Técnico", "medida=left:51%", "Poético", "Técnico o Poético: 51 de 100" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Silencioso", "medida=left:92%", "Manifiesto", "Silencioso o Manifiesto: 92 de 100" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Luminoso", "medida=left:79%", "Sombrío", "Luminoso o Sombrío: 79 de 100" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Orden", "medida=left:78%", "Gesto", "Orden o Gesto: 78 de 100" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Futuro", "medida=left:13%", "Tierra", "Futuro o Tierra: 13 de 100" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Colectivo", "medida=left:87%", "De autor", "Colectivo o De autor: 87 de 100" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "aria-label=3 formatos. Dibujo para entender el lugar", "3 formatos", "Croquis a mano", "Observaciones", "Tablero con tecnígrafo", "Dibujo para entender el lugar" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Crítica de proyecto", "Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Apoyo en tus modelos", "Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Consultas a medida", "Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Demuestra", "Criterio de proyecto y capacidad de apoyar a otros" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Para quién", "Profesionales y estudiantes de arquitectura" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Herramientas", "Revit · AutoCAD · SketchUp" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Bachiller en Arquitectura", "Universidad Nacional de Ingeniería, 2019 a 2024. Grado otorgado en agosto de 2024." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Titulación en proceso", "Proyecto arquitectónico sensible al paisaje, Tuquillo, Huarmey." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Idiomas", "Español nativo. Inglés intermedio." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Residencia y Supervisión de Obras (QA/QC)", "IED Stratton, Colegio de Ingenieros del Perú. 150 horas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Especialista Coordinador BIM", "Autodesk ATC, Revit 2026. 120 horas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyectos BIM, nivel coordinador", "Autodesk ATC, Revit 2026." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Coordinación, análisis y simulación BIM", "Autodesk ATC, Navisworks Manage 2026." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Entorno Común de Datos (ECD)", "Autodesk ATC, BIM 360 Cloud." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Herramientas avanzadas de modelamiento", "Autodesk ATC, Revit 2026." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Revit", "Avanzado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "AutoCAD", "Avanzado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "SketchUp", "Avanzado" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "Navisworks Manage y D5 Render" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Photoshop, Microsoft Office y Google Drive", "Avanzado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Metodologías", "BIM, Lean Construction y Last Planner." ]
+   } ], "proyectos/": [
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Diseño, BIM, Obra" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Lugar", "Lomas de Carabayllo, Lima Norte" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "Febrero de 2023" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Colaboración profesional" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "BIM" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Colaboración profesional" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "BIM" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Colaboración profesional" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Gestión y presupuestos, Obra, BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Lugar", "Jr. Abancay, Lima" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "Junio a agosto de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Experiencia de obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Obra, BIM" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Lugar", "La Molina, Lima" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2024 a 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Experiencia de obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Concursos, Arquitectura" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Lugar", "Campus de la UNI, Lima" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Propuesta presentada a concurso" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Investigación, Concursos" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "Lugar", "Tuquillo, Huarmey" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Investigación" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Demuestra", "Rigor de modelado y coordinación entre especialidades" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Entrega", "Modelos 3D, metrados y expedientes coordinados" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Herramientas", "Revit · IFC · Autodesk Construction Cloud" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Demuestra", "Obra llevada con calidad: acabados, avance y contratistas" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Frentes", "Calidad de acabados · coordinación de partidas · control de avance" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Evidencia", "Datos de control y fotografías de obra" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Demuestra", "Sustento de costos, metrados y adicionales" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Frentes", "Drywall · acabados · instalaciones sanitarias" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Entrega", "Informes técnicos de adicionales, metrados, presupuestos" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Demuestra", "Rigor y método, con mirada propia" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Formato", "Láminas de concursos · Informe de 42 páginas" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Demuestra", "Capacidad de transmitir lo que hago" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Rol", "Docente principal · asistente principal de cátedra" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Instituciones", "Oasis Studio · FAUA-UNI · ESAN" ]
+   } ], "proyectos/alameda-central-uni/": [
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Lugar", "Campus de la UNI, Lima" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Concursos, Arquitectura" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Paisaje y urbanismo" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Propuesta presentada a concurso" ]
+   } ], "proyectos/alpes-2/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Lugar", "Lima" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2023 a 2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Vivienda" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Experiencia de obra" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cargo", "Supervisor de calidad de acabados (QA/QC)" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Supervisión diaria de acabados y levantamiento de observaciones." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Empresa", "BRAVEN E.I.R.L." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "24", "departamentos controlados" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "≈ 25", "actas de observaciones corregidas en dos semanas de trabajo" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "data-l=Departamento {k} de {n}: 6 ml de mueblería, 6 puertas y 15 m² de enchape.", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "de mueblería de melamina", "144 ml", "6 ml por departamento × 24" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "puertas", "144", "6 por departamento × 24" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "de enchape en baños y cocinas", "360 m²", "15 m² por departamento × 24" ]
+   } ], "proyectos/casa-h/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Arquitectura, BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Vivienda" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Proyecto propio" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Proyecto y modelo." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyecto y modelo", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Casa H", "Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.", "Proyecto y modelo: Alexander Antúnez, 2024", "424 elementos · 63 tipos · 6 niveles" ]
+   } ], "proyectos/casa-nilo/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2022" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Arquitectura, BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Vivienda" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Proyecto propio" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Proyecto y modelo." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyecto y modelo", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Para", "BERMEZ" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Casa Nilo", "Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.", "Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ", "804 elementos · 76 tipos · 6 niveles" ]
+   } ], "proyectos/casa-violeta/": [
+   {
+    "respaldo": "valores",
+    "fila": [ "Lugar", "Huarmey" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2022" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Arquitectura, BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Vivienda" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Proyecto propio" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Proyecto y modelo." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyecto y modelo", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Casa Violeta", "Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda.", "Proyecto y modelo: Alexander Antúnez, 2022", "88 elementos · 38 tipos · 2 niveles" ]
+   } ], "proyectos/creatividad-01-faua-uni/": [
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Fecha", "Ciclos 2023-1 y 2023-2" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Docencia" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Formación" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Docencia" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cargo", "Asistente principal de cátedra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Críticas, evaluaciones y acompañamiento de los alumnos." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Docente", "Augusto Ortiz de Zevallos" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Institución", "FAUA-UNI" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "53", "alumnos en cada ciclo" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "2", "cierres de ciclo: EXPO FAUA 2023-1 y 2023-2" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Funciones", "Organicé las críticas y las evaluaciones, di crítica a los alumnos y los guié en sus primeros pasos en la arquitectura." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Resultado", "Pese a ser de primer ciclo, el curso obtuvo en la EXPO FAUA 2023-1 y 2023-2 la mejor experiencia y calificación en relación con su ciclo." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Lo que aprendí", "Aprendí a organizar las ideas de forma directa y a trabajar el discurso. El curso recorrió distintas formas de arte, del cine a la pintura." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Lo que dejó en mi práctica", "Aprecio el estudio de la arquitectura y su enseñanza sin sesgos. Conservo un criterio propio, sin dejar de influir en el de otros." ]
+   } ], "proyectos/edificio-bicameralidad/": [
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Lugar", "Jr. Abancay, Lima" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "Junio a agosto de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Gestión y presupuestos, Obra, BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Equipamiento" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Experiencia de obra" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "Cargo", "Coordinador de proyecto" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Drywall, acabados e instalaciones sanitarias. Informes técnicos de adicionales, metrados y presupuestos." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Empresa", "Fractal Construcciones Generales" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Comitente", "Unidad Ejecutora de la Bicameralidad (UEB)" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-total=12", "data-l={\"uno\":\"Informe {k} de {n}, con evidencia fotográfica georreferenciada.\"}", "12", "informes técnicos de adicionales sustentados ante el comitente", "aria-label=Doce hojas apiladas, una por cada informe técnico" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "data-l={\"rotulo1\":\"Metrado contractual\",\"rotulo2\":\"Metrado ejecutado (as-built en BIM)\",\"r1\":\"Metrado contractual: es la base, 100.\",\"base\":\"Metrado ejecutado, validado con el as-built modelado en BIM: 168.1 sobre esa base de 100.\",\"diff\":\"Lo ejecutado superó al contrato en 68.1 %. El as-built modelado sustentó la diferencia y se aprobaron los adicionales.\"}", "+68.1 %", "de metrado ejecutado sobre el contractual, validado con el as-built modelado en BIM", "aria-label=Dos barras: el metrado contractual y el metrado ejecutado, validado con el as-built modelado en BIM, que es 68.1 por ciento mayor" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-total=197", "data-l={\"uno\":\"Punto {k} de {n}, contrastado con el proyecto aprobado.\"}", "197", "puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado", "aria-label=Matriz de 197 puntos, uno por cada punto de drenaje verificado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "aria-label=+68.1 %. Ejecutado sobre el contractual", "+68.1 %", "Metrado contractual", "Metrado ejecutado", "Ejecutado sobre el contractual" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Hallazgo en campo", "Se identifica en obra una partida, un metrado o una condición que difiere de lo contratado." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Evidencia fotográfica", "Se registra con fotografías georreferenciadas, para que cada hallazgo se pueda ubicar y comprobar." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Contraste con el proyecto", "Se compara lo encontrado con los planos aprobados y se clasifica y cuantifica cada diferencia." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Metrado en BIM", "Se modela y se mide la partida en el modelo, para dar respaldo a la cantidad." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "APU y presupuesto", "Se costea con análisis de precios unitarios y se arma el presupuesto del adicional." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Informe técnico", "Se sustenta ante el comitente con un informe que reúne la evidencia, el metrado y el costo." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Modelo central en la nube", "Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Interferencias validadas en campo", "Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra." ]
+   } ], "proyectos/gocta-andes-lodge/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Hotelería" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Colaboración profesional" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Modelado y coordinación BIM. Coordinación con JJCC Ingenieros para resolver incompatibilidades." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyecto", "Bienestudio Arquitectura" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Modelado y coordinación BIM", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Módulo 1B", "Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.", "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "2,181 elementos · 130 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Módulo 1A", "Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.", "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "1,546 elementos · 161 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "aria-label=351 uniones. Metálicas, modeladas como elementos propios · Gocta 1B", "351 uniones", "Podio de concreto", "Madera quinilla: CM2-A y CM2-B", "Acero A36: 13 piezas + pernería", "Metálicas, modeladas como elementos propios · Gocta 1B" ]
+   } ], "proyectos/hotel-tucan-suites/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Hotelería" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Colaboración profesional" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Levantamiento 3D y modelado BIM." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyecto", "Bienestudio Arquitectura" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Modelado y coordinación BIM", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Hotel Tucán Suites", "Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.", "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "2,394 elementos · 76 tipos · 6 niveles" ]
+   } ], "proyectos/la-huaraca/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Lugar", "Lomas de Carabayllo, Lima Norte" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "Febrero de 2023" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Diseño, BIM, Obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Equipamiento" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Colaboración profesional" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Estado", "Ejecutada" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Participación", "Diseño, modelado, documentación, coordinación y supervisión de la ejecución." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Institución", "Escuela de Teatro Puckllay" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-c=12", "12", "m", "de alto" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-c=3", "3", "t", "de acero" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-c=1.5", "1.5", "meses", "del encargo al montaje" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Estructura", "Metálica, pintada de rojo" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Altura", "12 m" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Acero", "3 t" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Apoyo", "Columnas y muros existentes" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
+   } ], "proyectos/las-lagunas/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Lugar", "La Molina, Lima" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2024 a 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Obra, BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Vivienda" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Experiencia de obra" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cargo", "Coordinador de obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Coordinación en obra, metrados para valorizaciones, control de avance y modelado as-built." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Empresa", "BERMEZ" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "4", "viviendas de dos pisos y azotea, cada una con piscina" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "1,275 m²", "de área construida, suma de las cuatro viviendas" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Casa 1", "medida=width:86.5%", "320 m²" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Casa 2", "medida=width:93.2%", "345 m²" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Casa 3", "medida=width:100.0%", "370 m²" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Casa 4", "medida=width:64.9%", "240 m²" ]
+   } ], "proyectos/maestria-esan/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2023-2, de agosto a diciembre de 2023" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Docencia" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Formación" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Docencia" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cargo", "Asistente principal de cátedra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Organización de la clase, las presentaciones y las notas del docente." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Docente", "Augusto Ortiz de Zevallos" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Institución", "ESAN" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Funciones", "Organicé la clase, las presentaciones y las notas del docente, y participé activamente en el desarrollo de las sesiones y en su lluvia de ideas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Lo que aprendí", "Aprendí a revisar y validar ideas de rentabilidad inmobiliaria y a sacar adelante proyectos con propuestas rentables, partiendo del análisis de la realidad peruana." ]
+   } ], "proyectos/mastil-2/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Arquitectura, BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Proyecto propio" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Proyecto y modelo." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyecto y modelo", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Para", "BERMEZ y SRT, en asociación" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Mástil 2", "Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.", "Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación", "841 elementos · 50 tipos · 7 niveles" ]
+   } ], "proyectos/monte-alegre/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Lugar", "Surco, Lima" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Fecha", "Abril a mayo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Vivienda" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Experiencia de obra" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cargo", "Asistente de Gerencia y Coordinador de Obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Coordinación, supervisión y valorización semanal del enchape." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Empresa", "Proyectos DMD" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "23", "baños enchapados, 46 ambientes" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "9", "departamentos, en 3 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-total=2981", "data-l={\"uno\":\"{k} m² controlados. Cada celda es 1 m².\"}", "2,981 m²", "de enchape controlados, con valorización semanal", "aria-label=Cuadrícula de 2,981 celdas, una por cada metro cuadrado de enchape controlado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "aria-label=1 mm. Tolerancia máxima en juntas", "1 mm", "Enchape · 23 baños", "Nivel de burbuja", "Galga de 1 mm", "Tolerancia máxima en juntas" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Criterio de aprobación", "Variabilidad de verticalidad y de espesor de juntas" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Tolerancia de juntas", "1 mm máximo" ]
+   } ], "proyectos/nuevo-pabellon-faua/": [
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Lugar", "Campus de la UNI, Lima" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Concursos, Arquitectura" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Equipamiento" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Propuesta presentada a concurso" ]
+   } ], "proyectos/paisaje-costero-tuquillo/": [
+   {
+    "respaldo": "valores",
+    "fila": [ "Lugar", "Tuquillo, Huarmey" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Investigación, Concursos" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Paisaje y urbanismo" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Investigación" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Presentada a", "Concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, categoría Disertación" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "120", "personas encuestadas: 100 estudiantes y 20 residentes" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "42", "páginas de informe" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "2008 a 2023", "periodo analizado" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Pregunta", "La playa de Tuquillo cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales a lo que prefieren ver los estudiantes (muestra estándar) y los residentes de Huarmey?" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Método", "Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 100 estudiantes (muestra estándar) y 20 residentes de Huarmey. Análisis con el coeficiente de correlación de Pearson." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Resultado", "Los residentes prefieren más su propio paisaje que la muestra estándar, pero ambos grupos bajaron su preferencia a lo largo de los años." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Conclusión", "La preferencia del paisaje de Tuquillo disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios en los indicadores visuales evaluados." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Complejidad · r = −0.677 · explica 46 %", "data-x=Cuantos más elementos distintos hay en la imagen, menos se prefiere. Es el factor que más pesa: explica cerca de la mitad de la variación de la preferencia.", "Complejidad", "correlación negativa fuerte", "medida=--a:0.677", "−0.677", "46 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Área edificada · r = −0.673 · explica 45 %", "data-x=Cuanto más área construida se ve, menos se prefiere el paisaje. Junto con la complejidad, es uno de los dos factores dominantes.", "Área edificada", "correlación negativa fuerte", "medida=--a:0.673", "−0.673", "45 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Intervención humana · r = −0.624 · explica 39 %", "data-x=Movimiento de tierras, cercos, sombrillas y estacionamientos, sin contar edificios, también restan preferencia.", "Intervención humana", "correlación negativa fuerte", "medida=--a:0.624", "−0.624", "39 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Imaginabilidad · r = −0.544 · explica 30 %", "data-x=Las vistas que más se recuerdan son las más intervenidas, y son las menos preferidas: lo memorable no es lo preferido. El informe la señala como la medición menos estandarizada del estudio.", "Imaginabilidad", "correlación negativa fuerte", "medida=--a:0.544", "−0.544", "30 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Terreno natural · r = +0.31 · explica 10 %", "data-x=Es el atributo positivo más asociado a la preferencia, pero explica solo una décima parte. Asociación débil: por sí sola no permite concluir un efecto.", "Terreno natural", "correlación positiva débil", "medida=--a:0.31", "+0.31", "10 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Cuerpo de agua · r = +0.276 · explica 8 %", "data-x=Más agua visible, algo más de preferencia. Explica menos del 10 %: asociación débil, no concluyente.", "Cuerpo de agua", "correlación positiva débil", "medida=--a:0.276", "+0.276", "8 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Terreno abierto · r = +0.249 · explica 6 %", "data-x=Asociación débil. Importa sobre todo por su relación inversa con el área construida: cuando una sube, la otra baja.", "Terreno abierto", "correlación positiva débil", "medida=--a:0.249", "+0.249", "6 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "data-n=Vegetación · r = +0.054 · explica 0.3 %", "data-x=Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, así que este indicador no mide bien su efecto.", "Vegetación", "correlación sin relación", "medida=--a:0.054", "+0.054", "0.3 %" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Complejidad, r = −0.677", "Cuantos más elementos distintos hay en la imagen, menos se prefiere. Es el factor que más pesa: explica cerca de la mitad de la variación de la preferencia." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Área edificada, r = −0.673", "Cuanto más área construida se ve, menos se prefiere el paisaje. Junto con la complejidad, es uno de los dos factores dominantes." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Intervención humana, r = −0.624", "Movimiento de tierras, cercos, sombrillas y estacionamientos, sin contar edificios, también restan preferencia." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Imaginabilidad, r = −0.544", "Las vistas que más se recuerdan son las más intervenidas, y son las menos preferidas: lo memorable no es lo preferido. El informe la señala como la medición menos estandarizada del estudio." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Terreno natural, r = +0.31", "Es el atributo positivo más asociado a la preferencia, pero explica solo una décima parte. Asociación débil: por sí sola no permite concluir un efecto." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cuerpo de agua, r = +0.276", "Más agua visible, algo más de preferencia. Explica menos del 10 %: asociación débil, no concluyente." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Terreno abierto, r = +0.249", "Asociación débil. Importa sobre todo por su relación inversa con el área construida: cuando una sube, la otra baja." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Vegetación, r = +0.054", "Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, así que este indicador no mide bien su efecto." ]
+   } ], "proyectos/plantilla-estructural-lod-300/": [
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Modelo de muestra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Desarrollo de la plantilla en Revit, con familias paramétricas, etiquetas y tablas de planificación." ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "Desarrollo", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Para", "JJCC Ingenieros" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Plantilla estructural LOD 300", "Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros.", "Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra", "1,799 elementos · 49 tipos · 3 niveles" ]
+   } ], "proyectos/pumarrinri-amazon-lodge/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Fecha", "2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Hotelería" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Colaboración profesional" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Participación", "Modelado y coordinación BIM." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Proyecto", "Bienestudio Arquitectura" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Modelado y coordinación BIM", "Alexander Antúnez" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Módulo 3A", "Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.", "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "752 elementos · 65 tipos · 4 niveles" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Baños de recepción", "Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera.", "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "709 elementos · 55 tipos · 3 niveles" ]
+   } ], "proyectos/revit-i-oasis-studio/": [
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Docencia" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Formación" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Docencia" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "Cargo", "Docente principal" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Nivel básico a intermedio, virtual, sobre un solo proyecto: vivienda unifamiliar." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Institución", "Oasis Studio" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "21", "horas en 4 semanas, 3 horas por sesión" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "7", "sesiones" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "aria-label=21 horas. Revit I · Oasis Studio · 7 sesiones", "21 horas", "Diapositiva: sesión de 3 h", "Sesión en pantalla", "Un proyecto: vivienda", "Revit I · Oasis Studio · 7 sesiones" ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "1", "Introducción a Revit y estructura del proyecto arquitectónico", "Configuración inicial del archivo, unidades, niveles y ejes.", "Vistas básicas: plantas, cortes y 3D.", "Navegación eficiente y primeros atajos.", "Criterio pedagógico.", "Comprensión estructural del sistema, evitando el modelado prematuro: primero se entiende cómo piensa Revit.", "Lo que se logra.", "El estudiante comprende la lógica base del programa y estructura correctamente un archivo arquitectónico desde cero." ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "2", "Muros y configuración espacial básica", "Muros perimetrales e interiores de la vivienda.", "Alturas y restricciones de los muros.", "Revisión del proyecto con cortes automáticos.", "Criterio pedagógico.", "Aprendizaje espacial y no gráfico: entender el proyecto en sección y volumen, no solo en planta.", "Lo que se logra.", "El estudiante modela la envolvente básica del proyecto y comprende cómo las decisiones en planta afectan el espacio tridimensional." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "3", "Vanos y losas: construcción del espacio habitable", "Inserción y ajuste de puertas y ventanas.", "Losas de entrepiso y de techo.", "Revisión espacial del proyecto en 3D.", "Criterio pedagógico.", "Aprendizaje contextualizado: cada herramienta responde a una necesidad arquitectónica real.", "Lo que se logra.", "El estudiante configura espacios habitables coherentes y empieza a leer su proyecto como un conjunto funcional y espacial." ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "4", "Lectura espacial y coordinación del proyecto", "Importación de un plano DWG como referencia.", "Correcciones a partir de cortes y vistas 3D.", "Organización del navegador de proyecto.", "Criterio pedagógico.", "Retroalimentación visual: usar el modelo para tomar decisiones arquitectónicas informadas.", "Lo que se logra.", "El estudiante usa Revit como herramienta de control espacial y de coordinación básica del proyecto." ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "5", "Circulación vertical y cubiertas", "Escaleras con criterios arquitectónicos.", "Ajuste de niveles y conexiones verticales.", "Cubiertas simples y corrección de conflictos.", "Criterio pedagógico.", "Resolución de problemas: se enfrentan de forma guiada las herramientas más complejas del software.", "Lo que se logra.", "El estudiante resuelve la circulación vertical y completa la volumetría general del proyecto." ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "6", "Documentación arquitectónica básica", "Acotado, textos y etiquetas.", "Organización de vistas para presentación.", "Hojas con planos arquitectónicos.", "Criterio pedagógico.", "Práctica profesional: claridad, legibilidad y orden.", "Lo que se logra.", "El estudiante produce un set básico de planos arquitectónicos correctamente organizados." ]
+   },
+   {
+    "respaldo": "valores",
+    "fila": [ "7", "Integración final y cierre del proyecto", "Revisión integral del proyecto.", "Ajustes finales del modelo y de los planos.", "Presentación del proyecto completo.", "Criterio pedagógico.", "Aprendizaje integrador: se consolida lo trabajado sesión a sesión en un solo resultado coherente.", "Lo que se logra.", "El estudiante entrega un proyecto arquitectónico básico, técnicamente coherente y documentado en Revit." ]
+   } ], "proyectos/tiendas-3a/": [
+   {
+    "respaldo": "fila",
+    "fila": [ "Lugar", "La Victoria, Lima" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Fecha", "Febrero a marzo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Disciplinas", "Obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Tipología", "Comercial" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Naturaleza", "Experiencia de obra" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Estado", "Ejecutada" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cargo", "Coordinador adjunto del residente" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "Participación", "Veinte operarios a cargo, en seis partidas." ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Empresa", "Proyectos DMD" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "Cliente", "Grupo AJE" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "11", "días calendario de ejecución, en horarios extendidos" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "20", "operarios a cargo, en seis partidas" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "1" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "2" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "3" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "4" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "5" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "6" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "7" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "8" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "9" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "10" ]
+   },
+   {
+    "respaldo": "fila",
+    "fila": [ "11" ]
+   } ]
+ }
+}
