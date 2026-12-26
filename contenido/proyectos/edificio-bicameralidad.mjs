@@ -17,17 +17,17 @@ export default {
   relacionados: ["las-lagunas", "monte-alegre", "gocta-andes-lodge"],
   /* frases de este proyecto que se citan en Perfil */
   menciones: {
-    edificio: "{{titulo}} (Jr. Abancay)",
-    informes: "12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.",
-    diferencia: "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM."
+    edificio: "{{titulo}} ({{lugar:0}})",
+    informes: "{{dato:informes técnicos}} informes técnicos de adicionales con evidencia fotográfica georreferenciada.",
+    diferencia: "Diferencia de {{dato:de metrado ejecutado}} entre el metrado contractual y el modelado en BIM."
   },
   bloques: [
     { tipo: "cifras", titulo: "Lo sustentado", cifras: [
-      { clave: "inf", valor: "12", n: 12, lecturas: { uno: "Informe {k} de {n}, con evidencia fotográfica georreferenciada." }, texto: "informes técnicos de adicionales sustentados ante el comitente", alt: "Doce hojas apiladas, una por cada informe técnico" },
-      { clave: "met", valor: "+68.1 %", lecturas: { rotulo1: "Metrado contractual", rotulo2: "Metrado ejecutado (as-built en BIM)", r1: "Metrado contractual: es la base, 100.", base: "Metrado ejecutado, validado con el as-built modelado en BIM: 168.1 sobre esa base de 100.", diff: "Lo ejecutado superó al contrato en 68.1 %. El as-built modelado sustentó la diferencia y se aprobaron los adicionales." }, texto: "de metrado ejecutado sobre el contractual, validado con el as-built modelado en BIM", alt: "Dos barras: el metrado contractual y el metrado ejecutado, validado con el as-built modelado en BIM, que es 68.1 por ciento mayor" },
-      { clave: "dre", valor: "197", n: 197, lecturas: { uno: "Punto {k} de {n}, contrastado con el proyecto aprobado." }, texto: "puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado", alt: "Matriz de 197 puntos, uno por cada punto de drenaje verificado" }
+      { clave: "inf", valor: "{{dato:informes técnicos de}}", n: "{{dato:informes técnicos|n}}", lecturas: { uno: "Informe {k} de {n}, con evidencia fotográfica georreferenciada." }, texto: "informes técnicos de adicionales sustentados ante el comitente", alt: "Doce hojas apiladas, una por cada informe técnico" },
+      { clave: "met", valor: "{{dato:de metrado ejecutado}}", lecturas: { rotulo1: "Metrado contractual", rotulo2: "Metrado ejecutado (as-built en BIM)", r1: "Metrado contractual: es la base, 100.", base: "Metrado ejecutado, validado con el as-built modelado en BIM: 168.1 sobre esa base de 100.", diff: "Lo ejecutado superó al contrato en 68.1 %. El as-built modelado sustentó la diferencia y se aprobaron los adicionales." }, texto: "de metrado ejecutado sobre el contractual, validado con el as-built modelado en BIM", alt: "Dos barras: el metrado contractual y el metrado ejecutado, validado con el as-built modelado en BIM, que es 68.1 por ciento mayor" },
+      { clave: "dre", valor: "{{dato:puntos de drenaje}}", n: "{{dato:puntos de drenaje|n}}", lecturas: { uno: "Punto {k} de {n}, contrastado con el proyecto aprobado." }, texto: "puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado", alt: "Matriz de 197 puntos, uno por cada punto de drenaje verificado" }
     ] },
-    { tipo: "figura", titulo: "Lo contratado y lo ejecutado", figura: "balanza", rotulo: "Ejecutado sobre el contractual", cifra: "+68.1 %", leyenda: ["Metrado contractual", "Metrado ejecutado"] },
+    { tipo: "figura", titulo: "Lo contratado y lo ejecutado", figura: "balanza", rotulo: "Ejecutado sobre el contractual", cifra: "{{dato:de metrado ejecutado}}", leyenda: ["Metrado contractual", "Metrado ejecutado"] },
     { tipo: "pasos", titulo: "El proceso, paso a paso", pasos: [
       ["Hallazgo en campo", "Se identifica en obra una partida, un metrado o una condición que difiere de lo contratado."],
       ["Evidencia fotográfica", "Se registra con fotografías georreferenciadas, para que cada hallazgo se pueda ubicar y comprobar."],

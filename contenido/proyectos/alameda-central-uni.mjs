@@ -9,7 +9,7 @@ export default {
   naturaleza: "Propuesta presentada a concurso",
   estado: null,
   destacado: 6,
-  resumen: "Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J.",
+  resumen: "Propuesta para la Alameda Central, {{subtitulo|min}}.",
   participacion: null,
   creditos: [],
   datos: [],
@@ -18,7 +18,7 @@ export default {
   bloques: [
     { tipo: "laminas", titulo: "Láminas", fotos: [
       { src: "co-al-1.webp", rotulo: "Lámina L01", pie: "Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva.",
-        titulo: "{{titulo}}, lámina L01", detalle: "Movilidad entre la ciudad y la UNI, planta del tramo FAUA, FIC y Pabellón J, lecturas del sitio y perspectiva.",
+        titulo: "{{titulo}}, lámina L01", detalle: "Movilidad entre la ciudad y la UNI, planta del {{subtitulo|min}}, lecturas del sitio y perspectiva.",
         alt: "Lámina L01 de la propuesta {{titulo}}: mapas de movilidad, vialidad y ciclovías, planta del tramo entre la FAUA, la FIC y el Pabellón J, y una perspectiva de la alameda con palmeras y árboles." },
       { src: "co-al-2.webp", rotulo: "Lámina L02", pie: "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",
         titulo: "{{titulo}}, lámina L02", detalle: "Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas.",

@@ -13,13 +13,13 @@ const cuenta = (D, campo) => { const c = new Map(); D.proyectos.forEach((p) => [
 
 /* ---------- inicio ---------- */
 export function inicio(D) {
-  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca");
+  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), nCon = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso").length, inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo").menciones.paginas;
   /* composición: anchos distintos por fila, según el formato de cada imagen */
   const cl = ["s7", "s5", "s5", "s7", "s6", "s6"], sz = { s7: "(max-width:800px) 92vw, 56vw", s5: "(max-width:800px) 92vw, 40vw", s6: "(max-width:800px) 92vw, 48vw" };
   return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
 <section class="hero hx" aria-label="Presentación">
   <figure class="hx-stage" id="h3stage"><div class="hx-view" id="h3view">
-    <img class="hx-poster" src="/img/hero-3d.webp" width="1600" height="1000" fetchpriority="high" alt="Módulo 3A del Pumarrinri Amazon Lodge, de tres habitaciones: edificación de madera sobre terreno en pendiente, con cubierta a dos aguas y un camino de acceso.">
+    <img class="hx-poster" src="/img/hero-3d.webp" width="1600" height="1000" fetchpriority="high" alt="Módulo 3A del ${esc(pum.titulo)}, de tres habitaciones: edificación de madera sobre terreno en pendiente, con cubierta a dos aguas y un camino de acceso.">
     <canvas id="h3cv" aria-label="Modelo 3D del Módulo 3A. Se puede girar arrastrando; la barra vertical lo abre en cuatro niveles." role="img"></canvas>
     <div class="hx-tip" id="h3tip" hidden><b></b><span></span></div>
   </div></figure>
@@ -50,7 +50,7 @@ export function inicio(D) {
 
 <section class="sec acc-arch" aria-labelledby="t-arc"><div class="ancho rej">
   <div class="aa-t"><h2 id="t-arc">Archivo permanente</h2><p class="lead">${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p class="acc"><a class="bot" href="/archivo/">Abrir el archivo</a></p>
-    ${figura({ figura: "concursos", cifra: "2 propuestas", rotulo: "presentadas a concurso · y una investigación", leyenda: ["Láminas: 2 + 3", "Informe: 42 páginas", "Un cajón por trabajo"] })}</div>
+    ${figura({ figura: "concursos", cifra: `${nCon} propuestas`, rotulo: "presentadas a concurso · y una investigación", leyenda: ["Láminas: 2 + 3", `Informe: ${inf}`, "Un cajón por trabajo"] })}</div>
   <nav class="aa-l" aria-label="Archivo por disciplina"><ul>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}<li><a href="/bim/"><span>Biblioteca de modelos BIM</span><i>${Object.keys(D.modelos).length}</i></a></li></ul></nav>
 </div></section>
 

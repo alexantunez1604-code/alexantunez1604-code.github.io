@@ -1,7 +1,7 @@
 export default {
   slug: "mastil-2",
   titulo: "Mástil 2",
-  subtitulo: "Proyecto con BERMEZ y SRT",
+  subtitulo: "Proyecto con {{entidad:Para}}",
   periodo: { inicio: 2024, fin: 2024, etiqueta: "2024" },
   lugar: null,
   disciplinas: ["Arquitectura","BIM"],
@@ -11,7 +11,7 @@ export default {
   destacado: null,
   resumen: "Proyecto desarrollado para {{credito:Para}}, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.",
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
-  creditos: [["Proyecto y modelo","Alexander Antúnez"],["Para","BERMEZ y SRT, en asociación"]],
+  creditos: [["Proyecto y modelo","Alexander Antúnez"],["Para","BERMEZ y SRT", "en asociación"]],
   datos: [],
   portada: { src: "cub-mastil-2.webp", alt: "Modelo de diseño de {{titulo}}." },
   relacionados: ["casa-h","casa-nilo","las-lagunas"],

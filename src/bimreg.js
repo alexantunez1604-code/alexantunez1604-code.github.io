@@ -5,9 +5,6 @@ export default {
    "slug": "gocta-1b",
    "g": "inf",
    "title": "Módulo 1B",
-   "tags": [
-    "Bienestudio 2025"
-   ],
    "lede": "Módulo 1B del {{titulo}}: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.",
    "n": 2181,
    "shown": 2099,
@@ -22,9 +19,6 @@ export default {
    "slug": "gocta-1a",
    "g": "inf",
    "title": "Módulo 1A",
-   "tags": [
-    "Bienestudio 2025"
-   ],
    "lede": "Módulo 1A del {{titulo}}. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.",
    "n": 1546,
    "shown": 1424,
@@ -40,10 +34,7 @@ export default {
    "g": "inf",
    "title": "{{titulo}}",
    "proj": "{{subtitulo}}",
-   "tags": [
-    "Bienestudio 2025"
-   ],
-   "lede": "Levantamiento 3D en BIM del {{titulo}}, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.",
+   "lede": "{{subtitulo}} del {{titulo}}, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.",
    "n": 2394,
    "shown": 2048,
    "types": 76,
@@ -57,9 +48,6 @@ export default {
    "slug": "pumarrinri-mod3a",
    "g": "inf",
    "title": "Módulo 3A",
-   "tags": [
-    "Bienestudio 2025"
-   ],
    "lede": "Módulo 3A del {{titulo}}, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.",
    "n": 752,
    "shown": 740,
@@ -74,9 +62,6 @@ export default {
    "slug": "pumarrinri-banos",
    "g": "inf",
    "title": "Baños de recepción",
-   "tags": [
-    "Bienestudio 2025"
-   ],
    "lede": "Baños nuevos de la recepción del {{titulo}}, con estructura de madera.",
    "n": 709,
    "shown": 686,
@@ -92,10 +77,7 @@ export default {
    "g": "mue",
    "title": "{{titulo}}",
    "proj": "{{subtitulo}}",
-   "tags": [
-    "Modelo de muestra"
-   ],
-   "lede": "{{titulo}} en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para {{credito:Para}}.",
+   "lede": "{{titulo}} en {{subtitulo|min}}. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para {{credito:Para}}.",
    "n": 1799,
    "shown": 1302,
    "types": 49,
@@ -110,9 +92,6 @@ export default {
    "g": "dis",
    "title": "{{titulo}}",
    "proj": "{{subtitulo}} en {{lugar}}",
-   "tags": [
-    "2022"
-   ],
    "lede": "{{subtitulo}} en {{lugar}}, sobre un lote de 10×20 m. Proyecto y modelo de {{credito:Proyecto y modelo}}, {{periodo}}. El entorno se recortó a 5 m alrededor de la vivienda.",
    "n": 88,
    "shown": 85,
@@ -128,9 +107,6 @@ export default {
    "g": "dis",
    "title": "{{titulo}}",
    "proj": "{{subtitulo}}",
-   "tags": [
-    "2024"
-   ],
    "lede": "{{titulo}}, encargo independiente de {{periodo}} para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.",
    "n": 424,
    "shown": 342,
@@ -146,9 +122,6 @@ export default {
    "g": "dis",
    "title": "{{titulo}}",
    "proj": "Proyecto para {{credito:Para}}",
-   "tags": [
-    "2022"
-   ],
    "lede": "{{titulo}}, proyecto de {{periodo}} desarrollado para {{credito:Para}}, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.",
    "n": 804,
    "shown": 600,
@@ -164,9 +137,6 @@ export default {
    "g": "dis",
    "title": "{{titulo}}",
    "proj": "{{subtitulo}}",
-   "tags": [
-    "2024"
-   ],
    "lede": "{{titulo}}, proyecto de {{periodo}} desarrollado para {{credito:Para}}, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.",
    "n": 841,
    "shown": 683,

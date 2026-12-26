@@ -17,6 +17,6 @@ export default {
   relacionados: ["pumarrinri-amazon-lodge","plantilla-estructural-lod-300","hotel-tucan-suites"],
   bloques: [
     { tipo: "modelos", titulo: "Modelos del conjunto", slugs: ["gocta-1b","gocta-1a"] },
-    { tipo: "figura", titulo: "Una unión, pieza por pieza", figura: "bim", rotulo: "Metálicas, modeladas como elementos propios · Gocta 1B", cifra: "351 uniones", leyenda: ["Podio de concreto", "Madera quinilla: CM2-A y CM2-B", "Acero A36: 13 piezas + pernería"] }
+    { tipo: "figura", titulo: "Una unión, pieza por pieza", figura: "bim", rotulo: "Metálicas, modeladas como elementos propios · {{titulo|palabra}} 1B", cifra: "351 uniones", leyenda: ["Podio de concreto", "Madera quinilla: CM2-A y CM2-B", "Acero A36: 13 piezas + pernería"] }
   ]
 };

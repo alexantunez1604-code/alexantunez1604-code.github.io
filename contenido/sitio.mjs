@@ -51,10 +51,10 @@ export const FRENTES = [
     datos: [["Demuestra", "Obra llevada con calidad: acabados, avance y contratistas"], ["Frentes", "Calidad de acabados · coordinación de partidas · control de avance"], ["Evidencia", "Datos de control y fotografías de obra"]] },
   { titulo: "Presupuestos y adicionales", disciplina: "Gestión y presupuestos", lead: "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado.",
     datos: [["Demuestra", "Sustento de costos, metrados y adicionales"], ["Frentes", "Drywall · acabados · instalaciones sanitarias"], ["Entrega", "Informes técnicos de adicionales, metrados, presupuestos"]] },
-  { titulo: "Concursos e investigación", disciplina: "Concursos", lead: "Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el paisaje costero de Tuquillo.",
-    datos: [["Demuestra", "Rigor y método, con mirada propia"], ["Formato", "Láminas de concursos · Informe de 42 páginas"]] },
+  { titulo: "Concursos e investigación", disciplina: "Concursos", lead: "Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el [[paisaje-costero-tuquillo:tema]].",
+    datos: [["Demuestra", "Rigor y método, con mirada propia"], ["Formato", "Láminas de concursos · Informe de [[paisaje-costero-tuquillo:paginas]]"]] },
   { titulo: "Docencia", disciplina: "Docencia", lead: "Cátedra universitaria y curso de Revit: lo que enseñé y lo que aprendí enseñando.",
-    datos: [["Demuestra", "Capacidad de transmitir lo que hago"], ["Rol", "Docente principal · asistente principal de cátedra"], ["Instituciones", "Oasis Studio · FAUA-UNI · ESAN"]] }
+    datos: [["Demuestra", "Capacidad de transmitir lo que hago"], ["Rol", "Docente principal · asistente principal de cátedra"], ["Instituciones", "[[revit-i-oasis-studio:institucion]] · [[creatividad-01-faua-uni:institucion]] · [[maestria-esan:institucion]]"]] }
 ];
 
 export const PRESENTACION = {
@@ -73,7 +73,7 @@ export const MODALIDADES = [
 export const COORDINACION = [
   ["Modelo central en la nube","Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.","edificio-bicameralidad"],
   ["Interferencias validadas en campo","Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra.","edificio-bicameralidad"],
-  ["As-built de cuatro viviendas","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ.","las-lagunas"]
+  ["As-built de cuatro viviendas","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de [[las-lagunas:empresa]].","las-lagunas"]
 ];
 
 export const SERVICIOS = {

@@ -9,11 +9,11 @@ export default {
   naturaleza: "Modelo de muestra",
   estado: null,
   destacado: null,
-  resumen: "Modelo de muestra para un estudio de ingeniería que quería implementar BIM. Una plantilla estructural en acero y concreto: la base sobre la que un estudio empieza a trabajar en BIM.",
+  resumen: "Modelo de muestra para un estudio de ingeniería que quería implementar BIM. Una plantilla estructural en {{subtitulo|min}}: la base sobre la que un estudio empieza a trabajar en BIM.",
   participacion: { cargo: null, alcance: "Desarrollo de la plantilla en Revit, con familias paramétricas, etiquetas y tablas de planificación." },
   creditos: [["Desarrollo","Alexander Antúnez"],["Para","JJCC Ingenieros"]],
   datos: [],
-  portada: { src: "cub-plantilla-jjcc.webp", alt: "Modelo de la plantilla estructural en acero y concreto." },
+  portada: { src: "cub-plantilla-jjcc.webp", alt: "Modelo de la plantilla estructural en {{subtitulo|min}}." },
   relacionados: ["gocta-andes-lodge","casa-h","edificio-bicameralidad"],
   bloques: [
     { tipo: "modelos", titulo: "Modelo BIM", slugs: ["plantilla-jjcc"] }

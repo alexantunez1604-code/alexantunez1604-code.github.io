@@ -9,7 +9,7 @@ export default {
   naturaleza: "Colaboración profesional",
   estado: null,
   destacado: null,
-  resumen: "Levantamiento 3D en BIM del hotel, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina.",
+  resumen: "{{subtitulo}} del hotel, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina.",
   participacion: { cargo: null, alcance: "Levantamiento 3D y modelado BIM." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],
   datos: [],

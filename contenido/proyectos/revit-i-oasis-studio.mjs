@@ -13,8 +13,10 @@ export default {
   participacion: { cargo: "Docente principal", alcance: "Nivel básico a intermedio, virtual, sobre un solo proyecto: vivienda unifamiliar." },
   creditos: [["Institución","Oasis Studio"]],
   datos: [["21","horas en 4 semanas, 3 horas por sesión"],["7","sesiones"]],
-  portada: { dibujo: "sesiones", n: 7, rotulo: "7 sesiones de 3 horas", alt: "Siete láminas, una por cada sesión del curso" },
+  portada: { dibujo: "sesiones", n: "{{dato:sesiones|n}}", rotulo: "7 sesiones de 3 horas", alt: "Siete láminas, una por cada sesión del curso" },
   relacionados: ["creatividad-01-faua-uni","maestria-esan","plantilla-estructural-lod-300"],
+  /* lo que citan el inicio y Proyectos */
+  menciones: { institucion: "{{credito:Institución}}" },
   bloques: [
     { tipo: "figura", titulo: "Una sesión en pantalla", figura: "docencia", rotulo: "{{titulo}} · {{credito:Institución}} · 7 sesiones", cifra: "21 horas", leyenda: ["Diapositiva: sesión de 3 h", "Sesión en pantalla", "Un proyecto: vivienda"] },
     { tipo: "sesiones", titulo: "Sesión por sesión", nota: "Siete sesiones de tres horas.", sesiones: [

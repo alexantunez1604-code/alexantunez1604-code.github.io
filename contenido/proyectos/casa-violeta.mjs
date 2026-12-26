@@ -9,7 +9,7 @@ export default {
   naturaleza: "Proyecto propio",
   estado: null,
   destacado: null,
-  resumen: "Casa habitación en Huarmey, sobre un lote de 10×20 m.",
+  resumen: "{{subtitulo}} en {{lugar}}, sobre un lote de 10×20 m.",
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
   creditos: [["Proyecto y modelo","Alexander Antúnez"]],
   datos: [],

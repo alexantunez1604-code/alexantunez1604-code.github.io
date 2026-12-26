@@ -19,11 +19,22 @@ export function creditoModelo(p) {
   const l = c.map(([a, b], i) => `${a}: ${b}${!i && p.naturaleza === "Proyecto propio" && p.periodo ? `, ${p.periodo.etiqueta}` : ""}`);
   return [...l, ...(para ? [`para ${para}`] : [])].join(" · ");
 }
-/* Citas dentro de una ficha y en las descripciones de sus modelos: {{titulo}}, {{subtitulo}}, {{lugar}}, {{periodo}} o {{credito:Rótulo}}. Así un nombre,
-   una fecha o una atribución se escriben una sola vez */
+/* Citas dentro de una ficha y en las descripciones de sus modelos. Así un nombre, un lugar, una fecha, una cifra o una atribución se escriben una sola vez:
+     {{titulo}} {{subtitulo}} {{lugar}} {{periodo}}   el campo completo; con :0 o :1, solo esa parte entre comas ({{lugar:0}})
+     {{credito:Rótulo}}  {{entidad:Rótulo}}           el crédito con su precisión, o solo el nombre
+     {{dato:rótulo}}                                  el valor de «datos» cuyo rótulo empieza así
+   Variantes al final: |min y |may (primera letra), |n (solo el número), |palabra y |ultima (primera o última palabra). */
+const VARIANTE = { min: (v) => v[0].toLowerCase() + v.slice(1), may: (v) => v[0].toUpperCase() + v.slice(1), n: (v) => v.match(/[\d.,]*\d/)?.[0], palabra: (v) => v.split(" ")[0], ultima: (v) => v.split(" ").at(-1) };
+const credito = (c) => c && c.slice(1).filter(Boolean).join(", ");
 export function citar(x, p, mal) {
-  const de = (t) => t.replace(/\{\{([^}]*)\}\}/g, (m, k) => { const v = k.startsWith("credito:") ? p.creditos.find((c) => c[0] === k.slice(8))?.[1] : { titulo: p.titulo, subtitulo: p.subtitulo, lugar: p.lugar, periodo: p.periodo?.etiqueta }[k]; if (!v) { mal(`cita ${m}, que no existe en contenido/proyectos/${p.slug}.mjs`); return ""; } return v.includes("{{") ? de(v) : v; });
-  return typeof x === "string" ? de(x) : Array.isArray(x) ? x.map((y) => citar(y, p, mal)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, citar(y, p, mal)])) : x;
+  const valor = (k) => {
+    const [, t, r] = k.match(/^([a-z]+)(?::(.+))?$/) || [], c = (p.creditos || []).find((y) => y[0] === r);
+    if (t === "credito") return credito(c); if (t === "entidad") return c?.[1]; if (t === "dato") return (p.datos || []).find((y) => y[1].startsWith(r))?.[0];
+    const v = { titulo: p.titulo, subtitulo: p.subtitulo, lugar: p.lugar, periodo: p.periodo?.etiqueta }[t]; if (!v || r == null) return v;
+    const l = v.split(", "); return /^\d$/.test(r) ? l[r] ?? l.at(-1) : undefined;
+  };
+  const de = (t) => t.replace(/\{\{([^}|]*)(?:\|([a-z]+))?\}\}/g, (m, k, f) => { let v = valor(k); if (v?.includes("{{")) v = de(v); if (v && f) v = VARIANTE[f]?.(v); if (!v) { mal(`cita ${m}, que no existe en contenido/proyectos/${p.slug}.mjs`); return ""; } return v; });
+  return typeof x === "string" ? de(x) : Array.isArray(x) ? x.map((y) => citar(y, p, mal)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => { const v = citar(y, p, mal); return [k, (k === "n" || k === "dias") && typeof v === "string" ? Number(v.replace(/,/g, "")) : v]; })) : x;      // el total de un gráfico es el mismo dato, como número
 }
 const mes = (f, sin) => { const [a, m] = String(f).split("-"); return a * 12 + (Number(m) || sin); };
 export const clave = (p) => (p.periodo ? mes(p.periodo.fin, 12) * 1e5 + mes(p.periodo.inicio, 1) : 0);
@@ -97,6 +108,7 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const modelos = Object.fromEntries(REG.models.map(({ credit, ...m }) => [m.slug, m]));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && (!x.startsWith("_") || simular[x.slice(1, -4)]))) {
     const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), mal = (t) => fallos.push(`${f}: ${t}`), p = { ...citar(o, o, mal), ...(simular[o.slug] ? { publicacion: simular[o.slug] } : {}) };
+    p.creditos = p.creditos.map((c) => [c[0], credito(c)]);
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
     OBLIGATORIOS.forEach((k) => o[k] || mal(`falta «${k}»`));
     if (p.slug + ".mjs" !== f.replace(/^_/, "")) mal("el nombre del archivo debe ser igual al slug");
@@ -150,6 +162,6 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const revisar = (mapa) => { for (const [r, h] of Object.entries(mapa)) { const t = h.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"); for (const p of ocultos) { const queda = delata(p, t + "\n" + t.replace(/<[^>]+>/g, " "), comunesA, modelos, vistas.get(p.slug)); if (queda) throw new Error(`/${r} contiene datos de «${p.titulo}», que no está publicado, sin marcar: «${queda.slice(0, 90)}»`); } } return mapa; };
   /* referencias transversales resueltas contra lo publicado */
   const ruta = (u) => { const m = u.match(/^\/proyectos\/([^/]+)\//); return m && !visible.has(m[1]) ? "/archivo/" : u; }, hayCoord = sitio.COORDINACION.some((c) => !c[2] || visible.has(c[2]));
-  const comunes = { ANCLAS: Object.fromEntries(Object.entries(sitio.ANCLAS).map(([k, u]) => [k, !hayCoord && u === "/bim/#coord-bim" ? "/bim/" : ruta(u)])), COORDINACION: sitio.COORDINACION.filter((c) => !c[2] || visible.has(c[2])) };
+  const comunes = { ANCLAS: Object.fromEntries(Object.entries(sitio.ANCLAS).map(([k, u]) => [k, !hayCoord && u === "/bim/#coord-bim" ? "/bim/" : ruta(u)])), COORDINACION: resolver(sitio.COORDINACION.filter((c) => !c[2] || visible.has(c[2])), visible) };
   return { ...resolver({ ...sitio }, visible), ...comunes, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados, revisar };
 }

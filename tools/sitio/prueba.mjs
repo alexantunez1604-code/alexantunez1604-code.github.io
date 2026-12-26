@@ -63,16 +63,44 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
   quiere("proyectos/pumarrinri-amazon-lodge/index.html", "Estudio Prueba", 3); quiere("proyectos/pumarrinri-amazon-lodge/index.html", B, 0); quiere("bim/index.html", "Proyecto: Estudio Prueba", 2); quiere("bim/index.html", "<small>Lodge Prueba</small>", 2); quiere("bim/index.html", "<small>Pumarrinri Amazon Lodge</small>", 0); quiere("bim/index.html", B, n(antes["bim/index.html"], B) - 2); quiere("index.html", "Estudio Prueba", 1); quiere("index.html", B, 0);
   for (const r of ["proyectos/gocta-andes-lodge/index.html", "proyectos/hotel-tucan-suites/index.html"]) if (n(w[r], B) !== n(antes[r], B)) g.push(`${r} cambió y no debía`);
   salida.push(["Un cambio de estudio en Pumarrinri", "llega a la portada, su ficha, sus dos modelos y la biblioteca, sin tocar otros proyectos", g]);
-  /* cambiar título, créditos o año de cualquier proyecto no deja el valor anterior en su ficha, en sus modelos ni en la biblioteca */
-  const viejos = [], base = COMPLETO.proyectos; let cambios = 0;
-  const trozos = (w, p) => { const t = [w[`proyectos/${p.slug}/index.html`].match(/<article>[\s\S]*?(?=<aside)/)[0]], s = p.bloques.flatMap((b) => b.slugs || []); for (const x of s) t.push(w["bim/index.html"].match(new RegExp(`<li><a class="bl" href="/bim/\\?modelo=${x}#[\\s\\S]*?</li>`))[0]); return t; };
-  for (const p of base) {
-    const nuevos = p.creditos.map((c, i) => [c[0], `Crédito Nuevo ${i}`]), propio = p.naturaleza === "Proyecto propio" && /^\d{4}$/.test(p.periodo?.etiqueta || "");
-    const W = rutas(await leer({}, igual, (q) => (q.slug === p.slug ? { ...q, titulo: "Obra Nueva", creditos: nuevos, ...(propio ? { periodo: { inicio: 1999, fin: 1999, etiqueta: "1999" } } : {}) } : q)));
-    const antesT = trozos(antes, p), ahora = trozos(W, p);
-    for (const v of [p.titulo, ...p.creditos.map((c) => c[1]), ...(propio ? [p.periodo.etiqueta] : [])]) { cambios++; const re = new RegExp(`(?<![\\p{L}\\d])${esc(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d])`, "u"); ahora.forEach((h, i) => { if (re.test(h)) viejos.push(`${p.slug}, ${i ? "tarjeta de modelo " + i : "ficha"}: queda «${v}» (${h.match(re).index})`); }); if (!antesT.some((h) => re.test(h))) viejos.push(`${p.slug}: la comprobación no encontraba «${v}» ni antes`); }
+  /* un campo a la vez, en cada proyecto: título, subtítulo, lugar, fecha, cada crédito y cada dato. Ni el valor anterior ni sus partes (nombres unidos por «y»,
+     lugares entre comas) pueden quedar en su ficha y sus metadatos, su fila del archivo, sus tarjetas, sus modelos, el Método, la portada ni la coordinación.
+     Perfil conserva los datos laborales, que son independientes */
+  const viejos = []; let cambios = 0;
+  /* coincidencias que describen otro hecho: se listan una por una */
+  const HECHOS = {
+    "": ["· Alexander Antúnez</title>"],                                    // el nombre del sitio en el título de la página
+    "edificio-bicameralidad": ["Gestión y coordinación de proyecto"],       // el rubro del encargo, no el subtítulo
+    "pumarrinri-amazon-lodge": ["Módulo 3A"],                               // nombre propio de uno de sus modelos
+    "casa-nilo": ["Tipología</dt><dd>Vivienda", "Vivienda Proyecto propio", 'data-tip="vivienda"'],
+    "creatividad-01-faua-uni": ["EXPO FAUA 2023-1 y 2023-2"],               // nombre de los eventos
+    "alameda-central-uni": ["tramo entre la FAUA, la FIC y el Pabellón J"]  // lo que se dibuja en la lámina
+  };
+  const FIJAS = new Set(["Lima", "BIM"]);
+  const zonas = (w, p) => {
+    const f = w[`proyectos/${p.slug}/index.html`], z = { metadatos: f.match(/<head>[\s\S]*<\/head>/)[0].replace(/<script>[\s\S]*/, ""), ficha: f.match(/<article>[\s\S]*?(?=<aside)/)[0], archivo: w["archivo/index.html"].match(new RegExp(`<li class="ar"(?:(?!</li>)[\\s\\S])*/proyectos/${p.slug}/[\\s\\S]*?</li>`))[0] };
+    for (const x of p.bloques.flatMap((b) => b.slugs || [])) z["modelo " + x] = w["bim/index.html"].match(new RegExp(`<li><a class="bl" href="/bim/\\?modelo=${x}#[\\s\\S]*?</li>`))[0];
+    for (const [n, r] of [["inicio", "index.html"], ["proyectos", "proyectos/index.html"]]) { const t = [...w[r].matchAll(new RegExp(`<article class="[^"]*">(?:(?!</article>)[\\s\\S])*/proyectos/${p.slug}/[\\s\\S]*?</article>`, "g"))].map((m) => m[0]).join(""); if (t) z["tarjeta en " + n] = t; }
+    if (p.slug === "pumarrinri-amazon-lodge") z.portada = w["index.html"].match(/<section class="hero[\s\S]*?<\/section>/)[0]; if (p.slug === "la-huaraca") z["Método del inicio"] = met(w["index.html"]);
+    if (p.slug === "las-lagunas") z.coordinación = w["bim/index.html"].match(/<section class="blo" id="coord-bim">[\s\S]*?<\/section>/)[0]; if (p.slug === "paisaje-costero-tuquillo") z["frente de concursos"] = w["index.html"].match(/class="aa-t">[\s\S]*?<nav/)[0] + w["proyectos/index.html"].match(/<ul class="fre">[\s\S]*?<\/ul>/)[0];
+    return z;
+  };
+  const partes = (v) => [...new Set([v, ...v.split(/, | y | \(/), v[0].toLowerCase() + v.slice(1)])].filter((t) => t.length > 3 && !FIJAS.has(t) && !/^\d{1,3}$/.test(t));
+  const hay = (h, v) => { const re = new RegExp(`(?<![\\p{L}\\d])${esc(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d])`, "u"), m = h.match(re); return m && h.slice(Math.max(0, m.index - 50), m.index + 60).replace(/\s+/g, " "); };
+  const crudos = new Map(); await leer({}, igual, (q) => (crudos.set(q.slug, q), q));
+  for (const p of COMPLETO.proyectos) {
+    const o = crudos.get(p.slug), casos = [["titulo", p.titulo, { titulo: "Obra Nueva" }], ["subtitulo", p.subtitulo, { subtitulo: "Subtítulo nuevo" }], ...(p.lugar ? [["lugar", p.lugar, { lugar: "Sitio Nuevo, Otra Ciudad" }]] : []), ...(p.periodo ? [["fecha", p.periodo.etiqueta, { periodo: { inicio: 1999, fin: 1999, etiqueta: "Fecha nueva, de 1999" } }]] : []),
+      ...p.creditos.map((c, k) => ["crédito " + c[0], c[1], { creditos: o.creditos.map((x, y) => (y === k ? [x[0], "Entidad Nueva"] : x)) }]), ...p.datos.map((d, k) => ["dato " + d[1].slice(0, 18), d[0], { datos: o.datos.map((x, y) => (y === k ? ["777 u", x[1]] : x)) }])];
+    const A = zonas(antes, p);
+    for (const [campo, v, cambio] of casos) {
+      cambios++; let Z; try { Z = zonas(rutas(await leer({}, igual, (q) => (q.slug === p.slug ? { ...q, ...cambio } : q))), p); } catch (e) { viejos.push(`${p.slug}, ${campo}: ${e.message.slice(0, 160)}`); continue; }
+      for (const t of partes(v)) for (const [z, h] of Object.entries(Z)) { const m = hay(h, t); if (m && hay(A[z], t) && ![...HECHOS[""], ...(HECHOS[p.slug] || [])].some((x) => m.includes(x))) viejos.push(`${p.slug}, ${campo}, ${z}: queda «${t}» en «${m}»`); }
+    }
   }
-  salida.push(["Cambio de título, créditos y año, proyecto por proyecto", `${cambios} datos cambiados; ninguno anterior queda en fichas, modelos ni biblioteca`, viejos]);
+  { const W = rutas(await leer({}, igual, (q) => ({ ...q, datos: q.slug === "alpes-2" ? [["18", "departamentos controlados"], q.datos[1]] : q.slug === "tiendas-3a" ? [["9", q.datos[0][1]], q.datos[1]] : q.slug === "edificio-bicameralidad" ? [["15", q.datos[0][1]], ...q.datos.slice(1)] : q.datos }))), c = (r, x) => (W[`proyectos/${r}/index.html`].match(x) || []).length, f = [];
+    if (c("alpes-2", /<i>\d+<\/i>/g) !== 18) f.push("el gráfico de Alpes 2 no sigue a su dato"); if (!/class="dias" aria-label="9 días/.test(W["proyectos/tiendas-3a/index.html"])) f.push("los días de Tiendas 3A no siguen a su dato"); if (!/data-total="15"/.test(W["proyectos/edificio-bicameralidad/index.html"])) f.push("los informes de Bicameralidad no siguen a su dato");
+    salida.push(["Un dato con gráfico cambiado", "el dibujo usa la cantidad nueva", f]); }
+  salida.push(["Un campo cambiado a la vez, en los 20 proyectos", `${cambios} cambios; ni el valor anterior ni sus partes quedan en ficha, metadatos, archivo, tarjetas, modelos, portada, Método o coordinación`, viejos]);
   { const e = await leer({}, igual, (p) => (p.slug === "mastil-2" ? { ...p, bloques: [...p.bloques, { tipo: "modelos", titulo: "Otro", slugs: ["gocta-1b"] }] } : p)).then(() => "", (x) => x.message); salida.push(["Un modelo reclamado por dos proyectos", "la compilación se rechaza y nombra a ambos", /gocta-1b/.test(e) && /mastil-2/.test(e) && /gocta-andes-lodge/.test(e) ? [] : [e || "se aceptó"]]); }
   { const e = await leer({}, igual, (p) => (p.slug === "la-huaraca" ? { ...p, creditos: [["Institución", "Escuela"]] } : p)).then(() => "", (x) => x.message); salida.push(["Una fila cita un crédito que no existe", "la compilación se rechaza", /cita \{\{credito:Equipo\}\}/.test(e) ? [] : [e || "se aceptó"]]); }
 }

@@ -25,7 +25,8 @@ export default {
   portada: { src: "por-alameda.webp", alt: "Descripción de la imagen para quien no la ve." },
   relacionados: [],                                         // vacío: se proponen tres por disciplina y tipología
   /* menciones: { clave: "Frase de este proyecto que Perfil cita con [[slug:clave]]" }, */
-  /* dentro de esta ficha, «{{titulo}}», «{{lugar}}», «{{periodo}}» o «{{credito:Estudio}}» repiten ese dato sin volver a escribirlo */
+  /* dentro de esta ficha, «{{titulo}}», «{{lugar}}», «{{periodo}}» o «{{credito:Estudio}}» repiten ese dato sin volver a escribirlo.
+     Todas las citas y sus variantes están en citar(), en tools/sitio/datos.mjs. Un crédito puede llevar una precisión aparte: ["Para", "A y B", "en asociación"] */
   bloques: [
     { tipo: "alcance", titulo: "Alcance", items: ["Primer punto.", "Segundo punto."] }
   ]

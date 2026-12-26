@@ -1,6 +1,6 @@
 export default {
   slug: "paisaje-costero-tuquillo",
-  titulo: "Paisaje costero de Tuquillo",
+  titulo: "Paisaje costero de {{lugar:0}}",
   subtitulo: "Investigación · disertación",
   periodo: null,
   lugar: "Tuquillo, Huarmey",
@@ -9,18 +9,20 @@ export default {
   naturaleza: "Investigación",
   estado: null,
   destacado: 7,
-  resumen: "Variación de los indicadores visuales y su impacto en las preferencias del paisaje costero de Tuquillo, Huarmey (2008 a 2023).",
+  resumen: "Variación de los indicadores visuales y su impacto en las preferencias del {{titulo|min}}, {{lugar:1}} ({{dato:periodo analizado}}).",
   participacion: null,
   creditos: [["Presentada a", "Concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, categoría Disertación"]],
   datos: [["120", "personas encuestadas: 100 estudiantes y 20 residentes"], ["42", "páginas de informe"], ["2008 a 2023", "periodo analizado"]],
   portada: { dibujo: "correlaciones", rotulo: "Correlación con la preferencia", alt: "Gráfico de barras con la correlación de ocho indicadores visuales con la preferencia del paisaje" },
   relacionados: ["alameda-central-uni", "nuevo-pabellon-faua", "casa-violeta"],
+  /* lo que citan el inicio y Proyectos */
+  menciones: { tema: "{{titulo|min}}", paginas: "{{dato:páginas de informe}} páginas" },
   bloques: [
     { tipo: "ficha", titulo: "El estudio", nota: "Es el mismo sitio de mi proyecto de titulación.", filas: [
-      ["Pregunta", "La playa de Tuquillo cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales a lo que prefieren ver los estudiantes (muestra estándar) y los residentes de Huarmey?"],
-      ["Método", "Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 100 estudiantes (muestra estándar) y 20 residentes de Huarmey. Análisis con el coeficiente de correlación de Pearson."],
+      ["Pregunta", "La playa de {{lugar:0}} cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales a lo que prefieren ver los estudiantes (muestra estándar) y los residentes de {{lugar:1}}?"],
+      ["Método", "Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 100 estudiantes (muestra estándar) y 20 residentes de {{lugar:1}}. Análisis con el coeficiente de correlación de Pearson."],
       ["Resultado", "Los residentes prefieren más su propio paisaje que la muestra estándar, pero ambos grupos bajaron su preferencia a lo largo de los años."],
-      ["Conclusión", "La preferencia del paisaje de Tuquillo disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios en los indicadores visuales evaluados."]
+      ["Conclusión", "La preferencia del paisaje de {{lugar:0}} disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios en los indicadores visuales evaluados."]
     ] },
     /* los ocho coeficientes están en contenido/sitio.mjs (CORRELACIONES) */
     { tipo: "correlaciones", titulo: "Correlación con la preferencia del paisaje",

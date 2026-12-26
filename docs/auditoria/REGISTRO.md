@@ -17,6 +17,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 2 | 1 | `a43919f` | Rechazada | 8.6 | 8.56 (primera nota del rediseño) |
 | 2 | 2 | `cdf8ea3` | Rechazada | 9.0 | 8.83 |
 | 2 | 3 | `6d0852c` | Rechazada | 9.2 | 8.94 |
+| 2 | 4 | `4ce6285` | Rechazada | 9.3 | 9.02 |
 
 ## Etapa 1 · Iteración 1
 
@@ -177,3 +178,14 @@ Codex dio por resueltas E2-06, E2-15 y E2-17. Quedaron abiertas o aparecieron:
 | E2-18 | baja | Dos proyectos podían reclamar el mismo modelo | Atendida: la compilación se detiene y nombra a ambos |
 | E2-19 | baja | Al recuperar el ancho podía quedar la imagen de un registro oculto | Atendida, con prueba |
 | E2-09 a E2-14 | baja | Ver iteraciones 1 y 2 | Corresponden a las etapas 3 a 6 |
+
+## Etapa 2 · Iteración 4
+
+Codex dio por resueltas E2-18 y E2-19. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E2-16 | media | Mástil 2 repetía «BERMEZ y SRT» en su subtítulo, sin la precisión del crédito | Atendida: el crédito separa el nombre de su precisión (`["Para", "BERMEZ y SRT", "en asociación"]`) y el subtítulo cita el nombre |
+| E2-20 | media | Lugares, fechas y empresas repetidos en portada, fichas y coordinación BIM | Atendida con un barrido: se cambia un campo a la vez en los 20 proyectos (116 cambios) y se busca el valor anterior, entero y por partes, en todas las zonas donde aparece el proyecto. Las seis coincidencias que describen otro hecho están listadas en la prueba |
+| E2-21 | baja | El registro BIM conservaba etiquetas con años | Atendida: no tenían uso y se retiraron; el registro se regeneró |
+| E2-09 a E2-14 | baja | Ver iteraciones 1 a 3 | Corresponden a las etapas 3 a 6 |

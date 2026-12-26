@@ -13,8 +13,10 @@ export default {
   participacion: { cargo: "Asistente principal de cátedra", alcance: "Críticas, evaluaciones y acompañamiento de los alumnos." },
   creditos: [["Docente","Augusto Ortiz de Zevallos"],["Institución","FAUA-UNI"]],
   datos: [["53","alumnos en cada ciclo"],["2","cierres de ciclo: EXPO FAUA 2023-1 y 2023-2"]],
-  portada: { dibujo: "celdas", n: 53, columnas: 10, rotulo: "53 alumnos por ciclo", alt: "53 celdas, una por cada alumno a cargo en cada ciclo" },
+  portada: { dibujo: "celdas", n: "{{dato:alumnos|n}}", columnas: 10, rotulo: "53 alumnos por ciclo", alt: "53 celdas, una por cada alumno a cargo en cada ciclo" },
   relacionados: ["maestria-esan","revit-i-oasis-studio","alameda-central-uni"],
+  /* lo que citan el inicio y Proyectos */
+  menciones: { institucion: "{{credito:Institución}}" },
   bloques: [
     { tipo: "ficha", titulo: "La cátedra", filas: [
       ["Funciones", "Organicé las críticas y las evaluaciones, di crítica a los alumnos y los guié en sus primeros pasos en la arquitectura."],
