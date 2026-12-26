@@ -9,6 +9,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 3 | `85a160b` | Rechazada | 8.6 | 6.90 (califica la versión publicada de referencia) |
 | 1 | 4 | `7c23777` | Rechazada | 8.8 | 6.91 (califica la versión publicada de referencia) |
 | 1 | 5 | `9731230` | Rechazada | 8.9 | 6.91 (califica la versión publicada de referencia) |
+| 1 | 6 | `d9399d5` | Rechazada | 9.0 | 6.94 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -72,4 +73,17 @@ Codex dio por resueltas E1-01, E1-13 y E1-14. Quedaron abiertas o aparecieron:
 | E1-17 | media | La guardia de menciones no revisaba proyectos que ya eran privados | Atendida: también se comprueba cada privado y borrador contra los datos comunes finales y las fichas publicadas. Tres pruebas con una mención literal: publicado, privado y borrador |
 | E1-15 | baja | Trece activos decían «todas las páginas» sin serlo | Atendida: se enumeran las rutas; el total solo se usa cuando coincide |
 | E1-18 | baja | Al ocultar proyectos aparecían «undefined registros», un enlace a una disciplina sin filtro y «Cinco modelos» con tres | Atendida: frentes y grupos vacíos se omiten y las cantidades se cuentan. La prueba lo comprueba en todas las simulaciones |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
+
+## Etapa 1 · Iteración 6
+
+Codex dio por resueltas E1-15, E1-16 y E1-18. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-17 | media | La guardia no revisaba `SITIO` ni un texto propio copiado en la ficha de otro proyecto | Atendida: `SITIO` entra en la revisión; las coincidencias ya no se descuentan solas, sino con la lista explícita `TEXTOS_COMPARTIDOS` (una frase); y una última barrera revisa las páginas generadas, incluidas las plantillas y los metadatos. Diez pruebas negativas |
+| E1-19 | media | En la galería se podían intercambiar fechas entre dos proyectos | Atendida: cada fila guarda a quién pertenece (proyecto de la tarjeta o sección de la ficha) y las tarjetas se comparan enteras |
+| E1-20 | baja | El respaldo aceptaba coincidencias parciales («2026» en «Revit 2026») | Atendida: coincidencia de texto completo, con rótulo; categoría «parcial» para lo demás; los once días son una secuencia |
+| E1-21 | baja | No se comprobaba el signo de las correlaciones ni el tipo de dibujo | Atendida: forman parte de la fila, con dos controles negativos |
+| E1-22 | baja | Encabezado de coordinación sin contenido al ocultar sus proyectos | Atendida: la sección se omite y su ancla lleva a la biblioteca |
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |

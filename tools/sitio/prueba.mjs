@@ -32,7 +32,7 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
     for (const s of Object.keys(casos).filter((x) => casos[x] !== "publicado")) { no(archivos.has(`proyectos/${s}/index.html`), `existe la página de ${s}`); no(texto.includes(`proyectos/${s}/`), `queda un enlace a ${s}`); }
     /* ningún texto propio de un proyecto oculto, ni en las páginas ni dentro del JavaScript */
     const plano = texto.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-    for (const p of COMPLETO.proyectos.filter((q) => casos[q.slug])) { const l = propias(p, D.proyectos); frases += l.length; for (const t of l) no(plano.includes(t), `queda un texto de ${p.slug}: «${t.slice(0, 70)}»`); }
+    for (const p of COMPLETO.proyectos.filter((q) => casos[q.slug])) { const l = propias(p, D.TEXTOS_COMPARTIDOS, COMPLETO.modelos); frases += l.length; for (const t of l) no(plano.includes(t), `queda un texto de ${p.slug}: «${t.slice(0, 70)}»`); }
     for (const f of D.reservados.archivos) { no(archivos.has(f), `se publicó ${f}`); no(texto.includes(path.basename(f)), `se sigue pidiendo ${f}`); }
     for (const s of D.reservados.modelos) no(new RegExp(`slug"?: ?["'\`]${s}["'\`]`).test(texto), `el registro del navegador incluye ${s}`);
     for (const f of archivos) if (f.endsWith(".html")) for (const m of leerF(f).matchAll(/(?:href|src|data-lb)="\/([^"#?]*)/g)) { const u = m[1] === "" || m[1].endsWith("/") ? m[1] + "index.html" : m[1]; no(!archivos.has(u), `${f} apunta a /${m[1]}, que no existe`); }
@@ -46,8 +46,13 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
 /* una mención escrita sin marcar se rechaza, esté el proyecto publicado, privado o en borrador */
 for (const estado of ["publicado", "privado", "borrador"]) {
   const literal = (s) => ({ ...s, TRAYECTORIA: s.TRAYECTORIA.map((j) => (j.n === "Bienestudio Arquitectura" ? { ...j, pts: [...j.pts, "Proyecto: Gocta Andes Lodge."] } : j)) });
-  const e = await leer({ "gocta-andes-lodge": estado }, literal).then(() => "", (x) => x.message);
-  salida.push([`Mención sin marcar, con Gocta ${estado}`, "la compilación se rechaza", /Gocta Andes Lodge/.test(e) && /marca/.test(e) ? [] : ["se aceptó"]]);
+  const enSitio = (s) => ({ ...s, SITIO: { ...s.SITIO, descripcion: s.SITIO.descripcion + " Proyecto: Gocta Andes Lodge." } });
+  const resumen = COMPLETO.proyectos.find((p) => p.slug === "gocta-andes-lodge").resumen, enFicha = (p) => (p.slug === "casa-h" ? { ...p, participacion: { ...p.participacion, alcance: resumen } } : p);
+  for (const [donde, ...cambio] of [["la trayectoria", literal], ["la descripción del sitio", enSitio], ...(estado === "publicado" ? [] : [["la ficha de Casa H", undefined, enFicha]])]) {
+    const e = await leer({ "gocta-andes-lodge": estado }, ...cambio).then(() => "", (x) => x.message);
+    salida.push([`Gocta ${estado}, con un texto suyo sin marcar en ${donde}`, "la compilación se rechaza", /Gocta Andes Lodge/.test(e) && /marca/.test(e) ? [] : ["se aceptó"]]);
+  }
+  if (estado !== "publicado") { const D = await leer({ "gocta-andes-lodge": estado }); let e = ""; try { D.revisar({ "index.html": "<p>Gocta Andes Lodge</p>" }); } catch (x) { e = x.message; } salida.push([`Gocta ${estado}, escrito dentro de una plantilla`, "la compilación se rechaza", e ? [] : ["se aceptó"]]); }
 }
 for (const [n, nota, f] of salida) console.log(f.length ? `FALLA ${n}\n - ${f.slice(0, 8).join("\n - ")}` : `bien  ${n}: ${nota}`);
 process.exit(salida.some((x) => x[2].length) ? 1 : 0);

@@ -142,8 +142,8 @@ ${visor().replace('<div class="bxload"', `<div class="bxp0" id="bxp0"><img id="b
 <p class="cap bib-n">Los modelos se exportaron de Revit a IFC y se comprimieron para la web. Las cifras salen del propio archivo IFC, y la pestaña Calidad muestra qué tan completa está la información de cada modelo.</p>
 <section class="blo" id="modalidades"><div class="blo-t"><h2>Modalidades de trabajo</h2></div><div class="blo-c dos">
   ${D.MODALIDADES.map(([t, l, i]) => `<div><h3>${t}</h3><p class="lead">${l}</p><ul class="lis">${i.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>
-<section class="blo" id="coord-bim"><div class="blo-t"><h2>Coordinación sobre el modelo</h2></div><div class="blo-c"><dl class="dl">
-${D.COORDINACION.map(([t, d, e]) => `<div><dt>${t}</dt><dd>${d}${si(e, () => ` <a href="/proyectos/${e}/">${esc(D.proyectos.find((p) => p.slug === e).titulo)}</a>`)}</dd></div>`).join("")}</dl></div></section>
+${si(D.COORDINACION.length, () => `<section class="blo" id="coord-bim"><div class="blo-t"><h2>Coordinación sobre el modelo</h2></div><div class="blo-c"><dl class="dl">
+${D.COORDINACION.map(([t, d, e]) => `<div><dt>${t}</dt><dd>${d}${si(e, () => ` <a href="/proyectos/${e}/">${esc(D.proyectos.find((p) => p.slug === e).titulo)}</a>`)}</dd></div>`).join("")}</dl></div></section>`)}
 </div>${cierre("Cuéntame qué modelo necesitas", "Desde cero o integrándome a uno en marcha.", "Modelado y coordinación BIM")}` });
 }
 

@@ -13,7 +13,7 @@ async function paginas() {
   const { rutas } = await import(`${pathToFileURL(`${dir}/rutas.mjs`).href}?v=${v}`);
   const D = await leer(SIMULAR);
   reservados = D.reservados;
-  return rutas(D);
+  return D.revisar(rutas(D));
 }
 
 export default function sitio() {

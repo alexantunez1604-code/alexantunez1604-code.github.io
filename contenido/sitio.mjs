@@ -16,6 +16,9 @@ export const DISCIPLINAS = ["Arquitectura", "Diseño", "BIM", "Obra", "Gestión 
 export const TIPOLOGIAS = ["Vivienda", "Hotelería", "Equipamiento", "Comercial", "Paisaje y urbanismo", "Formación"];
 export const NATURALEZAS = ["Proyecto propio", "Colaboración profesional", "Experiencia de obra", "Propuesta presentada a concurso", "Investigación", "Modelo de muestra", "Docencia"];
 
+/* Frases largas que varias fichas repiten a propósito. Cualquier otra coincidencia entre un proyecto oculto y lo publicado se rechaza. */
+export const TEXTOS_COMPARTIDOS = ["Fotografías del registro de obra, publicadas con autorización."];
+
 /* Experiencias de páginas generales que dependen de un proyecto. Si ese proyecto deja de estar publicado, la compilación
    se detiene: hay que decidir qué ocupa su lugar antes de publicar. */
 export const DEPENDENCIAS = [

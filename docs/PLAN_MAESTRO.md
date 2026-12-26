@@ -30,7 +30,7 @@ Documento de trabajo del rediseño. Rama: `rediseno/archivo-tectonico`. La versi
 
 - `node tools/inventario.mjs comparar dist` busca cada elemento en el sitio compilado y termina con error si falta alguno. Las ausencias aceptadas se escriben con su motivo en `docs/auditoria/excepciones.json`.
 - `docs/auditoria/hechos.json` guarda cada fila de datos entera (rótulo, valor y unidad juntos) y su respaldo en la referencia; `comparar` exige que siga igual. Si un dato cambia a propósito, `node tools/inventario.mjs hechos dist` lo actualiza y el cambio queda a la vista en git.
-- `node tools/inventario.mjs prueba dist` altera el sitio de veintitrés maneras (quita sesiones, coeficientes, créditos y pies, e intercambia rutas y textos alternativos entre fotografías) y comprueba que todas se detectan.
+- `node tools/inventario.mjs prueba dist` altera el sitio de veintiséis maneras (quita sesiones, coeficientes, créditos y pies, e intercambia rutas y textos alternativos entre fotografías) y comprueba que todas se detectan.
 - `node tools/sitio/prueba.mjs` compila con proyectos ocultos y comprueba que no quedan archivos, enlaces ni textos propios, ni en las páginas ni en el JavaScript, y que una dependencia obligatoria detiene la compilación.
 - Cada elemento se busca en la página que le corresponde; un modelo, en su tarjeta de la biblioteca y en la ficha de su proyecto. Lo que solo queda en el JavaScript cuenta como ausente, salvo los textos que un gráfico escribe al consultarlo.
 
