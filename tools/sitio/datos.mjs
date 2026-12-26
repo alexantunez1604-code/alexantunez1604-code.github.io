@@ -15,11 +15,11 @@ export async function leer(simular = {}) {
   const dir = path.join(RAIZ, "contenido/proyectos"), todos = [], fallos = [];
   const { default: REG } = await cargar(path.join(RAIZ, "src/bimreg.js"));
   const modelos = Object.fromEntries(REG.models.map((m) => [m.slug, m]));
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && !x.startsWith("_"))) {
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && (!x.startsWith("_") || simular[x.slice(1, -4)]))) {
     const o = (await cargar(path.join(dir, f))).default, p = simular[o.slug] ? { ...o, publicacion: simular[o.slug] } : o, mal = (t) => fallos.push(`${f}: ${t}`);
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
     OBLIGATORIOS.forEach((k) => p[k] || mal(`falta «${k}»`));
-    if (p.slug + ".mjs" !== f) mal("el nombre del archivo debe ser igual al slug");
+    if (p.slug + ".mjs" !== f.replace(/^_/, "")) mal("el nombre del archivo debe ser igual al slug");
     (p.disciplinas || []).forEach((d) => sitio.DISCIPLINAS.includes(d) || mal(`disciplina «${d}» fuera del vocabulario`));
     if (p.tipologia && !sitio.TIPOLOGIAS.includes(p.tipologia)) mal(`tipología «${p.tipologia}» fuera del vocabulario`);
     if (!sitio.NATURALEZAS.includes(p.naturaleza)) mal(`naturaleza «${p.naturaleza}» fuera del vocabulario`);

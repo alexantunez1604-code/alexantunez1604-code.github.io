@@ -6,6 +6,9 @@ filas.forEach((l) => (l._q = plano(l.dataset.q)));
 const CAMPOS = ["q", "disciplina", "tipologia", "naturaleza", "orden", "vista"], valido = { disciplina: new Set(dis.map((b) => b.dataset.d)), vista: new Set(["", "galeria"]) };
 ["tipologia", "naturaleza", "orden"].forEach((k) => (valido[k] = new Set([...f[k].options].map((o) => o.value))));
 let E = {};
+/* en celular los filtros se pliegan para que los registros queden a la vista */
+const mas = $("mas");
+mas.addEventListener("click", () => mas.setAttribute("aria-expanded", f.classList.toggle("abierto")));
 const leer = () => { const p = new URLSearchParams(location.search); CAMPOS.forEach((k) => { const v = p.get(k) || ""; E[k] = valido[k] && !valido[k].has(v) ? "" : v; }); };
 function aplicar(guardar) {
   const pal = plano(E.q).split(/\s+/).filter(Boolean); let n = 0;
@@ -17,6 +20,7 @@ function aplicar(guardar) {
   ol.dataset.vista = E.vista || "indice"; ol.hidden = !n; $("vac").hidden = !!n;
   const filtra = E.q || E.disciplina || E.tipologia || E.naturaleza;
   $("res").textContent = filtra ? `${n} de ${total} registros` : `${total} registros`; $("limpiar").hidden = !filtra;
+  const n2 = [E.disciplina, E.tipologia, E.naturaleza, E.orden].filter(Boolean).length; mas.textContent = "Filtros y orden" + (n2 ? ` (${n2})` : "");
   if (guardar) { const p = new URLSearchParams(); CAMPOS.forEach((k) => E[k] && p.set(k, E[k])); const u = location.pathname + (p.size ? "?" + p : ""); if (u !== location.pathname + location.search) history[guardar === "nuevo" ? "pushState" : "replaceState"](null, "", u); }
 }
 const poner = (k, v, modo = "nuevo") => { E[k] = v; aplicar(modo); };

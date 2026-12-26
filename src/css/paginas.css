@@ -54,6 +54,7 @@
 .fil{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e3) var(--cal);padding:var(--e3) 0;border-top:1px solid var(--tinta)}
 .fil label,.fil legend{display:block;margin-bottom:6px;font-size:var(--fs-m);color:var(--tinta-2)}
 .fil-b{grid-column:span 5}
+.fil-m{display:none}
 .fil-s{grid-column:6/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cal)}
 .fil-d{grid-column:1/-1;grid-row:2}
 .fil input,.fil select{width:100%;height:46px;padding:0 12px;border:1px solid var(--linea-2);border-radius:0;background:var(--hoja);font-size:16px;color:var(--tinta)}
@@ -238,6 +239,9 @@ html:not(.js) :is(.fil,.res .vis){display:none}
 @media (max-width:620px){
   .fil-s{grid-template-columns:1fr 1fr}
   .fil-s label:first-child{grid-column:1/-1}
+  .fil{row-gap:var(--e2)}
+  .fil-m{display:block;grid-column:1/-1;width:100%;text-align:center}
+  .fil:not(.abierto) :is(.fil-d,.fil-s){display:none}
   .fil-d div,.fil-d{overflow:visible}
   .fil-d button{min-height:44px;padding-inline:13px}
   .gal,.lam,.gal:has(>:nth-child(4):last-child),.lam:has(>:nth-child(3):last-child),[data-vista=galeria],.pasos,.ses-c{grid-template-columns:minmax(0,1fr)}

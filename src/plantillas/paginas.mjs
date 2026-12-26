@@ -85,8 +85,9 @@ ${cab("Archivo", "Todo el trabajo publicado, en un solo índice.")}
 <div class="ancho">
 <form class="fil" id="fil" role="search" aria-label="Filtrar el archivo">
   <div class="fil-b"><label for="f-q">Buscar</label><input id="f-q" name="q" type="search" placeholder="Nombre, lugar, crédito o tema" autocomplete="off"></div>
-  <fieldset class="fil-d"><legend>Disciplina</legend><button type="button" data-d="" aria-pressed="true">Todas</button>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<button type="button" data-d="${slug(d)}" aria-pressed="false">${d} <i>${dis.get(d)}</i></button>`).join("")}</fieldset>
-  <div class="fil-s"><label>Tipología<select name="tipologia"><option value="">Todas</option>${op(D.TIPOLOGIAS, cuenta(D, "tipologia"))}</select></label>
+  <button type="button" class="bot fil-m" id="mas" aria-expanded="false" aria-controls="fil-d fil-s">Filtros y orden</button>
+  <fieldset class="fil-d" id="fil-d"><legend>Disciplina</legend><button type="button" data-d="" aria-pressed="true">Todas</button>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<button type="button" data-d="${slug(d)}" aria-pressed="false">${d} <i>${dis.get(d)}</i></button>`).join("")}</fieldset>
+  <div class="fil-s" id="fil-s"><label>Tipología<select name="tipologia"><option value="">Todas</option>${op(D.TIPOLOGIAS, cuenta(D, "tipologia"))}</select></label>
   <label>Naturaleza<select name="naturaleza"><option value="">Todas</option>${op(D.NATURALEZAS, cuenta(D, "naturaleza"))}</select></label>
   <label>Orden<select name="orden"><option value="">Más reciente</option><option value="antiguo">Más antiguo</option><option value="nombre">Alfabético</option></select></label></div>
 </form>
