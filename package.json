@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node tools/pruebas/sitio.mjs",
+    "inventario": "node tools/inventario.mjs comparar dist",
+    "privacidad": "node tools/sitio/prueba.mjs"
   },
   "author": "",
   "license": "UNLICENSED",
@@ -14,8 +17,6 @@
     "@fontsource/barlow-condensed": "^5.3.0",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "fflate": "^0.8.3",
-    "gsap": "^3.15.0",
-    "lenis": "^1.3.26",
     "three": "^0.186.1",
     "vite": "^8.3.4"
   },

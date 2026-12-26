@@ -5,7 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { medidas } from "./recursos.mjs";
 const RAIZ = path.resolve(import.meta.dirname, "../..");
-const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "datos", "portada", "relacionados", "bloques"];
+const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "datos", "portada", "relacionados", "activos", "modelo3d", "bloques"];
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
 const cargar = (f) => import(`${pathToFileURL(f).href}?v=${fs.statSync(f).mtimeMs}`);
 
@@ -26,6 +26,7 @@ export async function leer(simular = {}) {
     if (p.publicacion && !["publicado", "borrador", "privado"].includes(p.publicacion)) mal("publicacion debe ser publicado, borrador o privado");
     if (p.naturaleza === "Colaboración profesional" && !(p.creditos || []).length) mal("una colaboración debe llevar créditos");
     const fotos = [p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])].filter((x) => x && x.src);
+    (p.activos || []).forEach((x) => { try { medidas(x); } catch (e) { mal(e.message); } });
     fotos.forEach((x) => { try { medidas(x.src); } catch (e) { mal(e.message); } if (!x.alt) mal(`${x.src} sin texto alternativo`); });
     (p.bloques || []).flatMap((b) => b.slugs || []).forEach((s) => modelos[s] || mal(`modelo BIM «${s}» inexistente`));
     todos.push(p);
@@ -38,10 +39,15 @@ export async function leer(simular = {}) {
   /* Catálogo público: solo lo que usa algún proyecto publicado. Los modelos e imágenes que solo pertenecen a borradores
      o privados se devuelven en «reservados», y el generador los retira de la salida. */
   const visible = new Set(publicos.map((p) => p.slug)), lista = publicos.map((p) => ({ ...p, relacionados: (p.relacionados || []).filter((s) => visible.has(s)) }));
-  const slugs = (l) => new Set(l.flatMap((p) => (p.bloques || []).flatMap((b) => b.slugs || []))), fotos = (l) => new Set(l.flatMap((p) => [p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])]).filter((x) => x?.src).map((x) => x.src));
+  const slugs = (l) => new Set(l.flatMap((p) => (p.bloques || []).flatMap((b) => b.slugs || []))), fotos = (l) => new Set(l.flatMap((p) => [...(p.activos || []).map((src) => ({ src })), p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])]).filter((x) => x?.src).map((x) => x.src));
   const ocultos = todos.filter((p) => !visible.has(p.slug)), sp = slugs(publicos), fp = fotos(publicos), so = [...slugs(ocultos)].filter((s) => !sp.has(s)), fo = [...fotos(ocultos)].filter((x) => !fp.has(x));
   Object.keys(modelos).filter((s) => !sp.has(s) && !so.includes(s)).forEach((s) => { throw new Error(`El modelo «${s}» no pertenece a ningún proyecto`); });
+  sitio.DEPENDENCIAS.forEach(([s, que]) => { if (!visible.has(s)) throw new Error(`«${s}» no está publicado y ${que} depende de él. Cambia esa experiencia o su entrada en DEPENDENCIAS (contenido/sitio.mjs) antes de compilar.`); });
   const variantes = (x) => [x, x.replace(".webp", "-640.webp"), x.replace(".webp", "-1200.webp")];
-  const reservados = { modelos: so, archivos: [...so.flatMap((s) => [`models/m-${s}.bim`, `img/bx-${s}.webp`, ...variantes(`cub-${s}.webp`).map((x) => "img/" + x)]), ...fo.flatMap((x) => variantes(x).map((y) => "img/" + y))] };
-  return { ...sitio, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados };
+  const existe = (x) => fs.existsSync(path.join(RAIZ, "public", x));
+  const reservados = { modelos: so, archivos: [...new Set([...ocultos.filter((p) => p.modelo3d).map((p) => "models/" + p.modelo3d), ...so.flatMap((s) => [`models/m-${s}.bim`, `img/bx-${s}.webp`, ...variantes(`cub-${s}.webp`).map((x) => "img/" + x)]), ...fo.flatMap((x) => variantes(x).map((y) => "img/" + y))])].filter(existe) };
+  /* referencias transversales resueltas contra lo publicado */
+  const ruta = (u) => { const m = u.match(/^\/proyectos\/([^/]+)\//); return m && !visible.has(m[1]) ? "/archivo/" : u; };
+  const comunes = { ANCLAS: Object.fromEntries(Object.entries(sitio.ANCLAS).map(([k, u]) => [k, ruta(u)])), COORDINACION: sitio.COORDINACION.filter((c) => !c[2] || visible.has(c[2])) };
+  return { ...sitio, ...comunes, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados };
 }

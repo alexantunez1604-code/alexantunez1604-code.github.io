@@ -131,7 +131,7 @@ export function createBimViewer(opts) {
     if (mode === 'sis') hex = SYS[H.sys[e[F.sys]]].c;
     else if (mode === 'mat') hex = MG[H.mg[e[F.mg]]].c;
     else if (mode === 'niv') hex = e[F.lvl] === H.lv.length - 1 ? '#6A757D' : lvlColor(e[F.lvl], H.lv.length - 1);
-    else if (mode === 'maq') { var k = H.sys[e[F.sys]]; hex = k === 'ter' ? '#C2BEB2' : k === 'cub' ? '#CFCABD' : k === 'lsa' ? '#DAD6CB' : k === 'car' ? '#B9C0BF' : k === 'uni' ? '#B7B2A6' : '#F1EEE6'; }   /* maqueta: solo para las portadas (tools/bim/portadas.mjs) */
+    else if (mode === 'maq') { var k = H.sys[e[F.sys]]; hex = k === 'ter' ? '#C2BEB2' : k === 'cub' ? '#CFCABD' : k === 'lsa' ? '#DAD6CB' : k === 'car' ? '#B9C0BF' : k === 'uni' ? '#B7B2A6' : '#F1EEE6'; }   /* maqueta: solo para las portadas */
     else if (mode === 'fase') hex = PH[e[F.phase] >= 0 ? H.strs[e[F.phase]] : 'Sin fase'] || PH['Sin fase'];
     else hex = SYS[H.sys[e[F.sys]]].n;
     return _c.set(hex);

@@ -23,7 +23,7 @@ export function createHero(opts){
   var full=ratio;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.NeutralToneMapping||THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
-  renderer.localClippingEnabled=true;
+  
 
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(30,1,0.1,900);
@@ -47,9 +47,7 @@ export function createHero(opts){
   var SKIP={terreno:1,contencion:1,losas:1,detalle:1};
   var ORDER=[],LOF={};LV.forEach(function(l,i){l.k.forEach(function(k){ORDER.push(k);LOF[k]=i})});
 
-  /* planos de recorte de la entrada: uno para las líneas y otro, más atrás, para la masa */
-  var pLine=new THREE.Plane(new THREE.Vector3(0,-1,0),-1e4),pFill=new THREE.Plane(new THREE.Vector3(0,-1,0),-1e4);
-  function mat(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m||0,side:THREE.DoubleSide,clippingPlanes:[pFill]})}
+  function mat(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m||0,side:THREE.DoubleSide})}
   var MAT={
     terreno:mat(0xcfccc4,1),
     cimentacion:mat(0xb1ada4,.95),
@@ -59,8 +57,8 @@ export function createHero(opts){
     estructura:mat(0x7a7269,.7,.05),
     entrepiso:mat(0xbab6ad,.85),
     muros:mat(0xeeece7,.92),
-    carpinteria:new THREE.MeshPhysicalMaterial({color:0xaab4b6,roughness:.12,metalness:0,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:[pFill]}),
-    cubierta:mat(0x2a2c2c,.55,.25)
+    carpinteria:new THREE.MeshPhysicalMaterial({color:0xaab4b6,roughness:.12,metalness:0,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide}),
+    cubierta:mat(0x54585a,.7,.08)
   };
   var EDGE={terreno:0,cimentacion:.34,losas:.16,contencion:.22,detalle:.3,estructura:.42,entrepiso:.2,muros:.38,carpinteria:0,cubierta:0};
   var base={},edges={},bcol={};Object.keys(MAT).forEach(function(k){base[k]={o:MAT[k].opacity,t:MAT[k].transparent,w:MAT[k].depthWrite};bcol[k]=MAT[k].color.clone();edges[k]=[]});
@@ -70,7 +68,7 @@ export function createHero(opts){
   var groups={},hb=1,ctr=new THREE.Vector3(),size=new THREE.Vector3(),home={},ready=false;
   var ex={v:0,to:0};
   var listeners=[],need=true; /* need: hay algo nuevo que dibujar */
-  var lvBox=[],lvOff=[0,0,0,0],lvCtr=[0,0,0,0],foot=null,stackTop=0,lowY=0,guides=null,plates=[],pick=[],shadow=null,ring=null;
+  var lvBox=[],lvOff=[0,0,0,0],lvCtr=[0,0,0,0],foot=null,stackTop=0,lowY=0,guides=null,plates=[],pick=[],shadow=null;
   function emit(s){listeners.forEach(function(f){f(s)})}
 
   function resize(){
@@ -81,11 +79,11 @@ export function createHero(opts){
     if(!ready)return;
     var asp=camera.aspect,t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),r=Math.max(size.x,size.z)*.5;
     /* cerrado: el volumen ocupa cerca de la mitad de la altura y cabe a lo ancho en pantallas angostas */
-    home.d=Math.max((r*1.72)/t,(r*1.9)/(t*Math.max(.3,asp)));
+    home.d=Math.max((r*1.36)/t,(r*1.62)/(t*Math.max(.3,asp)));
     /* abierto: alto de la pila y radio en planta, vistos a unos 20° */
     var el=THREE.MathUtils.degToRad(20),rxz=Math.hypot(size.x,size.z)*.5*.92;
     var halfV=((stackTop-lowY)*.5*Math.cos(el)+rxz*Math.sin(el))*1.12,halfH=rxz*1.05;
-    home.dx=Math.max(home.d*1.02,halfV/t,halfH/(t*Math.max(.3,asp)));
+    home.dx=Math.max(home.d,halfV/t,halfH/(t*Math.max(.3,asp)));
   }
   var PHI_EX=THREE.MathUtils.degToRad(72),lastE=0;
   function placeCamera(snapPhi){
@@ -115,7 +113,7 @@ export function createHero(opts){
           var meshes=[];n.traverse(function(o){if(o.isMesh)meshes.push(o)});
           meshes.forEach(function(o){
             o.material=MAT[k];o.userData.lv=LOF[k];
-            var em=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:0,clippingPlanes:[pLine]});
+            var em=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:0});
             edges[k].push({m:em,o:EDGE[k]||0});
             /* las aristas vienen calculadas en el GLB (tools/glb/optimizar.mjs) */
             var e=root.getObjectByName(k+'_aristas');
@@ -147,17 +145,13 @@ export function createHero(opts){
         }
         stackTop=top;lowY=all.min.y;
         for(i=0;i<4;i++){lvCtr[i]=(lvBox[i].min.y+lvBox[i].max.y)*.5}
-        /* anillo de apoyo y sombra de contacto: el modelo apoya sobre el papel */
-        var R=Math.max(size.x,size.z)*.7,seg=[],N=120;
-        for(i=0;i<N;i++){var a=i/N*Math.PI*2,b2=(i+1)/N*Math.PI*2;seg.push(Math.cos(a)*R,0,Math.sin(a)*R,Math.cos(b2)*R,0,Math.sin(b2)*R)}
-        var rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));
-        ring=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:.2}));
-        ring.position.set(ctr.x,all.min.y-hb*.04,ctr.z);scene.add(ring);
+        /* sombra de contacto: el modelo apoya sobre el papel */
+        var R=Math.max(size.x,size.z)*.7;
         var cv=document.createElement('canvas');cv.width=cv.height=256;var cx=cv.getContext('2d'),gr=cx.createRadialGradient(128,128,0,128,128,128);
-        gr.addColorStop(0,'rgba(20,24,28,.27)');gr.addColorStop(.55,'rgba(20,24,28,.12)');gr.addColorStop(1,'rgba(20,24,28,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
+        gr.addColorStop(0,'rgba(40,36,30,.3)');gr.addColorStop(.55,'rgba(40,36,30,.12)');gr.addColorStop(1,'rgba(40,36,30,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
         var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
-        shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false,opacity:0}));
-        shadow.rotation.x=-Math.PI/2;shadow.scale.setScalar(R*3.1);shadow.position.set(ctr.x,all.min.y-hb*.041,ctr.z);shadow.renderOrder=-1;scene.add(shadow);
+        shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false}));
+        shadow.rotation.x=-Math.PI/2;shadow.scale.setScalar(R*2.5);shadow.position.set(ctr.x,all.min.y-hb*.041,ctr.z);shadow.renderOrder=-1;scene.add(shadow);
         /* marcos de nivel y guías verticales, en tinta fina */
         var pm=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:0});
         for(i=1;i<4;i++){
@@ -172,9 +166,6 @@ export function createHero(opts){
         sun.position.set(ctr.x-L*.5,stackTop+L*.5,ctr.z+L*.6);sun.target.position.copy(ctr);
         fill.position.set(ctr.x+L*.8,all.max.y*.6+hb,ctr.z-L*.6);fill.target=sun.target;
         ready=true;
-        /* estado inicial: nada visible hasta que corra la entrada (o todo, si no hay entrada) */
-        if(still||reduce){pLine.constant=pFill.constant=1e4;if(shadow)shadow.material.opacity=1}
-        else{pLine.constant=pFill.constant=lowY-1}
         ORDER.forEach(function(k){if(groups[k])paint(k)});
         fit();
         camera.position.set(ctr.x+home.d*.62,ctr.y+home.d*.42,ctr.z+home.d*.86);
@@ -194,40 +185,13 @@ export function createHero(opts){
     });
   }
 
-  /* ---- entrada: líneas que suben, masa que las sigue ---- */
-  var intro=null,dbgT=null;
-  function startIntro(){
-    if(!ready||intro)return;
-    if(still||reduce){pLine.constant=pFill.constant=1e4;if(shadow)shadow.material.opacity=1;emit({intro:'done'});return}
-    intro={t0:performance.now(),dur:3300,top:all_top()+hb*.04};
-    controls.autoRotate=true;controls.autoRotateSpeed=1.1;
-  }
-  function all_top(){var m=-1e9;ORDER.forEach(function(k){if(groups[k]){var b=new THREE.Box3().setFromObject(groups[k]);if(b.max.y>m)m=b.max.y}});return m}
-  function ease3(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
-  function stepIntro(now){
-    if(!intro)return false;
-    var t=(dbgT!==null)?dbgT:now-intro.t0,H=intro.top-lowY;
-    var a=ease3(t/1900),b=ease3((t-950)/1900);
-    pLine.constant=lowY+H*a+(a>=1?1e4:0);pFill.constant=lowY+H*b+(b>=1?1e4:0);
-    /* las líneas se aclaran al final, cuando la masa ya cubrió todo */
-    var kLine=1-ease3((t-2300)/900);
-    ORDER.forEach(function(k){(edges[k]||[]).forEach(function(x){x.m.opacity=x.o+(.7-x.o)*kLine})});
-    if(shadow)shadow.material.opacity=ease3((t-700)/1800);
-    if(ring)ring.material.opacity=.2*ease3((t-300)/1500);
-    if(t>=intro.dur&&dbgT===null){
-      intro=null;pLine.constant=pFill.constant=1e4;ORDER.forEach(function(k){if(groups[k])paint(k)});
-      controls.autoRotateSpeed=.7;wake();emit({intro:'done'});
-    }
-    return true;
-  }
-
   /* ---- opacidad y color: foco ---- */
   function paint(k){
     var m=MAT[k],b=base[k],f=alpha[k]*fo[k];
     if(f>=.999){m.opacity=b.o;m.transparent=b.t;m.depthWrite=b.w}
     else{m.transparent=true;m.depthWrite=false;m.opacity=b.o*f}
     m.color.copy(bcol[k]).lerp(ACC,tint[k]);
-    if(!intro)(edges[k]||[]).forEach(function(x){x.m.opacity=x.o*f});
+    (edges[k]||[]).forEach(function(x){x.m.opacity=x.o*f});
   }
   function focus(i){
     wake();
@@ -339,13 +303,12 @@ export function createHero(opts){
   function frame(now){
     raf=requestAnimationFrame(frame);
     if(!ready||!vis||hid)return;
-    if(stepIntro(now))need=true;
     if(stepFocus())need=true;
     stepHover(now);
     if(ex.to!==ex.v)need=true;
     if(Math.abs(ex.to-ex.v)>.0008){ex.v+=(ex.to-ex.v)*Math.min(1,.1*(now-last||16)/16);applyExplode();placeCamera(false);closeFocus()}
     else if(ex.v!==ex.to){ex.v=ex.to;applyExplode();placeCamera(false);closeFocus()}
-    if(!intro)controls.autoRotate=autoOK&&!slow&&ex.v<.03&&focusOn===null&&now-awake<REST;
+    controls.autoRotate=autoOK&&!slow&&ex.v<.03&&focusOn===null&&now-awake<REST;
     if(controls.update()||controls.autoRotate)need=true;
     last=now;
     if(!need){
@@ -363,8 +326,8 @@ export function createHero(opts){
   controls.addEventListener('end',function(){dragging=false;ptr.dirty=ptr.in;clearTimeout(rt);if(!reduce)rt=setTimeout(function(){autoOK=true;wake()},3600)});
   resize();raf=requestAnimationFrame(frame);
 
-  return {load:load,intro:startIntro,setExplode:setExplode,focus:focus,levels:LV,on:function(f){listeners.push(f)},
-    value:function(){return ex.to},dbg:function(t){dbgT=t},
+  return {load:load,setExplode:setExplode,focus:focus,levels:LV,on:function(f){listeners.push(f)},
+    value:function(){return ex.to},
     snap:function(){placeCamera(true);controls.update();renderer.render(scene,camera);return canvas.toDataURL('image/png')},
     render:function(){if(ready){placeCamera(true);controls.update();renderer.render(scene,camera)}},
     destroy:function(){cancelAnimationFrame(raf);renderer.dispose()}};

@@ -205,746 +205,770 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0199 | texto | w-bim | Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra. | /bim/ |
 | T0200 | texto | w-bim | As-built de cuatro viviendas | /bim/ |
 | T0201 | texto | w-bim | Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ. | /bim/ |
-| T0202 | alternativo | w-obra | Muro de contención de concreto armado en una excavación, con aceros de espera, cerco verde y cerros al fondo. | /proyectos/las-lagunas/ |
-| T0203 | alternativo | w-obra | Encofrado de techo con puntales y vigas de madera y acero de refuerzo, sobre columnas de concreto y muros de l | /proyectos/las-lagunas/ |
-| T0204 | alternativo | w-obra | Encofrado de madera y acero de refuerzo con concreto fresco, junto a un vaso de piscina con agua, visto desde  | /proyectos/las-lagunas/ |
-| T0205 | alternativo | w-obra | Vaso de piscina de concreto frente a un muro de ladrillo con andamios, junto a una vivienda en obra gruesa. | /proyectos/las-lagunas/ |
-| T0206 | alternativo | w-obra | Vaso de piscina de concreto con superficie lisa, sumideros en el fondo y una muestra de mosaico sobre el borde | /proyectos/las-lagunas/ |
-| T0207 | alternativo | w-obra | Vaso de piscina de concreto en la azotea, con tuberías en los muros y vista a las viviendas vecinas y a los ce | /proyectos/las-lagunas/ |
-| T0208 | alternativo | w-obra | Losa aligerada de ladrillo pastelero y acero antes del vaciado, vista desde arriba con casas vecinas al fondo. | /proyectos/las-lagunas/ |
-| T0209 | alternativo | w-obra | Escalera de concreto en obra gruesa, con muros de concreto visto y una escalera de tijera. | /proyectos/las-lagunas/ |
-| T0210 | alternativo | w-obra | Sala y cocina amplias con piso brillante, cielo raso de drywall y ventanales. | /proyectos/las-lagunas/ |
-| T0211 | alternativo | w-obra | Obreros trabajando en la fachada de la tienda, sobre un andamio. | /proyectos/tiendas-3a/ |
-| T0212 | alternativo | w-obra | Interior de la tienda con columnas pintadas, góndolas y refrigeradores en montaje. | /proyectos/tiendas-3a/ |
-| T0213 | alternativo | w-obra | Pasillo de la sala de ventas con góndolas blancas ya instaladas y piso terminado. | /proyectos/tiendas-3a/ |
-| T0214 | alternativo | w-obra | Pasillo entre góndolas vacías, con el ingreso de la tienda al fondo. | /proyectos/tiendas-3a/ |
-| T0215 | alternativo | w-obra | Pasillo de la tienda con la mercadería colocada y piso brillante. | /proyectos/tiendas-3a/ |
-| T0216 | alternativo | w-obra | Sala de ventas con productos exhibidos, refrigeradora y pantalla. | /proyectos/tiendas-3a/ |
-| T0217 | alternativo | w-obra | Fachada de la tienda terminada, con letrero y arco de globos en el ingreso. | /proyectos/tiendas-3a/ |
-| T0218 | alternativo | w-obra | Fachada de la tienda de noche, con el letrero iluminado. | /proyectos/tiendas-3a/ |
-| T0219 | alternativo | w-obra | Esquina de un baño con revestimiento colocado con crucetas entre las piezas. | /proyectos/monte-alegre/ |
-| T0220 | alternativo | w-obra | Esquina interior de un baño donde las juntas de los dos muros se encuentran alineadas. | /proyectos/monte-alegre/ |
-| T0221 | alternativo | w-obra | Piso de piezas de formato grande con una junta fina y continua. | /proyectos/monte-alegre/ |
-| T0222 | alternativo | w-obra | Muro revestido en patrón espiga, con el borde superior cortado en zigzag. | /proyectos/monte-alegre/ |
-| T0223 | alternativo | w-obra | Detalle de piezas rectangulares colocadas en espiga, con juntas continuas. | /proyectos/monte-alegre/ |
-| T0224 | alternativo | w-obra | Piso decorativo con zócalo del mismo diseño, junto a un mueble de baño. | /proyectos/monte-alegre/ |
-| T0225 | ampliación | w-obra | Muro de contención, casa 3 | /proyectos/las-lagunas/ |
-| T0226 | ampliación | w-obra | Encofrado de techo, casa 3 | /proyectos/las-lagunas/ |
-| T0227 | ampliación | w-obra | Piscina de la casa 1 | /proyectos/las-lagunas/ |
-| T0228 | ampliación | w-obra | Piscina de la casa 2 | /proyectos/las-lagunas/ |
-| T0229 | ampliación | w-obra | Piscina de la casa 3 | /proyectos/las-lagunas/ |
-| T0230 | ampliación | w-obra | Piscina de la casa 4, en la azotea | /proyectos/las-lagunas/ |
-| T0231 | ampliación | w-obra | Losa aligerada con ladrillo pastelero | /proyectos/las-lagunas/ |
-| T0232 | ampliación | w-obra | Escalera de concreto | /proyectos/las-lagunas/ |
-| T0233 | ampliación | w-obra | Sala y cocina en acabados | /proyectos/las-lagunas/ |
-| T0234 | ampliación | w-obra | Fachada en obra | /proyectos/tiendas-3a/ |
-| T0235 | ampliación | w-obra | Interior en montaje | /proyectos/tiendas-3a/ |
-| T0236 | ampliación | w-obra | Góndolas instaladas | /proyectos/tiendas-3a/ |
-| T0237 | ampliación | w-obra | Góndolas, vista del pasillo | /proyectos/tiendas-3a/ |
-| T0238 | ampliación | w-obra | Pasillo con mercadería | /proyectos/tiendas-3a/ |
-| T0239 | ampliación | w-obra | Sala de ventas | /proyectos/tiendas-3a/ |
-| T0240 | ampliación | w-obra | Fachada terminada | /proyectos/tiendas-3a/ |
-| T0241 | ampliación | w-obra | Fachada de noche | /proyectos/tiendas-3a/ |
-| T0242 | ampliación | w-obra | Crucetas en la esquina | /proyectos/monte-alegre/ |
-| T0243 | ampliación | w-obra | Encuentro en esquina | /proyectos/monte-alegre/ |
-| T0244 | ampliación | w-obra | Piso de formato grande | /proyectos/monte-alegre/ |
-| T0245 | ampliación | w-obra | Muro en espiga, arranque | /proyectos/monte-alegre/ |
-| T0246 | ampliación | w-obra | Muro en espiga, detalle | /proyectos/monte-alegre/ |
-| T0247 | ampliación | w-obra | Piso decorativo y zócalo | /proyectos/monte-alegre/ |
-| T0248 | texto | w-obra | Ventana 02 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0249 | texto | w-obra | Supervisión y coordinación de obra | /proyectos/ |
-| T0250 | texto | w-obra | Demuestra | /proyectos/ |
-| T0251 | texto | w-obra | Obra llevada con calidad: acabados, avance y contratistas | /proyectos/ |
-| T0252 | texto | w-obra | Frentes | /proyectos/ |
-| T0253 | texto | w-obra | Calidad de acabados · coordinación de partidas · control de avance | /proyectos/ |
-| T0254 | texto | w-obra | Obras | /proyectos/ |
-| T0255 | texto | w-obra | Alpes 2 · Las Lagunas · Tiendas 3A · Monte Alegre | /archivo/, en 4 campos |
-| T0256 | texto | w-obra | Evidencia | /proyectos/ |
-| T0257 | texto | w-obra | Datos de control y fotografías de obra | /proyectos/ |
-| T0258 | texto | w-obra | Elige una obra para ver mi cargo, lo que controlé, sus cifras y lo que exigió. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0259 | texto | w-obra | Obra 01 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0260 | texto | w-obra | Alpes 2 | /proyectos/alpes-2/ |
-| T0261 | texto | w-obra | Edificio multifamiliar de 11 pisos · 2023 a 2024 | /proyectos/alpes-2/, en 2 campos |
-| T0262 | texto | w-obra | Obra 02 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0263 | texto | w-obra | Las Lagunas | /proyectos/ |
-| T0264 | texto | w-obra | Cuatro viviendas en La Molina · 2024 a 2025 | /proyectos/las-lagunas/, en 2 campos |
-| T0265 | texto | w-obra | Obra 03 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0266 | texto | w-obra | Tiendas 3A | /proyectos/alpes-2/ |
-| T0267 | texto | w-obra | Tienda para Grupo AJE · feb. a mar. 2026 | /proyectos/tiendas-3a/, en 2 campos |
-| T0268 | texto | w-obra | Obra 04 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0269 | texto | w-obra | Monte Alegre | /proyectos/alpes-2/ |
-| T0270 | texto | w-obra | Enchape de 23 baños, Surco · abr. a may. 2026 | /proyectos/monte-alegre/, en 3 campos |
-| T0271 | texto | w-obra | Cargo | /proyectos/ |
-| T0272 | texto | w-obra | Supervisor de calidad de acabados (QA/QC) | /proyectos/alpes-2/ |
-| T0273 | texto | w-obra | Empresa | /proyectos/alpes-2/ |
-| T0274 | texto | w-obra | BRAVEN E.I.R.L. | /proyectos/alpes-2/ |
-| T0275 | texto | w-obra | Lugar | /proyectos/ |
-| T0276 | texto | w-obra | Lima | /proyectos/ |
-| T0277 | texto | w-obra | departamentos controlados | /proyectos/alpes-2/ |
-| T0278 | texto | w-obra | ≈ 25 | /proyectos/alpes-2/ |
-| T0279 | texto | w-obra | actas de observaciones corregidas en dos semanas de trabajo | /proyectos/alpes-2/ |
-| T0280 | texto | w-obra | Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno. | /proyectos/alpes-2/ |
-| T0281 | texto | w-obra | Lo que se controló | /proyectos/alpes-2/ |
-| T0282 | texto | w-obra | 144 ml | /proyectos/alpes-2/ |
-| T0283 | texto | w-obra | de mueblería de melamina | /proyectos/alpes-2/ |
-| T0284 | texto | w-obra | 6 ml por departamento × 24 | /proyectos/alpes-2/ |
-| T0285 | texto | w-obra | 144 | /proyectos/alpes-2/ |
-| T0286 | texto | w-obra | puertas | /proyectos/alpes-2/ |
-| T0287 | texto | w-obra | 6 por departamento × 24 | /proyectos/alpes-2/ |
-| T0288 | texto | w-obra | 360 m² | /proyectos/alpes-2/ |
-| T0289 | texto | w-obra | de enchape en baños y cocinas | /proyectos/alpes-2/ |
-| T0290 | texto | w-obra | 15 m² por departamento × 24 | /proyectos/alpes-2/ |
-| T0291 | texto | w-obra | Los totales son el producto de las cantidades por departamento por los 24 departamentos. | /proyectos/alpes-2/ |
-| T0292 | texto | w-obra | Alcance | /proyectos/alpes-2/ |
-| T0293 | texto | w-obra | Mueblería de melamina, puertas y enchapes de baños y cocinas en cada departamento. | /proyectos/alpes-2/ |
-| T0294 | texto | w-obra | Observaciones registradas en acta y levantadas de forma continua. | /proyectos/alpes-2/ |
-| T0295 | texto | w-obra | El cargo incluía además ventanas, pintura y luminarias, con supervisión diaria de acabados. | /proyectos/alpes-2/ |
-| T0296 | texto | w-obra | Lo que exigió | /proyectos/alpes-2/ |
-| T0297 | texto | w-obra | Un control repetitivo y sostenido: las mismas tres líneas de control en 24 departamentos, con observaciones qu | /proyectos/alpes-2/ |
-| T0298 | texto | w-obra | Coordinador de obra | /proyectos/las-lagunas/ |
-| T0299 | texto | w-obra | BERMEZ | /proyectos/las-lagunas/ |
-| T0300 | texto | w-obra | La Molina, Lima | /proyectos/ |
-| T0301 | texto | w-obra | viviendas de dos pisos y azotea, cada una con piscina | /proyectos/ |
-| T0302 | texto | w-obra | 1,275 m² | /proyectos/las-lagunas/ |
-| T0303 | texto | w-obra | de área construida, suma de las cuatro viviendas | /proyectos/las-lagunas/ |
-| T0304 | texto | w-obra | Casa 1 | /proyectos/las-lagunas/ |
-| T0305 | texto | w-obra | 320 m² | /proyectos/las-lagunas/ |
-| T0306 | texto | w-obra | Casa 2 | /proyectos/las-lagunas/ |
-| T0307 | texto | w-obra | 345 m² | /proyectos/las-lagunas/ |
-| T0308 | texto | w-obra | Casa 3 | /proyectos/las-lagunas/ |
-| T0309 | texto | w-obra | 370 m² | /proyectos/las-lagunas/ |
-| T0310 | texto | w-obra | Casa 4 | /proyectos/las-lagunas/ |
-| T0311 | texto | w-obra | 240 m² | /proyectos/las-lagunas/ |
-| T0312 | texto | w-obra | Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea. | /proyectos/las-lagunas/ |
-| T0313 | texto | w-obra | Coordinación de las obras de excavación, concreto, albañilería de ladrillo y ladrillo pastelero, tarrajeo, pis | /proyectos/las-lagunas/ |
-| T0314 | texto | w-obra | Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance. | /proyectos/las-lagunas/ |
-| T0315 | texto | w-obra | Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas. | /proyectos/las-lagunas/ |
-| T0316 | texto | w-obra | Cuatro viviendas de áreas construidas distintas, de 240 a 370 m², cada una con piscina, y todos sus frentes de | /proyectos/las-lagunas/ |
-| T0317 | texto | w-obra | Registro en obra | /proyectos/las-lagunas/ |
-| T0318 | texto | w-obra | Muro de contención de concreto. | /proyectos/las-lagunas/ |
-| T0319 | texto | w-obra | Encofrado de techo. | /proyectos/alpes-2/ |
-| T0320 | texto | w-obra | Piscina, en construcción. | /proyectos/las-lagunas/ |
-| T0321 | texto | w-obra | Vaso de la piscina, antes del revestimiento. | /proyectos/las-lagunas/ |
-| T0322 | texto | w-obra | Piscina en la azotea. | /proyectos/las-lagunas/ |
-| T0323 | texto | w-obra | Estructura | /proyectos/ |
-| T0324 | texto | w-obra | Losa aligerada con ladrillo pastelero, antes del vaciado. | /proyectos/las-lagunas/ |
-| T0325 | texto | w-obra | Obra gruesa | /proyectos/las-lagunas/ |
-| T0326 | texto | w-obra | Escalera de concreto en una de las viviendas. | /proyectos/las-lagunas/ |
-| T0327 | texto | w-obra | Acabados | /proyectos/ |
-| T0328 | texto | w-obra | Sala y cocina en etapa de acabados. | /proyectos/las-lagunas/ |
-| T0329 | texto | w-obra | Fotografías del registro de obra, publicadas con autorización. Se difuminaron los rostros de quienes aparecen. | /proyectos/las-lagunas/ |
-| T0330 | texto | w-obra | Coordinador adjunto del residente | /proyectos/tiendas-3a/ |
-| T0331 | texto | w-obra | Proyectos DMD | /proyectos/tiendas-3a/ |
-| T0332 | texto | w-obra | Cliente | /proyectos/tiendas-3a/ |
-| T0333 | texto | w-obra | Grupo AJE | /proyectos/alpes-2/ |
-| T0334 | texto | w-obra | La Victoria, Lima | /proyectos/tiendas-3a/ |
-| T0335 | texto | w-obra | días calendario de ejecución, en horarios extendidos | /proyectos/tiendas-3a/ |
-| T0336 | texto | w-obra | operarios a cargo, en seis partidas | /proyectos/tiendas-3a/ |
-| T0337 | texto | w-obra | Seis partidas, 20 operarios a cargo | /proyectos/tiendas-3a/ |
-| T0338 | texto | w-obra | Drywall Sanitarias Eléctricas Albañilería Pintura Enchapes | /proyectos/tiendas-3a/ |
-| T0339 | texto | w-obra | Arriba, los once días calendario hasta la entrega. Abajo, las partidas con operarios a cargo. | /proyectos/tiendas-3a/ |
-| T0340 | texto | w-obra | Coordinación de los 20 operarios de las seis partidas. | /proyectos/tiendas-3a/ |
-| T0341 | texto | w-obra | Coordinación con la partida eléctrica. | /proyectos/tiendas-3a/ |
-| T0342 | texto | w-obra | Del levantamiento de medidas a la entrega final. | /proyectos/tiendas-3a/ |
-| T0343 | texto | w-obra | Ejecutar en once días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la m | /proyectos/tiendas-3a/ |
-| T0344 | texto | w-obra | Fachada | /proyectos/alpes-2/ |
-| T0345 | texto | w-obra | Trabajos en la fachada, con andamio. | /proyectos/tiendas-3a/ |
-| T0346 | texto | w-obra | Interior | /proyectos/tiendas-3a/ |
-| T0347 | texto | w-obra | Interior de la tienda con el mobiliario en montaje. | /proyectos/tiendas-3a/ |
-| T0348 | texto | w-obra | Mobiliario | /proyectos/tiendas-3a/ |
-| T0349 | texto | w-obra | Góndolas instaladas en la sala de ventas. | /proyectos/tiendas-3a/ |
-| T0350 | texto | w-obra | Góndolas de la sala de ventas, vista hacia el ingreso. | /proyectos/tiendas-3a/ |
-| T0351 | texto | w-obra | Entrega | /proyectos/ |
-| T0352 | texto | w-obra | Pasillo con la mercadería colocada. | /proyectos/tiendas-3a/ |
-| T0353 | texto | w-obra | Sala de ventas con la mercadería colocada. | /proyectos/tiendas-3a/ |
-| T0354 | texto | w-obra | Fachada terminada, el día de la apertura. | /proyectos/tiendas-3a/ |
-| T0355 | texto | w-obra | Fachada terminada, de noche. | /proyectos/tiendas-3a/ |
-| T0356 | texto | w-obra | Fotografías del registro de obra, publicadas con autorización. | /proyectos/las-lagunas/ |
-| T0357 | texto | w-obra | Asistente de Gerencia y Coordinador de Obra | /proyectos/monte-alegre/ |
-| T0358 | texto | w-obra | Surco, Lima | /proyectos/monte-alegre/ |
-| T0359 | texto | w-obra | baños enchapados, 46 ambientes | /proyectos/monte-alegre/ |
-| T0360 | texto | w-obra | departamentos, en 3 niveles | /proyectos/monte-alegre/ |
-| T0361 | texto | w-obra | Criterio de aprobación | /proyectos/monte-alegre/ |
-| T0362 | texto | w-obra | Variabilidad de verticalidad y de espesor de juntas | /proyectos/monte-alegre/ |
-| T0363 | texto | w-obra | Tolerancia de juntas | /proyectos/monte-alegre/ |
-| T0364 | texto | w-obra | 1 mm máximo | /proyectos/monte-alegre/ |
-| T0365 | texto | w-obra | 2,981 m² | /proyectos/monte-alegre/ |
-| T0366 | texto | w-obra | de enchape controlados, con valorización semanal | /proyectos/monte-alegre/ |
-| T0367 | texto | w-obra | Edificio Monte Alegre, Surco | /proyectos/monte-alegre/, en 2 campos |
-| T0368 | texto | w-obra | Repetir | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0369 | texto | w-obra | Coordinación y supervisión del enchape de 23 baños (46 ambientes) en 9 departamentos y 3 niveles. | /proyectos/monte-alegre/ |
-| T0370 | texto | w-obra | Control de 2,981 m² con valorización semanal durante cerca de dos meses. | /proyectos/monte-alegre/ |
-| T0371 | texto | w-obra | Aprobar las partidas de 23 baños con criterios de verticalidad y de espesor de juntas, con una tolerancia máxi | /proyectos/monte-alegre/ |
-| T0372 | texto | w-obra | Juntas | /proyectos/monte-alegre/ |
-| T0373 | texto | w-obra | Revestimiento con crucetas en la esquina: control del espesor de juntas. | /proyectos/monte-alegre/ |
-| T0374 | texto | w-obra | Esquinas | /proyectos/monte-alegre/ |
-| T0375 | texto | w-obra | Encuentro en esquina, con juntas alineadas en ambos planos. | /proyectos/monte-alegre/ |
-| T0376 | texto | w-obra | Pisos | /proyectos/ |
-| T0377 | texto | w-obra | Piso de formato grande, con junta fina y continua. | /proyectos/monte-alegre/ |
-| T0378 | texto | w-obra | Patrones | /proyectos/monte-alegre/ |
-| T0379 | texto | w-obra | Muro en espiga: arranque del patrón y corte en la parte alta. | /proyectos/monte-alegre/ |
-| T0380 | texto | w-obra | Muro en espiga, con juntas continuas. | /proyectos/monte-alegre/ |
-| T0381 | texto | w-obra | Piso decorativo con su zócalo, junto al mueble de baño. | /proyectos/monte-alegre/ |
-| T0382 | alternativo | w-presupuestos | Alexander Antúnez con casco y chaleco de Fractal junto a los paños de vidrio de la fachada, con el Palacio Leg | /proyectos/edificio-bicameralidad/ |
-| T0383 | alternativo | w-presupuestos | Vista cenital de una caja de escalera de planta poligonal, con barandas de vidrio y piso gris; arriba a la izq | /proyectos/edificio-bicameralidad/ |
-| T0384 | alternativo | w-presupuestos | Vista cenital de una caja de escalera en ejecución, con andamios, cinta amarilla de seguridad y dos operarios  | /proyectos/edificio-bicameralidad/ |
-| T0385 | alternativo | w-presupuestos | Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vi | /proyectos/edificio-bicameralidad/ |
-| T0386 | ampliación | w-presupuestos | En obra, frente a los paños de vidrio | /proyectos/edificio-bicameralidad/ |
-| T0387 | ampliación | w-presupuestos | Caja de escalera con barandas de vidrio | /proyectos/edificio-bicameralidad/ |
-| T0388 | ampliación | w-presupuestos | Caja de escalera en ejecución | /proyectos/edificio-bicameralidad/ |
-| T0389 | ampliación | w-presupuestos | Trabajos en fachada desde andamio | /proyectos/edificio-bicameralidad/ |
-| T0390 | texto | w-presupuestos | Ventana 03 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0391 | texto | w-presupuestos | Presupuestos y adicionales | /proyectos/ |
-| T0392 | texto | w-presupuestos | Demuestra | /proyectos/ |
-| T0393 | texto | w-presupuestos | Sustento de costos, metrados y adicionales | /proyectos/ |
-| T0394 | texto | w-presupuestos | Obra | /proyectos/ |
-| T0395 | texto | w-presupuestos | Edificio de la Bicameralidad (Jr. Abancay) | /proyectos/edificio-bicameralidad/, en 2 campos |
-| T0396 | texto | w-presupuestos | Empresa | /proyectos/edificio-bicameralidad/ |
-| T0397 | texto | w-presupuestos | Fractal Construcciones Generales | /proyectos/edificio-bicameralidad/ |
-| T0398 | texto | w-presupuestos | Comitente | /proyectos/ |
-| T0399 | texto | w-presupuestos | Unidad Ejecutora de la Bicameralidad (UEB) | /proyectos/edificio-bicameralidad/ |
-| T0400 | texto | w-presupuestos | Frentes | /proyectos/ |
-| T0401 | texto | w-presupuestos | Drywall · acabados · instalaciones sanitarias | /proyectos/ |
-| T0402 | texto | w-presupuestos | Entrega | /proyectos/ |
-| T0403 | texto | w-presupuestos | Informes técnicos de adicionales, metrados, presupuestos | /proyectos/ |
-| T0404 | texto | w-presupuestos | Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado ante el comitente. Aquí está | /proyectos/edificio-bicameralidad/, en 2 campos |
-| T0405 | texto | w-presupuestos | informes técnicos de adicionales sustentados ante el comitente | /proyectos/edificio-bicameralidad/ |
-| T0406 | texto | w-presupuestos | Edificio de la Bicameralidad | /proyectos/ |
-| T0407 | texto | w-presupuestos | Repetir | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0408 | texto | w-presupuestos | +68.1 % | /proyectos/edificio-bicameralidad/ |
-| T0409 | texto | w-presupuestos | de metrado ejecutado sobre el contractual, validado con el | /proyectos/edificio-bicameralidad/ |
-| T0410 | texto | w-presupuestos | as-built | /proyectos/ |
-| T0411 | texto | w-presupuestos | modelado en BIM | /proyectos/edificio-bicameralidad/ |
-| T0412 | texto | w-presupuestos | 197 | /proyectos/edificio-bicameralidad/ |
-| T0413 | texto | w-presupuestos | puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado | /proyectos/edificio-bicameralidad/ |
-| T0414 | texto | w-presupuestos | El proceso, paso a paso | /proyectos/edificio-bicameralidad/ |
-| T0415 | texto | w-presupuestos | Ver el proceso | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0416 | texto | w-presupuestos | Registro en obra | /proyectos/edificio-bicameralidad/ |
-| T0417 | texto | w-presupuestos | En obra | /proyectos/edificio-bicameralidad/ |
-| T0418 | texto | w-presupuestos | Frente a los paños de vidrio de la fachada. | /proyectos/edificio-bicameralidad/ |
-| T0419 | texto | w-presupuestos | Escalera | /proyectos/edificio-bicameralidad/ |
-| T0420 | texto | w-presupuestos | Caja de escalera con barandas de vidrio, en acabados. | /proyectos/edificio-bicameralidad/ |
-| T0421 | texto | w-presupuestos | Caja de escalera en ejecución, con andamios y cinta de seguridad. | /proyectos/edificio-bicameralidad/ |
-| T0422 | texto | w-presupuestos | Fachada | /proyectos/edificio-bicameralidad/ |
-| T0423 | texto | w-presupuestos | Trabajos en la fachada desde andamio. | /proyectos/edificio-bicameralidad/ |
-| T0424 | texto | w-presupuestos | Fotografías de obra del Edificio de la Bicameralidad. | /proyectos/edificio-bicameralidad/ |
-| T0425 | alternativo | w-diseno | Boceto a línea en perspectiva de un volumen largo y bajo con vegetación. | /perfil/ |
-| T0426 | alternativo | w-diseno | Elevación a marcador de una estructura de arcos que sostiene una cubierta continua, con escala gráfica. | /perfil/ |
-| T0427 | alternativo | w-diseno | Planta a marcador con zonificación: centro de alto rendimiento, patio de comidas, humedal artificial y áreas v | /perfil/ |
-| T0428 | ampliación | w-diseno | Perspectiva a línea | /perfil/ |
-| T0429 | ampliación | w-diseno | Elevación estructural | /perfil/ |
-| T0430 | ampliación | w-diseno | Planta de zonificación | /perfil/ |
-| T0431 | texto | w-diseno | Ventana 04 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0432 | texto | w-diseno | Diseño y asistencia | /perfil/ |
-| T0433 | texto | w-diseno | Demuestra | /perfil/ |
-| T0434 | texto | w-diseno | Criterio de proyecto y capacidad de apoyar a otros | /perfil/ |
-| T0435 | texto | w-diseno | Para | /perfil/ |
-| T0436 | texto | w-diseno | Profesionales y estudiantes de arquitectura | /perfil/ |
-| T0437 | texto | w-diseno | Formatos | /perfil/ |
-| T0438 | texto | w-diseno | Crítica de proyecto · apoyo en modelos · consultas a medida | /perfil/, en 3 campos |
-| T0439 | texto | w-diseno | Herramientas | /perfil/ |
-| T0440 | texto | w-diseno | Revit · AutoCAD · SketchUp | /perfil/ |
-| T0441 | texto | w-diseno | Un servicio de profesional a profesional, o a estudiante: crítica de proyecto, apoyo en tus modelos y consulta | /perfil/ |
-| T0442 | texto | w-diseno | Crítica de proyecto | /perfil/ |
-| T0443 | texto | w-diseno | Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución. | /perfil/ |
-| T0444 | texto | w-diseno | Apoyo en tus modelos | /perfil/ |
-| T0445 | texto | w-diseno | Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD. | /perfil/ |
-| T0446 | texto | w-diseno | Consultas a medida | /perfil/ |
-| T0447 | texto | w-diseno | Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance. | /perfil/ |
-| T0448 | texto | w-diseno | Consultar por asistencia | /perfil/ |
-| T0449 | texto | w-diseno | Mi criterio de diseño | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0450 | texto | w-diseno | Dibujo para entender el lugar; modelo para comprobar que se construye. | / |
-| T0451 | texto | w-diseno | Así ubico mi criterio en ocho ejes. Cada eje va de un polo al otro; el punto marca dónde me ubico. | /perfil/ |
-| T0452 | texto | w-diseno | Criterio de diseño | /perfil/ |
-| T0453 | texto | w-diseno | Repetir | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0454 | texto | w-diseno | Del cuaderno | / |
-| T0455 | texto | w-diseno | Láminas de mi cuaderno: toca una para verla completa. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0456 | texto | w-diseno | Perspectiva a línea Volumen largo y bajo, con vegetación | /perfil/ |
-| T0457 | texto | w-diseno | Elevación estructural Arcos y cubierta continua, con escala gráfica | /perfil/ |
-| T0458 | texto | w-diseno | Planta de zonificación Usos, humedal y áreas verdes en una planta | /perfil/ |
-| T0459 | alternativo | w-concursos | Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo ent | /proyectos/alameda-central-uni/ |
-| T0460 | alternativo | w-concursos | Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, | /proyectos/alameda-central-uni/ |
-| T0461 | alternativo | w-concursos | Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del  | /proyectos/alameda-central-uni/ |
-| T0462 | alternativo | w-concursos | Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposici | /proyectos/alameda-central-uni/ |
-| T0463 | alternativo | w-concursos | Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espaci | /proyectos/nuevo-pabellon-faua/ |
-| T0464 | alternativo | w-concursos | Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto | /proyectos/nuevo-pabellon-faua/ |
-| T0465 | alternativo | w-concursos | Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, | /proyectos/nuevo-pabellon-faua/ |
-| T0466 | ampliación | w-concursos | Alameda Central UNI, lámina L01 | /proyectos/alameda-central-uni/ |
-| T0467 | ampliación | w-concursos | Alameda Central UNI, lámina L02 | /proyectos/alameda-central-uni/ |
-| T0468 | ampliación | w-concursos | Detalle de la lámina L01 | /proyectos/alameda-central-uni/ |
-| T0469 | ampliación | w-concursos | Detalle de la lámina L02 | /proyectos/alameda-central-uni/ |
-| T0470 | ampliación | w-concursos | Nuevo Pabellón FAUA, lámina 1 | /proyectos/nuevo-pabellon-faua/ |
-| T0471 | ampliación | w-concursos | Nuevo Pabellón FAUA, lámina 2 | /proyectos/nuevo-pabellon-faua/ |
-| T0472 | ampliación | w-concursos | Nuevo Pabellón FAUA, lámina 3 | /proyectos/nuevo-pabellon-faua/ |
-| T0473 | texto | w-concursos | Ventana 05 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0474 | texto | w-concursos | Concursos e investigación | /proyectos/ |
-| T0475 | texto | w-concursos | Demuestra | /proyectos/ |
-| T0476 | texto | w-concursos | Rigor y método, con mirada propia | /proyectos/ |
-| T0477 | texto | w-concursos | Concursos | /proyectos/ |
-| T0478 | texto | w-concursos | Alameda Central UNI · Nuevo Pabellón FAUA | /proyectos/alameda-central-uni/, en 2 campos |
-| T0479 | texto | w-concursos | Investigación | /proyectos/ |
-| T0480 | texto | w-concursos | Paisaje costero de Tuquillo, Huarmey, 2008 a 2023 | /proyectos/paisaje-costero-tuquillo/, en 3 campos |
-| T0481 | texto | w-concursos | Formato | /proyectos/ |
-| T0482 | texto | w-concursos | Informe de 42 páginas | /proyectos/ |
-| T0483 | texto | w-concursos | Láminas de concursos | /proyectos/ |
-| T0484 | texto | w-concursos | Investigación · disertación | /proyectos/ |
-| T0485 | texto | w-concursos | Variación de los indicadores visuales y su impacto en las preferencias del paisaje costero de Tuquillo, Huarme | /proyectos/ |
-| T0486 | texto | w-concursos | Presentada al concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, c | /proyectos/paisaje-costero-tuquillo/, en 2 campos |
-| T0487 | texto | w-concursos | Pregunta | /proyectos/paisaje-costero-tuquillo/ |
-| T0488 | texto | w-concursos | La playa de Tuquillo cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales | /proyectos/paisaje-costero-tuquillo/ |
-| T0489 | texto | w-concursos | Método | /proyectos/ |
-| T0490 | texto | w-concursos | Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 1 | /proyectos/paisaje-costero-tuquillo/ |
-| T0491 | texto | w-concursos | Resultado | /proyectos/paisaje-costero-tuquillo/ |
-| T0492 | texto | w-concursos | Los residentes prefieren más su propio paisaje que la muestra estándar, pero ambos grupos bajaron su preferenc | /proyectos/paisaje-costero-tuquillo/ |
-| T0493 | texto | w-concursos | Conclusión | /proyectos/paisaje-costero-tuquillo/ |
-| T0494 | texto | w-concursos | La preferencia del paisaje de Tuquillo disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios e | /proyectos/paisaje-costero-tuquillo/ |
-| T0495 | texto | w-concursos | Correlación con la preferencia del paisaje | /proyectos/paisaje-costero-tuquillo/ |
-| T0496 | texto | w-concursos | Muestra estándar, coeficiente de Pearson (r). «Explica» es r al cuadrado: la parte de la variación de la prefe | /proyectos/paisaje-costero-tuquillo/ |
-| T0497 | texto | w-concursos | Cada barra mide cuánto sube o baja la preferencia cuando cambia un indicador visual. A la izquierda, la prefer | /proyectos/paisaje-costero-tuquillo/ |
-| T0498 | texto | w-concursos | Lectura de conjunto | /proyectos/paisaje-costero-tuquillo/ |
-| T0499 | texto | w-concursos | Pesa más lo que se construye y se complica que lo natural: los cuatro factores negativos explican entre 30 % y | /proyectos/paisaje-costero-tuquillo/ |
-| T0500 | texto | w-concursos | Pedir el informe completo | /proyectos/paisaje-costero-tuquillo/ |
-| T0501 | texto | w-concursos | Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0502 | texto | w-concursos | Alameda Central UNI | /proyectos/ |
-| T0503 | texto | w-concursos | Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J. | /proyectos/ |
-| T0504 | texto | w-concursos | Lámina L01 | /proyectos/alameda-central-uni/ |
-| T0505 | texto | w-concursos | Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva. | /proyectos/alameda-central-uni/ |
-| T0506 | texto | w-concursos | Lámina L02 | /proyectos/alameda-central-uni/ |
-| T0507 | texto | w-concursos | Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas. | /proyectos/alameda-central-uni/ |
-| T0508 | texto | w-concursos | Detalle de las láminas | /proyectos/alameda-central-uni/ |
-| T0509 | texto | w-concursos | Detalle de L01 | /proyectos/alameda-central-uni/ |
-| T0510 | texto | w-concursos | Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta. | /proyectos/alameda-central-uni/ |
-| T0511 | texto | w-concursos | Detalle de L02 | /proyectos/alameda-central-uni/ |
-| T0512 | texto | w-concursos | Axonometría de los atrios y las zonas de trabajo y de exposición. | /proyectos/alameda-central-uni/ |
-| T0513 | texto | w-concursos | Nuevo Pabellón FAUA | /proyectos/alameda-central-uni/ |
-| T0514 | texto | w-concursos | «Arquitectura entre patios»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI. | /proyectos/nuevo-pabellon-faua/ |
-| T0515 | texto | w-concursos | Lámina 1 | /proyectos/nuevo-pabellon-faua/ |
-| T0516 | texto | w-concursos | Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva. | /proyectos/nuevo-pabellon-faua/ |
-| T0517 | texto | w-concursos | Lámina 2 | /proyectos/alameda-central-uni/ |
-| T0518 | texto | w-concursos | Sección renderizada, axonometría del conjunto, sección y cuatro vistas. | /proyectos/nuevo-pabellon-faua/ |
-| T0519 | texto | w-concursos | Lámina 3 | /proyectos/nuevo-pabellon-faua/ |
-| T0520 | texto | w-concursos | Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies. | /proyectos/nuevo-pabellon-faua/ |
-| T0521 | texto | w-docencia | Ventana 06 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0522 | texto | w-docencia | Docencia | /proyectos/ |
-| T0523 | texto | w-docencia | Demuestra | /proyectos/ |
-| T0524 | texto | w-docencia | Capacidad de transmitir lo que hago | /proyectos/ |
-| T0525 | texto | w-docencia | Roles | /proyectos/revit-i-oasis-studio/ |
-| T0526 | texto | w-docencia | Docente principal · asistente principal de cátedra | /proyectos/ |
-| T0527 | texto | w-docencia | Instituciones | /proyectos/ |
-| T0528 | texto | w-docencia | Oasis Studio · FAUA-UNI · ESAN | /proyectos/ |
-| T0529 | texto | w-docencia | Enfoque | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
-| T0530 | texto | w-docencia | Aprender haciendo, sobre un proyecto real | /proyectos/revit-i-oasis-studio/ |
-| T0531 | texto | w-docencia | Fui docente principal del curso Revit I en Oasis Studio y asistente principal de cátedra de Augusto Ortiz de Z | /proyectos/, en 3 campos |
-| T0532 | texto | w-docencia | Oasis Studio | /proyectos/ |
-| T0533 | texto | w-docencia | Docente principal | /proyectos/ |
-| T0534 | texto | w-docencia | Curso Revit I · nivel básico a intermedio | /proyectos/revit-i-oasis-studio/, en 2 campos |
-| T0535 | texto | w-docencia | Nivel | /proyectos/maestria-esan/ |
-| T0536 | texto | w-docencia | Básico a intermedio | /proyectos/revit-i-oasis-studio/ |
-| T0537 | texto | w-docencia | Modalidad | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
-| T0538 | texto | w-docencia | Virtual | /proyectos/revit-i-oasis-studio/ |
-| T0539 | texto | w-docencia | Duración | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
-| T0540 | texto | w-docencia | 21 horas en 4 semanas, 3 horas por sesión | /proyectos/revit-i-oasis-studio/ |
-| T0541 | texto | w-docencia | Proyecto | /proyectos/ |
-| T0542 | texto | w-docencia | Un solo proyecto: vivienda unifamiliar | /proyectos/revit-i-oasis-studio/ |
-| T0543 | texto | w-docencia | Sesión por sesión | /proyectos/revit-i-oasis-studio/ |
-| T0544 | texto | w-docencia | FAUA-UNI | /proyectos/ |
-| T0545 | texto | w-docencia | Asistente principal de cátedra | /proyectos/ |
-| T0546 | texto | w-docencia | Creatividad 01 | /proyectos/creatividad-01-faua-uni/ |
-| T0547 | texto | w-docencia | Docente | /proyectos/ |
-| T0548 | texto | w-docencia | Augusto Ortiz de Zevallos | /proyectos/creatividad-01-faua-uni/ |
-| T0549 | texto | w-docencia | Ciclos | /proyectos/creatividad-01-faua-uni/ |
-| T0550 | texto | w-docencia | 2023-1 y 2023-2 | /proyectos/creatividad-01-faua-uni/ |
-| T0551 | texto | w-docencia | A cargo | /proyectos/creatividad-01-faua-uni/ |
-| T0552 | texto | w-docencia | 53 alumnos en cada ciclo | /proyectos/creatividad-01-faua-uni/ |
-| T0553 | texto | w-docencia | Cierre de ciclo | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
-| T0554 | texto | w-docencia | EXPO FAUA 2023-1 y 2023-2 | /proyectos/creatividad-01-faua-uni/ |
-| T0555 | texto | w-docencia | Funciones | /proyectos/creatividad-01-faua-uni/ |
-| T0556 | texto | w-docencia | Organicé las críticas y las evaluaciones, di crítica a los alumnos y los guié en sus primeros pasos en la arqu | /proyectos/creatividad-01-faua-uni/ |
-| T0557 | texto | w-docencia | Resultado | /proyectos/creatividad-01-faua-uni/ |
-| T0558 | texto | w-docencia | Pese a ser de primer ciclo, el curso obtuvo en la EXPO FAUA 2023-1 y 2023-2 la mejor experiencia y calificació | /proyectos/creatividad-01-faua-uni/ |
-| T0559 | texto | w-docencia | Lo que aprendí | /proyectos/ |
-| T0560 | texto | w-docencia | Aprendí a organizar las ideas de forma directa y a trabajar el discurso. El curso recorrió distintas formas de | /proyectos/creatividad-01-faua-uni/ |
-| T0561 | texto | w-docencia | Lo que dejó en mi práctica | /proyectos/creatividad-01-faua-uni/ |
-| T0562 | texto | w-docencia | Aprecio el estudio de la arquitectura y su enseñanza sin sesgos. Conservo un criterio propio, sin dejar de inf | /proyectos/creatividad-01-faua-uni/ |
-| T0563 | texto | w-docencia | ESAN | /proyectos/ |
-| T0564 | texto | w-docencia | Maestría en Gestión y Desarrollo Inmobiliario | /proyectos/creatividad-01-faua-uni/ |
-| T0565 | texto | w-docencia | Periodo | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
-| T0566 | texto | w-docencia | 2023-2, de agosto a diciembre de 2023 | /proyectos/creatividad-01-faua-uni/ |
-| T0567 | texto | w-docencia | Organicé la clase, las presentaciones y las notas del docente, y participé activamente en el desarrollo de las | /proyectos/maestria-esan/ |
-| T0568 | texto | w-docencia | Aprendí a revisar y validar ideas de rentabilidad inmobiliaria y a sacar adelante proyectos con propuestas ren | /proyectos/maestria-esan/ |
-| T0569 | alternativo | metodo | Boceto a mano, a escala 1:100, de la estructura de la cobertura y sus nudos. | / |
-| T0570 | alternativo | metodo | Vista isométrica del modelo BIM de la estructura metálica dentro de su entorno, con los detalles DET01 a DET06 | / |
-| T0571 | alternativo | metodo | Lámina A05, cerchas transversales: correas, cercha tipo y tres detalles de encuentros, a escala 1:50. | / |
-| T0572 | alternativo | metodo | Detalle DET03 del plano: encuentro de diagonales. | / |
-| T0573 | alternativo | metodo | Fotografía del encuentro de diagonales DET03 ya ejecutado, en acero pintado de rojo. | / |
-| T0574 | alternativo | metodo | Detalle DET05 del plano: encuentro de diagonales. | / |
-| T0575 | alternativo | metodo | Fotografía del encuentro de diagonales DET05 ya ejecutado, con su plancha de unión. | / |
-| T0576 | alternativo | metodo | Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela. | / |
-| T0577 | ampliación | metodo | Boceto, escala 1:100 | / |
-| T0578 | ampliación | metodo | Modelo BIM en isométrica | / |
-| T0579 | ampliación | metodo | Lámina A05 · Cerchas transversales | / |
-| T0580 | ampliación | metodo | DET03 · Encuentro de diagonales | / |
-| T0581 | ampliación | metodo | El mismo encuentro, en obra | / |
-| T0582 | ampliación | metodo | DET05 · Encuentro de diagonales | / |
-| T0583 | ampliación | metodo | El mismo encuentro, en obra | / |
-| T0584 | ampliación | metodo | La estructura entregada | / |
-| T0585 | texto | metodo | Método | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0586 | texto | metodo | Un proyecto, cinco etapas | / |
-| T0587 | texto | metodo | Estructura metálica del | / |
-| T0588 | texto | metodo | patio-teatro | / |
-| T0589 | texto | metodo | La Huaraca | / |
-| T0590 | texto | metodo | Escuela de Teatro Puckllay · Lomas de Carabayllo, Lima Norte | / |
-| T0591 | texto | metodo | de alto | / |
-| T0592 | texto | metodo | de acero | / |
-| T0593 | texto | metodo | 1.5 | / |
-| T0594 | texto | metodo | meses | / |
-| T0595 | texto | metodo | del encargo al montaje | / |
-| T0596 | texto | metodo | Cubrir todo el patio-teatro, como primera etapa para techarlo después. Estructura nueva, anclada sobre las col | / |
-| T0597 | texto | metodo | Mi rol Diseño, modelado, documentación, coordinación y supervisión de la ejecución. | / |
-| T0598 | texto | metodo | Pensar | / |
-| T0599 | texto | metodo | Boceto a escala 1:100 de la estructura y sus nudos. | / |
-| T0600 | texto | metodo | Modelar | / |
-| T0601 | texto | metodo | Modelo BIM de la estructura en su entorno, base de las láminas. | / |
-| T0602 | texto | metodo | Documentar | / |
-| T0603 | texto | metodo | Láminas a escala 1:50: cerchas, correas y detalles DET01 a DET06. | / |
-| T0604 | texto | metodo | Comprobar en obra | / |
-| T0605 | texto | metodo | Cada encuentro construido, contrastado con su detalle. | / |
-| T0606 | texto | metodo | Entrega | / |
-| T0607 | texto | metodo | La estructura roja, montada sobre las columnas y los muros existentes. | / |
-| T0608 | texto | metodo | Ficha completa | / |
-| T0609 | texto | metodo | Cerrar | / |
-| T0610 | texto | metodo | Encargo | / |
-| T0611 | texto | metodo | La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarl | / |
-| T0612 | texto | metodo | Escuela | / |
-| T0613 | texto | metodo | Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte | / |
-| T0614 | texto | metodo | Alcance | / |
-| T0615 | texto | metodo | Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte,  | / |
-| T0616 | texto | metodo | Plazo y recursos | / |
-| T0617 | texto | metodo | Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura | / |
-| T0618 | texto | metodo | Equipo | / |
-| T0619 | texto | metodo | AOZ Arquitectos, coordinado con un equipo independiente privado | / |
-| T0620 | texto | metodo | Hoja 01 / 05 | / |
-| T0621 | texto | metodo | Boceto · escala 1:100 | / |
-| T0622 | texto | metodo | Hoja 02 / 05 | / |
-| T0623 | texto | metodo | Modelo BIM · isométrica | / |
-| T0624 | texto | metodo | Hoja 03 / 05 | / |
-| T0625 | texto | metodo | Lámina A05 · escala 1:50 | / |
-| T0626 | texto | metodo | Plano · DET03 | / |
-| T0627 | texto | metodo | Obra | / |
-| T0628 | texto | metodo | Plano · DET05 | / |
-| T0629 | texto | metodo | Hoja 04 / 05 | / |
-| T0630 | texto | metodo | Plano frente a obra | / |
-| T0631 | texto | metodo | Estructura roja | / |
-| T0632 | texto | metodo | Estructura | / |
-| T0633 | texto | metodo | Metálica, pintada de rojo | / |
-| T0634 | texto | metodo | Altura | / |
-| T0635 | texto | metodo | 12 m | / |
-| T0636 | texto | metodo | Acero | / |
-| T0637 | texto | metodo | 3 t | / |
-| T0638 | texto | metodo | Apoyo | / |
-| T0639 | texto | metodo | Columnas y muros existentes | / |
-| T0640 | texto | metodo | Solo la estructura roja corresponde a este proyecto. | / |
-| T0641 | texto | metodo | Hoja 05 / 05 | / |
-| T0642 | texto | metodo | Ejecutada · febrero de 2023 | / |
-| T0643 | texto | quien | Perfil y recorrido | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0644 | texto | quien | Quién soy | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0645 | texto | quien | Mi forma de pensar, mi recorrido y con qué trabajo. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0646 | texto | quien | Perfil | /perfil/ |
-| T0647 | texto | quien | Trayectoria | /perfil/ |
-| T0648 | texto | quien | Formación y herramientas | /perfil/ |
-| T0649 | texto | quien | Hoja 01 / 03 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0650 | texto | quien | Primero que funcione. | /perfil/ |
-| T0651 | texto | quien | «La gracia, más bella aún que la belleza.» | /perfil/ |
-| T0652 | texto | quien | Jean de La Fontaine, Adonis | /perfil/ |
-| T0653 | texto | quien | Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en L | /perfil/ |
-| T0654 | texto | quien | Pienso con la mano antes que con la computadora: dibujo, corrijo y recién entonces paso a Revit. | /perfil/ |
-| T0655 | texto | quien | Rigor | /perfil/ |
-| T0656 | texto | quien | Las decisiones se toman con datos: lo ejecutado se contrasta con el proyecto aprobado y cada diferencia se cla | /perfil/ |
-| T0657 | texto | quien | Trazabilidad | /perfil/ |
-| T0658 | texto | quien | Cada adicional y cada observación se sustentan con evidencia fotográfica georreferenciada y verificación cruza | /perfil/ |
-| T0659 | texto | quien | Control | /perfil/ |
-| T0660 | texto | quien | Metrados, avance y valorización llevados con hojas de control propias y seguimiento semanal, para que el clien | /perfil/ |
-| T0661 | texto | quien | Puesto | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
-| T0662 | texto | quien | Formación | /perfil/ |
-| T0663 | texto | quien | Bachiller en Arquitectura | /perfil/ |
-| T0664 | texto | quien | Universidad Nacional de Ingeniería, 2019 a 2024. Grado otorgado en agosto de 2024. | /perfil/ |
-| T0665 | texto | quien | Titulación en proceso | /perfil/ |
-| T0666 | texto | quien | Proyecto arquitectónico sensible al paisaje, Tuquillo, Huarmey. | /perfil/ |
-| T0667 | texto | quien | Idiomas | /perfil/ |
-| T0668 | texto | quien | Español nativo. Inglés intermedio. | /perfil/ |
-| T0669 | texto | quien | Certificaciones | /perfil/ |
-| T0670 | texto | quien | Residencia y Supervisión de Obras (QA/QC) | /perfil/ |
-| T0671 | texto | quien | IED Stratton, Colegio de Ingenieros del Perú. 150 horas. | /perfil/ |
-| T0672 | texto | quien | Especialista Coordinador BIM | /perfil/ |
-| T0673 | texto | quien | Autodesk ATC, Revit 2026. 120 horas. | /perfil/ |
-| T0674 | texto | quien | Proyectos BIM, nivel coordinador | /perfil/ |
-| T0675 | texto | quien | Autodesk ATC, Revit 2026. | /perfil/ |
-| T0676 | texto | quien | Coordinación, análisis y simulación BIM | /perfil/ |
-| T0677 | texto | quien | Autodesk ATC, Navisworks Manage 2026. | /perfil/ |
-| T0678 | texto | quien | Entorno Común de Datos (ECD) | /perfil/ |
-| T0679 | texto | quien | Autodesk ATC, BIM 360 Cloud. | /perfil/ |
-| T0680 | texto | quien | Herramientas avanzadas de modelamiento | /perfil/ |
-| T0681 | texto | quien | Herramientas | /perfil/ |
-| T0682 | texto | quien | Revit | /perfil/ |
-| T0683 | texto | quien | Avanzado | /perfil/ |
-| T0684 | texto | quien | AutoCAD | /perfil/ |
-| T0685 | texto | quien | SketchUp | /perfil/ |
-| T0686 | texto | quien | Navisworks Manage y D5 Render | /perfil/ |
-| T0687 | texto | quien | Photoshop, Microsoft Office y Google Drive | /perfil/ |
-| T0688 | texto | quien | Metodologías | /perfil/ |
-| T0689 | texto | quien | BIM, Lean Construction y Last Planner. | /perfil/ |
-| T0690 | alternativo | paisaje | Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al | / |
-| T0691 | texto | paisaje | Primero el lugar. | / |
-| T0692 | texto | paisaje | Render de paisaje | / |
-| T0693 | texto | contacto | Cuéntame tu proyecto | /contacto/ |
-| T0694 | texto | contacto | Completa el cajetín con el tipo de encargo, la ubicación y el plazo previsto. El mensaje se arma solo: lo abre | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0695 | texto | contacto | Cajetín de encargo | /contacto/ |
-| T0696 | texto | contacto | Lima, Perú | /contacto/ |
-| T0697 | texto | contacto | Tipo de encargo | /contacto/ |
-| T0698 | texto | contacto | BIM | /contacto/ |
-| T0699 | texto | contacto | Obra | /contacto/ |
-| T0700 | texto | contacto | Presupuestos | /contacto/ |
-| T0701 | texto | contacto | Diseño | /contacto/ |
-| T0702 | texto | contacto | Concursos | /contacto/ |
-| T0703 | texto | contacto | Docencia | /contacto/ |
-| T0704 | texto | contacto | Ubicación | /contacto/ |
-| T0705 | texto | contacto | Plazo previsto | /contacto/ |
-| T0706 | texto | contacto | Tu nombre | /contacto/ |
-| T0707 | texto | contacto | Detalle | /contacto/ |
-| T0708 | texto | contacto | Asunto | /contacto/ |
-| T0709 | texto | contacto | Consulta de proyecto | /contacto/ |
-| T0710 | texto | contacto | Copiar asunto | /contacto/ |
-| T0711 | texto | contacto | Mensaje | /contacto/ |
-| T0712 | texto | contacto | Abrir en mi correo | /contacto/ |
-| T0713 | texto | contacto | Copiar mensaje | /contacto/ |
-| T0714 | texto | contacto | alexantunez1604@gmail.com | /contacto/ |
-| T0715 | texto | contacto | Copiar correo | /contacto/ |
-| T0716 | texto | contacto | Si el botón no abre tu correo, copia el mensaje y pégalo en uno nuevo dirigido a esta dirección. | /contacto/ |
-| T0717 | texto | contacto | Alexander Abel Antúnez Meza · Coordinador BIM y de obra | /contacto/ |
-| T0718 | texto | contacto | Haz clic o toca la imagen para ver el detalle | /contacto/ |
-| T0719 | trayectoria | AOZ Arquitectos | Asistente de proyectos | /perfil/ |
-| T0720 | trayectoria | AOZ Arquitectos | 2019 a 2023, Lima | /perfil/ |
-| T0721 | trayectoria | AOZ Arquitectos | Modelado 3D, planimetría y expedientes arquitectónicos. | /perfil/ |
-| T0722 | trayectoria | AOZ Arquitectos | Presentaciones y documentación técnica. | /perfil/ |
-| T0723 | trayectoria | AOZ Arquitectos | Proyectos: FIL Lima 2019, Plaza Túpac Amaru (Cusco), Escuela de Teatro Puckllay, Las Gaviotas de Chorrillos. | /perfil/ |
-| T0724 | trayectoria | AOZ Arquitectos | Apoyo académico en cátedra universitaria (UNI y ESAN). | /perfil/ |
-| T0725 | trayectoria | SRT E.I.R.L. | Asistente de proyectos | /perfil/ |
-| T0726 | trayectoria | SRT E.I.R.L. | 2022 a 2023, Lima | /perfil/ |
-| T0727 | trayectoria | SRT E.I.R.L. | Modelado 3D y planimetría técnica. | /perfil/ |
-| T0728 | trayectoria | SRT E.I.R.L. | Renderizado de fachadas y ambientes interiores. | /perfil/ |
-| T0729 | trayectoria | SRT E.I.R.L. | Proyectos: Alpes 1, Alpes 2, Gumont, Mástil 2. | /perfil/ |
-| T0730 | trayectoria | BRAVEN E.I.R.L. | Supervisor de calidad de acabados (QA/QC) | /perfil/ |
-| T0731 | trayectoria | BRAVEN E.I.R.L. | 2023 a 2024, edificio multifamiliar Alpes 2, 11 pisos | /perfil/ |
-| T0732 | trayectoria | BRAVEN E.I.R.L. | Supervisión diaria de acabados arquitectónicos. | /perfil/ |
-| T0733 | trayectoria | BRAVEN E.I.R.L. | Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija. | /perfil/ |
-| T0734 | trayectoria | BRAVEN E.I.R.L. | Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores. | /perfil/ |
-| T0735 | trayectoria | BRAVEN E.I.R.L. | Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo. | /perfil/ |
-| T0736 | trayectoria | BERMEZ | Coordinador de obra | /perfil/ |
-| T0737 | trayectoria | BERMEZ | 2024 a 2025, Las Lagunas, La Molina | /perfil/ |
-| T0738 | trayectoria | BERMEZ | Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina. | /perfil/ |
-| T0739 | trayectoria | BERMEZ | Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctrica | /perfil/ |
-| T0740 | trayectoria | BERMEZ | Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance. | /perfil/ |
-| T0741 | trayectoria | BERMEZ | Coordinación con contratistas para evitar incompatibilidades constructivas. | /perfil/ |
-| T0742 | trayectoria | BERMEZ | Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas. | /perfil/ |
-| T0743 | trayectoria | Bienestudio Arquitectura | Coordinador de proyectos y expedientes, freelance | /perfil/ |
-| T0744 | trayectoria | Bienestudio Arquitectura | 2025 a enero de 2026, Lima | /perfil/ |
-| T0745 | trayectoria | Bienestudio Arquitectura | Coordinación integral de expedientes arquitectónicos orientados a construcción. | /perfil/ |
-| T0746 | trayectoria | Bienestudio Arquitectura | Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas. | /perfil/ |
-| T0747 | trayectoria | Bienestudio Arquitectura | Proyectos: Gocta Andes Lodge, Pumarrinri Amazon Lodge, Hotel Tucán Suites. | /perfil/ |
-| T0748 | trayectoria | Bienestudio Arquitectura | Formación de practicantes y reducción de retrabajos. | /perfil/ |
-| T0749 | trayectoria | Proyectos DMD | Coordinador de obra | /perfil/ |
-| T0750 | trayectoria | Proyectos DMD | febrero a mayo de 2026, Lima | /perfil/ |
-| T0751 | trayectoria | Proyectos DMD | Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entre | /perfil/ |
-| T0752 | trayectoria | Proyectos DMD | Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con val | /perfil/ |
-| T0753 | trayectoria | Fractal Construcciones Generales | Coordinador de proyecto | /perfil/ |
-| T0754 | trayectoria | Fractal Construcciones Generales | junio a agosto de 2026, Edificio de la Bicameralidad (Jr. Abancay) | /perfil/ |
-| T0755 | trayectoria | Fractal Construcciones Generales | Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional. | /perfil/ |
-| T0756 | trayectoria | Fractal Construcciones Generales | 12 informes técnicos de adicionales con evidencia fotográfica georreferenciada. | /perfil/ |
-| T0757 | trayectoria | Fractal Construcciones Generales | Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM. | /perfil/ |
-| T0758 | trayectoria | SolBIM | Servicios BIM, negocio propio | /perfil/ |
-| T0759 | trayectoria | SolBIM | en proceso, recibiendo proyectos | /perfil/ |
-| T0760 | trayectoria | SolBIM | Servicios de modelado y coordinación BIM, y contenido de Revit. | /perfil/ |
-| T0761 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura | /perfil/ |
-| T0762 | trayectoria | Universidad Nacional de Ingeniería | 2019 a 2024, grado otorgado en agosto de 2024 | /perfil/ |
-| T0763 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura por la UNI. | /perfil/ |
-| T0764 | trayectoria | Universidad Nacional de Ingeniería | Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey. | /perfil/ |
-| T0765 | eje de diseño | Sobrio | Sobrio o Expresivo: 100 de 100 | /perfil/ |
-| T0766 | eje de diseño | Preciso | Preciso o Intuitivo: 9 de 100 | /perfil/ |
-| T0767 | eje de diseño | Técnico | Técnico o Poético: 51 de 100 | /perfil/ |
-| T0768 | eje de diseño | Silencioso | Silencioso o Manifiesto: 92 de 100 | /perfil/ |
-| T0769 | eje de diseño | Luminoso | Luminoso o Sombrío: 79 de 100 | /perfil/ |
-| T0770 | eje de diseño | Orden | Orden o Gesto: 78 de 100 | /perfil/ |
-| T0771 | eje de diseño | Futuro | Futuro o Tierra: 13 de 100 | /perfil/ |
-| T0772 | eje de diseño | Colectivo | Colectivo o De autor: 87 de 100 | /perfil/ |
-| T0773 | paso | Hallazgo en campo | Hallazgo en campo | /proyectos/edificio-bicameralidad/ |
-| T0774 | paso | Hallazgo en campo | Se identifica en obra una partida, un metrado o una condición que difiere de lo contratado. | /proyectos/edificio-bicameralidad/ |
-| T0775 | paso | Evidencia fotográfica | Evidencia fotográfica | /proyectos/edificio-bicameralidad/ |
-| T0776 | paso | Evidencia fotográfica | Se registra con fotografías georreferenciadas, para que cada hallazgo se pueda ubicar y comprobar. | /proyectos/edificio-bicameralidad/ |
-| T0777 | paso | Contraste con el proyecto | Contraste con el proyecto | /proyectos/edificio-bicameralidad/ |
-| T0778 | paso | Contraste con el proyecto | Se compara lo encontrado con los planos aprobados y se clasifica y cuantifica cada diferencia. | /proyectos/edificio-bicameralidad/ |
-| T0779 | paso | Metrado en BIM | Metrado en BIM | /proyectos/edificio-bicameralidad/ |
-| T0780 | paso | Metrado en BIM | Se modela y se mide la partida en el modelo, para dar respaldo a la cantidad. | /proyectos/edificio-bicameralidad/ |
-| T0781 | paso | APU y presupuesto | APU y presupuesto | /proyectos/edificio-bicameralidad/ |
-| T0782 | paso | APU y presupuesto | Se costea con análisis de precios unitarios y se arma el presupuesto del adicional. | /proyectos/edificio-bicameralidad/ |
-| T0783 | paso | Informe técnico | Informe técnico | /proyectos/edificio-bicameralidad/ |
-| T0784 | paso | Informe técnico | Se sustenta ante el comitente con un informe que reúne la evidencia, el metrado y el costo. | /proyectos/edificio-bicameralidad/ |
-| T0785 | correlación | Complejidad | Complejidad · r = −0.677 · explica 46 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0786 | correlación | Complejidad | Cuantos más elementos distintos hay en la imagen, menos se prefiere. Es el factor que más pesa: explica cerca  | /proyectos/paisaje-costero-tuquillo/ |
-| T0787 | correlación | Complejidad | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
-| T0788 | correlación | Área edificada | Área edificada · r = −0.673 · explica 45 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0789 | correlación | Área edificada | Cuanto más área construida se ve, menos se prefiere el paisaje. Junto con la complejidad, es uno de los dos fa | /proyectos/paisaje-costero-tuquillo/ |
-| T0790 | correlación | Área edificada | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
-| T0791 | correlación | Intervención humana | Intervención humana · r = −0.624 · explica 39 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0792 | correlación | Intervención humana | Movimiento de tierras, cercos, sombrillas y estacionamientos, sin contar edificios, también restan preferencia | /proyectos/paisaje-costero-tuquillo/ |
-| T0793 | correlación | Intervención humana | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
-| T0794 | correlación | Imaginabilidad | Imaginabilidad · r = −0.544 · explica 30 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0795 | correlación | Imaginabilidad | Las vistas que más se recuerdan son las más intervenidas, y son las menos preferidas: lo memorable no es lo pr | /proyectos/paisaje-costero-tuquillo/ |
-| T0796 | correlación | Imaginabilidad | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
-| T0797 | correlación | Terreno natural | Terreno natural · r = +0.31 · explica 10 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0798 | correlación | Terreno natural | Es el atributo positivo más asociado a la preferencia, pero explica solo una décima parte. Asociación débil: p | /proyectos/paisaje-costero-tuquillo/ |
-| T0799 | correlación | Terreno natural | positiva débil | /proyectos/paisaje-costero-tuquillo/ |
-| T0800 | correlación | Cuerpo de agua | Cuerpo de agua · r = +0.276 · explica 8 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0801 | correlación | Cuerpo de agua | Más agua visible, algo más de preferencia. Explica menos del 10 %: asociación débil, no concluyente. | /proyectos/paisaje-costero-tuquillo/ |
-| T0802 | correlación | Cuerpo de agua | positiva débil | /proyectos/paisaje-costero-tuquillo/ |
-| T0803 | correlación | Terreno abierto | Terreno abierto · r = +0.249 · explica 6 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0804 | correlación | Terreno abierto | Asociación débil. Importa sobre todo por su relación inversa con el área construida: cuando una sube, la otra  | /proyectos/paisaje-costero-tuquillo/ |
-| T0805 | correlación | Terreno abierto | positiva débil | /proyectos/paisaje-costero-tuquillo/ |
-| T0806 | correlación | Vegetación | Vegetación · r = +0.054 · explica 0.3 % | /proyectos/paisaje-costero-tuquillo/ |
-| T0807 | correlación | Vegetación | Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, | /proyectos/paisaje-costero-tuquillo/ |
-| T0808 | correlación | Vegetación | sin relación | /proyectos/paisaje-costero-tuquillo/ |
-| T0809 | sesión | Sesión 1 | Introducción a Revit y estructura del proyecto arquitectónico | /proyectos/revit-i-oasis-studio/ |
-| T0810 | sesión | Sesión 1 | Configuración inicial del archivo, unidades, niveles y ejes. | /proyectos/revit-i-oasis-studio/ |
-| T0811 | sesión | Sesión 1 | Vistas básicas: plantas, cortes y 3D. | /proyectos/revit-i-oasis-studio/ |
-| T0812 | sesión | Sesión 1 | Navegación eficiente y primeros atajos. | /proyectos/revit-i-oasis-studio/ |
-| T0813 | sesión | Sesión 1 | Comprensión estructural del sistema, evitando el modelado prematuro: primero se entiende cómo piensa Revit. | /proyectos/revit-i-oasis-studio/ |
-| T0814 | sesión | Sesión 1 | El estudiante comprende la lógica base del programa y estructura correctamente un archivo arquitectónico desde | /proyectos/revit-i-oasis-studio/ |
-| T0815 | sesión | Sesión 2 | Muros y configuración espacial básica | /proyectos/revit-i-oasis-studio/ |
-| T0816 | sesión | Sesión 2 | Muros perimetrales e interiores de la vivienda. | /proyectos/revit-i-oasis-studio/ |
-| T0817 | sesión | Sesión 2 | Alturas y restricciones de los muros. | /proyectos/revit-i-oasis-studio/ |
-| T0818 | sesión | Sesión 2 | Revisión del proyecto con cortes automáticos. | /proyectos/revit-i-oasis-studio/ |
-| T0819 | sesión | Sesión 2 | Aprendizaje espacial y no gráfico: entender el proyecto en sección y volumen, no solo en planta. | /proyectos/revit-i-oasis-studio/ |
-| T0820 | sesión | Sesión 2 | El estudiante modela la envolvente básica del proyecto y comprende cómo las decisiones en planta afectan el es | /proyectos/revit-i-oasis-studio/ |
-| T0821 | sesión | Sesión 3 | Vanos y losas: construcción del espacio habitable | /proyectos/revit-i-oasis-studio/ |
-| T0822 | sesión | Sesión 3 | Inserción y ajuste de puertas y ventanas. | /proyectos/revit-i-oasis-studio/ |
-| T0823 | sesión | Sesión 3 | Losas de entrepiso y de techo. | /proyectos/revit-i-oasis-studio/ |
-| T0824 | sesión | Sesión 3 | Revisión espacial del proyecto en 3D. | /proyectos/revit-i-oasis-studio/ |
-| T0825 | sesión | Sesión 3 | Aprendizaje contextualizado: cada herramienta responde a una necesidad arquitectónica real. | /proyectos/revit-i-oasis-studio/ |
-| T0826 | sesión | Sesión 3 | El estudiante configura espacios habitables coherentes y empieza a leer su proyecto como un conjunto funcional | /proyectos/revit-i-oasis-studio/ |
-| T0827 | sesión | Sesión 4 | Lectura espacial y coordinación del proyecto | /proyectos/revit-i-oasis-studio/ |
-| T0828 | sesión | Sesión 4 | Importación de un plano DWG como referencia. | /proyectos/revit-i-oasis-studio/ |
-| T0829 | sesión | Sesión 4 | Correcciones a partir de cortes y vistas 3D. | /proyectos/revit-i-oasis-studio/ |
-| T0830 | sesión | Sesión 4 | Organización del navegador de proyecto. | /proyectos/revit-i-oasis-studio/ |
-| T0831 | sesión | Sesión 4 | Retroalimentación visual: usar el modelo para tomar decisiones arquitectónicas informadas. | /proyectos/revit-i-oasis-studio/ |
-| T0832 | sesión | Sesión 4 | El estudiante usa Revit como herramienta de control espacial y de coordinación básica del proyecto. | /proyectos/revit-i-oasis-studio/ |
-| T0833 | sesión | Sesión 5 | Circulación vertical y cubiertas | /proyectos/revit-i-oasis-studio/ |
-| T0834 | sesión | Sesión 5 | Escaleras con criterios arquitectónicos. | /proyectos/revit-i-oasis-studio/ |
-| T0835 | sesión | Sesión 5 | Ajuste de niveles y conexiones verticales. | /proyectos/revit-i-oasis-studio/ |
-| T0836 | sesión | Sesión 5 | Cubiertas simples y corrección de conflictos. | /proyectos/revit-i-oasis-studio/ |
-| T0837 | sesión | Sesión 5 | Resolución de problemas: se enfrentan de forma guiada las herramientas más complejas del software. | /proyectos/revit-i-oasis-studio/ |
-| T0838 | sesión | Sesión 5 | El estudiante resuelve la circulación vertical y completa la volumetría general del proyecto. | /proyectos/revit-i-oasis-studio/ |
-| T0839 | sesión | Sesión 6 | Documentación arquitectónica básica | /proyectos/revit-i-oasis-studio/ |
-| T0840 | sesión | Sesión 6 | Acotado, textos y etiquetas. | /proyectos/revit-i-oasis-studio/ |
-| T0841 | sesión | Sesión 6 | Organización de vistas para presentación. | /proyectos/revit-i-oasis-studio/ |
-| T0842 | sesión | Sesión 6 | Hojas con planos arquitectónicos. | /proyectos/revit-i-oasis-studio/ |
-| T0843 | sesión | Sesión 6 | Práctica profesional: claridad, legibilidad y orden. | /proyectos/revit-i-oasis-studio/ |
-| T0844 | sesión | Sesión 6 | El estudiante produce un set básico de planos arquitectónicos correctamente organizados. | /proyectos/revit-i-oasis-studio/ |
-| T0845 | sesión | Sesión 7 | Integración final y cierre del proyecto | /proyectos/revit-i-oasis-studio/ |
-| T0846 | sesión | Sesión 7 | Revisión integral del proyecto. | /proyectos/revit-i-oasis-studio/ |
-| T0847 | sesión | Sesión 7 | Ajustes finales del modelo y de los planos. | /proyectos/revit-i-oasis-studio/ |
-| T0848 | sesión | Sesión 7 | Presentación del proyecto completo. | /proyectos/revit-i-oasis-studio/ |
-| T0849 | sesión | Sesión 7 | Aprendizaje integrador: se consolida lo trabajado sesión a sesión en un solo resultado coherente. | /proyectos/revit-i-oasis-studio/ |
-| T0850 | sesión | Sesión 7 | El estudiante entrega un proyecto arquitectónico básico, técnicamente coherente y documentado en Revit. | /proyectos/revit-i-oasis-studio/ |
-| T0851 | modelo | gocta-1b | Módulo 1B | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/ |
-| T0852 | modelo | gocta-1b | Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modela | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/ |
-| T0853 | crédito | gocta-1b | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/ |
-| T0854 | modelo | gocta-1b | 2,181 elementos · 130 tipos · 6 niveles | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/ |
-| T0855 | modelo | gocta-1a | Módulo 1A | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/ |
-| T0856 | modelo | gocta-1a | Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo F | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/ |
-| T0857 | crédito | gocta-1a | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/ |
-| T0858 | modelo | gocta-1a | 1,546 elementos · 161 tipos · 6 niveles | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/ |
-| T0859 | modelo | hotel-tucan | Hotel Tucán Suites | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/ |
-| T0860 | modelo | hotel-tucan | Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y m | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/ |
-| T0861 | crédito | hotel-tucan | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/ |
-| T0862 | modelo | hotel-tucan | 2,394 elementos · 76 tipos · 6 niveles | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/ |
-| T0863 | modelo | pumarrinri-mod3a | Módulo 3A | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/ |
-| T0864 | modelo | pumarrinri-mod3a | Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/ |
-| T0865 | crédito | pumarrinri-mod3a | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/ |
-| T0866 | modelo | pumarrinri-mod3a | 752 elementos · 65 tipos · 4 niveles | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/ |
-| T0867 | modelo | pumarrinri-banos | Baños de recepción | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/ |
-| T0868 | modelo | pumarrinri-banos | Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera. | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/ |
-| T0869 | crédito | pumarrinri-banos | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/ |
-| T0870 | modelo | pumarrinri-banos | 709 elementos · 55 tipos · 3 niveles | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/ |
-| T0871 | modelo | plantilla-jjcc | Plantilla estructural LOD 300 | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/ |
-| T0872 | modelo | plantilla-jjcc | Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que q | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/ |
-| T0873 | crédito | plantilla-jjcc | Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/ |
-| T0874 | modelo | plantilla-jjcc | 1,799 elementos · 49 tipos · 3 niveles | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/ |
-| T0875 | modelo | casa-violeta | Casa Violeta | /bim/#casa-violeta y /proyectos/casa-violeta/ |
-| T0876 | modelo | casa-violeta | Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno | /bim/#casa-violeta y /proyectos/casa-violeta/ |
-| T0877 | crédito | casa-violeta | Proyecto y modelo: Alexander Antúnez, 2022 | /bim/#casa-violeta y /proyectos/casa-violeta/ |
-| T0878 | modelo | casa-violeta | 88 elementos · 38 tipos · 2 niveles | /bim/#casa-violeta y /proyectos/casa-violeta/ |
-| T0879 | modelo | casa-h | Casa H | /bim/#casa-h y /proyectos/casa-h/ |
-| T0880 | modelo | casa-h | Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distri | /bim/#casa-h y /proyectos/casa-h/ |
-| T0881 | crédito | casa-h | Proyecto y modelo: Alexander Antúnez, 2024 | /bim/#casa-h y /proyectos/casa-h/ |
-| T0882 | modelo | casa-h | 424 elementos · 63 tipos · 6 niveles | /bim/#casa-h y /proyectos/casa-h/ |
-| T0883 | modelo | casa-nilo | Casa Nilo | /bim/#casa-nilo y /proyectos/casa-nilo/ |
-| T0884 | modelo | casa-nilo | Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y | /bim/#casa-nilo y /proyectos/casa-nilo/ |
-| T0885 | crédito | casa-nilo | Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ | /bim/#casa-nilo y /proyectos/casa-nilo/ |
-| T0886 | modelo | casa-nilo | 804 elementos · 76 tipos · 6 niveles | /bim/#casa-nilo y /proyectos/casa-nilo/ |
-| T0887 | modelo | mastil-2 | Mástil 2 | /bim/#mastil-2 y /proyectos/mastil-2/ |
-| T0888 | modelo | mastil-2 | Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo d | /bim/#mastil-2 y /proyectos/mastil-2/ |
-| T0889 | crédito | mastil-2 | Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación | /bim/#mastil-2 y /proyectos/mastil-2/ |
-| T0890 | modelo | mastil-2 | 841 elementos · 50 tipos · 7 niveles | /bim/#mastil-2 y /proyectos/mastil-2/ |
-| T0891 | interacción | main.js | No se pudo cargar el visor 3D | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0892 | interacción | main.js | AOZ Arquitectos | interacción del gráfico |
-| T0893 | interacción | main.js | Bienestudio Arquitectura | interacción del gráfico |
-| T0894 | interacción | main.js | Universidad Nacional de Ingeniería | interacción del gráfico |
-| T0895 | interacción | main.js | Haz clic o toca la imagen para volver a verla entera | interacción del gráfico |
-| T0896 | interacción | main.js | Recorre el dibujo con el cursor o el dedo. | interacción del gráfico |
-| T0897 | interacción | main.js | de 12, con evidencia fotográfica georreferenciada. | interacción del gráfico |
-| T0898 | interacción | main.js | Metrado contractual: es la base, 100. | interacción del gráfico |
-| T0899 | interacción | main.js | Metrado ejecutado, validado con el as-built modelado en BIM: 168.1 sobre esa base de 100. | interacción del gráfico |
-| T0900 | interacción | main.js | Lo ejecutado superó al contrato en 68.1 %. El as-built modelado sustentó la diferencia y se aprobaron los adic | interacción del gráfico |
-| T0901 | interacción | main.js | de 197 puntos verificados en campo. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
-| T0902 | interacción | main.js | de 197, contrastado con el proyecto aprobado. | interacción del gráfico |
-| T0903 | interacción | main.js | m² controlados. Cada celda es 1 m². | interacción del gráfico |
-| T0904 | interacción | main.js | Asistencia de diseño | interacción del gráfico |
-| T0905 | interacción | main.js | Quisiera consultarte por un encargo. | interacción del gráfico |
-| T0906 | interacción | main.js | Plazo previsto: | interacción del gráfico |
-| T0907 | interacción | main.js | Asunto copiado | interacción del gráfico |
-| T0908 | interacción | main.js | Mensaje copiado | interacción del gráfico |
-| T0909 | interacción | main.js | Correo copiado | interacción del gráfico |
-| T0910 | interacción | main.js | Ventana abierta | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0911 | interacción | main.js | Consultarme sobre esto | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
-| T0912 | interacción | main.js | de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape. | interacción del gráfico |
-| T0913 | interacción | main.js | Área edificada | interacción del gráfico |
-| T0914 | interacción | main.js | Intervención humana | interacción del gráfico |
-| T0915 | interacción | main.js | Terreno natural | interacción del gráfico |
-| T0916 | interacción | main.js | Cuerpo de agua | interacción del gráfico |
-| T0917 | interacción | main.js | Terreno abierto | interacción del gráfico |
-| T0918 | interacción | main.js | Lectura espacial | interacción del gráfico |
-| T0919 | interacción | main.js | Escaleras y cubiertas | interacción del gráfico |
-| T0920 | interacción | main.js | Criterio pedagógico: | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
-| T0921 | interacción | main.js | lo que se logra | interacción del gráfico |
-| T0922 | interacción | bim.js | Modelo de información BIM | interacción del gráfico |
-| T0923 | interacción | bim.js | Modelo de diseño | interacción del gráfico |
-| T0924 | interacción | bim.js | Fase de creación | interacción del gráfico |
-| T0925 | interacción | bim.js | Código de montaje | interacción del gráfico |
-| T0926 | interacción | bim.js | Propiedades del IFC · | interacción del gráfico |
-| T0927 | interacción | bim.js | arrastra las flechas para cortar | interacción del gráfico |
-| T0928 | interacción | bim.js | Elementos en el IFC | interacción del gráfico |
-| T0929 | interacción | bim.js | Tipos de elemento | interacción del gráfico |
-| T0930 | interacción | bim.js | Peso del modelo | interacción del gráfico |
-| T0931 | interacción | bim.js | El IFC no trae terreno: el visor muestra una base neutra | interacción del gráfico |
-| T0932 | interacción | bim.js | Mostrar todos los niveles | interacción del gráfico |
-| T0933 | interacción | bim.js | Nueva construcción | interacción del gráfico |
-| T0934 | interacción | bim.js | Con tipo definido | interacción del gráfico |
-| T0935 | interacción | bim.js | Con material nombrado | interacción del gráfico |
-| T0936 | interacción | bim.js | Con fase de obra | interacción del gráfico |
-| T0937 | interacción | bim.js | Con cantidades | interacción del gráfico |
-| T0938 | interacción | bim.js | Propiedades por elemento | interacción del gráfico |
-| T0939 | interacción | bim.js | Medido sobre los | interacción del gráfico |
-| T0940 | interacción | bim.js | elementos del IFC, tal como salió de Revit. «Cantidades» cuenta los elementos con volumen, área o longitud. | interacción del gráfico |
-| T0941 | interacción | bim.js | Esta exportación ( | interacción del gráfico |
-| T0942 | interacción | bim.js | tipos más, con | interacción del gráfico |
-| T0943 | interacción | bim.js | elementos (terreno aparte). | interacción del gráfico |
-| T0944 | interacción | bim.js | No se pudo cargar el modelo 3D | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0202 | texto | w-obra | Ventana 02 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0203 | texto | w-obra | Supervisión y coordinación de obra | /proyectos/ |
+| T0204 | texto | w-obra | Demuestra | /proyectos/ |
+| T0205 | texto | w-obra | Obra llevada con calidad: acabados, avance y contratistas | /proyectos/ |
+| T0206 | texto | w-obra | Frentes | /proyectos/ |
+| T0207 | texto | w-obra | Calidad de acabados · coordinación de partidas · control de avance | /proyectos/ |
+| T0208 | texto | w-obra | Obras | /proyectos/ |
+| T0209 | texto | w-obra | Alpes 2 · Las Lagunas · Tiendas 3A · Monte Alegre | /archivo/, en 4 campos |
+| T0210 | texto | w-obra | Evidencia | /proyectos/ |
+| T0211 | texto | w-obra | Datos de control y fotografías de obra | /proyectos/ |
+| T0212 | texto | w-obra | Elige una obra para ver mi cargo, lo que controlé, sus cifras y lo que exigió. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
+| T0213 | texto | w-obra/alpes-2 | Obra 01 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0214 | texto | w-obra/alpes-2 | Alpes 2 | /proyectos/alpes-2/ |
+| T0215 | texto | w-obra/alpes-2 | Edificio multifamiliar de 11 pisos · 2023 a 2024 | /proyectos/alpes-2/, en 2 campos |
+| T0216 | texto | w-obra/las-lagunas | Obra 02 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0217 | texto | w-obra/las-lagunas | Las Lagunas | /proyectos/las-lagunas/ |
+| T0218 | texto | w-obra/las-lagunas | Cuatro viviendas en La Molina · 2024 a 2025 | /proyectos/las-lagunas/, en 2 campos |
+| T0219 | texto | w-obra/tiendas-3a | Obra 03 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0220 | texto | w-obra/tiendas-3a | Tiendas 3A | /proyectos/tiendas-3a/ |
+| T0221 | texto | w-obra/tiendas-3a | Tienda para Grupo AJE · feb. a mar. 2026 | /proyectos/tiendas-3a/, en 2 campos |
+| T0222 | texto | w-obra/monte-alegre | Obra 04 / 04 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0223 | texto | w-obra/monte-alegre | Monte Alegre | /proyectos/monte-alegre/ |
+| T0224 | texto | w-obra/monte-alegre | Enchape de 23 baños, Surco · abr. a may. 2026 | /proyectos/monte-alegre/, en 3 campos |
+| T0225 | texto | w-obra/alpes-2 | Cargo | /proyectos/alpes-2/ |
+| T0226 | texto | w-obra/alpes-2 | Supervisor de calidad de acabados (QA/QC) | /proyectos/alpes-2/ |
+| T0227 | texto | w-obra/alpes-2 | Empresa | /proyectos/alpes-2/ |
+| T0228 | texto | w-obra/alpes-2 | BRAVEN E.I.R.L. | /proyectos/alpes-2/ |
+| T0229 | texto | w-obra/alpes-2 | Lugar | /proyectos/alpes-2/ |
+| T0230 | texto | w-obra/alpes-2 | Lima | /proyectos/alpes-2/ |
+| T0231 | texto | w-obra/alpes-2 | departamentos controlados | /proyectos/alpes-2/ |
+| T0232 | texto | w-obra/alpes-2 | ≈ 25 | /proyectos/alpes-2/ |
+| T0233 | texto | w-obra/alpes-2 | actas de observaciones corregidas en dos semanas de trabajo | /proyectos/alpes-2/ |
+| T0234 | texto | w-obra/alpes-2 | Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno. | /proyectos/alpes-2/ |
+| T0235 | texto | w-obra/alpes-2 | Lo que se controló | /proyectos/alpes-2/ |
+| T0236 | texto | w-obra/alpes-2 | 144 ml | /proyectos/alpes-2/ |
+| T0237 | texto | w-obra/alpes-2 | de mueblería de melamina | /proyectos/alpes-2/ |
+| T0238 | texto | w-obra/alpes-2 | 6 ml por departamento × 24 | /proyectos/alpes-2/ |
+| T0239 | texto | w-obra/alpes-2 | 144 | /proyectos/alpes-2/ |
+| T0240 | texto | w-obra/alpes-2 | puertas | /proyectos/alpes-2/ |
+| T0241 | texto | w-obra/alpes-2 | 6 por departamento × 24 | /proyectos/alpes-2/ |
+| T0242 | texto | w-obra/alpes-2 | 360 m² | /proyectos/alpes-2/ |
+| T0243 | texto | w-obra/alpes-2 | de enchape en baños y cocinas | /proyectos/alpes-2/ |
+| T0244 | texto | w-obra/alpes-2 | 15 m² por departamento × 24 | /proyectos/alpes-2/ |
+| T0245 | texto | w-obra/alpes-2 | Los totales son el producto de las cantidades por departamento por los 24 departamentos. | /proyectos/alpes-2/ |
+| T0246 | texto | w-obra/alpes-2 | Alcance | /proyectos/alpes-2/ |
+| T0247 | texto | w-obra/alpes-2 | Mueblería de melamina, puertas y enchapes de baños y cocinas en cada departamento. | /proyectos/alpes-2/ |
+| T0248 | texto | w-obra/alpes-2 | Observaciones registradas en acta y levantadas de forma continua. | /proyectos/alpes-2/ |
+| T0249 | texto | w-obra/alpes-2 | El cargo incluía además ventanas, pintura y luminarias, con supervisión diaria de acabados. | /proyectos/alpes-2/ |
+| T0250 | texto | w-obra/alpes-2 | Lo que exigió | /proyectos/alpes-2/ |
+| T0251 | texto | w-obra/alpes-2 | Un control repetitivo y sostenido: las mismas tres líneas de control en 24 departamentos, con observaciones qu | /proyectos/alpes-2/ |
+| T0252 | alternativo | w-obra/las-lagunas | Muro de contención de concreto armado en una excavación, con aceros de espera, cerco verde y cerros al fondo. | /proyectos/las-lagunas/ |
+| T0253 | alternativo | w-obra/las-lagunas | Encofrado de techo con puntales y vigas de madera y acero de refuerzo, sobre columnas de concreto y muros de l | /proyectos/las-lagunas/ |
+| T0254 | alternativo | w-obra/las-lagunas | Encofrado de madera y acero de refuerzo con concreto fresco, junto a un vaso de piscina con agua, visto desde  | /proyectos/las-lagunas/ |
+| T0255 | alternativo | w-obra/las-lagunas | Vaso de piscina de concreto frente a un muro de ladrillo con andamios, junto a una vivienda en obra gruesa. | /proyectos/las-lagunas/ |
+| T0256 | alternativo | w-obra/las-lagunas | Vaso de piscina de concreto con superficie lisa, sumideros en el fondo y una muestra de mosaico sobre el borde | /proyectos/las-lagunas/ |
+| T0257 | alternativo | w-obra/las-lagunas | Vaso de piscina de concreto en la azotea, con tuberías en los muros y vista a las viviendas vecinas y a los ce | /proyectos/las-lagunas/ |
+| T0258 | alternativo | w-obra/las-lagunas | Losa aligerada de ladrillo pastelero y acero antes del vaciado, vista desde arriba con casas vecinas al fondo. | /proyectos/las-lagunas/ |
+| T0259 | alternativo | w-obra/las-lagunas | Escalera de concreto en obra gruesa, con muros de concreto visto y una escalera de tijera. | /proyectos/las-lagunas/ |
+| T0260 | alternativo | w-obra/las-lagunas | Sala y cocina amplias con piso brillante, cielo raso de drywall y ventanales. | /proyectos/las-lagunas/ |
+| T0261 | ampliación | w-obra/las-lagunas | Muro de contención, casa 3 | /proyectos/las-lagunas/ |
+| T0262 | ampliación | w-obra/las-lagunas | Encofrado de techo, casa 3 | /proyectos/las-lagunas/ |
+| T0263 | ampliación | w-obra/las-lagunas | Piscina de la casa 1 | /proyectos/las-lagunas/ |
+| T0264 | ampliación | w-obra/las-lagunas | Piscina de la casa 2 | /proyectos/las-lagunas/ |
+| T0265 | ampliación | w-obra/las-lagunas | Piscina de la casa 3 | /proyectos/las-lagunas/ |
+| T0266 | ampliación | w-obra/las-lagunas | Piscina de la casa 4, en la azotea | /proyectos/las-lagunas/ |
+| T0267 | ampliación | w-obra/las-lagunas | Losa aligerada con ladrillo pastelero | /proyectos/las-lagunas/ |
+| T0268 | ampliación | w-obra/las-lagunas | Escalera de concreto | /proyectos/las-lagunas/ |
+| T0269 | ampliación | w-obra/las-lagunas | Sala y cocina en acabados | /proyectos/las-lagunas/ |
+| T0270 | texto | w-obra/las-lagunas | Cargo | /proyectos/las-lagunas/ |
+| T0271 | texto | w-obra/las-lagunas | Coordinador de obra | /proyectos/las-lagunas/ |
+| T0272 | texto | w-obra/las-lagunas | Empresa | /proyectos/las-lagunas/ |
+| T0273 | texto | w-obra/las-lagunas | BERMEZ | /proyectos/las-lagunas/ |
+| T0274 | texto | w-obra/las-lagunas | Lugar | /proyectos/las-lagunas/ |
+| T0275 | texto | w-obra/las-lagunas | La Molina, Lima | /proyectos/las-lagunas/ |
+| T0276 | texto | w-obra/las-lagunas | viviendas de dos pisos y azotea, cada una con piscina | /proyectos/las-lagunas/ |
+| T0277 | texto | w-obra/las-lagunas | 1,275 m² | /proyectos/las-lagunas/ |
+| T0278 | texto | w-obra/las-lagunas | de área construida, suma de las cuatro viviendas | /proyectos/las-lagunas/ |
+| T0279 | texto | w-obra/las-lagunas | Casa 1 | /proyectos/las-lagunas/ |
+| T0280 | texto | w-obra/las-lagunas | 320 m² | /proyectos/las-lagunas/ |
+| T0281 | texto | w-obra/las-lagunas | Casa 2 | /proyectos/las-lagunas/ |
+| T0282 | texto | w-obra/las-lagunas | 345 m² | /proyectos/las-lagunas/ |
+| T0283 | texto | w-obra/las-lagunas | Casa 3 | /proyectos/las-lagunas/ |
+| T0284 | texto | w-obra/las-lagunas | 370 m² | /proyectos/las-lagunas/ |
+| T0285 | texto | w-obra/las-lagunas | Casa 4 | /proyectos/las-lagunas/ |
+| T0286 | texto | w-obra/las-lagunas | 240 m² | /proyectos/las-lagunas/ |
+| T0287 | texto | w-obra/las-lagunas | Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea. | /proyectos/las-lagunas/ |
+| T0288 | texto | w-obra/las-lagunas | Alcance | /proyectos/las-lagunas/ |
+| T0289 | texto | w-obra/las-lagunas | Coordinación de las obras de excavación, concreto, albañilería de ladrillo y ladrillo pastelero, tarrajeo, pis | /proyectos/las-lagunas/ |
+| T0290 | texto | w-obra/las-lagunas | Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance. | /proyectos/las-lagunas/ |
+| T0291 | texto | w-obra/las-lagunas | Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas. | /proyectos/las-lagunas/ |
+| T0292 | texto | w-obra/las-lagunas | Lo que exigió | /proyectos/las-lagunas/ |
+| T0293 | texto | w-obra/las-lagunas | Cuatro viviendas de áreas construidas distintas, de 240 a 370 m², cada una con piscina, y todos sus frentes de | /proyectos/las-lagunas/ |
+| T0294 | texto | w-obra/las-lagunas | Registro en obra | /proyectos/las-lagunas/ |
+| T0295 | texto | w-obra/las-lagunas | Muro de contención de concreto. | /proyectos/las-lagunas/ |
+| T0296 | texto | w-obra/las-lagunas | Encofrado de techo. | /proyectos/las-lagunas/ |
+| T0297 | texto | w-obra/las-lagunas | Piscina, en construcción. | /proyectos/las-lagunas/ |
+| T0298 | texto | w-obra/las-lagunas | Vaso de la piscina, antes del revestimiento. | /proyectos/las-lagunas/ |
+| T0299 | texto | w-obra/las-lagunas | Piscina en la azotea. | /proyectos/las-lagunas/ |
+| T0300 | texto | w-obra/las-lagunas | Estructura | /proyectos/las-lagunas/ |
+| T0301 | texto | w-obra/las-lagunas | Losa aligerada con ladrillo pastelero, antes del vaciado. | /proyectos/las-lagunas/ |
+| T0302 | texto | w-obra/las-lagunas | Obra gruesa | /proyectos/las-lagunas/ |
+| T0303 | texto | w-obra/las-lagunas | Escalera de concreto en una de las viviendas. | /proyectos/las-lagunas/ |
+| T0304 | texto | w-obra/las-lagunas | Acabados | /proyectos/las-lagunas/ |
+| T0305 | texto | w-obra/las-lagunas | Sala y cocina en etapa de acabados. | /proyectos/las-lagunas/ |
+| T0306 | texto | w-obra/las-lagunas | Fotografías del registro de obra, publicadas con autorización. Se difuminaron los rostros de quienes aparecen. | /proyectos/las-lagunas/ |
+| T0307 | alternativo | w-obra/tiendas-3a | Obreros trabajando en la fachada de la tienda, sobre un andamio. | /proyectos/tiendas-3a/ |
+| T0308 | alternativo | w-obra/tiendas-3a | Interior de la tienda con columnas pintadas, góndolas y refrigeradores en montaje. | /proyectos/tiendas-3a/ |
+| T0309 | alternativo | w-obra/tiendas-3a | Pasillo de la sala de ventas con góndolas blancas ya instaladas y piso terminado. | /proyectos/tiendas-3a/ |
+| T0310 | alternativo | w-obra/tiendas-3a | Pasillo entre góndolas vacías, con el ingreso de la tienda al fondo. | /proyectos/tiendas-3a/ |
+| T0311 | alternativo | w-obra/tiendas-3a | Pasillo de la tienda con la mercadería colocada y piso brillante. | /proyectos/tiendas-3a/ |
+| T0312 | alternativo | w-obra/tiendas-3a | Sala de ventas con productos exhibidos, refrigeradora y pantalla. | /proyectos/tiendas-3a/ |
+| T0313 | alternativo | w-obra/tiendas-3a | Fachada de la tienda terminada, con letrero y arco de globos en el ingreso. | /proyectos/tiendas-3a/ |
+| T0314 | alternativo | w-obra/tiendas-3a | Fachada de la tienda de noche, con el letrero iluminado. | /proyectos/tiendas-3a/ |
+| T0315 | ampliación | w-obra/tiendas-3a | Fachada en obra | /proyectos/tiendas-3a/ |
+| T0316 | ampliación | w-obra/tiendas-3a | Interior en montaje | /proyectos/tiendas-3a/ |
+| T0317 | ampliación | w-obra/tiendas-3a | Góndolas instaladas | /proyectos/tiendas-3a/ |
+| T0318 | ampliación | w-obra/tiendas-3a | Góndolas, vista del pasillo | /proyectos/tiendas-3a/ |
+| T0319 | ampliación | w-obra/tiendas-3a | Pasillo con mercadería | /proyectos/tiendas-3a/ |
+| T0320 | ampliación | w-obra/tiendas-3a | Sala de ventas | /proyectos/tiendas-3a/ |
+| T0321 | ampliación | w-obra/tiendas-3a | Fachada terminada | /proyectos/tiendas-3a/ |
+| T0322 | ampliación | w-obra/tiendas-3a | Fachada de noche | /proyectos/tiendas-3a/ |
+| T0323 | texto | w-obra/tiendas-3a | Cargo | /proyectos/tiendas-3a/ |
+| T0324 | texto | w-obra/tiendas-3a | Coordinador adjunto del residente | /proyectos/tiendas-3a/ |
+| T0325 | texto | w-obra/tiendas-3a | Empresa | /proyectos/tiendas-3a/ |
+| T0326 | texto | w-obra/tiendas-3a | Proyectos DMD | /proyectos/tiendas-3a/ |
+| T0327 | texto | w-obra/tiendas-3a | Cliente | /proyectos/tiendas-3a/ |
+| T0328 | texto | w-obra/tiendas-3a | Grupo AJE | /proyectos/tiendas-3a/ |
+| T0329 | texto | w-obra/tiendas-3a | Lugar | /proyectos/tiendas-3a/ |
+| T0330 | texto | w-obra/tiendas-3a | La Victoria, Lima | /proyectos/tiendas-3a/ |
+| T0331 | texto | w-obra/tiendas-3a | días calendario de ejecución, en horarios extendidos | /proyectos/tiendas-3a/ |
+| T0332 | texto | w-obra/tiendas-3a | operarios a cargo, en seis partidas | /proyectos/tiendas-3a/ |
+| T0333 | texto | w-obra/tiendas-3a | Seis partidas, 20 operarios a cargo | /proyectos/tiendas-3a/ |
+| T0334 | texto | w-obra/tiendas-3a | Drywall Sanitarias Eléctricas Albañilería Pintura Enchapes | /proyectos/tiendas-3a/ |
+| T0335 | texto | w-obra/tiendas-3a | Arriba, los once días calendario hasta la entrega. Abajo, las partidas con operarios a cargo. | /proyectos/tiendas-3a/ |
+| T0336 | texto | w-obra/tiendas-3a | Alcance | /proyectos/tiendas-3a/ |
+| T0337 | texto | w-obra/tiendas-3a | Coordinación de los 20 operarios de las seis partidas. | /proyectos/tiendas-3a/ |
+| T0338 | texto | w-obra/tiendas-3a | Coordinación con la partida eléctrica. | /proyectos/tiendas-3a/ |
+| T0339 | texto | w-obra/tiendas-3a | Del levantamiento de medidas a la entrega final. | /proyectos/tiendas-3a/ |
+| T0340 | texto | w-obra/tiendas-3a | Lo que exigió | /proyectos/tiendas-3a/ |
+| T0341 | texto | w-obra/tiendas-3a | Ejecutar en once días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la m | /proyectos/tiendas-3a/ |
+| T0342 | texto | w-obra/tiendas-3a | Registro en obra | /proyectos/tiendas-3a/ |
+| T0343 | texto | w-obra/tiendas-3a | Fachada | /proyectos/tiendas-3a/ |
+| T0344 | texto | w-obra/tiendas-3a | Trabajos en la fachada, con andamio. | /proyectos/tiendas-3a/ |
+| T0345 | texto | w-obra/tiendas-3a | Interior | /proyectos/tiendas-3a/ |
+| T0346 | texto | w-obra/tiendas-3a | Interior de la tienda con el mobiliario en montaje. | /proyectos/tiendas-3a/ |
+| T0347 | texto | w-obra/tiendas-3a | Mobiliario | /proyectos/tiendas-3a/ |
+| T0348 | texto | w-obra/tiendas-3a | Góndolas instaladas en la sala de ventas. | /proyectos/tiendas-3a/ |
+| T0349 | texto | w-obra/tiendas-3a | Góndolas de la sala de ventas, vista hacia el ingreso. | /proyectos/tiendas-3a/ |
+| T0350 | texto | w-obra/tiendas-3a | Entrega | /proyectos/tiendas-3a/ |
+| T0351 | texto | w-obra/tiendas-3a | Pasillo con la mercadería colocada. | /proyectos/tiendas-3a/ |
+| T0352 | texto | w-obra/tiendas-3a | Sala de ventas con la mercadería colocada. | /proyectos/tiendas-3a/ |
+| T0353 | texto | w-obra/tiendas-3a | Fachada terminada, el día de la apertura. | /proyectos/tiendas-3a/ |
+| T0354 | texto | w-obra/tiendas-3a | Fachada terminada, de noche. | /proyectos/tiendas-3a/ |
+| T0355 | texto | w-obra/tiendas-3a | Fotografías del registro de obra, publicadas con autorización. | /proyectos/tiendas-3a/ |
+| T0356 | alternativo | w-obra/monte-alegre | Esquina de un baño con revestimiento colocado con crucetas entre las piezas. | /proyectos/monte-alegre/ |
+| T0357 | alternativo | w-obra/monte-alegre | Esquina interior de un baño donde las juntas de los dos muros se encuentran alineadas. | /proyectos/monte-alegre/ |
+| T0358 | alternativo | w-obra/monte-alegre | Piso de piezas de formato grande con una junta fina y continua. | /proyectos/monte-alegre/ |
+| T0359 | alternativo | w-obra/monte-alegre | Muro revestido en patrón espiga, con el borde superior cortado en zigzag. | /proyectos/monte-alegre/ |
+| T0360 | alternativo | w-obra/monte-alegre | Detalle de piezas rectangulares colocadas en espiga, con juntas continuas. | /proyectos/monte-alegre/ |
+| T0361 | alternativo | w-obra/monte-alegre | Piso decorativo con zócalo del mismo diseño, junto a un mueble de baño. | /proyectos/monte-alegre/ |
+| T0362 | ampliación | w-obra/monte-alegre | Crucetas en la esquina | /proyectos/monte-alegre/ |
+| T0363 | ampliación | w-obra/monte-alegre | Encuentro en esquina | /proyectos/monte-alegre/ |
+| T0364 | ampliación | w-obra/monte-alegre | Piso de formato grande | /proyectos/monte-alegre/ |
+| T0365 | ampliación | w-obra/monte-alegre | Muro en espiga, arranque | /proyectos/monte-alegre/ |
+| T0366 | ampliación | w-obra/monte-alegre | Muro en espiga, detalle | /proyectos/monte-alegre/ |
+| T0367 | ampliación | w-obra/monte-alegre | Piso decorativo y zócalo | /proyectos/monte-alegre/ |
+| T0368 | texto | w-obra/monte-alegre | Cargo | /proyectos/monte-alegre/ |
+| T0369 | texto | w-obra/monte-alegre | Asistente de Gerencia y Coordinador de Obra | /proyectos/monte-alegre/ |
+| T0370 | texto | w-obra/monte-alegre | Empresa | /proyectos/monte-alegre/ |
+| T0371 | texto | w-obra/monte-alegre | Proyectos DMD | /proyectos/monte-alegre/ |
+| T0372 | texto | w-obra/monte-alegre | Lugar | /proyectos/monte-alegre/ |
+| T0373 | texto | w-obra/monte-alegre | Surco, Lima | /proyectos/monte-alegre/ |
+| T0374 | texto | w-obra/monte-alegre | baños enchapados, 46 ambientes | /proyectos/monte-alegre/ |
+| T0375 | texto | w-obra/monte-alegre | departamentos, en 3 niveles | /proyectos/monte-alegre/ |
+| T0376 | texto | w-obra/monte-alegre | Criterio de aprobación | /proyectos/monte-alegre/ |
+| T0377 | texto | w-obra/monte-alegre | Variabilidad de verticalidad y de espesor de juntas | /proyectos/monte-alegre/ |
+| T0378 | texto | w-obra/monte-alegre | Tolerancia de juntas | /proyectos/monte-alegre/ |
+| T0379 | texto | w-obra/monte-alegre | 1 mm máximo | /proyectos/monte-alegre/ |
+| T0380 | texto | w-obra/monte-alegre | 2,981 m² | /proyectos/monte-alegre/ |
+| T0381 | texto | w-obra/monte-alegre | de enchape controlados, con valorización semanal | /proyectos/monte-alegre/ |
+| T0382 | texto | w-obra/monte-alegre | Edificio Monte Alegre, Surco | /proyectos/monte-alegre/, en 2 campos |
+| T0383 | texto | w-obra/monte-alegre | Repetir | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0384 | texto | w-obra/monte-alegre | Alcance | /proyectos/monte-alegre/ |
+| T0385 | texto | w-obra/monte-alegre | Coordinación y supervisión del enchape de 23 baños (46 ambientes) en 9 departamentos y 3 niveles. | /proyectos/monte-alegre/ |
+| T0386 | texto | w-obra/monte-alegre | Control de 2,981 m² con valorización semanal durante cerca de dos meses. | /proyectos/monte-alegre/ |
+| T0387 | texto | w-obra/monte-alegre | Lo que exigió | /proyectos/monte-alegre/ |
+| T0388 | texto | w-obra/monte-alegre | Aprobar las partidas de 23 baños con criterios de verticalidad y de espesor de juntas, con una tolerancia máxi | /proyectos/monte-alegre/ |
+| T0389 | texto | w-obra/monte-alegre | Registro en obra | /proyectos/monte-alegre/ |
+| T0390 | texto | w-obra/monte-alegre | Juntas | /proyectos/monte-alegre/ |
+| T0391 | texto | w-obra/monte-alegre | Revestimiento con crucetas en la esquina: control del espesor de juntas. | /proyectos/monte-alegre/ |
+| T0392 | texto | w-obra/monte-alegre | Esquinas | /proyectos/monte-alegre/ |
+| T0393 | texto | w-obra/monte-alegre | Encuentro en esquina, con juntas alineadas en ambos planos. | /proyectos/monte-alegre/ |
+| T0394 | texto | w-obra/monte-alegre | Pisos | /proyectos/monte-alegre/ |
+| T0395 | texto | w-obra/monte-alegre | Piso de formato grande, con junta fina y continua. | /proyectos/monte-alegre/ |
+| T0396 | texto | w-obra/monte-alegre | Patrones | /proyectos/monte-alegre/ |
+| T0397 | texto | w-obra/monte-alegre | Muro en espiga: arranque del patrón y corte en la parte alta. | /proyectos/monte-alegre/ |
+| T0398 | texto | w-obra/monte-alegre | Muro en espiga, con juntas continuas. | /proyectos/monte-alegre/ |
+| T0399 | texto | w-obra/monte-alegre | Piso decorativo con su zócalo, junto al mueble de baño. | /proyectos/monte-alegre/ |
+| T0400 | texto | w-obra/monte-alegre | Fotografías del registro de obra, publicadas con autorización. | /proyectos/monte-alegre/ |
+| T0401 | alternativo | w-presupuestos | Alexander Antúnez con casco y chaleco de Fractal junto a los paños de vidrio de la fachada, con el Palacio Leg | /proyectos/edificio-bicameralidad/ |
+| T0402 | alternativo | w-presupuestos | Vista cenital de una caja de escalera de planta poligonal, con barandas de vidrio y piso gris; arriba a la izq | /proyectos/edificio-bicameralidad/ |
+| T0403 | alternativo | w-presupuestos | Vista cenital de una caja de escalera en ejecución, con andamios, cinta amarilla de seguridad y dos operarios  | /proyectos/edificio-bicameralidad/ |
+| T0404 | alternativo | w-presupuestos | Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vi | /proyectos/edificio-bicameralidad/ |
+| T0405 | ampliación | w-presupuestos | En obra, frente a los paños de vidrio | /proyectos/edificio-bicameralidad/ |
+| T0406 | ampliación | w-presupuestos | Caja de escalera con barandas de vidrio | /proyectos/edificio-bicameralidad/ |
+| T0407 | ampliación | w-presupuestos | Caja de escalera en ejecución | /proyectos/edificio-bicameralidad/ |
+| T0408 | ampliación | w-presupuestos | Trabajos en fachada desde andamio | /proyectos/edificio-bicameralidad/ |
+| T0409 | texto | w-presupuestos | Ventana 03 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0410 | texto | w-presupuestos | Presupuestos y adicionales | /proyectos/ |
+| T0411 | texto | w-presupuestos | Demuestra | /proyectos/ |
+| T0412 | texto | w-presupuestos | Sustento de costos, metrados y adicionales | /proyectos/ |
+| T0413 | texto | w-presupuestos | Obra | /proyectos/ |
+| T0414 | texto | w-presupuestos | Edificio de la Bicameralidad (Jr. Abancay) | /proyectos/edificio-bicameralidad/, en 2 campos |
+| T0415 | texto | w-presupuestos | Empresa | /proyectos/edificio-bicameralidad/ |
+| T0416 | texto | w-presupuestos | Fractal Construcciones Generales | /proyectos/edificio-bicameralidad/ |
+| T0417 | texto | w-presupuestos | Comitente | /proyectos/ |
+| T0418 | texto | w-presupuestos | Unidad Ejecutora de la Bicameralidad (UEB) | /proyectos/edificio-bicameralidad/ |
+| T0419 | texto | w-presupuestos | Frentes | /proyectos/ |
+| T0420 | texto | w-presupuestos | Drywall · acabados · instalaciones sanitarias | /proyectos/ |
+| T0421 | texto | w-presupuestos | Entrega | /proyectos/ |
+| T0422 | texto | w-presupuestos | Informes técnicos de adicionales, metrados, presupuestos | /proyectos/ |
+| T0423 | texto | w-presupuestos | Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado ante el comitente. Aquí está | /proyectos/edificio-bicameralidad/, en 2 campos |
+| T0424 | texto | w-presupuestos | informes técnicos de adicionales sustentados ante el comitente | /proyectos/edificio-bicameralidad/ |
+| T0425 | texto | w-presupuestos | Edificio de la Bicameralidad | /proyectos/ |
+| T0426 | texto | w-presupuestos | Repetir | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0427 | texto | w-presupuestos | +68.1 % | /proyectos/edificio-bicameralidad/ |
+| T0428 | texto | w-presupuestos | de metrado ejecutado sobre el contractual, validado con el | /proyectos/edificio-bicameralidad/ |
+| T0429 | texto | w-presupuestos | as-built | /proyectos/ |
+| T0430 | texto | w-presupuestos | modelado en BIM | /proyectos/edificio-bicameralidad/ |
+| T0431 | texto | w-presupuestos | 197 | /proyectos/edificio-bicameralidad/ |
+| T0432 | texto | w-presupuestos | puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado | /proyectos/edificio-bicameralidad/ |
+| T0433 | texto | w-presupuestos | El proceso, paso a paso | /proyectos/edificio-bicameralidad/ |
+| T0434 | texto | w-presupuestos | Ver el proceso | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0435 | texto | w-presupuestos | Registro en obra | /proyectos/edificio-bicameralidad/ |
+| T0436 | texto | w-presupuestos | En obra | /proyectos/edificio-bicameralidad/ |
+| T0437 | texto | w-presupuestos | Frente a los paños de vidrio de la fachada. | /proyectos/edificio-bicameralidad/ |
+| T0438 | texto | w-presupuestos | Escalera | /proyectos/edificio-bicameralidad/ |
+| T0439 | texto | w-presupuestos | Caja de escalera con barandas de vidrio, en acabados. | /proyectos/edificio-bicameralidad/ |
+| T0440 | texto | w-presupuestos | Caja de escalera en ejecución, con andamios y cinta de seguridad. | /proyectos/edificio-bicameralidad/ |
+| T0441 | texto | w-presupuestos | Fachada | /proyectos/edificio-bicameralidad/ |
+| T0442 | texto | w-presupuestos | Trabajos en la fachada desde andamio. | /proyectos/edificio-bicameralidad/ |
+| T0443 | texto | w-presupuestos | Fotografías de obra del Edificio de la Bicameralidad. | /proyectos/edificio-bicameralidad/ |
+| T0444 | alternativo | w-diseno | Boceto a línea en perspectiva de un volumen largo y bajo con vegetación. | /perfil/ |
+| T0445 | alternativo | w-diseno | Elevación a marcador de una estructura de arcos que sostiene una cubierta continua, con escala gráfica. | /perfil/ |
+| T0446 | alternativo | w-diseno | Planta a marcador con zonificación: centro de alto rendimiento, patio de comidas, humedal artificial y áreas v | /perfil/ |
+| T0447 | ampliación | w-diseno | Perspectiva a línea | /perfil/ |
+| T0448 | ampliación | w-diseno | Elevación estructural | /perfil/ |
+| T0449 | ampliación | w-diseno | Planta de zonificación | /perfil/ |
+| T0450 | texto | w-diseno | Ventana 04 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0451 | texto | w-diseno | Diseño y asistencia | /perfil/ |
+| T0452 | texto | w-diseno | Demuestra | /perfil/ |
+| T0453 | texto | w-diseno | Criterio de proyecto y capacidad de apoyar a otros | /perfil/ |
+| T0454 | texto | w-diseno | Para | /perfil/ |
+| T0455 | texto | w-diseno | Profesionales y estudiantes de arquitectura | /perfil/ |
+| T0456 | texto | w-diseno | Formatos | /perfil/ |
+| T0457 | texto | w-diseno | Crítica de proyecto · apoyo en modelos · consultas a medida | /perfil/, en 3 campos |
+| T0458 | texto | w-diseno | Herramientas | /perfil/ |
+| T0459 | texto | w-diseno | Revit · AutoCAD · SketchUp | /perfil/ |
+| T0460 | texto | w-diseno | Un servicio de profesional a profesional, o a estudiante: crítica de proyecto, apoyo en tus modelos y consulta | /perfil/ |
+| T0461 | texto | w-diseno | Crítica de proyecto | /perfil/ |
+| T0462 | texto | w-diseno | Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución. | /perfil/ |
+| T0463 | texto | w-diseno | Apoyo en tus modelos | /perfil/ |
+| T0464 | texto | w-diseno | Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD. | /perfil/ |
+| T0465 | texto | w-diseno | Consultas a medida | /perfil/ |
+| T0466 | texto | w-diseno | Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance. | /perfil/ |
+| T0467 | texto | w-diseno | Consultar por asistencia | /perfil/ |
+| T0468 | texto | w-diseno | Mi criterio de diseño | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0469 | texto | w-diseno | Dibujo para entender el lugar; modelo para comprobar que se construye. | / |
+| T0470 | texto | w-diseno | Así ubico mi criterio en ocho ejes. Cada eje va de un polo al otro; el punto marca dónde me ubico. | /perfil/ |
+| T0471 | texto | w-diseno | Criterio de diseño | /perfil/ |
+| T0472 | texto | w-diseno | Repetir | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0473 | texto | w-diseno | Del cuaderno | / |
+| T0474 | texto | w-diseno | Láminas de mi cuaderno: toca una para verla completa. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
+| T0475 | texto | w-diseno | Perspectiva a línea Volumen largo y bajo, con vegetación | /perfil/ |
+| T0476 | texto | w-diseno | Elevación estructural Arcos y cubierta continua, con escala gráfica | /perfil/ |
+| T0477 | texto | w-diseno | Planta de zonificación Usos, humedal y áreas verdes en una planta | /perfil/ |
+| T0478 | texto | w-concursos | Ventana 05 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0479 | texto | w-concursos | Concursos e investigación | /proyectos/ |
+| T0480 | texto | w-concursos | Demuestra | /proyectos/ |
+| T0481 | texto | w-concursos | Rigor y método, con mirada propia | /proyectos/ |
+| T0482 | texto | w-concursos | Concursos | /proyectos/ |
+| T0483 | texto | w-concursos | Alameda Central UNI · Nuevo Pabellón FAUA | /archivo/, en 2 campos |
+| T0484 | texto | w-concursos | Investigación | /proyectos/ |
+| T0485 | texto | w-concursos | Paisaje costero de Tuquillo, Huarmey, 2008 a 2023 | /proyectos/paisaje-costero-tuquillo/, en 3 campos |
+| T0486 | texto | w-concursos | Formato | /proyectos/ |
+| T0487 | texto | w-concursos | Informe de 42 páginas | /proyectos/ |
+| T0488 | texto | w-concursos | Láminas de concursos | /proyectos/ |
+| T0489 | texto | w-concursos/paisaje-costero-tuquillo | Investigación · disertación | /proyectos/paisaje-costero-tuquillo/ |
+| T0490 | texto | w-concursos/paisaje-costero-tuquillo | Variación de los indicadores visuales y su impacto en las preferencias del paisaje costero de Tuquillo, Huarme | /proyectos/paisaje-costero-tuquillo/ |
+| T0491 | texto | w-concursos/paisaje-costero-tuquillo | Presentada al concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, c | /proyectos/paisaje-costero-tuquillo/, en 2 campos |
+| T0492 | texto | w-concursos/paisaje-costero-tuquillo | Pregunta | /proyectos/paisaje-costero-tuquillo/ |
+| T0493 | texto | w-concursos/paisaje-costero-tuquillo | La playa de Tuquillo cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales | /proyectos/paisaje-costero-tuquillo/ |
+| T0494 | texto | w-concursos/paisaje-costero-tuquillo | Método | /proyectos/paisaje-costero-tuquillo/ |
+| T0495 | texto | w-concursos/paisaje-costero-tuquillo | Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 1 | /proyectos/paisaje-costero-tuquillo/ |
+| T0496 | texto | w-concursos/paisaje-costero-tuquillo | Resultado | /proyectos/paisaje-costero-tuquillo/ |
+| T0497 | texto | w-concursos/paisaje-costero-tuquillo | Los residentes prefieren más su propio paisaje que la muestra estándar, pero ambos grupos bajaron su preferenc | /proyectos/paisaje-costero-tuquillo/ |
+| T0498 | texto | w-concursos/paisaje-costero-tuquillo | Conclusión | /proyectos/paisaje-costero-tuquillo/ |
+| T0499 | texto | w-concursos/paisaje-costero-tuquillo | La preferencia del paisaje de Tuquillo disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios e | /proyectos/paisaje-costero-tuquillo/ |
+| T0500 | texto | w-concursos/paisaje-costero-tuquillo | Correlación con la preferencia del paisaje | /proyectos/paisaje-costero-tuquillo/ |
+| T0501 | texto | w-concursos/paisaje-costero-tuquillo | Muestra estándar, coeficiente de Pearson (r). «Explica» es r al cuadrado: la parte de la variación de la prefe | /proyectos/paisaje-costero-tuquillo/ |
+| T0502 | texto | w-concursos/paisaje-costero-tuquillo | Cada barra mide cuánto sube o baja la preferencia cuando cambia un indicador visual. A la izquierda, la prefer | /proyectos/paisaje-costero-tuquillo/ |
+| T0503 | texto | w-concursos/paisaje-costero-tuquillo | Lectura de conjunto | /proyectos/paisaje-costero-tuquillo/ |
+| T0504 | texto | w-concursos/paisaje-costero-tuquillo | Pesa más lo que se construye y se complica que lo natural: los cuatro factores negativos explican entre 30 % y | /proyectos/paisaje-costero-tuquillo/ |
+| T0505 | texto | w-concursos/paisaje-costero-tuquillo | Pedir el informe completo | /proyectos/paisaje-costero-tuquillo/ |
+| T0506 | alternativo | w-concursos/c-lam | Lámina L01 de la propuesta Alameda Central UNI: mapas de movilidad, vialidad y ciclovías, planta del tramo ent | /proyectos/alameda-central-uni/ |
+| T0507 | alternativo | w-concursos/c-lam | Lámina L02 de la propuesta Alameda Central UNI: axonometría con los atrios y zonas de trabajo y de exposición, | /proyectos/alameda-central-uni/ |
+| T0508 | alternativo | w-concursos/c-lam | Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del  | /proyectos/alameda-central-uni/ |
+| T0509 | alternativo | w-concursos/c-lam | Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposici | /proyectos/alameda-central-uni/ |
+| T0510 | alternativo | w-concursos/c-lam | Lámina 1 de «Arquitectura entre patios»: planta y secciones en rojo, tres axonometrías de la concepción espaci | /proyectos/nuevo-pabellon-faua/ |
+| T0511 | alternativo | w-concursos/c-lam | Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto | /proyectos/nuevo-pabellon-faua/ |
+| T0512 | alternativo | w-concursos/c-lam | Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, | /proyectos/nuevo-pabellon-faua/ |
+| T0513 | ampliación | w-concursos/c-lam | Alameda Central UNI, lámina L01 | /proyectos/alameda-central-uni/ |
+| T0514 | ampliación | w-concursos/c-lam | Alameda Central UNI, lámina L02 | /proyectos/alameda-central-uni/ |
+| T0515 | ampliación | w-concursos/c-lam | Detalle de la lámina L01 | /proyectos/alameda-central-uni/ |
+| T0516 | ampliación | w-concursos/c-lam | Detalle de la lámina L02 | /proyectos/alameda-central-uni/ |
+| T0517 | ampliación | w-concursos/c-lam | Nuevo Pabellón FAUA, lámina 1 | /proyectos/nuevo-pabellon-faua/ |
+| T0518 | ampliación | w-concursos/c-lam | Nuevo Pabellón FAUA, lámina 2 | /proyectos/nuevo-pabellon-faua/ |
+| T0519 | ampliación | w-concursos/c-lam | Nuevo Pabellón FAUA, lámina 3 | /proyectos/nuevo-pabellon-faua/ |
+| T0520 | texto | w-concursos/c-lam | Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
+| T0521 | texto | w-concursos/c-lam | Alameda Central UNI | /proyectos/ |
+| T0522 | texto | w-concursos/c-lam | Propuesta para la Alameda Central, tramo FAUA, FIC y Pabellón J. | /proyectos/ |
+| T0523 | texto | w-concursos/c-lam | Lámina L01 | /proyectos/alameda-central-uni/ |
+| T0524 | texto | w-concursos/c-lam | Movilidad entre la ciudad y la UNI, planta del tramo, lecturas del sitio y perspectiva. | /proyectos/alameda-central-uni/ |
+| T0525 | texto | w-concursos/c-lam | Lámina L02 | /proyectos/alameda-central-uni/ |
+| T0526 | texto | w-concursos/c-lam | Atrios y zonas de la alameda, dos cortes, materialidad y tres perspectivas. | /proyectos/alameda-central-uni/ |
+| T0527 | texto | w-concursos/c-lam | Detalle de las láminas | /proyectos/alameda-central-uni/ |
+| T0528 | texto | w-concursos/c-lam | Detalle de L01 | /proyectos/alameda-central-uni/ |
+| T0529 | texto | w-concursos/c-lam | Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta. | /proyectos/alameda-central-uni/ |
+| T0530 | texto | w-concursos/c-lam | Detalle de L02 | /proyectos/alameda-central-uni/ |
+| T0531 | texto | w-concursos/c-lam | Axonometría de los atrios y las zonas de trabajo y de exposición. | /proyectos/alameda-central-uni/ |
+| T0532 | texto | w-concursos/c-lam | Nuevo Pabellón FAUA | /proyectos/nuevo-pabellon-faua/ |
+| T0533 | texto | w-concursos/c-lam | «Arquitectura entre patios»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI. | /proyectos/nuevo-pabellon-faua/ |
+| T0534 | texto | w-concursos/c-lam | Lámina 1 | /proyectos/nuevo-pabellon-faua/ |
+| T0535 | texto | w-concursos/c-lam | Propuesta integral: concepción espacial, planta, secciones, evolución volumétrica y perspectiva. | /proyectos/nuevo-pabellon-faua/ |
+| T0536 | texto | w-concursos/c-lam | Lámina 2 | /proyectos/alameda-central-uni/ |
+| T0537 | texto | w-concursos/c-lam | Sección renderizada, axonometría del conjunto, sección y cuatro vistas. | /proyectos/nuevo-pabellon-faua/ |
+| T0538 | texto | w-concursos/c-lam | Lámina 3 | /proyectos/nuevo-pabellon-faua/ |
+| T0539 | texto | w-concursos/c-lam | Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies. | /proyectos/nuevo-pabellon-faua/ |
+| T0540 | texto | w-docencia | Ventana 06 de 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0541 | texto | w-docencia | Docencia | /proyectos/ |
+| T0542 | texto | w-docencia | Demuestra | /proyectos/ |
+| T0543 | texto | w-docencia | Capacidad de transmitir lo que hago | /proyectos/ |
+| T0544 | texto | w-docencia | Roles | /proyectos/revit-i-oasis-studio/ |
+| T0545 | texto | w-docencia | Docente principal · asistente principal de cátedra | /proyectos/ |
+| T0546 | texto | w-docencia | Instituciones | /proyectos/ |
+| T0547 | texto | w-docencia | Oasis Studio · FAUA-UNI · ESAN | /proyectos/ |
+| T0548 | texto | w-docencia | Enfoque | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
+| T0549 | texto | w-docencia | Aprender haciendo, sobre un proyecto real | /proyectos/revit-i-oasis-studio/ |
+| T0550 | texto | w-docencia | Fui docente principal del curso Revit I en Oasis Studio y asistente principal de cátedra de Augusto Ortiz de Z | /proyectos/, en 3 campos |
+| T0551 | texto | w-docencia/revit-i-oasis-studio | Oasis Studio | /proyectos/revit-i-oasis-studio/ |
+| T0552 | texto | w-docencia/revit-i-oasis-studio | Docente principal | /proyectos/revit-i-oasis-studio/ |
+| T0553 | texto | w-docencia/revit-i-oasis-studio | Curso Revit I · nivel básico a intermedio | /proyectos/revit-i-oasis-studio/, en 2 campos |
+| T0554 | texto | w-docencia/revit-i-oasis-studio | Nivel | /proyectos/revit-i-oasis-studio/ |
+| T0555 | texto | w-docencia/revit-i-oasis-studio | Básico a intermedio | /proyectos/revit-i-oasis-studio/ |
+| T0556 | texto | w-docencia/revit-i-oasis-studio | Modalidad | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
+| T0557 | texto | w-docencia/revit-i-oasis-studio | Virtual | /proyectos/revit-i-oasis-studio/ |
+| T0558 | texto | w-docencia/revit-i-oasis-studio | Duración | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
+| T0559 | texto | w-docencia/revit-i-oasis-studio | 21 horas en 4 semanas, 3 horas por sesión | /proyectos/revit-i-oasis-studio/ |
+| T0560 | texto | w-docencia/revit-i-oasis-studio | Proyecto | /proyectos/revit-i-oasis-studio/ |
+| T0561 | texto | w-docencia/revit-i-oasis-studio | Un solo proyecto: vivienda unifamiliar | /proyectos/revit-i-oasis-studio/ |
+| T0562 | texto | w-docencia/revit-i-oasis-studio | Sesión por sesión | /proyectos/revit-i-oasis-studio/ |
+| T0563 | texto | w-docencia/creatividad-01-faua-uni | FAUA-UNI | /proyectos/creatividad-01-faua-uni/ |
+| T0564 | texto | w-docencia/creatividad-01-faua-uni | Asistente principal de cátedra | /proyectos/creatividad-01-faua-uni/ |
+| T0565 | texto | w-docencia/creatividad-01-faua-uni | Creatividad 01 | /proyectos/creatividad-01-faua-uni/ |
+| T0566 | texto | w-docencia/creatividad-01-faua-uni | Docente | /proyectos/creatividad-01-faua-uni/ |
+| T0567 | texto | w-docencia/creatividad-01-faua-uni | Augusto Ortiz de Zevallos | /proyectos/creatividad-01-faua-uni/ |
+| T0568 | texto | w-docencia/creatividad-01-faua-uni | Ciclos | /proyectos/creatividad-01-faua-uni/ |
+| T0569 | texto | w-docencia/creatividad-01-faua-uni | 2023-1 y 2023-2 | /proyectos/creatividad-01-faua-uni/ |
+| T0570 | texto | w-docencia/creatividad-01-faua-uni | A cargo | /proyectos/creatividad-01-faua-uni/ |
+| T0571 | texto | w-docencia/creatividad-01-faua-uni | 53 alumnos en cada ciclo | /proyectos/creatividad-01-faua-uni/ |
+| T0572 | texto | w-docencia/creatividad-01-faua-uni | Cierre de ciclo | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
+| T0573 | texto | w-docencia/creatividad-01-faua-uni | EXPO FAUA 2023-1 y 2023-2 | /proyectos/creatividad-01-faua-uni/ |
+| T0574 | texto | w-docencia/creatividad-01-faua-uni | Funciones | /proyectos/creatividad-01-faua-uni/ |
+| T0575 | texto | w-docencia/creatividad-01-faua-uni | Organicé las críticas y las evaluaciones, di crítica a los alumnos y los guié en sus primeros pasos en la arqu | /proyectos/creatividad-01-faua-uni/ |
+| T0576 | texto | w-docencia/creatividad-01-faua-uni | Resultado | /proyectos/creatividad-01-faua-uni/ |
+| T0577 | texto | w-docencia/creatividad-01-faua-uni | Pese a ser de primer ciclo, el curso obtuvo en la EXPO FAUA 2023-1 y 2023-2 la mejor experiencia y calificació | /proyectos/creatividad-01-faua-uni/ |
+| T0578 | texto | w-docencia/creatividad-01-faua-uni | Lo que aprendí | /proyectos/creatividad-01-faua-uni/ |
+| T0579 | texto | w-docencia/creatividad-01-faua-uni | Aprendí a organizar las ideas de forma directa y a trabajar el discurso. El curso recorrió distintas formas de | /proyectos/creatividad-01-faua-uni/ |
+| T0580 | texto | w-docencia/creatividad-01-faua-uni | Lo que dejó en mi práctica | /proyectos/creatividad-01-faua-uni/ |
+| T0581 | texto | w-docencia/creatividad-01-faua-uni | Aprecio el estudio de la arquitectura y su enseñanza sin sesgos. Conservo un criterio propio, sin dejar de inf | /proyectos/creatividad-01-faua-uni/ |
+| T0582 | texto | w-docencia/maestria-esan | ESAN | /proyectos/maestria-esan/ |
+| T0583 | texto | w-docencia/maestria-esan | Asistente principal de cátedra | /proyectos/maestria-esan/ |
+| T0584 | texto | w-docencia/maestria-esan | Maestría en Gestión y Desarrollo Inmobiliario | /proyectos/maestria-esan/ |
+| T0585 | texto | w-docencia/maestria-esan | Docente | /proyectos/maestria-esan/ |
+| T0586 | texto | w-docencia/maestria-esan | Augusto Ortiz de Zevallos | /proyectos/maestria-esan/ |
+| T0587 | texto | w-docencia/maestria-esan | Periodo | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
+| T0588 | texto | w-docencia/maestria-esan | 2023-2, de agosto a diciembre de 2023 | /proyectos/maestria-esan/ |
+| T0589 | texto | w-docencia/maestria-esan | Funciones | /proyectos/maestria-esan/ |
+| T0590 | texto | w-docencia/maestria-esan | Organicé la clase, las presentaciones y las notas del docente, y participé activamente en el desarrollo de las | /proyectos/maestria-esan/ |
+| T0591 | texto | w-docencia/maestria-esan | Lo que aprendí | /proyectos/maestria-esan/ |
+| T0592 | texto | w-docencia/maestria-esan | Aprendí a revisar y validar ideas de rentabilidad inmobiliaria y a sacar adelante proyectos con propuestas ren | /proyectos/maestria-esan/ |
+| T0593 | alternativo | metodo | Boceto a mano, a escala 1:100, de la estructura de la cobertura y sus nudos. | / |
+| T0594 | alternativo | metodo | Vista isométrica del modelo BIM de la estructura metálica dentro de su entorno, con los detalles DET01 a DET06 | / |
+| T0595 | alternativo | metodo | Lámina A05, cerchas transversales: correas, cercha tipo y tres detalles de encuentros, a escala 1:50. | / |
+| T0596 | alternativo | metodo | Detalle DET03 del plano: encuentro de diagonales. | / |
+| T0597 | alternativo | metodo | Fotografía del encuentro de diagonales DET03 ya ejecutado, en acero pintado de rojo. | / |
+| T0598 | alternativo | metodo | Detalle DET05 del plano: encuentro de diagonales. | / |
+| T0599 | alternativo | metodo | Fotografía del encuentro de diagonales DET05 ya ejecutado, con su plancha de unión. | / |
+| T0600 | alternativo | metodo | Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela. | / |
+| T0601 | ampliación | metodo | Boceto, escala 1:100 | / |
+| T0602 | ampliación | metodo | Modelo BIM en isométrica | / |
+| T0603 | ampliación | metodo | Lámina A05 · Cerchas transversales | / |
+| T0604 | ampliación | metodo | DET03 · Encuentro de diagonales | / |
+| T0605 | ampliación | metodo | El mismo encuentro, en obra | / |
+| T0606 | ampliación | metodo | DET05 · Encuentro de diagonales | / |
+| T0607 | ampliación | metodo | El mismo encuentro, en obra | / |
+| T0608 | ampliación | metodo | La estructura entregada | / |
+| T0609 | texto | metodo | Método | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0610 | texto | metodo | Un proyecto, cinco etapas | / |
+| T0611 | texto | metodo | Estructura metálica del | / |
+| T0612 | texto | metodo | patio-teatro | / |
+| T0613 | texto | metodo | La Huaraca | / |
+| T0614 | texto | metodo | Escuela de Teatro Puckllay · Lomas de Carabayllo, Lima Norte | / |
+| T0615 | texto | metodo | de alto | / |
+| T0616 | texto | metodo | de acero | / |
+| T0617 | texto | metodo | 1.5 | / |
+| T0618 | texto | metodo | meses | / |
+| T0619 | texto | metodo | del encargo al montaje | / |
+| T0620 | texto | metodo | Cubrir todo el patio-teatro, como primera etapa para techarlo después. Estructura nueva, anclada sobre las col | / |
+| T0621 | texto | metodo | Mi rol Diseño, modelado, documentación, coordinación y supervisión de la ejecución. | / |
+| T0622 | texto | metodo | Pensar | / |
+| T0623 | texto | metodo | Boceto a escala 1:100 de la estructura y sus nudos. | / |
+| T0624 | texto | metodo | Modelar | / |
+| T0625 | texto | metodo | Modelo BIM de la estructura en su entorno, base de las láminas. | / |
+| T0626 | texto | metodo | Documentar | / |
+| T0627 | texto | metodo | Láminas a escala 1:50: cerchas, correas y detalles DET01 a DET06. | / |
+| T0628 | texto | metodo | Comprobar en obra | / |
+| T0629 | texto | metodo | Cada encuentro construido, contrastado con su detalle. | / |
+| T0630 | texto | metodo | Entrega | / |
+| T0631 | texto | metodo | La estructura roja, montada sobre las columnas y los muros existentes. | / |
+| T0632 | texto | metodo | Ficha completa | / |
+| T0633 | texto | metodo | Cerrar | / |
+| T0634 | texto | metodo | Encargo | / |
+| T0635 | texto | metodo | La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarl | / |
+| T0636 | texto | metodo | Escuela | / |
+| T0637 | texto | metodo | Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte | / |
+| T0638 | texto | metodo | Alcance | / |
+| T0639 | texto | metodo | Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte,  | / |
+| T0640 | texto | metodo | Plazo y recursos | / |
+| T0641 | texto | metodo | Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura | / |
+| T0642 | texto | metodo | Equipo | / |
+| T0643 | texto | metodo | AOZ Arquitectos, coordinado con un equipo independiente privado | / |
+| T0644 | texto | metodo | Hoja 01 / 05 | / |
+| T0645 | texto | metodo | Boceto · escala 1:100 | / |
+| T0646 | texto | metodo | Hoja 02 / 05 | / |
+| T0647 | texto | metodo | Modelo BIM · isométrica | / |
+| T0648 | texto | metodo | Hoja 03 / 05 | / |
+| T0649 | texto | metodo | Lámina A05 · escala 1:50 | / |
+| T0650 | texto | metodo | Plano · DET03 | / |
+| T0651 | texto | metodo | Obra | / |
+| T0652 | texto | metodo | Plano · DET05 | / |
+| T0653 | texto | metodo | Hoja 04 / 05 | / |
+| T0654 | texto | metodo | Plano frente a obra | / |
+| T0655 | texto | metodo | Estructura roja | / |
+| T0656 | texto | metodo | Estructura | / |
+| T0657 | texto | metodo | Metálica, pintada de rojo | / |
+| T0658 | texto | metodo | Altura | / |
+| T0659 | texto | metodo | 12 m | / |
+| T0660 | texto | metodo | Acero | / |
+| T0661 | texto | metodo | 3 t | / |
+| T0662 | texto | metodo | Apoyo | / |
+| T0663 | texto | metodo | Columnas y muros existentes | / |
+| T0664 | texto | metodo | Solo la estructura roja corresponde a este proyecto. | / |
+| T0665 | texto | metodo | Hoja 05 / 05 | / |
+| T0666 | texto | metodo | Ejecutada · febrero de 2023 | / |
+| T0667 | texto | quien | Perfil y recorrido | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0668 | texto | quien | Quién soy | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0669 | texto | quien | Mi forma de pensar, mi recorrido y con qué trabajo. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
+| T0670 | texto | quien | Perfil | /perfil/ |
+| T0671 | texto | quien | Trayectoria | /perfil/ |
+| T0672 | texto | quien | Formación y herramientas | /perfil/ |
+| T0673 | texto | quien | Hoja 01 / 03 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0674 | texto | quien | Primero que funcione. | /perfil/ |
+| T0675 | texto | quien | «La gracia, más bella aún que la belleza.» | /perfil/ |
+| T0676 | texto | quien | Jean de La Fontaine, Adonis | /perfil/ |
+| T0677 | texto | quien | Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en L | /perfil/ |
+| T0678 | texto | quien | Pienso con la mano antes que con la computadora: dibujo, corrijo y recién entonces paso a Revit. | /perfil/ |
+| T0679 | texto | quien | Rigor | /perfil/ |
+| T0680 | texto | quien | Las decisiones se toman con datos: lo ejecutado se contrasta con el proyecto aprobado y cada diferencia se cla | /perfil/ |
+| T0681 | texto | quien | Trazabilidad | /perfil/ |
+| T0682 | texto | quien | Cada adicional y cada observación se sustentan con evidencia fotográfica georreferenciada y verificación cruza | /perfil/ |
+| T0683 | texto | quien | Control | /perfil/ |
+| T0684 | texto | quien | Metrados, avance y valorización llevados con hojas de control propias y seguimiento semanal, para que el clien | /perfil/ |
+| T0685 | texto | quien | Puesto | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
+| T0686 | texto | quien | Formación | /perfil/ |
+| T0687 | texto | quien | Bachiller en Arquitectura | /perfil/ |
+| T0688 | texto | quien | Universidad Nacional de Ingeniería, 2019 a 2024. Grado otorgado en agosto de 2024. | /perfil/ |
+| T0689 | texto | quien | Titulación en proceso | /perfil/ |
+| T0690 | texto | quien | Proyecto arquitectónico sensible al paisaje, Tuquillo, Huarmey. | /perfil/ |
+| T0691 | texto | quien | Idiomas | /perfil/ |
+| T0692 | texto | quien | Español nativo. Inglés intermedio. | /perfil/ |
+| T0693 | texto | quien | Certificaciones | /perfil/ |
+| T0694 | texto | quien | Residencia y Supervisión de Obras (QA/QC) | /perfil/ |
+| T0695 | texto | quien | IED Stratton, Colegio de Ingenieros del Perú. 150 horas. | /perfil/ |
+| T0696 | texto | quien | Especialista Coordinador BIM | /perfil/ |
+| T0697 | texto | quien | Autodesk ATC, Revit 2026. 120 horas. | /perfil/ |
+| T0698 | texto | quien | Proyectos BIM, nivel coordinador | /perfil/ |
+| T0699 | texto | quien | Autodesk ATC, Revit 2026. | /perfil/ |
+| T0700 | texto | quien | Coordinación, análisis y simulación BIM | /perfil/ |
+| T0701 | texto | quien | Autodesk ATC, Navisworks Manage 2026. | /perfil/ |
+| T0702 | texto | quien | Entorno Común de Datos (ECD) | /perfil/ |
+| T0703 | texto | quien | Autodesk ATC, BIM 360 Cloud. | /perfil/ |
+| T0704 | texto | quien | Herramientas avanzadas de modelamiento | /perfil/ |
+| T0705 | texto | quien | Herramientas | /perfil/ |
+| T0706 | texto | quien | Revit | /perfil/ |
+| T0707 | texto | quien | Avanzado | /perfil/ |
+| T0708 | texto | quien | AutoCAD | /perfil/ |
+| T0709 | texto | quien | SketchUp | /perfil/ |
+| T0710 | texto | quien | Navisworks Manage y D5 Render | /perfil/ |
+| T0711 | texto | quien | Photoshop, Microsoft Office y Google Drive | /perfil/ |
+| T0712 | texto | quien | Metodologías | /perfil/ |
+| T0713 | texto | quien | BIM, Lean Construction y Last Planner. | /perfil/ |
+| T0714 | alternativo | paisaje | Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al | / |
+| T0715 | texto | paisaje | Primero el lugar. | / |
+| T0716 | texto | paisaje | Render de paisaje | / |
+| T0717 | texto | contacto | Cuéntame tu proyecto | /contacto/ |
+| T0718 | texto | contacto | Completa el cajetín con el tipo de encargo, la ubicación y el plazo previsto. El mensaje se arma solo: lo abre | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
+| T0719 | texto | contacto | Cajetín de encargo | /contacto/ |
+| T0720 | texto | contacto | Lima, Perú | /contacto/ |
+| T0721 | texto | contacto | Tipo de encargo | /contacto/ |
+| T0722 | texto | contacto | BIM | /contacto/ |
+| T0723 | texto | contacto | Obra | /contacto/ |
+| T0724 | texto | contacto | Presupuestos | /contacto/ |
+| T0725 | texto | contacto | Diseño | /contacto/ |
+| T0726 | texto | contacto | Concursos | /contacto/ |
+| T0727 | texto | contacto | Docencia | /contacto/ |
+| T0728 | texto | contacto | Ubicación | /contacto/ |
+| T0729 | texto | contacto | Plazo previsto | /contacto/ |
+| T0730 | texto | contacto | Tu nombre | /contacto/ |
+| T0731 | texto | contacto | Detalle | /contacto/ |
+| T0732 | texto | contacto | Asunto | /contacto/ |
+| T0733 | texto | contacto | Consulta de proyecto | /contacto/ |
+| T0734 | texto | contacto | Copiar asunto | /contacto/ |
+| T0735 | texto | contacto | Mensaje | /contacto/ |
+| T0736 | texto | contacto | Abrir en mi correo | /contacto/ |
+| T0737 | texto | contacto | Copiar mensaje | /contacto/ |
+| T0738 | texto | contacto | alexantunez1604@gmail.com | /contacto/ |
+| T0739 | texto | contacto | Copiar correo | /contacto/ |
+| T0740 | texto | contacto | Si el botón no abre tu correo, copia el mensaje y pégalo en uno nuevo dirigido a esta dirección. | /contacto/ |
+| T0741 | texto | contacto | Alexander Abel Antúnez Meza · Coordinador BIM y de obra | /contacto/ |
+| T0742 | texto | contacto | Haz clic o toca la imagen para ver el detalle | /contacto/ |
+| T0743 | trayectoria | AOZ Arquitectos | Asistente de proyectos | /perfil/ |
+| T0744 | trayectoria | AOZ Arquitectos | 2019 a 2023, Lima | /perfil/ |
+| T0745 | trayectoria | AOZ Arquitectos | Modelado 3D, planimetría y expedientes arquitectónicos. | /perfil/ |
+| T0746 | trayectoria | AOZ Arquitectos | Presentaciones y documentación técnica. | /perfil/ |
+| T0747 | trayectoria | AOZ Arquitectos | Proyectos: FIL Lima 2019, Plaza Túpac Amaru (Cusco), Escuela de Teatro Puckllay, Las Gaviotas de Chorrillos. | /perfil/ |
+| T0748 | trayectoria | AOZ Arquitectos | Apoyo académico en cátedra universitaria (UNI y ESAN). | /perfil/ |
+| T0749 | trayectoria | SRT E.I.R.L. | Asistente de proyectos | /perfil/ |
+| T0750 | trayectoria | SRT E.I.R.L. | 2022 a 2023, Lima | /perfil/ |
+| T0751 | trayectoria | SRT E.I.R.L. | Modelado 3D y planimetría técnica. | /perfil/ |
+| T0752 | trayectoria | SRT E.I.R.L. | Renderizado de fachadas y ambientes interiores. | /perfil/ |
+| T0753 | trayectoria | SRT E.I.R.L. | Proyectos: Alpes 1, Alpes 2, Gumont, Mástil 2. | /perfil/ |
+| T0754 | trayectoria | BRAVEN E.I.R.L. | Supervisor de calidad de acabados (QA/QC) | /perfil/ |
+| T0755 | trayectoria | BRAVEN E.I.R.L. | 2023 a 2024, edificio multifamiliar Alpes 2, 11 pisos | /perfil/ |
+| T0756 | trayectoria | BRAVEN E.I.R.L. | Supervisión diaria de acabados arquitectónicos. | /perfil/ |
+| T0757 | trayectoria | BRAVEN E.I.R.L. | Control de puertas, ventanas, enchapes, pintura, luminarias y mueblería fija. | /perfil/ |
+| T0758 | trayectoria | BRAVEN E.I.R.L. | Registro y seguimiento de observaciones, con cuadrillas, contratistas y proveedores. | /perfil/ |
+| T0759 | trayectoria | BRAVEN E.I.R.L. | Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo. | /perfil/ |
+| T0760 | trayectoria | BERMEZ | Coordinador de obra | /perfil/ |
+| T0761 | trayectoria | BERMEZ | 2024 a 2025, Las Lagunas, La Molina | /perfil/ |
+| T0762 | trayectoria | BERMEZ | Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina. | /perfil/ |
+| T0763 | trayectoria | BERMEZ | Coordinación de excavaciones, concreto, albañilería, tarrajeo, piscinas e instalaciones sanitarias y eléctrica | /perfil/ |
+| T0764 | trayectoria | BERMEZ | Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance. | /perfil/ |
+| T0765 | trayectoria | BERMEZ | Coordinación con contratistas para evitar incompatibilidades constructivas. | /perfil/ |
+| T0766 | trayectoria | BERMEZ | Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas. | /perfil/ |
+| T0767 | trayectoria | Bienestudio Arquitectura | Coordinador de proyectos y expedientes, freelance | /perfil/ |
+| T0768 | trayectoria | Bienestudio Arquitectura | 2025 a enero de 2026, Lima | /perfil/ |
+| T0769 | trayectoria | Bienestudio Arquitectura | Coordinación integral de expedientes arquitectónicos orientados a construcción. | /perfil/ |
+| T0770 | trayectoria | Bienestudio Arquitectura | Levantamiento de incompatibilidades con especialistas y propuesta de soluciones constructivas. | /perfil/ |
+| T0771 | trayectoria | Bienestudio Arquitectura | Proyectos: Gocta Andes Lodge, Pumarrinri Amazon Lodge, Hotel Tucán Suites. | /perfil/ |
+| T0772 | trayectoria | Bienestudio Arquitectura | Formación de practicantes y reducción de retrabajos. | /perfil/ |
+| T0773 | trayectoria | Proyectos DMD | Coordinador de obra | /perfil/ |
+| T0774 | trayectoria | Proyectos DMD | febrero a mayo de 2026, Lima | /perfil/ |
+| T0775 | trayectoria | Proyectos DMD | Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entre | /perfil/ |
+| T0776 | trayectoria | Proyectos DMD | Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con val | /perfil/ |
+| T0777 | trayectoria | Fractal Construcciones Generales | Coordinador de proyecto | /perfil/ |
+| T0778 | trayectoria | Fractal Construcciones Generales | junio a agosto de 2026, Edificio de la Bicameralidad (Jr. Abancay) | /perfil/ |
+| T0779 | trayectoria | Fractal Construcciones Generales | Operación integral de drywall, acabados e instalaciones sanitarias en obra pública institucional. | /perfil/ |
+| T0780 | trayectoria | Fractal Construcciones Generales | 12 informes técnicos de adicionales con evidencia fotográfica georreferenciada. | /perfil/ |
+| T0781 | trayectoria | Fractal Construcciones Generales | Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM. | /perfil/ |
+| T0782 | trayectoria | SolBIM | Servicios BIM, negocio propio | /perfil/ |
+| T0783 | trayectoria | SolBIM | en proceso, recibiendo proyectos | /perfil/ |
+| T0784 | trayectoria | SolBIM | Servicios de modelado y coordinación BIM, y contenido de Revit. | /perfil/ |
+| T0785 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura | /perfil/ |
+| T0786 | trayectoria | Universidad Nacional de Ingeniería | 2019 a 2024, grado otorgado en agosto de 2024 | /perfil/ |
+| T0787 | trayectoria | Universidad Nacional de Ingeniería | Bachiller en Arquitectura por la UNI. | /perfil/ |
+| T0788 | trayectoria | Universidad Nacional de Ingeniería | Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey. | /perfil/ |
+| T0789 | eje de diseño | Sobrio | Sobrio o Expresivo: 100 de 100 | /perfil/ |
+| T0790 | eje de diseño | Preciso | Preciso o Intuitivo: 9 de 100 | /perfil/ |
+| T0791 | eje de diseño | Técnico | Técnico o Poético: 51 de 100 | /perfil/ |
+| T0792 | eje de diseño | Silencioso | Silencioso o Manifiesto: 92 de 100 | /perfil/ |
+| T0793 | eje de diseño | Luminoso | Luminoso o Sombrío: 79 de 100 | /perfil/ |
+| T0794 | eje de diseño | Orden | Orden o Gesto: 78 de 100 | /perfil/ |
+| T0795 | eje de diseño | Futuro | Futuro o Tierra: 13 de 100 | /perfil/ |
+| T0796 | eje de diseño | Colectivo | Colectivo o De autor: 87 de 100 | /perfil/ |
+| T0797 | paso | Hallazgo en campo | Hallazgo en campo | /proyectos/edificio-bicameralidad/ |
+| T0798 | paso | Hallazgo en campo | Se identifica en obra una partida, un metrado o una condición que difiere de lo contratado. | /proyectos/edificio-bicameralidad/ |
+| T0799 | paso | Evidencia fotográfica | Evidencia fotográfica | /proyectos/edificio-bicameralidad/ |
+| T0800 | paso | Evidencia fotográfica | Se registra con fotografías georreferenciadas, para que cada hallazgo se pueda ubicar y comprobar. | /proyectos/edificio-bicameralidad/ |
+| T0801 | paso | Contraste con el proyecto | Contraste con el proyecto | /proyectos/edificio-bicameralidad/ |
+| T0802 | paso | Contraste con el proyecto | Se compara lo encontrado con los planos aprobados y se clasifica y cuantifica cada diferencia. | /proyectos/edificio-bicameralidad/ |
+| T0803 | paso | Metrado en BIM | Metrado en BIM | /proyectos/edificio-bicameralidad/ |
+| T0804 | paso | Metrado en BIM | Se modela y se mide la partida en el modelo, para dar respaldo a la cantidad. | /proyectos/edificio-bicameralidad/ |
+| T0805 | paso | APU y presupuesto | APU y presupuesto | /proyectos/edificio-bicameralidad/ |
+| T0806 | paso | APU y presupuesto | Se costea con análisis de precios unitarios y se arma el presupuesto del adicional. | /proyectos/edificio-bicameralidad/ |
+| T0807 | paso | Informe técnico | Informe técnico | /proyectos/edificio-bicameralidad/ |
+| T0808 | paso | Informe técnico | Se sustenta ante el comitente con un informe que reúne la evidencia, el metrado y el costo. | /proyectos/edificio-bicameralidad/ |
+| T0809 | correlación | Complejidad | Complejidad · r = −0.677 · explica 46 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0810 | correlación | Complejidad | Cuantos más elementos distintos hay en la imagen, menos se prefiere. Es el factor que más pesa: explica cerca  | /proyectos/paisaje-costero-tuquillo/ |
+| T0811 | correlación | Complejidad | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
+| T0812 | correlación | Área edificada | Área edificada · r = −0.673 · explica 45 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0813 | correlación | Área edificada | Cuanto más área construida se ve, menos se prefiere el paisaje. Junto con la complejidad, es uno de los dos fa | /proyectos/paisaje-costero-tuquillo/ |
+| T0814 | correlación | Área edificada | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
+| T0815 | correlación | Intervención humana | Intervención humana · r = −0.624 · explica 39 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0816 | correlación | Intervención humana | Movimiento de tierras, cercos, sombrillas y estacionamientos, sin contar edificios, también restan preferencia | /proyectos/paisaje-costero-tuquillo/ |
+| T0817 | correlación | Intervención humana | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
+| T0818 | correlación | Imaginabilidad | Imaginabilidad · r = −0.544 · explica 30 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0819 | correlación | Imaginabilidad | Las vistas que más se recuerdan son las más intervenidas, y son las menos preferidas: lo memorable no es lo pr | /proyectos/paisaje-costero-tuquillo/ |
+| T0820 | correlación | Imaginabilidad | negativa fuerte | /proyectos/paisaje-costero-tuquillo/ |
+| T0821 | correlación | Terreno natural | Terreno natural · r = +0.31 · explica 10 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0822 | correlación | Terreno natural | Es el atributo positivo más asociado a la preferencia, pero explica solo una décima parte. Asociación débil: p | /proyectos/paisaje-costero-tuquillo/ |
+| T0823 | correlación | Terreno natural | positiva débil | /proyectos/paisaje-costero-tuquillo/ |
+| T0824 | correlación | Cuerpo de agua | Cuerpo de agua · r = +0.276 · explica 8 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0825 | correlación | Cuerpo de agua | Más agua visible, algo más de preferencia. Explica menos del 10 %: asociación débil, no concluyente. | /proyectos/paisaje-costero-tuquillo/ |
+| T0826 | correlación | Cuerpo de agua | positiva débil | /proyectos/paisaje-costero-tuquillo/ |
+| T0827 | correlación | Terreno abierto | Terreno abierto · r = +0.249 · explica 6 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0828 | correlación | Terreno abierto | Asociación débil. Importa sobre todo por su relación inversa con el área construida: cuando una sube, la otra  | /proyectos/paisaje-costero-tuquillo/ |
+| T0829 | correlación | Terreno abierto | positiva débil | /proyectos/paisaje-costero-tuquillo/ |
+| T0830 | correlación | Vegetación | Vegetación · r = +0.054 · explica 0.3 % | /proyectos/paisaje-costero-tuquillo/ |
+| T0831 | correlación | Vegetación | Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, | /proyectos/paisaje-costero-tuquillo/ |
+| T0832 | correlación | Vegetación | sin relación | /proyectos/paisaje-costero-tuquillo/ |
+| T0833 | sesión | Sesión 1 | Introducción a Revit y estructura del proyecto arquitectónico | /proyectos/revit-i-oasis-studio/ |
+| T0834 | sesión | Sesión 1 | Configuración inicial del archivo, unidades, niveles y ejes. | /proyectos/revit-i-oasis-studio/ |
+| T0835 | sesión | Sesión 1 | Vistas básicas: plantas, cortes y 3D. | /proyectos/revit-i-oasis-studio/ |
+| T0836 | sesión | Sesión 1 | Navegación eficiente y primeros atajos. | /proyectos/revit-i-oasis-studio/ |
+| T0837 | sesión | Sesión 1 | Comprensión estructural del sistema, evitando el modelado prematuro: primero se entiende cómo piensa Revit. | /proyectos/revit-i-oasis-studio/ |
+| T0838 | sesión | Sesión 1 | El estudiante comprende la lógica base del programa y estructura correctamente un archivo arquitectónico desde | /proyectos/revit-i-oasis-studio/ |
+| T0839 | sesión | Sesión 2 | Muros y configuración espacial básica | /proyectos/revit-i-oasis-studio/ |
+| T0840 | sesión | Sesión 2 | Muros perimetrales e interiores de la vivienda. | /proyectos/revit-i-oasis-studio/ |
+| T0841 | sesión | Sesión 2 | Alturas y restricciones de los muros. | /proyectos/revit-i-oasis-studio/ |
+| T0842 | sesión | Sesión 2 | Revisión del proyecto con cortes automáticos. | /proyectos/revit-i-oasis-studio/ |
+| T0843 | sesión | Sesión 2 | Aprendizaje espacial y no gráfico: entender el proyecto en sección y volumen, no solo en planta. | /proyectos/revit-i-oasis-studio/ |
+| T0844 | sesión | Sesión 2 | El estudiante modela la envolvente básica del proyecto y comprende cómo las decisiones en planta afectan el es | /proyectos/revit-i-oasis-studio/ |
+| T0845 | sesión | Sesión 3 | Vanos y losas: construcción del espacio habitable | /proyectos/revit-i-oasis-studio/ |
+| T0846 | sesión | Sesión 3 | Inserción y ajuste de puertas y ventanas. | /proyectos/revit-i-oasis-studio/ |
+| T0847 | sesión | Sesión 3 | Losas de entrepiso y de techo. | /proyectos/revit-i-oasis-studio/ |
+| T0848 | sesión | Sesión 3 | Revisión espacial del proyecto en 3D. | /proyectos/revit-i-oasis-studio/ |
+| T0849 | sesión | Sesión 3 | Aprendizaje contextualizado: cada herramienta responde a una necesidad arquitectónica real. | /proyectos/revit-i-oasis-studio/ |
+| T0850 | sesión | Sesión 3 | El estudiante configura espacios habitables coherentes y empieza a leer su proyecto como un conjunto funcional | /proyectos/revit-i-oasis-studio/ |
+| T0851 | sesión | Sesión 4 | Lectura espacial y coordinación del proyecto | /proyectos/revit-i-oasis-studio/ |
+| T0852 | sesión | Sesión 4 | Importación de un plano DWG como referencia. | /proyectos/revit-i-oasis-studio/ |
+| T0853 | sesión | Sesión 4 | Correcciones a partir de cortes y vistas 3D. | /proyectos/revit-i-oasis-studio/ |
+| T0854 | sesión | Sesión 4 | Organización del navegador de proyecto. | /proyectos/revit-i-oasis-studio/ |
+| T0855 | sesión | Sesión 4 | Retroalimentación visual: usar el modelo para tomar decisiones arquitectónicas informadas. | /proyectos/revit-i-oasis-studio/ |
+| T0856 | sesión | Sesión 4 | El estudiante usa Revit como herramienta de control espacial y de coordinación básica del proyecto. | /proyectos/revit-i-oasis-studio/ |
+| T0857 | sesión | Sesión 5 | Circulación vertical y cubiertas | /proyectos/revit-i-oasis-studio/ |
+| T0858 | sesión | Sesión 5 | Escaleras con criterios arquitectónicos. | /proyectos/revit-i-oasis-studio/ |
+| T0859 | sesión | Sesión 5 | Ajuste de niveles y conexiones verticales. | /proyectos/revit-i-oasis-studio/ |
+| T0860 | sesión | Sesión 5 | Cubiertas simples y corrección de conflictos. | /proyectos/revit-i-oasis-studio/ |
+| T0861 | sesión | Sesión 5 | Resolución de problemas: se enfrentan de forma guiada las herramientas más complejas del software. | /proyectos/revit-i-oasis-studio/ |
+| T0862 | sesión | Sesión 5 | El estudiante resuelve la circulación vertical y completa la volumetría general del proyecto. | /proyectos/revit-i-oasis-studio/ |
+| T0863 | sesión | Sesión 6 | Documentación arquitectónica básica | /proyectos/revit-i-oasis-studio/ |
+| T0864 | sesión | Sesión 6 | Acotado, textos y etiquetas. | /proyectos/revit-i-oasis-studio/ |
+| T0865 | sesión | Sesión 6 | Organización de vistas para presentación. | /proyectos/revit-i-oasis-studio/ |
+| T0866 | sesión | Sesión 6 | Hojas con planos arquitectónicos. | /proyectos/revit-i-oasis-studio/ |
+| T0867 | sesión | Sesión 6 | Práctica profesional: claridad, legibilidad y orden. | /proyectos/revit-i-oasis-studio/ |
+| T0868 | sesión | Sesión 6 | El estudiante produce un set básico de planos arquitectónicos correctamente organizados. | /proyectos/revit-i-oasis-studio/ |
+| T0869 | sesión | Sesión 7 | Integración final y cierre del proyecto | /proyectos/revit-i-oasis-studio/ |
+| T0870 | sesión | Sesión 7 | Revisión integral del proyecto. | /proyectos/revit-i-oasis-studio/ |
+| T0871 | sesión | Sesión 7 | Ajustes finales del modelo y de los planos. | /proyectos/revit-i-oasis-studio/ |
+| T0872 | sesión | Sesión 7 | Presentación del proyecto completo. | /proyectos/revit-i-oasis-studio/ |
+| T0873 | sesión | Sesión 7 | Aprendizaje integrador: se consolida lo trabajado sesión a sesión en un solo resultado coherente. | /proyectos/revit-i-oasis-studio/ |
+| T0874 | sesión | Sesión 7 | El estudiante entrega un proyecto arquitectónico básico, técnicamente coherente y documentado en Revit. | /proyectos/revit-i-oasis-studio/ |
+| T0875 | modelo | gocta-1b | Módulo 1B | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/#gocta-1b |
+| T0876 | modelo | gocta-1b | Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modela | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/#gocta-1b |
+| T0877 | crédito | gocta-1b | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/#gocta-1b |
+| T0878 | modelo | gocta-1b | 2,181 elementos · 130 tipos · 6 niveles | /bim/#gocta-1b y /proyectos/gocta-andes-lodge/#gocta-1b |
+| T0879 | modelo | gocta-1a | Módulo 1A | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/#gocta-1a |
+| T0880 | modelo | gocta-1a | Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo F | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/#gocta-1a |
+| T0881 | crédito | gocta-1a | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/#gocta-1a |
+| T0882 | modelo | gocta-1a | 1,546 elementos · 161 tipos · 6 niveles | /bim/#gocta-1a y /proyectos/gocta-andes-lodge/#gocta-1a |
+| T0883 | modelo | hotel-tucan | Hotel Tucán Suites | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/#hotel-tucan |
+| T0884 | modelo | hotel-tucan | Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y m | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/#hotel-tucan |
+| T0885 | crédito | hotel-tucan | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/#hotel-tucan |
+| T0886 | modelo | hotel-tucan | 2,394 elementos · 76 tipos · 6 niveles | /bim/#hotel-tucan y /proyectos/hotel-tucan-suites/#hotel-tucan |
+| T0887 | modelo | pumarrinri-mod3a | Módulo 3A | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-mod3a |
+| T0888 | modelo | pumarrinri-mod3a | Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-mod3a |
+| T0889 | crédito | pumarrinri-mod3a | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-mod3a |
+| T0890 | modelo | pumarrinri-mod3a | 752 elementos · 65 tipos · 4 niveles | /bim/#pumarrinri-mod3a y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-mod3a |
+| T0891 | modelo | pumarrinri-banos | Baños de recepción | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-banos |
+| T0892 | modelo | pumarrinri-banos | Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera. | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-banos |
+| T0893 | crédito | pumarrinri-banos | Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-banos |
+| T0894 | modelo | pumarrinri-banos | 709 elementos · 55 tipos · 3 niveles | /bim/#pumarrinri-banos y /proyectos/pumarrinri-amazon-lodge/#pumarrinri-banos |
+| T0895 | modelo | plantilla-jjcc | Plantilla estructural LOD 300 | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/#plantilla-jjcc |
+| T0896 | modelo | plantilla-jjcc | Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que q | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/#plantilla-jjcc |
+| T0897 | crédito | plantilla-jjcc | Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/#plantilla-jjcc |
+| T0898 | modelo | plantilla-jjcc | 1,799 elementos · 49 tipos · 3 niveles | /bim/#plantilla-jjcc y /proyectos/plantilla-estructural-lod-300/#plantilla-jjcc |
+| T0899 | modelo | casa-violeta | Casa Violeta | /bim/#casa-violeta y /proyectos/casa-violeta/#casa-violeta |
+| T0900 | modelo | casa-violeta | Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno | /bim/#casa-violeta y /proyectos/casa-violeta/#casa-violeta |
+| T0901 | crédito | casa-violeta | Proyecto y modelo: Alexander Antúnez, 2022 | /bim/#casa-violeta y /proyectos/casa-violeta/#casa-violeta |
+| T0902 | modelo | casa-violeta | 88 elementos · 38 tipos · 2 niveles | /bim/#casa-violeta y /proyectos/casa-violeta/#casa-violeta |
+| T0903 | modelo | casa-h | Casa H | /bim/#casa-h y /proyectos/casa-h/#casa-h |
+| T0904 | modelo | casa-h | Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distri | /bim/#casa-h y /proyectos/casa-h/#casa-h |
+| T0905 | crédito | casa-h | Proyecto y modelo: Alexander Antúnez, 2024 | /bim/#casa-h y /proyectos/casa-h/#casa-h |
+| T0906 | modelo | casa-h | 424 elementos · 63 tipos · 6 niveles | /bim/#casa-h y /proyectos/casa-h/#casa-h |
+| T0907 | modelo | casa-nilo | Casa Nilo | /bim/#casa-nilo y /proyectos/casa-nilo/#casa-nilo |
+| T0908 | modelo | casa-nilo | Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y | /bim/#casa-nilo y /proyectos/casa-nilo/#casa-nilo |
+| T0909 | crédito | casa-nilo | Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ | /bim/#casa-nilo y /proyectos/casa-nilo/#casa-nilo |
+| T0910 | modelo | casa-nilo | 804 elementos · 76 tipos · 6 niveles | /bim/#casa-nilo y /proyectos/casa-nilo/#casa-nilo |
+| T0911 | modelo | mastil-2 | Mástil 2 | /bim/#mastil-2 y /proyectos/mastil-2/#mastil-2 |
+| T0912 | modelo | mastil-2 | Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo d | /bim/#mastil-2 y /proyectos/mastil-2/#mastil-2 |
+| T0913 | crédito | mastil-2 | Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación | /bim/#mastil-2 y /proyectos/mastil-2/#mastil-2 |
+| T0914 | modelo | mastil-2 | 841 elementos · 50 tipos · 7 niveles | /bim/#mastil-2 y /proyectos/mastil-2/#mastil-2 |
+| T0915 | interacción | main.js | No se pudo cargar el visor 3D | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0916 | interacción | main.js | AOZ Arquitectos | interacción del gráfico |
+| T0917 | interacción | main.js | Bienestudio Arquitectura | interacción del gráfico |
+| T0918 | interacción | main.js | Universidad Nacional de Ingeniería | interacción del gráfico |
+| T0919 | interacción | main.js | Haz clic o toca la imagen para volver a verla entera | interacción del gráfico |
+| T0920 | interacción | main.js | Recorre el dibujo con el cursor o el dedo. | interacción del gráfico |
+| T0921 | interacción | main.js | de 12, con evidencia fotográfica georreferenciada. | interacción del gráfico |
+| T0922 | interacción | main.js | Metrado contractual: es la base, 100. | interacción del gráfico |
+| T0923 | interacción | main.js | Metrado ejecutado, validado con el as-built modelado en BIM: 168.1 sobre esa base de 100. | interacción del gráfico |
+| T0924 | interacción | main.js | Lo ejecutado superó al contrato en 68.1 %. El as-built modelado sustentó la diferencia y se aprobaron los adic | interacción del gráfico |
+| T0925 | interacción | main.js | de 197 puntos verificados en campo. | retirado: Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza. |
+| T0926 | interacción | main.js | de 197, contrastado con el proyecto aprobado. | interacción del gráfico |
+| T0927 | interacción | main.js | m² controlados. Cada celda es 1 m². | interacción del gráfico |
+| T0928 | interacción | main.js | Asistencia de diseño | interacción del gráfico |
+| T0929 | interacción | main.js | Quisiera consultarte por un encargo. | interacción del gráfico |
+| T0930 | interacción | main.js | Plazo previsto: | interacción del gráfico |
+| T0931 | interacción | main.js | Asunto copiado | interacción del gráfico |
+| T0932 | interacción | main.js | Mensaje copiado | interacción del gráfico |
+| T0933 | interacción | main.js | Correo copiado | interacción del gráfico |
+| T0934 | interacción | main.js | Ventana abierta | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0935 | interacción | main.js | Consultarme sobre esto | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
+| T0936 | interacción | main.js | de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape. | interacción del gráfico |
+| T0937 | interacción | main.js | Área edificada | interacción del gráfico |
+| T0938 | interacción | main.js | Intervención humana | interacción del gráfico |
+| T0939 | interacción | main.js | Terreno natural | interacción del gráfico |
+| T0940 | interacción | main.js | Cuerpo de agua | interacción del gráfico |
+| T0941 | interacción | main.js | Terreno abierto | interacción del gráfico |
+| T0942 | interacción | main.js | Lectura espacial | interacción del gráfico |
+| T0943 | interacción | main.js | Escaleras y cubiertas | interacción del gráfico |
+| T0944 | interacción | main.js | Criterio pedagógico: | retirado: Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado. |
+| T0945 | interacción | main.js | lo que se logra | interacción del gráfico |
+| T0946 | interacción | bim.js | Modelo de información BIM | interacción del gráfico |
+| T0947 | interacción | bim.js | Modelo de diseño | interacción del gráfico |
+| T0948 | interacción | bim.js | Fase de creación | interacción del gráfico |
+| T0949 | interacción | bim.js | Código de montaje | interacción del gráfico |
+| T0950 | interacción | bim.js | Propiedades del IFC · | interacción del gráfico |
+| T0951 | interacción | bim.js | arrastra las flechas para cortar | interacción del gráfico |
+| T0952 | interacción | bim.js | Elementos en el IFC | interacción del gráfico |
+| T0953 | interacción | bim.js | Tipos de elemento | interacción del gráfico |
+| T0954 | interacción | bim.js | Peso del modelo | interacción del gráfico |
+| T0955 | interacción | bim.js | El IFC no trae terreno: el visor muestra una base neutra | interacción del gráfico |
+| T0956 | interacción | bim.js | Mostrar todos los niveles | interacción del gráfico |
+| T0957 | interacción | bim.js | Nueva construcción | interacción del gráfico |
+| T0958 | interacción | bim.js | Con tipo definido | interacción del gráfico |
+| T0959 | interacción | bim.js | Con material nombrado | interacción del gráfico |
+| T0960 | interacción | bim.js | Con fase de obra | interacción del gráfico |
+| T0961 | interacción | bim.js | Con cantidades | interacción del gráfico |
+| T0962 | interacción | bim.js | Propiedades por elemento | interacción del gráfico |
+| T0963 | interacción | bim.js | Medido sobre los | interacción del gráfico |
+| T0964 | interacción | bim.js | elementos del IFC, tal como salió de Revit. «Cantidades» cuenta los elementos con volumen, área o longitud. | interacción del gráfico |
+| T0965 | interacción | bim.js | Esta exportación ( | interacción del gráfico |
+| T0966 | interacción | bim.js | tipos más, con | interacción del gráfico |
+| T0967 | interacción | bim.js | elementos (terreno aparte). | interacción del gráfico |
+| T0968 | interacción | bim.js | No se pudo cargar el modelo 3D | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |

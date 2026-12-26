@@ -6,6 +6,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 |---|---|---|---|---|---|
 | 1 | 1 | `9ba9ac0` | Rechazada | 6.8 | 6.83 (califica la versión publicada de referencia) |
 | 1 | 2 | `badbd3b` | Rechazada | 8.1 | 6.90 (califica la versión publicada de referencia) |
+| 1 | 3 | `85a160b` | Rechazada | 8.6 | 6.90 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -31,4 +32,16 @@ Codex dio por resueltas E1-04, E1-05 y E1-06. Las demás siguieron abiertas:
 | E1-02 | media | 82 pies de ampliación mal contados; se perdía la asociación entre foto y descripción | Atendida: 45 ampliaciones leídas de `data-lb`, con ruta, título, descripción y proyecto |
 | E1-03 | media | Tuquillo y Perfil figuraban como migrados sin estarlo | Atendida: estudio, lectura, presentación, modalidades y coordinación viven en `contenido/`; `docs/auditoria/trazabilidad.md` da el destino de los 944 elementos |
 | E1-07 | media | Los modelos de proyectos no publicados seguían en el catálogo | Atendida: el catálogo sale de los proyectos publicados; páginas, modelos, imágenes exclusivas y registro quedan fuera de la salida. `node tools/sitio/prueba.mjs` lo comprueba con un privado y un borrador |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
+
+## Etapa 1 · Iteración 3
+
+Codex dio por resueltas E1-02, E1-03 y E1-07. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-01 | alta | El comparador aceptaba perder el crédito de Gocta 1B dentro de la ficha que comparte con el 1A, y «Proyectos DMD» en una sola de las dos obras. Algunos datos quedaban atribuidos a otra obra | Atendida: cada dato conserva el proyecto del panel del que se extrajo; los modelos se buscan dentro de su bloque, en la biblioteca y en la ficha; los relacionados no prueban contenido propio. Tres controles negativos nuevos |
+| E1-10 | media | La ruta, el título y la descripción de una ampliación se comprobaban por separado: intercambiar dos fotografías pasaba | Atendida: ruta, título y descripción se comprueban juntos en el mismo elemento; lo mismo con la ruta y el texto alternativo. Tres controles negativos nuevos |
+| E1-11 | alta | El filtro de publicación no cubría referencias transversales: el Método, la portada, los enlaces de coordinación y las anclas antiguas | Atendida: los proyectos declaran `activos` y `modelo3d`; coordinación y anclas se resuelven contra lo publicado; `DEPENDENCIAS` detiene la compilación si falta La Huaraca o Pumarrinri. La prueba corre cuatro simulaciones y revisa que ningún enlace o archivo quede roto |
+| E1-12 | baja | El conteo de archivos reservados repetía rutas y el plan citaba tres controles | Atendida: lista sin repeticiones y solo con archivos existentes (15 en el caso de Gocta y Casa Nilo); plan actualizado |
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |

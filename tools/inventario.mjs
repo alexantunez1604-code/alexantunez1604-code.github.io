@@ -17,10 +17,14 @@ const EN_LINEA = /<\/?(b|i|em|strong|a|cite|br)\b[^>]*>/g;
 const sinCodigo = (h) => h.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "");
 
 const attr = (tag, a) => tag.match(new RegExp(`\\b${a}="([^"]*)"`))?.[1] || "";
+/* Paneles de la versión anterior que pertenecen a un proyecto concreto: sus datos conservan ese origen */
+const PANEL = { "ob-alpes": "alpes-2", "ob-lagunas": "las-lagunas", "ob-tiendas": "tiendas-3a", "ob-monte": "monte-alegre", "ac-revit": "revit-i-oasis-studio", "ac-crea": "creatividad-01-faua-uni", "ac-esan": "maestria-esan", "c-inv": "paisaje-costero-tuquillo" };
+const CORTE = /(?=<section\b|<(?:div|button)\b[^>]*\bid="(?:obt?-(?:alpes|lagunas|tiendas|monte)|ac[bp]-(?:revit|crea|esan)|c-inv|c-lam)")/;
 function delHtml(html) {
-  const out = [], secciones = sinCodigo(html).split(/(?=<section\b)/); let id = "cabecera";
+  const out = [], secciones = sinCodigo(html).split(CORTE); let sec = "cabecera", id = sec;
   for (const s of secciones) {
-    id = s.match(/^<section[^>]*id="([^"]+)"/)?.[1] || id;      // las secciones internas heredan el contexto de la ventana que las contiene
+    const n = s.match(/^<section[^>]*?\bid="([^"]+)"/)?.[1], q = s.match(/^<(?:div|button)[^>]*?\bid="([^"]+)"/)?.[1];
+    if (n) id = sec = n; else if (q) id = sec + "/" + (PANEL[q.replace(/^obt-/, "ob-").replace(/^ac[bp]-/, "ac-")] || q);      // las secciones internas heredan el contexto de la ventana que las contiene
     for (const m of s.matchAll(/<img\b[^>]*>/g)) if (attr(m[0], "alt")) out.push(["alternativo", id, norm(attr(m[0], "alt")), { activo: attr(m[0], "src") }]);
     for (const m of s.matchAll(/<[a-z]+\b[^>]*\bdata-lb="[^"]*"[^>]*>/g)) out.push(["ampliación", id, norm(attr(m[0], "data-t")), { activo: attr(m[0], "data-lb"), detalle: norm(attr(m[0], "data-d")) }]);
     for (const t of s.replace(EN_LINEA, " ").split(/<[^>]+>/)) { const n = norm(t); if (n.length > 2) out.push(["texto", id, n]); }
@@ -68,16 +72,19 @@ const DESTINO = {
   "w-diseno": ["perfil/", ""], "w-concursos": ["proyectos/", ...P("alameda-central-uni", "nuevo-pabellon-faua", "paisaje-costero-tuquillo")], "w-docencia": ["proyectos/", ...P("creatividad-01-faua-uni", "maestria-esan", "revit-i-oasis-studio")]
 };
 function destinos(e) {
+  const propio = Object.values(PANEL).find((p) => e.contexto.endsWith("/" + p)); if (propio) return { alguna: P(propio) };
   if (e.proyecto) return e.proyecto === "perfil: cuaderno" ? { alguna: ["perfil/"] } : /^inicio|^sitio/.test(e.proyecto) ? { alguna: [""] } : e.contexto === "metodo" ? { alguna: ["", ...P("la-huaraca")] } : /bx-/.test(e.activo) ? { alguna: ["bim/"] } : { alguna: P(e.proyecto) };
   if (e.tipo === "trayectoria" || e.tipo === "eje de diseño") return { alguna: ["perfil/"] };
   if (e.tipo === "paso") return { alguna: P("edificio-bicameralidad") };
   if (e.tipo === "correlación") return { alguna: P("paisaje-costero-tuquillo") };
   if (e.tipo === "sesión") return { alguna: P("revit-i-oasis-studio") };
-  if (e.tipo === "modelo" || e.tipo === "crédito") return { exigir: [`bim/#${e.contexto}`, ...P(MODELOS[e.contexto])] };
-  return { alguna: DESTINO[e.contexto] || ["*"] };
+  if (e.tipo === "modelo" || e.tipo === "crédito") return { exigir: [`bim/#${e.contexto}`, `${P(MODELOS[e.contexto])[0]}#${e.contexto}`] };
+  return { alguna: DESTINO[e.contexto.split("/")[0]] || ["*"] };
 }
 const VISIBLE = /\b(?:alt|data-t|data-d|data-l|data-c|data-n|data-x|data-k|aria-label|placeholder|content)="([^"]*)"/g;
-const bolsaDe = (h) => { const s = sinCodigo(h); return [clave(s.replace(/<[^>]+>/g, " ")), ...[...s.matchAll(VISIBLE)].map((m) => clave(m[1]))].join("\u0001"); };
+/* lo que una página dice de otro proyecto (relacionados, navegación) no prueba su propio contenido */
+const ajeno = /<aside class="sec rel"[\s\S]*?<\/aside>|<nav\b[\s\S]*?<\/nav>/g;
+const bolsaDe = (h) => { const s = sinCodigo(h).replace(ajeno, ""); return [clave(s.replace(/<[^>]+>/g, " ")), ...[...s.matchAll(VISIBLE)].map((m) => clave(m[1]))].join("\u0001"); };
 function leerDist(dir) {
   const html = {}, js = []; const ver = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) ver(p); else if (/\.html$/.test(f)) html[path.relative(dir, p).replace(/\\/g, "/").replace(/index\.html$/, "")] = fs.readFileSync(p, "utf8"); else if (/\.(js|css)$/.test(f)) js.push(fs.readFileSync(p, "utf8")); } }; ver(dir);
   return { html, js: js.join("\n") };
@@ -86,13 +93,19 @@ function comparar(dir, { html, js }, silencio) {
   const B = JSON.parse(fs.readFileSync(path.join(AUD, "inventario-base.json"), "utf8")), fx = path.join(AUD, "excepciones.json"), X = fs.existsSync(fx) ? JSON.parse(fs.readFileSync(fx, "utf8")) : { textos: [], activos: [] };
   const pag = Object.fromEntries(Object.entries(html).map(([r, h]) => [r, bolsaDe(h)]));
   for (const m of (html["bim/"] || "").matchAll(/<a\b[^>]*data-slug="([^"]+)"[\s\S]*?<\/a>/g)) pag[`bim/#${m[1]}`] = bolsaDe(m[0]);     // cada modelo se comprueba dentro de su propia tarjeta
+  for (const [r, h] of Object.entries(html)) for (const m of h.matchAll(/<article\b[^>]*data-modelo="([^"]+)"[\s\S]*?<\/article>/g)) pag[`${r}#${m[1]}`] = bolsaDe(m[0]);     // y dentro de su bloque en la ficha
+  /* asociaciones indivisibles por página: ruta + texto alternativo, y ruta + título + descripción de una ampliación */
+  const ruta = (u) => u.replace(/^\//, "").replace(/-(640|1200)\.webp$/, ".webp"), par = Object.fromEntries(Object.entries(html).map(([r, h]) => { const c = sinCodigo(h).replace(ajeno, ""), P = new Set();
+    for (const m of c.matchAll(/<img\b[^>]*>/g)) P.add(["alternativo", ruta(attr(m[0], "src")), clave(attr(m[0], "alt"))].join("\u0001"));
+    for (const m of c.matchAll(/<[a-z]+\b[^>]*\bdata-lb="[^"]*"[^>]*>/g)) P.add(["ampliación", ruta(attr(m[0], "data-lb")), clave(attr(m[0], "data-t")), clave(attr(m[0], "data-d"))].join("\u0001"));
+    return [r, P]; }));
   const codigo = clave(js), todas = Object.keys(pag), todo = Object.values(html).join("\n") + js;
   const motivoT = new Map(X.textos.flatMap((g) => g.textos.map((t) => [clave(t), g.motivo]))), motivoA = new Map(X.activos.flatMap((g) => g.rutas.map((r) => [r, g.motivo])));
   const faltan = [], traza = [], justificados = [], repartidos = [], eq = new Map((X.repartidos || []).map((q) => [clave(q.texto), q])), usados = new Set();
   for (const e of B.elementos) {
     const D = destinos(e), en = (t) => { const k = clave(t); return D.exigir ? D.exigir.every((r) => pag[r]?.includes(k)) : (D.alguna[0] === "*" ? todas : D.alguna).some((r) => pag[r]?.includes(k)); };
     const partes = [e.texto, e.detalle].filter(Boolean), k = clave(e.texto);
-    if (e.tipo === "interacción" ? codigo.includes(k) || todas.some((r) => pag[r].includes(k)) : partes.every(en)) { traza.push([e, D.exigir ? D.exigir.map((x) => "/" + x).join(" y ") : e.tipo === "interacción" ? "interacción del gráfico" : "/" + (D.alguna[0] === "*" ? todas : D.alguna).find((x) => partes.every((t) => pag[x]?.includes(clave(t))))]); continue; }
+    if (e.tipo === "interacción" ? codigo.includes(k) || todas.some((r) => pag[r].includes(k)) : e.activo ? (D.alguna[0] === "*" ? Object.keys(par) : D.alguna).some((r) => par[r]?.has([e.tipo, ruta(e.activo), k, ...(e.tipo === "ampliación" ? [clave(e.detalle)] : [])].join("\u0001"))) : partes.every(en)) { traza.push([e, D.exigir ? D.exigir.map((x) => "/" + x).join(" y ") : e.tipo === "interacción" ? "interacción del gráfico" : "/" + (D.alguna[0] === "*" ? todas : D.alguna).find((x) => partes.every((t) => pag[x]?.includes(clave(t))))]); continue; }
     /* frase resumen que se repartió en campos: solo se acepta si cada parte está en la página indicada */
     const q = eq.get(k); if (q && q.partes.every((t) => (q.en === "código" ? codigo : pag[q.en] || "").includes(clave(t)))) { repartidos.push(e); traza.push([e, q.en === "código" ? "interacción del gráfico" : `/${q.en}, en ${q.partes.length} campos`]); continue; }
     if (motivoT.has(k)) { justificados.push(e); traza.push([e, "retirado: " + motivoT.get(k)]); usados.add(k); } else faltan.push({ ...e, donde: (D.exigir || D.alguna).map((r) => "/" + r).join(", "), otra: todas.filter((r) => pag[r].includes(k)), codigo: codigo.includes(k) });
@@ -127,6 +140,12 @@ else if (modo === "prueba") {
     ["el crédito en la ficha de Hotel Tucán, aunque siga en la biblioteca", (M) => { const r = "proyectos/hotel-tucan-suites/"; M.html[r] = sin(M.html[r], gocta); }, (e) => e.tipo === "crédito" && e.contexto === "hotel-tucan"],
     ["un dato que solo queda en el JavaScript", (M) => { const t = "Titulación en proceso: proyecto arquitectónico sensible al paisaje en Tuquillo, Huarmey."; for (const r in M.html) M.html[r] = sin(M.html[r], t); M.js += t; }, (e) => e.tipo === "trayectoria" && e.codigo],
     ["el pie de una fotografía", (M) => { const r = "proyectos/las-lagunas/"; M.html[r] = sin(M.html[r], "Piscina de la casa 1"); }, (e) => e.tipo === "ampliación" && /ob-lag-3/.test(e.activo)],
+    ["el crédito de Gocta 1B en la ficha que comparte con el 1A", (M) => { const r = "proyectos/gocta-andes-lodge/"; M.html[r] = M.html[r].replace(/<article\b[^>]*data-modelo="gocta-1b"[\s\S]*?<\/article>/, (t) => sin(t, gocta)); }, (e) => e.tipo === "crédito" && e.contexto === "gocta-1b"],
+    ["«Proyectos DMD» solo en Monte Alegre", (M) => { const r = "proyectos/monte-alegre/"; M.html[r] = sin(M.html[r], "Proyectos DMD"); }, (e) => e.contexto.endsWith("/monte-alegre")],
+    ["«Proyectos DMD» solo en Tiendas 3A", (M) => { const r = "proyectos/tiendas-3a/"; M.html[r] = sin(M.html[r], "Proyectos DMD"); }, (e) => e.contexto.endsWith("/tiendas-3a")],
+    ["nada, pero se intercambian las rutas de dos fotografías ampliadas", (M) => { const r = "proyectos/las-lagunas/", x = 'data-lb="/img/ob-lag-3.webp"', y = 'data-lb="/img/ob-lag-4.webp"'; M.html[r] = M.html[r].split(x).join("\u0002").split(y).join(x).split("\u0002").join(y); }, (e) => e.tipo === "ampliación" && /ob-lag-[34]/.test(e.activo)],
+    ["el vínculo de ampliación de una fotografía", (M) => { const r = "proyectos/las-lagunas/"; M.html[r] = sin(M.html[r], 'data-lb="/img/ob-lag-3.webp"'); }, (e) => e.tipo === "ampliación" && /ob-lag-3/.test(e.activo)],
+    ["nada, pero se intercambian dos textos alternativos", (M) => { const r = "proyectos/las-lagunas/"; const l = [...M.html[r].matchAll(/<img\b[^>]*src="\/img\/ob-lag-[34]\.webp"[^>]*>/g)].map((m) => m[0].match(/alt="[^"]*"/)[0]); M.html[r] = M.html[r].split(l[0]).join("\u0002").split(l[1]).join(l[0]).split("\u0002").join(l[1]); }, (e) => e.tipo === "alternativo" && /ob-lag-[34]/.test(e.activo)],
     ["la explicación del metrado sobre base 100", (M) => { M.js = sin(M.js, "168.1 sobre esa base de 100"); }, (e) => e.tipo === "interacción"]
   ];
   for (const [n, quitar, es] of casos) { const M = { html: { ...D.html }, js: D.js }; quitar(M); const f = comparar(arg, M, true).faltan.filter((e) => !previo.has(e.id)), ok = f.some(es); bien &&= ok; console.log(`${ok ? "detectado" : "NO DETECTADO"} · se retira ${n} → ${f.map((e) => e.id + " " + e.tipo).join(", ") || "nada"}`); }

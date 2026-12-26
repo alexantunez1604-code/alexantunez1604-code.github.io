@@ -3,7 +3,7 @@ import "../css/portada.css";
 import { $, quieto as reduce } from "./comun.js";
 export function portada3d(){
   var stage=$('h3stage');if(!stage)return;
-  var cv=$('h3cv'),view=$('h3view'),rail=$('xrail'),knob=$('xknob'),fillEl=$('xfill'),lvEl=$('xlv'),barEl=$('xbar'),tip=$('h3tip'),ov=document.querySelector('.hx-ov'),H=null,v=0,lis=[];
+  var cv=$('h3cv'),view=$('h3view'),rail=$('xrail'),knob=$('xknob'),fillEl=$('xfill'),lvEl=$('xlv'),barEl=$('xbar'),tip=$('h3tip'),ov=document.querySelector('.hx-ov'),H=null,v=0,lis=[],usada=false;
 
   /* sin WebGL, sin aceleración gráfica o con el ahorro de datos activo queda la imagen fija */
   function off(){stage.classList.add('off');if(barEl)barEl.hidden=true}
@@ -15,7 +15,7 @@ export function portada3d(){
     knob.style.bottom='calc('+(x*100).toFixed(2)+'% - 8px)';fillEl.style.height=(x*100).toFixed(2)+'%';
     rail.setAttribute('aria-valuenow',Math.round(x*100));
     barEl.classList.toggle('open',x>.05);ov.classList.toggle('xo',x>.05);
-    if(fromUser)barEl.classList.remove('nudge');
+    if(fromUser)usada=true;
     if(H)H.setExplode(x);
   }
   function fromY(y){var r=rail.getBoundingClientRect();return 1-(y-r.top)/r.height}
@@ -48,16 +48,23 @@ export function portada3d(){
       });
       H.on(function(s){
         if(s.focus!==undefined){lis.forEach(function(li,j){li.classList.toggle('f',s.focus===j);li.classList.toggle('dim',s.focus!==null&&s.focus!==j)});barEl.classList.toggle('foc',s.focus!==null)}
-        if(s.intro==='done'){barEl.classList.add('ready');if(!reduce&&v<.01)barEl.classList.add('nudge')}
       });
       return H.load('/models/pumarrinri-modulo.glb');
     }).then(function(){
-      stage.classList.add('on');H.render();
+      H.render();stage.classList.add('on');   /* mismo encuadre que la imagen fija: el cambio no se nota */
       barEl.classList.add('show');
-      H.intro();
-      if(v>0)H.setExplode(v);
+      if(v>0)H.setExplode(v);else if(!reduce)setTimeout(muestra,1500);
     }).catch(function(e){console.warn('modelo 3D no disponible',e);off()});
   }
+  /* una sola vez, si nadie tocó la barra: el modelo se abre un tercio y se cierra, para mostrar que se puede despiezar */
+  function muestra(){
+    var t0=performance.now(),D=3600;
+    requestAnimationFrame(function paso(t){
+      if(usada)return;var k=(t-t0)/D;if(k>=1){setV(0);return}
+      setV(Math.max(0,.36*Math.sin(Math.PI*Math.max(0,k))));requestAnimationFrame(paso);
+    });
+  }
+  view.addEventListener('pointerdown',function(){usada=true});
   /* se carga después de pintar la portada, para que el texto aparezca primero */
   var go=function(){setTimeout(start,reduce?200:120)};
   if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});

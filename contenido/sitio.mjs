@@ -16,7 +16,11 @@ export const DISCIPLINAS = ["Arquitectura", "Diseño", "BIM", "Obra", "Gestión 
 export const TIPOLOGIAS = ["Vivienda", "Hotelería", "Equipamiento", "Comercial", "Paisaje y urbanismo", "Formación"];
 export const NATURALEZAS = ["Proyecto propio", "Colaboración profesional", "Experiencia de obra", "Propuesta presentada a concurso", "Investigación", "Modelo de muestra", "Docencia"];
 
-/* Enlaces de la versión anterior, de una sola página */
+/* Experiencias de páginas generales que dependen de un proyecto. Si ese proyecto deja de estar publicado, la compilación
+   se detiene: hay que decidir qué ocupa su lugar antes de publicar. */
+export const DEPENDENCIAS = [["la-huaraca", "el Método del inicio"], ["pumarrinri-amazon-lodge", "el modelo 3D de la portada"]];
+
+/* Enlaces de la versión anterior, de una sola página. Si un destino no está publicado, llevan al archivo */
 export const ANCLAS = {
   bim: "/bim/", biblioteca: "/bim/", visor: "/bim/#visor", modalidades: "/bim/#modalidades", "coord-bim": "/bim/#coord-bim",
   obra: "/archivo/?disciplina=obra", presupuestos: "/proyectos/edificio-bicameralidad/", diseno: "/perfil/#criterio",
@@ -49,10 +53,11 @@ export const MODALIDADES = [
   ["Desde cero","Armé modelos con el detalle que necesita quien construye",["Modelado en Revit de proyectos y de lo construido","Levantamiento 3D de edificaciones existentes","Metrados que salen del propio modelo"]],
   ["Integrándome a un modelo en marcha","Coordiné con los especialistas sobre lo que ya existía",["Detección de incompatibilidades entre especialidades","Propuesta de soluciones constructivas con los especialistas","Formación de practicantes y reducción de retrabajos"]]
 ];
+/* tema, descripción y proyecto donde ocurrió: la fila solo aparece si el proyecto está publicado */
 export const COORDINACION = [
-  ["Modelo central en la nube","Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.",["Edificio de la Bicameralidad","/proyectos/edificio-bicameralidad/"]],
+  ["Modelo central en la nube","Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.","edificio-bicameralidad"],
   ["Interferencias validadas en campo","Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra."],
-  ["As-built de cuatro viviendas","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ.",["Las Lagunas","/proyectos/las-lagunas/"]]
+  ["As-built de cuatro viviendas","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ.","las-lagunas"]
 ];
 
 export const SERVICIOS = {

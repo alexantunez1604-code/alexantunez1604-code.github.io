@@ -1,6 +1,6 @@
 /* Portada: el modelo del Módulo 3A ocupa la escena y el nombre, el rol y los accesos quedan sobre papel limpio */
 .hx{position:relative;height:clamp(540px,calc(86svh - var(--cab)),860px);overflow:hidden;background:linear-gradient(var(--papel) 0%,var(--hoja-2) 100%)}
-.hx-stage{position:absolute;inset:0 0 0 22%}
+.hx-stage{position:absolute;inset:0 0 0 24%}
 .hx-view{position:absolute;inset:0}
 .hx-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .5s}
 .hx-stage.on .hx-poster{opacity:0}
@@ -27,7 +27,6 @@
 .hx-rail:hover .hx-knob,.hx-rail:focus-visible .hx-knob{border-color:var(--acento)}
 .hx-rail:focus-visible .hx-line{background:var(--tinta)}
 .hx-bar.drag .hx-knob{background:var(--acento);border-color:var(--acento);transform:scale(1.15)}
-.hx-bar.nudge .hx-knob{animation:hxnudge 1.6s ease-in-out .5s 2}
 .hx-hint{position:absolute;right:46px;top:50%;margin:0;font-size:var(--fs-m);color:var(--tinta-2);writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);transition:opacity .4s;white-space:nowrap}
 .hx-bar.open .hx-hint{opacity:0}
 .hx-lv{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;justify-content:space-around;align-items:flex-end;text-align:right;opacity:0;transform:translateX(8px);transition:opacity .45s,transform .45s;pointer-events:none}
@@ -59,4 +58,3 @@
   .hx-lv li.f button em{display:inline}
 }
 @media (max-width:400px){.hx-cta .bot{flex:1 1 100%}}
-@keyframes hxnudge{0%,100%{transform:translateY(0)}40%{transform:translateY(-34px)}60%{transform:translateY(-34px)}}

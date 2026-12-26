@@ -26,10 +26,11 @@ Documento de trabajo del rediseño. Rama: `rediseno/archivo-tectonico`. La versi
 | H06 | `main.js` escribe 0 en cada cifra y la cuenta hasta su valor, cada vez que entra en pantalla |
 | H09 | El bloque queda fijado durante 5 × 750 px de desplazamiento; además Lenis intercepta la rueda en todo el sitio |
 
-**Inventario.** `node tools/inventario.mjs base 35300b9` lee la versión publicada desde git y guarda en `docs/auditoria/inventario-base.json` 944 elementos de contenido con identificador, tipo y contexto: textos por sección, textos alternativos, pies de ampliación y los datos que `main.js` y `bimreg.js` arman al ejecutarse (trayectoria, ocho ejes con su valor, seis pasos, ocho correlaciones con coeficiente y lectura, siete sesiones, diez modelos con crédito y cifras). También clasifica los 145 activos de `public/`: originales, 72 variantes con su original, miniaturas, diez `.bim`, el `.glb` de portada e iconos, cada uno con su proyecto y su uso.
+**Inventario.** `node tools/inventario.mjs base 35300b9` lee la versión publicada desde git y guarda en `docs/auditoria/inventario-base.json` 968 elementos de contenido con identificador, tipo y contexto: textos por sección, textos alternativos, pies de ampliación y los datos que `main.js` y `bimreg.js` arman al ejecutarse (trayectoria, ocho ejes con su valor, seis pasos, ocho correlaciones con coeficiente y lectura, siete sesiones, diez modelos con crédito y cifras). También clasifica los 145 activos de `public/`: originales, 72 variantes con su original, miniaturas, diez `.bim`, el `.glb` de portada e iconos, cada uno con su proyecto y su uso.
 
 - `node tools/inventario.mjs comparar dist` busca cada elemento en el sitio compilado y termina con error si falta alguno. Las ausencias aceptadas se escriben con su motivo en `docs/auditoria/excepciones.json`.
-- `node tools/inventario.mjs prueba dist` quita una sesión, un coeficiente y un crédito y comprueba que los tres se detectan.
+- `node tools/inventario.mjs prueba dist` altera el sitio de trece maneras (quita sesiones, coeficientes, créditos y pies, e intercambia rutas y textos alternativos entre fotografías) y comprueba que todas se detectan.
+- `node tools/sitio/prueba.mjs` compila con proyectos ocultos y comprueba que no quedan archivos, enlaces ni datos suyos, y que una dependencia obligatoria detiene la compilación.
 - Cada elemento se busca en la página que le corresponde; un modelo, en su tarjeta de la biblioteca y en la ficha de su proyecto. Lo que solo queda en el JavaScript cuenta como ausente, salvo los textos que un gráfico escribe al consultarlo.
 
 **Mediciones de referencia** (`base-mediciones.json`, compilación exacta de `35300b9`, Chrome sin ventana, servidor local con gzip, siete segundos por página).

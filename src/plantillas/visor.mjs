@@ -14,7 +14,7 @@ export const visor = () => `<div class="bxs" id="bxs">
           <span class="bxsa"><button class="bxb sm" type="button" id="bxsGo">Ver ficha</button><button class="bxb sm" type="button" id="bxsX" aria-label="Quitar selección">Quitar</button></span>
         </div>
         <div class="bxhud">
-          <span class="tech bxhint" id="bxHint">arrastra para girar · toca un elemento</span>
+          <span class="tech bxhint" id="bxHint">Arrastra para girar · toca un elemento</span>
           <span class="bxhb"><button class="bxb" type="button" id="bxR" aria-pressed="true">Giro automático</button><button class="bxb" type="button" id="bxX">Reiniciar vista</button><button class="bxb" type="button" id="bxF" aria-pressed="false">Girar con un dedo</button></span>
         </div>
       </div>

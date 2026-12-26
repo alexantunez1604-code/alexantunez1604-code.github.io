@@ -15,6 +15,8 @@ export default {
   datos: [["12 m", "de alto"], ["3 t", "de acero"], ["1.5 meses", "del encargo al montaje"]],
   portada: { src: "puck-obra-1.webp", alt: "Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela.", encuadre: "50% 35%", pie: "Solo la estructura roja corresponde a este proyecto." },
   relacionados: ["pumarrinri-amazon-lodge", "gocta-andes-lodge", "alameda-central-uni"],
+  /* imágenes que usa el Método (src/plantillas/metodo.mjs) y que pertenecen a este proyecto */
+  activos: ["puck-boceto.webp", "puck-modelo.webp", "puck-lamina-a05.webp", "puck-det03.webp", "puck-det05.webp", "puck-obra-1.webp", "puck-obra-2.webp", "puck-obra-3.webp"],
   bloques: [
     { tipo: "metodo" },
     { tipo: "ficha", titulo: "El encargo", filas: [

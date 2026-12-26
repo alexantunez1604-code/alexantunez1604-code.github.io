@@ -46,4 +46,4 @@ Cada registro vive en `contenido/proyectos/<identificador>.mjs` y se publica en 
 
 ## Estado de la migración
 
-Migrado y comprobado: los 944 elementos y los 145 activos de la referencia. El destino de cada uno está en `docs/auditoria/trazabilidad.md`; las ausencias aceptadas y su motivo, en `docs/auditoria/excepciones.json`. El estudio de Tuquillo está en su registro (bloques `ficha`, `correlaciones` y `lectura`); la presentación de Perfil, las modalidades y la coordinación BIM, en `contenido/sitio.mjs`.
+Migrado y comprobado: los 968 elementos y los 145 activos de la referencia. El destino de cada uno está en `docs/auditoria/trazabilidad.md`; las ausencias aceptadas y su motivo, en `docs/auditoria/excepciones.json`. El estudio de Tuquillo está en su registro (bloques `ficha`, `correlaciones` y `lectura`); la presentación de Perfil, las modalidades y la coordinación BIM, en `contenido/sitio.mjs`.

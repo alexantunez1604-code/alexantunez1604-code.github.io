@@ -168,8 +168,15 @@ html:not(.js) :is(.fil,.res .vis){display:none}
 .bg header{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px var(--cal);margin-bottom:var(--e3)}
 .bg h3{grid-column:span 5;font-size:var(--fs-h4)}
 .bg header p{grid-column:7/-1;color:var(--tinta-2)}
-.bls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4) var(--cal)}
-.bg:last-of-type .bls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--e4) var(--cal)}
+.bls li{grid-column:span 2}
+.bg-inf li:nth-child(-n+2){grid-column:span 3}
+.bg-mue{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--cal)}
+.bg-mue header{grid-column:span 4;display:block;margin:0}
+.bg-mue header p{margin-top:12px}
+.bg-mue .bls{grid-column:7/-1;display:block}
+.bg-dis .bls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bg-dis li{grid-column:auto}
 .bl{display:block;text-decoration:none}
 .bl img{width:100%;aspect-ratio:3/2;object-fit:cover;outline:0 solid var(--acento);outline-offset:-1px}
 .bl span{display:block;padding-top:10px}
@@ -217,7 +224,11 @@ html:not(.js) :is(.fil,.res .vis){display:none}
   .aa-t,.aa-l,.per-t,.per-d,.pr-i,.pr-t,.fh-t,.fh-r,.fd-d,.fd-c,.mo-i,.mo-t,.pe-h h1,.pe-t,.con-t,.enc,.bg h3,.bg header p,.fil-b,.fil-s,.fil-d{grid-column:1/-1!important;order:0!important;grid-row:auto}
   .aa-l,.per-d,.pe-t,.enc,.fd-c,.fh-r{margin-top:var(--e4)}
   .fre li.fre li,.fre li:nth-child(n){grid-column:1/-1}
-  .gal,.gal:has(>:nth-child(4):last-child),.lam,.lam:has(>:nth-child(3):last-child),[data-vista=galeria],.bls,.bg:last-of-type .bls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal,.gal:has(>:nth-child(4):last-child),.lam,.lam:has(>:nth-child(3):last-child),[data-vista=galeria]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bls,.bg-dis .bls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bls li,.bg-inf li:nth-child(-n+2){grid-column:auto}
+  .bg-mue{display:block}
+  .bg-mue .bls{margin-top:var(--e3)}
   .tra article,.tres{grid-template-columns:1fr}
   .ar a{grid-template-columns:minmax(0,1fr) auto}
   .ar-n{grid-column:1/-1}
@@ -230,7 +241,7 @@ html:not(.js) :is(.fil,.res .vis){display:none}
   .fil-d div,.fil-d{overflow:visible}
   .fil-d button{min-height:44px;padding-inline:13px}
   .gal,.lam,.gal:has(>:nth-child(4):last-child),.lam:has(>:nth-child(3):last-child),[data-vista=galeria],.pasos,.ses-c{grid-template-columns:minmax(0,1fr)}
-  .bls,.bg:last-of-type .bls{gap:var(--e3) 14px}
+  .bls,.bg-dis .bls{gap:var(--e3) 14px}
   .ses-c{padding-left:0}
   .dias{grid-template-columns:repeat(6,minmax(0,1fr))}
   .enc-2{grid-template-columns:1fr}

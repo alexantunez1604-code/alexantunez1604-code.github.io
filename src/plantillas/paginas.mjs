@@ -4,8 +4,9 @@ import { bloques, foto, figura } from "./bloques.mjs";
 import { metodo } from "./metodo.mjs";
 import { visor } from "./visor.mjs";
 
-const cab = (titulo, texto) => `<header class="ph"><div class="ancho ph-f"><h1>${titulo}</h1>${si(texto, `<p>${texto}</p>`)}</div></header>`;
+const cab = (titulo, texto) => `<header class="pg"><div class="ancho pg-f"><h1>${titulo}</h1>${si(texto, `<p>${texto}</p>`)}</div></header>`;
 const destacados = (D) => D.proyectos.filter((p) => p.destacado).sort((a, b) => a.destacado - b.destacado);
+const letras = (n) => ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"][n] || String(n), mayus = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (n) => Number(n).toLocaleString("en-US");
 const cuenta = (D, campo) => { const c = new Map(); D.proyectos.forEach((p) => [p[campo]].flat().filter(Boolean).forEach((v) => c.set(v, (c.get(v) || 0) + 1))); return c; };
 
@@ -59,7 +60,8 @@ export function inicio(D) {
 
 <section class="pano" id="paisaje" aria-label="Render de paisaje"><figure><div class="pf">${img({ src: "tq-panorama.webp", alt: "Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al fondo, con el trazo a línea superpuesto." }, { sizes: "(max-width:600px) 267vw, (max-width:1000px) 148vw, 100vw" })}</div>
   <figcaption class="ancho"><span class="frase">Primero el lugar.</span><span>Render de paisaje</span></figcaption></figure></section>
-<div id="contacto">${cierre()}</div>` });
+<div id="contacto">${cierre()}</div>
+<script type="application/json" id="anclas">${JSON.stringify(D.ANCLAS)}</script>` });
 }
 
 /* ---------- proyectos: la selección ---------- */
@@ -100,6 +102,8 @@ ${cab("Archivo", "Todo el trabajo publicado, en un solo índice.")}
 /* ---------- ficha de proyecto ---------- */
 export function ficha(p, D) {
   const i = D.proyectos.indexOf(p), sig = D.proyectos[(i + 1) % D.proyectos.length], rel = p.relacionados.map((s) => D.proyectos.find((x) => x.slug === s)), esM = p.bloques.some((b) => b.tipo === "metodo");
+  /* las cifras que ya desarrolla un bloque de la ficha no se repiten arriba */
+  const ya = p.bloques.flatMap((b) => (b.cifras || []).map((c) => c.valor)), sueltos = esM ? [] : p.datos.filter(([v]) => !ya.includes(v));
   const datos = [["Lugar", p.lugar], ["Fecha", p.periodo?.etiqueta], ["Disciplinas", p.disciplinas.join(", ")], ["Tipología", p.tipologia], ["Naturaleza", p.naturaleza], ["Estado", p.estado], ["Cargo", p.participacion?.cargo], ["Participación", p.participacion?.alcance]].filter((x) => x[1]);
   return pagina(D, { ruta: `/proyectos/${p.slug}/`, titulo: p.titulo, actual: "/proyectos/", clase: "p-ficha", js: "ficha", descripcion: p.resumen, migas: [["Inicio", "/"], ["Proyectos", "/proyectos/"], [p.titulo]], cuerpo: `
 <article>
@@ -111,7 +115,7 @@ export function ficha(p, D) {
 <figure class="fp${si(!p.portada.src, " tj-d")}">${p.portada.src ? `<button type="button" class="ft-b" ${amp({ titulo: p.titulo, detalle: p.portada.pie || p.subtitulo, ...p.portada })} aria-label="Ampliar la imagen principal">${portada(p, D, { sizes: "(max-width:1440px) 92vw, 1320px", eager: true })}</button>` : portada(p, D)}${si(p.portada.pie || p.portada.rotulo, `<figcaption>${esc(p.portada.pie || p.portada.rotulo)}</figcaption>`)}</figure>
 <div class="fd rej"><dl class="dl fd-d">${datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
 ${si(p.creditos.length, `<div class="fd-c"><h2>Créditos</h2><dl class="dl">${p.creditos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`)}</div>
-${si(p.datos.length, `<ul class="fn">${p.datos.map(([v, t]) => `<li><b>${esc(v)}</b><span>${esc(t)}</span></li>`).join("")}</ul>`)}
+${si(sueltos.length, `<ul class="fn">${sueltos.map(([v, t]) => `<li><b>${esc(v)}</b><span>${esc(t)}</span></li>`).join("")}</ul>`)}
 ${si(esM, () => `<section class="metodo fm" id="metodo"><header class="st"><h2>Cinco etapas</h2><p>Del boceto a la estructura montada.</p></header>${metodo()}</section>`)}
 ${bloques(p, D)}
 </div>
@@ -126,31 +130,31 @@ export function bim(D) {
   const reg = Object.fromEntries(D.proyectos.flatMap((p) => p.bloques.flatMap((b) => (b.slugs || []).map((s) => [s, p]))));
   const li = (m) => `<li><a class="bl" href="/bim/?modelo=${m.slug}#visor" data-slug="${m.slug}" data-k="${KIND[m.g]}" data-t="${esc(m.title + (m.g === "inf" ? " · " + m.proj : ""))}" data-l="${esc(m.lede)}" data-c="${esc(m.credit)}" data-o="${esc(`${m.app} → ${m.schema}`)}" data-n="${N(m.n)}" data-s="${N(m.shown)}" data-y="${N(m.types)}" data-v="${m.levels}" data-kb="${m.kb}" data-p="/proyectos/${reg[m.slug].slug}/">
     <img src="/img/bx-${m.slug}.webp" width="640" height="420" alt="Vista 3D del modelo ${esc(m.title)} (${esc(m.proj)}), coloreado por sistemas${m.g === "dis" ? "" : " constructivos"}." loading="lazy" decoding="async"><span><b>${esc(m.title)}</b><small>${esc(m.proj)}</small><em>${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</em></span></a></li>`;
-  return pagina(D, { ruta: "/bim/", titulo: "Biblioteca BIM", actual: "/archivo/", clase: "p-bim", js: "bim-pagina", descripcion: "Diez modelos de Revit para recorrer en 3D: sistemas, niveles, materiales, fases, fichas de elemento, metrados, calidad del IFC y cortes.", migas: [["Inicio", "/"], ["Archivo", "/archivo/"], ["Biblioteca BIM"]], cuerpo: `
-${cab("Biblioteca BIM", "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha. Aquí se pueden recorrer diez, en 3D.")}
+  return pagina(D, { ruta: "/bim/", titulo: "Biblioteca BIM", actual: "/archivo/", clase: "p-bim", js: "bim-pagina", descripcion: mayus(letras(M.length)) + " modelos de Revit para recorrer en 3D: sistemas, niveles, materiales, fases, fichas de elemento, metrados, calidad del IFC y cortes.", migas: [["Inicio", "/"], ["Archivo", "/archivo/"], ["Biblioteca BIM"]], cuerpo: `
+${cab("Biblioteca BIM", "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha. Aquí se pueden recorrer " + letras(M.length) + ", en 3D.")}
 <div class="ancho">
 <section class="vz" id="visor" aria-label="Visor de modelos"><div class="bxv" id="bxv" data-estado="ficha">
 ${visor().replace('<div class="bxload"', `<div class="bxp0" id="bxp0"><img id="bxImg" src="/img/cub-${M[0].slug}.webp" width="1600" height="1200" alt="Vista del modelo ${esc(M[0].title)}"><div class="bxp0-c"><p id="bxAviso" role="status" hidden></p><button class="bot bot-c" type="button" id="bxAbrir">Recorrer en 3D</button><small id="bxPeso"></small></div></div>\n        <div class="bxload off"`)}
 </div>
 <p class="cap" id="bxCred"></p></section>
-<section class="bib" id="biblioteca" aria-labelledby="t-bib"><h2 class="vh" id="t-bib">Modelos</h2>${G.map((g) => { const ms = M.filter((m) => m.g === g); return `<section class="bg"><header><h3>${D.grupos[g][0]}</h3><p>${D.grupos[g][1]}</p></header><ul class="bls">${ms.map(li).join("")}</ul></section>`; }).join("")}</section>
+<section class="bib" id="biblioteca" aria-labelledby="t-bib"><h2 class="vh" id="t-bib">Modelos</h2>${G.map((g) => { const ms = M.filter((m) => m.g === g); return `<section class="bg bg-${g}"><header><h3>${D.grupos[g][0]}</h3><p>${D.grupos[g][1]}</p></header><ul class="bls">${ms.map(li).join("")}</ul></section>`; }).join("")}</section>
 <p class="cap bib-n">Los modelos se exportaron de Revit a IFC y se comprimieron para la web. Las cifras salen del propio archivo IFC, y la pestaña Calidad muestra qué tan completa está la información de cada modelo.</p>
 <section class="blo" id="modalidades"><div class="blo-t"><h2>Modalidades de trabajo</h2></div><div class="blo-c dos">
   ${D.MODALIDADES.map(([t, l, i]) => `<div><h3>${t}</h3><p class="lead">${l}</p><ul class="lis">${i.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>
 <section class="blo" id="coord-bim"><div class="blo-t"><h2>Coordinación sobre el modelo</h2></div><div class="blo-c"><dl class="dl">
-${D.COORDINACION.map(([t, d, e]) => `<div><dt>${t}</dt><dd>${d}${si(e, () => ` <a href="${e[1]}">${e[0]}</a>`)}</dd></div>`).join("")}</dl></div></section>
+${D.COORDINACION.map(([t, d, e]) => `<div><dt>${t}</dt><dd>${d}${si(e, () => ` <a href="/proyectos/${e}/">${esc(D.proyectos.find((p) => p.slug === e).titulo)}</a>`)}</dd></div>`).join("")}</dl></div></section>
 </div>${cierre("Cuéntame qué modelo necesitas", "Desde cero o integrándome a uno en marcha.", "Modelado y coordinación BIM")}` });
 }
 
 /* ---------- perfil ---------- */
 export function perfil(D) {
   return pagina(D, { ruta: "/perfil/", titulo: "Perfil", actual: "/perfil/", clase: "p-perfil", js: "perfil", descripcion: "Alexander Antúnez, bachiller en Arquitectura por la UNI: criterio, trayectoria en estudios y obras, formación y certificaciones.", migas: [["Inicio", "/"], ["Perfil"]], cuerpo: `
-<header class="ph"><div class="ancho rej pe-h"><h1>${D.PRESENTACION.titulo}</h1><div class="pe-t">
+<header class="pg"><div class="ancho rej pe-h"><h1>${D.PRESENTACION.titulo}</h1><div class="pe-t">
   ${D.PRESENTACION.parrafos.map((t, i) => `<p${si(!i, ' class="lead"')}>${t}</p>`).join("\n  ")}
   <p class="epi">«${D.PRESENTACION.epigrafe[0]}» <span>${D.PRESENTACION.epigrafe[1]}, <i>${D.PRESENTACION.epigrafe[2]}</i></span></p></div></div></header>
 <div class="ancho">
 <section class="blo"><div class="blo-t"><h2>Cómo trabajo</h2></div><div class="blo-c"><dl class="dl">${D.PRINCIPIOS.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>
-<section class="blo" id="trayectoria"><div class="blo-t"><h2>Trayectoria</h2></div><div class="blo-c tra">${[...D.TRAYECTORIA].reverse().map((j) => `<article><header><h3>${j.r}</h3><p>${j.n}</p><p class="tj-m">${j.sub}</p></header><ul class="lis">${j.pts.map((t) => `<li>${t}</li>`).join("")}</ul></article>`).join("")}</div></section>
+<section class="blo" id="trayectoria"><div class="blo-t"><h2>Trayectoria</h2></div><div class="blo-c tra">${[...D.TRAYECTORIA].reverse().sort((a, b) => /Universidad/.test(a.n) - /Universidad/.test(b.n)).map((j) => `<article><header><h3>${j.r}</h3><p>${j.n}</p><p class="tj-m">${j.sub}</p></header><ul class="lis">${j.pts.map((t) => `<li>${t}</li>`).join("")}</ul></article>`).join("")}</div></section>
 <section class="blo blo-a" id="criterio"><div class="blo-t"><h2>Criterio de diseño</h2><p>Así ubico mi criterio en ocho ejes. Cada eje va de un polo al otro; el punto marca dónde me ubico.</p></div><div class="blo-c rej2">
   <ul class="tens in" id="tens">${D.EJES.map(([a, b, v]) => `<li class="ten"><span aria-hidden="true">${a}</span><i aria-hidden="true"><b style="left:${Math.max(4, Math.min(96, v))}%"></b></i><span aria-hidden="true">${b}</span><em class="vh">${a} o ${b}: ${v} de 100</em></li>`).join("")}</ul>
   ${figura({ figura: "diseno", cifra: "3 formatos", rotulo: "Dibujo para entender el lugar", leyenda: ["Croquis a mano", "Observaciones", "Tablero con tecnígrafo"] })}</div></section>

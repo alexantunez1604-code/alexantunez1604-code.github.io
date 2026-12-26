@@ -1,7 +1,6 @@
 /* Biblioteca BIM. La ficha, la imagen y el crédito de cada modelo están siempre; el visor 3D se abre solo cuando se pide
    y, si no puede iniciar, la ficha sigue ahí con la opción de reintentar. */
 import "../css/visor.css";
-import "@fontsource/barlow-condensed/latin-600.css";
 import { $, todos, quieto } from "./comun.js";
 const caja = $("bxv"), enlaces = todos(".bl"), por = Object.fromEntries(enlaces.map((a) => [a.dataset.slug, a])), abrir = $("bxAbrir"), aviso = $("bxAviso");
 let actual = null, api = null, cargando = false;
