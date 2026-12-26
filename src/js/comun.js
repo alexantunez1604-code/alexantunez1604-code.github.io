@@ -6,7 +6,6 @@ import "@fontsource/barlow/latin-400.css";
 import "@fontsource/barlow/latin-500.css";
 import "../css/base.css";
 import "../css/paginas.css";
-import "../css/muestra.css";
 import "../css/ampliar.css";
 
 export const $ = (id) => document.getElementById(id);

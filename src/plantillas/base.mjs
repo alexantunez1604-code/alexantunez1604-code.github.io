@@ -12,7 +12,7 @@ export function img(f, { sizes = "100vw", eager = false, clase = "" } = {}) {
 /* Atributos para abrir la imagen ampliada */
 export const amp = (f) => `data-lb="/img/${f.src}" data-t="${esc(f.titulo || f.rotulo || "")}" data-d="${esc(f.detalle || f.pie || "")}"`;
 
-export function pagina(D, { ruta, titulo, descripcion, clase, js, cuerpo, actual, migas, noindex }) {
+export function pagina(D, { ruta, titulo, descripcion, clase, js, cuerpo, actual, migas, noindex, social }) {
   const S = D.SITIO, url = S.url + ruta, tit = titulo ? `${titulo} · ${S.nombre}` : `${S.nombre} · ${S.cargo}`, des = descripcion || S.descripcion;
   const ld = [{ "@context": "https://schema.org", "@type": "Person", name: S.completo, alternateName: S.nombre, jobTitle: S.cargo, description: S.descripcion, url: S.url + "/", address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" }, alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Nacional de Ingeniería" } }];
   if (migas) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: migas.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: S.url + (u || ruta) })) });
@@ -36,10 +36,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${esc(tit)}">
 <meta property="og:description" content="${esc(des)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${S.url}/og.png">
+<meta property="og:image" content="${S.url}${social ? social[0] : "/og.png"}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Alexander Antúnez, coordinador BIM y de obra. Lima, Perú. Del trazo a lo construido.">
+<meta property="og:image:alt" content="${social ? esc(social[1]) : "Alexander Antúnez, coordinador BIM y de obra. Lima, Perú. Del trazo a lo construido."}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script>document.documentElement.classList.add("js")</script>

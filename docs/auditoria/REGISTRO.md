@@ -216,3 +216,16 @@ La nota bajó de 9.3 a 8.9: Codex amplió sus simulaciones. Dio por resueltas E2
 | E2-27 | baja | Matriz de puntos con diez filas fijas | Atendida antes de su etapa |
 | E2-28 | baja | «Contractual = ejecutado» podía leerse como resultado | Atendida: «Base contractual, antes del adicional» |
 | E2-09 a E2-14 | baja | Ver iteraciones 1 a 3 | Corresponden a las etapas 3 a 6 |
+
+## Paquete A · etapas 3 y 4 (sin auditar)
+La auditoría 2/7 (`416ea94`) no llegó a hacerse el 26 de diciembre de 2026: Codex alcanzó su límite de uso. La etapa 2 sigue **sin aprobar**. Con autorización del dueño, el trabajo visual avanzó mientras tanto; al renovarse el uso se repite primero la auditoría 2/7 y se vuelve a avanzar solo con aprobación.
+
+El dueño aprobó la muestra (portada, ficha de Gocta y panel del Archivo, `a6a951e`) y pidió llevarla al resto. Cambios, pendientes de verificación externa:
+- Tres ejes (columnas 1, 5 y 9), un solo espacio entre secciones y cifras alineadas en todas las páginas.
+- E2-09: autoría, cargo o participación y fecha en el encabezado de las 20 fichas.
+- E2-12: miniaturas BIM claras, en color al señalarlas o abrirlas; una por fila en celular.
+- E2-13: imagen para compartir y texto alternativo propios de cada proyecto (`tools/og.mjs`).
+- La matriz de 197 puntos tapaba su texto entre 621 y 900 px; corregida y con prueba.
+- Archivo: el panel reemplaza a la miniatura; tipología, naturaleza y estado se leen en él y siguen en la lista para lectores de pantalla.
+
+Quedan para el paquete B: E2-10, E2-11 y E2-14.

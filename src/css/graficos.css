@@ -1,5 +1,5 @@
 /* Gráficos dibujados con los datos del proyecto. El valor final se ve siempre */
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4) var(--cal)}
 .nums:has(>:only-child){grid-template-columns:minmax(0,1fr)}
 .num{min-width:0;padding-top:16px;border-top:1px solid var(--tinta)}
 .num strong{font:500 var(--fs-h2)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
@@ -76,7 +76,7 @@
 .oxa-g i{display:grid;place-items:center;aspect-ratio:1/1;border:1px solid var(--tinta);background:var(--hoja);font-style:normal;font-weight:600;font-size:var(--fs-cap);color:var(--tinta);font-variant-numeric:tabular-nums;transition:background-color .25s,color .25s,border-color .25s}
 .oxa-g i.hv{background:var(--acento);border-color:var(--acento);color:var(--blanco)}
 @media (max-width:900px){
-  .viz{height:136px}
+  .viz:not(.v-dre){height:136px}
 }
 @media (max-width:620px){
   .cscale{grid-template-columns:minmax(0,1fr) 56px;display:none}

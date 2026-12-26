@@ -1,4 +1,5 @@
 /* Páginas del sitio. Cada función devuelve el HTML completo. */
+import fs from "node:fs";
 import { esc, slug, si, img, amp, pagina, portada, tarjeta, linea, cierre } from "./base.mjs";
 import { bloques, foto, figura } from "./bloques.mjs";
 import { metodo } from "./metodo.mjs";
@@ -19,7 +20,7 @@ export function inicio(D) {
   const caj = con.filter(hojas).sort((a, b) => (a.destacado || 99) - (b.destacado || 99)).slice(0, 2).map((p) => ({ titulo: p.titulo, laminas: hojas(p) }));
   /* composición: anchos distintos por fila, según el formato de cada imagen */
   const cl = ["s8", "s4", "s4", "s8", "s8", "s4"], sz = { s8: "(max-width:800px) 92vw, 62vw", s4: "(max-width:800px) 92vw, 62vw", s7: "(max-width:800px) 92vw, 56vw", s5: "(max-width:800px) 92vw, 40vw", s6: "(max-width:800px) 92vw, 48vw" };
-  return pagina(D, { ruta: "/", clase: "p-inicio m3", js: "inicio", cuerpo: `
+  return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
 <section class="hero hx" aria-label="Presentación">
   <figure class="hx-stage" id="h3stage"><div class="hx-view" id="h3view">
     <img class="hx-poster" src="/img/hero-3d.webp" width="1600" height="1000" fetchpriority="high" alt="Módulo 3A del ${esc(`${pum.titulo}, ${pum.frases.habitaciones}: ${pum.frases.terreno}`)}, con cubierta a dos aguas y un camino de acceso.">
@@ -111,20 +112,22 @@ export function ficha(p, D) {
   const i = D.proyectos.indexOf(p), sig = D.proyectos[(i + 1) % D.proyectos.length], rel = p.relacionados.map((s) => D.proyectos.find((x) => x.slug === s)), esM = p.bloques.some((b) => b.tipo === "metodo");
   /* las cifras que ya desarrolla un bloque de la ficha no se repiten arriba */
   const ya = p.bloques.flatMap((b) => (b.cifras || []).map((c) => c.valor)), sueltos = esM ? [] : p.datos.filter(([v]) => !ya.includes(v));
-  const datos = [["Lugar", p.lugar], ["Fecha", p.periodo?.etiqueta], ["Disciplinas", p.disciplinas.join(", ")], ["Tipología", p.tipologia], ["Naturaleza", p.naturaleza], ["Estado", p.estado], ["Cargo", p.participacion?.cargo], ["Participación", p.participacion?.alcance]].filter((x) => x[1]);
-  /* MUESTRA de la etapa 3: solo Gocta, a la espera de aprobación. Al aplicarla a todas, «m» desaparece */
-  const m = p.slug === "gocta-andes-lodge", dl = (l, c) => `<dl class="${c}">${l.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
-  return pagina(D, { ruta: `/proyectos/${p.slug}/`, titulo: p.titulo, actual: "/proyectos/", clase: m ? "p-ficha m3" : "p-ficha", js: "ficha", descripcion: p.resumen, migas: [["Inicio", "/"], ["Proyectos", "/proyectos/"], [p.titulo]], cuerpo: `
+  /* encabezado: quién lo hizo, con qué participación y cuándo; si faltan datos, se completa con lugar y naturaleza. Lo demás va bajo la imagen */
+  const par = p.participacion || {}, propio = p.creditos.some((c) => c[1].includes(D.SITIO.nombre)), cabeza = [...p.creditos, ...(par.cargo ? [["Cargo", par.cargo]] : !propio && par.alcance ? [["Participación", par.alcance]] : [])];
+  if (p.periodo?.etiqueta) cabeza.push(["Fecha", p.periodo.etiqueta]);
+  for (const x of [["Lugar", p.lugar], ["Naturaleza", p.naturaleza]]) if (cabeza.length < 3 && x[1]) cabeza.push(x);
+  const resto = [["Lugar", p.lugar], ["Disciplinas", p.disciplinas.join(", ")], ["Tipología", p.tipologia], ["Naturaleza", p.naturaleza], ["Estado", p.estado], ["Participación", par.alcance]].filter((x) => x[1] && !cabeza.some((c) => c[0] === x[0]));
+  const dl = (l, c) => { const n = l.filter((x) => c !== "fd-m" || x[0] !== "Participación").length; return `<dl class="${c}" style="--n:${Math.max(3, n)}">${l.map(([a, b]) => `<div${c === "fd-m" && a === "Participación" ? ' class="an"' : b.length > 34 ? ' class="lg"' : ""}><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`; };
+  return pagina(D, { ruta: `/proyectos/${p.slug}/`, titulo: p.titulo, actual: "/proyectos/", clase: "p-ficha", js: "ficha", descripcion: p.resumen, social: fs.existsSync(new URL(`../../public/img/og-${p.slug}.jpg`, import.meta.url)) ? [`/img/og-${p.slug}.jpg`, p.portada.alt] : null, migas: [["Inicio", "/"], ["Proyectos", "/proyectos/"], [p.titulo]], cuerpo: `
 <article>
 <header class="fh"><div class="ancho rej">
   <div class="fh-t"><p class="migas"><a href="/archivo/" id="volver">Archivo</a></p><h1>${esc(p.titulo)}</h1><p class="fh-s">${esc(p.subtitulo)}</p></div>
   <p class="fh-r lead">${esc(p.resumen)}</p>
-  ${si(m, () => dl([...p.creditos, ["Fecha", p.periodo?.etiqueta]].filter((x) => x[1]), "fh-a"))}
+  ${dl(cabeza, "fh-a")}
 </div></header>
 <div class="ancho">
 <figure class="fp${si(!p.portada.src, " tj-d")}">${p.portada.src ? `<button type="button" class="ft-b" ${amp({ titulo: p.titulo, detalle: p.portada.pie || p.subtitulo, ...p.portada })} aria-label="Ampliar la imagen principal">${portada(p, D, { sizes: "(max-width:1440px) 92vw, 1320px", eager: true })}</button>` : portada(p, D)}${si(p.portada.pie || p.portada.rotulo, `<figcaption>${esc(p.portada.pie || p.portada.rotulo)}</figcaption>`)}</figure>
-${m ? dl(datos.filter(([a]) => a !== "Fecha"), "fd-m") : `<div class="fd rej"><dl class="dl fd-d">${datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-${si(p.creditos.length, `<div class="fd-c"><h2>Créditos</h2><dl class="dl">${p.creditos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`)}</div>`}
+${dl(resto, "fd-m")}
 ${si(sueltos.length, `<ul class="fn">${sueltos.map(([v, t]) => `<li><b>${esc(v)}</b><span>${esc(t)}</span></li>`).join("")}</ul>`)}
 ${si(esM, () => `<section class="metodo fm" id="metodo"><header class="st"><h2>Cinco etapas</h2><p>Del boceto a la estructura montada.</p></header>${metodo(p)}</section>`)}
 ${bloques(p, D)}
@@ -139,7 +142,7 @@ export function bim(D) {
   const G = ["inf", "mue", "dis"], M = Object.values(D.modelos), KIND = { inf: "Modelo de información BIM", mue: "Plantilla de muestra", dis: "Modelo de diseño" };
   const reg = Object.fromEntries(D.proyectos.flatMap((p) => p.bloques.flatMap((b) => (b.slugs || []).map((s) => [s, p]))));
   const li = (m) => `<li><a class="bl" href="/bim/?modelo=${m.slug}#visor" data-slug="${m.slug}" data-k="${KIND[m.g]}" data-t="${esc(m.title + (m.g === "inf" ? " · " + m.proj : ""))}" data-l="${esc(m.lede)}" data-c="${esc(m.credit)}" data-o="${esc(`${m.app} → ${m.schema}`)}" data-n="${N(m.n)}" data-s="${N(m.shown)}" data-y="${N(m.types)}" data-v="${m.levels}" data-kb="${m.kb}" data-p="/proyectos/${reg[m.slug].slug}/">
-    <img src="/img/bx-${m.slug}.webp" width="640" height="420" alt="Vista 3D del modelo ${esc(m.title)} (${esc(m.proj)}), coloreado por sistemas${m.g === "dis" ? "" : " constructivos"}." loading="lazy" decoding="async"><span><b>${esc(m.title)}</b><small>${esc(m.proj)}</small><em>${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</em></span></a></li>`;
+    <span class="bl-i"><img src="/img/bx-${m.slug}.webp" width="640" height="420" alt="Vista 3D del modelo ${esc(m.title)} (${esc(m.proj)}), coloreado por sistemas${m.g === "dis" ? "" : " constructivos"}." loading="lazy" decoding="async">${img({ src: `cub-${m.slug}.webp`, alt: "" }, { sizes: m.g === "mue" ? "(max-width:900px) 92vw, 62vw" : "(max-width:620px) 92vw, 46vw" })}</span><span class="bl-t"><b>${esc(m.title)}</b><small>${esc(m.proj)}</small><em>${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</em></span></a></li>`;
   return pagina(D, { ruta: "/bim/", titulo: "Biblioteca BIM", actual: "/archivo/", clase: "p-bim", js: "bim-pagina", descripcion: mayus(letras(M.length)) + " modelos de Revit para recorrer en 3D: sistemas, niveles, materiales, fases, fichas de elemento, metrados, calidad del IFC y cortes.", migas: [["Inicio", "/"], ["Archivo", "/archivo/"], ["Biblioteca BIM"]], cuerpo: `
 ${cab("Biblioteca BIM", D.FRENTES[0].lead + " Aquí se pueden recorrer " + letras(M.length) + ", en 3D.")}
 <div class="ancho">
