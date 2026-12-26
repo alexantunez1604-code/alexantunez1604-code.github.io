@@ -24,7 +24,7 @@ export default {
       ["Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte"],
       ["Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay"],
       ["Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura"],
-      ["Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado"]
+      ["Equipo", { credito: "Equipo" }]
     ] }
   ]
 };

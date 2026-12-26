@@ -25,6 +25,7 @@ export default {
   portada: { src: "por-alameda.webp", alt: "Descripción de la imagen para quien no la ve." },
   relacionados: [],                                         // vacío: se proponen tres por disciplina y tipología
   /* menciones: { clave: "Frase de este proyecto que Perfil cita con [[slug:clave]]" }, */
+  /* en las filas de un bloque «ficha», { credito: "Estudio" } repite ese crédito sin volver a escribirlo */
   bloques: [
     { tipo: "alcance", titulo: "Alcance", items: ["Primer punto.", "Segundo punto."] }
   ]

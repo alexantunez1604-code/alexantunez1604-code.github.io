@@ -5,12 +5,10 @@ export default {
    "slug": "gocta-1b",
    "g": "inf",
    "title": "Módulo 1B",
-   "proj": "Gocta Andes Lodge",
    "tags": [
     "Bienestudio 2025"
    ],
    "lede": "Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.",
-   "credit": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
    "n": 2181,
    "shown": 2099,
    "types": 130,
@@ -24,12 +22,10 @@ export default {
    "slug": "gocta-1a",
    "g": "inf",
    "title": "Módulo 1A",
-   "proj": "Gocta Andes Lodge",
    "tags": [
     "Bienestudio 2025"
    ],
    "lede": "Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.",
-   "credit": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
    "n": 1546,
    "shown": 1424,
    "types": 161,
@@ -48,7 +44,6 @@ export default {
     "Bienestudio 2025"
    ],
    "lede": "Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.",
-   "credit": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
    "n": 2394,
    "shown": 2048,
    "types": 76,
@@ -62,12 +57,10 @@ export default {
    "slug": "pumarrinri-mod3a",
    "g": "inf",
    "title": "Módulo 3A",
-   "proj": "Pumarrinri Amazon Lodge",
    "tags": [
     "Bienestudio 2025"
    ],
    "lede": "Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.",
-   "credit": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
    "n": 752,
    "shown": 740,
    "types": 65,
@@ -81,12 +74,10 @@ export default {
    "slug": "pumarrinri-banos",
    "g": "inf",
    "title": "Baños de recepción",
-   "proj": "Pumarrinri Amazon Lodge",
    "tags": [
     "Bienestudio 2025"
    ],
    "lede": "Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera.",
-   "credit": "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez",
    "n": 709,
    "shown": 686,
    "types": 55,
@@ -105,7 +96,6 @@ export default {
     "Modelo de muestra"
    ],
    "lede": "Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros.",
-   "credit": "Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra",
    "n": 1799,
    "shown": 1302,
    "types": 49,
@@ -124,7 +114,6 @@ export default {
     "2022"
    ],
    "lede": "Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda.",
-   "credit": "Proyecto y modelo: Alexander Antúnez, 2022",
    "n": 88,
    "shown": 85,
    "types": 38,
@@ -143,7 +132,6 @@ export default {
     "2024"
    ],
    "lede": "Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.",
-   "credit": "Proyecto y modelo: Alexander Antúnez, 2024",
    "n": 424,
    "shown": 342,
    "types": 63,
@@ -162,7 +150,6 @@ export default {
     "2022"
    ],
    "lede": "Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.",
-   "credit": "Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ",
    "n": 804,
    "shown": 600,
    "types": 76,
@@ -181,7 +168,6 @@ export default {
     "2024"
    ],
    "lede": "Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.",
-   "credit": "Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación",
    "n": 841,
    "shown": 683,
    "types": 50,

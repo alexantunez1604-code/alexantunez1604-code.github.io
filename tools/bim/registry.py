@@ -1,34 +1,35 @@
 """Registro de los 10 modelos BIM . Textos de Alex/CV + cifras medidas en cada IFC.
-Uso: python3 tools/bim/registry.py <carpeta_out_con_.bim> → escribe src/bimreg.js. Las tarjetas y fichas las arma la plantilla del sitio (src/plantillas/)"""
+Uso: python3 tools/bim/registry.py [carpeta_con_los_.bim] → escribe src/bimreg.js; sin carpeta, lee public/models. Las tarjetas y fichas las arma
+la plantilla del sitio (src/plantillas/). El crédito y el nombre del proyecto no van aquí: salen del proyecto que contiene el modelo (contenido/proyectos/)"""
 import sys,json,zlib,struct,os,re,html
-OUT=sys.argv[1] if len(sys.argv)>1 else '../bim/out'
-CRED_B='Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez'
+OUT=sys.argv[1] if len(sys.argv)>1 else 'public/models'
 REG=[
- dict(slug='gocta-1b',g='inf',title='Módulo 1B',proj='Gocta Andes Lodge',tags=['Bienestudio 2025'],
-  lede='Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.',credit=CRED_B),
- dict(slug='gocta-1a',g='inf',title='Módulo 1A',proj='Gocta Andes Lodge',tags=['Bienestudio 2025'],
-  lede='Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.',credit=CRED_B),
+ dict(slug='gocta-1b',g='inf',title='Módulo 1B',tags=['Bienestudio 2025'],
+  lede='Módulo 1B del Gocta Andes Lodge: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.'),
+ dict(slug='gocta-1a',g='inf',title='Módulo 1A',tags=['Bienestudio 2025'],
+  lede='Módulo 1A del Gocta Andes Lodge. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.'),
  dict(slug='hotel-tucan',g='inf',title='Hotel Tucán Suites',proj='Levantamiento 3D en BIM',tags=['Bienestudio 2025'],
-  lede='Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.',credit=CRED_B),
- dict(slug='pumarrinri-mod3a',g='inf',title='Módulo 3A',proj='Pumarrinri Amazon Lodge',tags=['Bienestudio 2025'],
-  lede='Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.',credit=CRED_B),
- dict(slug='pumarrinri-banos',g='inf',title='Baños de recepción',proj='Pumarrinri Amazon Lodge',tags=['Bienestudio 2025'],
-  lede='Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera.',credit=CRED_B),
+  lede='Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.'),
+ dict(slug='pumarrinri-mod3a',g='inf',title='Módulo 3A',tags=['Bienestudio 2025'],
+  lede='Módulo 3A del Pumarrinri Amazon Lodge, con estructura de pilares y vigas de madera. Para la web, el terreno se reconstruyó como una superficie continua a partir del sólido topográfico del IFC.'),
+ dict(slug='pumarrinri-banos',g='inf',title='Baños de recepción',tags=['Bienestudio 2025'],
+  lede='Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera.'),
  dict(slug='plantilla-jjcc',g='mue',title='Plantilla estructural LOD 300',proj='Acero y concreto',tags=['Modelo de muestra'],
-  lede='Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros.',credit='Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra'),
+  lede='Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros.'),
  dict(slug='casa-violeta',g='dis',title='Casa Violeta',proj='Casa habitación en Huarmey',tags=['2022'],
-  lede='Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda.',credit='Proyecto y modelo: Alexander Antúnez, 2022'),
- dict(slug='casa-h',g='dis',title='Casa H',proj='Encargo particular',tags=['2024'],lede='Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.',credit='Proyecto y modelo: Alexander Antúnez, 2024'),
- dict(slug='casa-nilo',g='dis',title='Casa Nilo',proj='Proyecto para BERMEZ',tags=['2022'],lede='Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.',credit='Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ'),
- dict(slug='mastil-2',g='dis',title='Mástil 2',proj='Proyecto con BERMEZ y SRT',tags=['2024'],lede='Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.',credit='Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación'),
+  lede='Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda.'),
+ dict(slug='casa-h',g='dis',title='Casa H',proj='Encargo particular',tags=['2024'],lede='Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.'),
+ dict(slug='casa-nilo',g='dis',title='Casa Nilo',proj='Proyecto para BERMEZ',tags=['2022'],lede='Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.'),
+ dict(slug='mastil-2',g='dis',title='Mástil 2',proj='Proyecto con BERMEZ y SRT',tags=['2024'],lede='Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.'),
 ]
 GROUPS={
  'inf':('Modelos de información BIM','Cinco modelos con lo que necesita quien construye: cada elemento lleva su familia, tipo, nivel, fase de obra y cantidades, y se recorren por sistema, nivel y material.'),
  'mue':('Plantilla de muestra','Una plantilla estructural para ingeniería: el modelo base sobre el que un estudio empieza a trabajar en BIM.'),
  'dis':('Modelos de diseño','Modelos para decidir forma y distribución. El detalle constructivo llega después, en los modelos de información.')}
 def head(slug):
-    z=zlib.decompress(open(f'{OUT}/{slug}.bim','rb').read());jl=struct.unpack('<I',z[4:8])[0]
-    return json.loads(z[16:16+jl]),os.path.getsize(f'{OUT}/{slug}.bim')
+    f=f'{OUT}/m-{slug}.bim' if os.path.exists(f'{OUT}/m-{slug}.bim') else f'{OUT}/{slug}.bim'
+    z=zlib.decompress(open(f,'rb').read());jl=struct.unpack('<I',z[4:8])[0]
+    return json.loads(z[16:16+jl]),os.path.getsize(f)
 def fmt(n): return f'{n:,}'
 meta={}
 for r in REG:

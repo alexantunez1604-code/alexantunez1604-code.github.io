@@ -112,7 +112,7 @@ export function ficha(p, D) {
   return pagina(D, { ruta: `/proyectos/${p.slug}/`, titulo: p.titulo, actual: "/proyectos/", clase: "p-ficha", js: "ficha", descripcion: p.resumen, migas: [["Inicio", "/"], ["Proyectos", "/proyectos/"], [p.titulo]], cuerpo: `
 <article>
 <header class="fh"><div class="ancho rej">
-  <div class="fh-t"><p class="migas"><a href="/archivo/">Archivo</a></p><h1>${esc(p.titulo)}</h1><p class="fh-s">${esc(p.subtitulo)}</p></div>
+  <div class="fh-t"><p class="migas"><a href="/archivo/" id="volver">Archivo</a></p><h1>${esc(p.titulo)}</h1><p class="fh-s">${esc(p.subtitulo)}</p></div>
   <p class="fh-r lead">${esc(p.resumen)}</p>
 </div></header>
 <div class="ancho">

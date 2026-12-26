@@ -15,6 +15,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 9 | `8c939b4` | Rechazada | 9.4 | 7.00 (califica la versión publicada de referencia) |
 | 1 | 10 | `c0ce540` | **Aprobada** | 9.6 | 7.00 (califica la versión publicada de referencia) |
 | 2 | 1 | `a43919f` | Rechazada | 8.6 | 8.56 (primera nota del rediseño) |
+| 2 | 2 | `cdf8ea3` | Rechazada | 9.0 | 8.83 |
 
 ## Etapa 1 · Iteración 1
 
@@ -152,3 +153,15 @@ Codex dio por resueltas E1-09, E1-18, E1-22 y E1-29, y la parte de E1-08 propia 
 | E2-07 | media | Perfil no enlazaba a Docencia | Atendida: bloque generado desde los registros publicados |
 | E2-08 | baja | La documentación no distinguía galería, destacados e inicio | Atendida: plantilla y README; pruebas de un alta ordinaria y dos destacadas |
 | E2-09 a E2-14 | baja | Participación en el encabezado, Método en celular, ampliación con teclado, miniaturas BIM, imagen social, copia y rendimiento | Corresponden a las etapas 3 a 6. El ancho de 1366 px ya se agregó a las pruebas |
+
+## Etapa 2 · Iteración 2
+
+Codex dio por resueltas E2-01, E2-02, E2-03, E2-04, E2-05, E2-07 y E2-08. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E2-06 | media | El crédito «Equipo» de La Huaraca estaba escrito dos veces | Atendida: la fila cita el crédito (`{ credito: "Equipo" }`). La prueba exige el nuevo y la ausencia del anterior |
+| E2-15 | media | Volver de una ficha al archivo perdía los filtros | Atendida: el enlace de regreso conserva la consulta; seis pruebas de recorrido |
+| E2-16 | media | El crédito de los modelos BIM se escribía en `registry.py` y no seguía al del proyecto | Atendida: crédito y nombre del conjunto salen del proyecto. `src/bimreg.js` se regeneró con su guion |
+| E2-17 | baja | Tras una búsqueda vacía quedaban dos filas señaladas | Atendida, con prueba |
+| E2-09 a E2-14 | baja | Ver iteración 1 | Corresponden a las etapas 3 a 6 |

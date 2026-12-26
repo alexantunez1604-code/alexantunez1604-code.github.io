@@ -13,7 +13,7 @@ const leer = () => { const p = new URLSearchParams(location.search); CAMPOS.forE
 /* en pantallas anchas, el índice reserva una columna para la imagen del registro señalado: no tapa ninguna fila */
 const zona = $("arp"), cabe = matchMedia("(min-width:1280px)"); let vista = null;
 function mostrar(l) {
-  if (!cabe.matches || E.vista) return; if (!l) { vista = null; zona.replaceChildren(); return; }
+  if (!cabe.matches || E.vista) return; if (!l) { vista?.classList.remove("on"); vista = null; zona.replaceChildren(); return; }
   if (l === vista && zona.firstChild) return; vista?.classList.remove("on"); vista = l; l.classList.add("on");
   const c = l.querySelector(".ar-i").cloneNode(true); c.querySelectorAll("img").forEach((i) => { i.loading = "eager"; i.sizes = "300px"; }); zona.replaceChildren(c);
 }

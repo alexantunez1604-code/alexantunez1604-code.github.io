@@ -12,6 +12,13 @@ const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza"
 const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", destacado: null, participacion: null, creditos: [], datos: [], relacionados: [], activos: [], menciones: {} };
 const completar = (o) => ({ ...VACIOS, ...Object.fromEntries(Object.entries(o).filter(([k, v]) => v != null || !(k in VACIOS))) });
 /* Clave temporal en meses. Sin mes confirmado, el año entero: empieza en enero y termina en diciembre. Se ordena por el final y luego por el inicio */
+/* El crédito de un modelo sale de su proyecto: nadie lo escribe dos veces. En los propios se agrega el año, y «Para» cierra la línea */
+export function creditoModelo(p) {
+  const c = p.creditos.filter(([a]) => a !== "Para"), para = p.creditos.find(([a]) => a === "Para")?.[1];
+  if (p.naturaleza === "Modelo de muestra") return `Plantilla desarrollada por ${c[0]?.[1]}${para ? ` para ${para}` : ""} · modelo de muestra`;
+  const l = c.map(([a, b], i) => `${a}: ${b}${!i && p.naturaleza === "Proyecto propio" && p.periodo ? `, ${p.periodo.etiqueta}` : ""}`);
+  return [...l, ...(para ? [`para ${para}`] : [])].join(" · ");
+}
 const mes = (f, sin) => { const [a, m] = String(f).split("-"); return a * 12 + (Number(m) || sin); };
 export const clave = (p) => (p.periodo ? mes(p.periodo.fin, 12) * 1e5 + mes(p.periodo.inicio, 1) : 0);
 export const anios = (p) => { if (!p.periodo) return []; const [a, b] = [p.periodo.inicio, p.periodo.fin].map((f) => parseInt(f, 10)); return Array.from({ length: b - a + 1 }, (_, i) => a + i); };
@@ -81,11 +88,11 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const sitio = alterar({ ...(await cargar(path.join(RAIZ, "contenido/sitio.mjs"))) });
   const dir = path.join(RAIZ, "contenido/proyectos"), todos = [], fallos = [];
   const { default: REG } = await cargar(path.join(RAIZ, "src/bimreg.js"));
-  const modelos = Object.fromEntries(REG.models.map((m) => [m.slug, m]));
+  const modelos = Object.fromEntries(REG.models.map(({ credit, ...m }) => [m.slug, m]));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && (!x.startsWith("_") || simular[x.slice(1, -4)]))) {
     const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), p = simular[o.slug] ? { ...o, publicacion: simular[o.slug] } : o, mal = (t) => fallos.push(`${f}: ${t}`);
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
-    OBLIGATORIOS.forEach((k) => p[k] || mal(`falta «${k}»`));
+    OBLIGATORIOS.forEach((k) => o[k] || mal(`falta «${k}»`));
     if (p.slug + ".mjs" !== f.replace(/^_/, "")) mal("el nombre del archivo debe ser igual al slug");
     (p.disciplinas || []).forEach((d) => sitio.DISCIPLINAS.includes(d) || mal(`disciplina «${d}» fuera del vocabulario`));
     if (p.tipologia && !sitio.TIPOLOGIAS.includes(p.tipologia)) mal(`tipología «${p.tipologia}» fuera del vocabulario`);
@@ -94,10 +101,12 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
     ["disciplinas", "creditos", "datos", "relacionados", "activos", "bloques"].forEach((k) => p[k] && !Array.isArray(p[k]) && mal(`«${k}» debe ser una lista`));
     if (p.publicacion && !["publicado", "borrador", "privado"].includes(p.publicacion)) mal("publicacion debe ser publicado, borrador o privado");
     if (p.naturaleza === "Colaboración profesional" && !(p.creditos || []).length) mal("una colaboración debe llevar créditos");
+    p.bloques = (p.bloques || []).map((b) => (b.tipo === "ficha" ? { ...b, filas: b.filas.map(([t, v]) => { if (!v?.credito) return [t, v]; const c = p.creditos.find((x) => x[0] === v.credito); if (!c) mal(`la fila «${t}» cita el crédito «${v.credito}», que no existe`); return [t, c?.[1] || ""]; }) } : b));
     const fotos = [p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])].filter((x) => x && x.src);
     (p.activos || []).forEach((x) => { try { medidas(x); } catch (e) { mal(e.message); } });
     fotos.forEach((x) => { try { medidas(x.src); } catch (e) { mal(e.message); } if (!x.alt) mal(`${x.src} sin texto alternativo`); });
     (p.bloques || []).flatMap((b) => b.slugs || []).forEach((s) => modelos[s] || mal(`modelo BIM «${s}» inexistente`));
+    p.bloques.flatMap((b) => b.slugs || []).forEach((s) => { if (modelos[s]) Object.assign(modelos[s], { credit: creditoModelo(p), proj: modelos[s].proj || p.titulo }); });
     todos.push(p);
   }
   const publicos = todos.filter((p) => (p.publicacion || "publicado") === "publicado"), ids = new Set(todos.map((p) => p.slug));
