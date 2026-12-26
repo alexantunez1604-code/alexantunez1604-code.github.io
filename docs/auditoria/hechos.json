@@ -85,35 +85,35 @@
    } ], "archivo/": [
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/edificio-bicameralidad/", "imagen=/img/pr-fr-5.webp", "Edificio de la Bicameralidad", "Adicionales y coordinación de proyecto", "Gestión y presupuestos, Obra, BIM", "Experiencia de obra", "Junio a agosto de 2026" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/edificio-bicameralidad/", "imagen=/img/pr-fr-5.webp", "Edificio de la Bicameralidad", "Adicionales y coordinación de proyecto", "Gestión y presupuestos, Obra, BIM", "Equipamiento", "Experiencia de obra", "Junio a agosto de 2026" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/monte-alegre/", "imagen=/img/ob-ma-1.webp", "Monte Alegre", "Enchape de 23 baños", "Obra", "Experiencia de obra", "Abril a mayo de 2026" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/monte-alegre/", "imagen=/img/ob-ma-1.webp", "Monte Alegre", "Enchape de 23 baños", "Obra", "Vivienda", "Experiencia de obra", "Abril a mayo de 2026" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/tiendas-3a/", "imagen=/img/ob-ti-7.webp", "Tiendas 3A", "Tienda para Grupo AJE", "Obra", "Experiencia de obra", "Febrero a marzo de 2026" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/tiendas-3a/", "imagen=/img/ob-ti-7.webp", "Tiendas 3A", "Tienda para Grupo AJE", "Obra", "Comercial", "Ejecutada", "Experiencia de obra", "Febrero a marzo de 2026" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "Gocta Andes Lodge", "Módulos 1A y 1B", "BIM", "Colaboración profesional", "2025" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "Gocta Andes Lodge", "Módulos 1A y 1B", "BIM", "Hotelería", "Colaboración profesional", "2025" ]
    },
    {
     "respaldo": "parcial",
-    "fila": [ "en la cabecera", "ficha=/proyectos/hotel-tucan-suites/", "imagen=/img/cub-hotel-tucan.webp", "Hotel Tucán Suites", "Levantamiento 3D en BIM", "BIM", "Colaboración profesional", "2025" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/hotel-tucan-suites/", "imagen=/img/cub-hotel-tucan.webp", "Hotel Tucán Suites", "Levantamiento 3D en BIM", "BIM", "Hotelería", "Colaboración profesional", "2025" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/pumarrinri-amazon-lodge/", "imagen=/img/cub-pumarrinri-mod3a.webp", "Pumarrinri Amazon Lodge", "Módulo 3A y baños de recepción", "BIM", "Colaboración profesional", "2025" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/pumarrinri-amazon-lodge/", "imagen=/img/cub-pumarrinri-mod3a.webp", "Pumarrinri Amazon Lodge", "Módulo 3A y baños de recepción", "BIM", "Hotelería", "Colaboración profesional", "2025" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra, BIM", "Experiencia de obra", "2024 a 2025" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra, BIM", "Vivienda", "Experiencia de obra", "2024 a 2025" ]
    },
    {
     "respaldo": "parcial",
-    "fila": [ "en la cabecera", "ficha=/proyectos/casa-h/", "imagen=/img/cub-casa-h.webp", "Casa H", "Encargo particular", "Arquitectura, BIM", "Proyecto propio", "2024" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/casa-h/", "imagen=/img/cub-casa-h.webp", "Casa H", "Encargo particular", "Arquitectura, BIM", "Vivienda", "Proyecto propio", "2024" ]
    },
    {
     "respaldo": "parcial",
@@ -121,39 +121,39 @@
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/alpes-2/", "Alpes 2", "Edificio multifamiliar de 11 pisos", "Obra", "Experiencia de obra", "2023 a 2024" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/alpes-2/", "Alpes 2", "Edificio multifamiliar de 11 pisos", "Obra", "Vivienda", "Experiencia de obra", "2023 a 2024" ]
    },
    {
     "respaldo": "parcial",
-    "fila": [ "en la cabecera", "ficha=/proyectos/creatividad-01-faua-uni/", "Creatividad 01", "Cátedra en la FAUA-UNI", "Docencia", "Docencia", "Ciclos 2023-1 y 2023-2" ]
-   },
-   {
-    "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/la-huaraca/", "imagen=/img/puck-obra-1.webp", "La Huaraca", "Estructura metálica del patio-teatro", "Diseño, BIM, Obra", "Colaboración profesional", "Febrero de 2023" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/maestria-esan/", "Maestría en Gestión y Desarrollo Inmobiliario", "Cátedra en ESAN", "Docencia", "Formación", "Docencia", "2023-2, de agosto a diciembre de 2023" ]
    },
    {
     "respaldo": "parcial",
-    "fila": [ "en la cabecera", "ficha=/proyectos/maestria-esan/", "Maestría en Gestión y Desarrollo Inmobiliario", "Cátedra en ESAN", "Docencia", "Docencia", "2023-2, de agosto a diciembre de 2023" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/creatividad-01-faua-uni/", "Creatividad 01", "Cátedra en la FAUA-UNI", "Docencia", "Formación", "Docencia", "Ciclos 2023-1 y 2023-2" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en la cabecera", "ficha=/proyectos/la-huaraca/", "imagen=/img/puck-obra-1.webp", "La Huaraca", "Estructura metálica del patio-teatro", "Diseño, BIM, Obra", "Equipamiento", "Ejecutada", "Colaboración profesional", "Febrero de 2023" ]
    },
    {
     "respaldo": "parcial",
-    "fila": [ "en la cabecera", "ficha=/proyectos/casa-nilo/", "imagen=/img/cub-casa-nilo.webp", "Casa Nilo", "Vivienda", "Arquitectura, BIM", "Proyecto propio", "2022" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/casa-nilo/", "imagen=/img/cub-casa-nilo.webp", "Casa Nilo", "Vivienda", "Arquitectura, BIM", "Vivienda", "Proyecto propio", "2022" ]
    },
    {
     "respaldo": "parcial",
-    "fila": [ "en la cabecera", "ficha=/proyectos/casa-violeta/", "imagen=/img/cub-casa-violeta.webp", "Casa Violeta", "Casa habitación", "Arquitectura, BIM", "Proyecto propio", "2022" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/casa-violeta/", "imagen=/img/cub-casa-violeta.webp", "Casa Violeta", "Casa habitación", "Arquitectura, BIM", "Vivienda", "Proyecto propio", "2022" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/alameda-central-uni/", "imagen=/img/por-alameda.webp", "Alameda Central UNI", "Tramo FAUA, FIC y Pabellón J", "Concursos, Arquitectura", "Propuesta presentada a concurso" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/alameda-central-uni/", "imagen=/img/por-alameda.webp", "Alameda Central UNI", "Tramo FAUA, FIC y Pabellón J", "Concursos, Arquitectura", "Paisaje y urbanismo", "Propuesta presentada a concurso" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/nuevo-pabellon-faua/", "imagen=/img/por-pabellon.webp", "Nuevo Pabellón FAUA", "Arquitectura entre patios", "Concursos, Arquitectura", "Propuesta presentada a concurso" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/nuevo-pabellon-faua/", "imagen=/img/por-pabellon.webp", "Nuevo Pabellón FAUA", "Arquitectura entre patios", "Concursos, Arquitectura", "Equipamiento", "Propuesta presentada a concurso" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/paisaje-costero-tuquillo/", "Paisaje costero de Tuquillo", "Investigación · disertación", "Investigación, Concursos", "Investigación" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/paisaje-costero-tuquillo/", "Paisaje costero de Tuquillo", "Investigación · disertación", "Investigación, Concursos", "Paisaje y urbanismo", "Investigación" ]
    },
    {
     "respaldo": "parcial",
@@ -161,7 +161,7 @@
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en la cabecera", "ficha=/proyectos/revit-i-oasis-studio/", "Revit I", "Curso de Oasis Studio", "Docencia", "Docencia" ]
+    "fila": [ "en la cabecera", "ficha=/proyectos/revit-i-oasis-studio/", "Revit I", "Curso de Oasis Studio", "Docencia", "Formación", "Docencia" ]
    } ], "bim/": [
    {
     "respaldo": "parcial",

@@ -19,7 +19,7 @@ El sitio está publicado en https://alexantunez1604-code.github.io/ (repositorio
 ## Agregar un proyecto
 1. Copia `contenido/proyectos/_plantilla.mjs` como `contenido/proyectos/<slug>.mjs` y complétalo.
 2. Guarda las imágenes en `public/img` y ejecuta `node tools/img/tamanos.mjs`.
-3. `npm run build`. La galería, el archivo, los filtros, los contadores y el mapa del sitio se actualizan solos. Un campo desconocido, una imagen inexistente o un dato obligatorio ausente detienen la compilación con el motivo.
+3. `npm run build`. Todo proyecto publicado entra solo en el archivo (índice y galería), sus filtros, contadores y el mapa del sitio. Con `destacado` entra además en Proyectos, y los seis primeros números, en la selección del inicio. Los campos opcionales pueden faltar; las fechas admiten mes confirmado (`"2026-02"`). Un campo desconocido, una imagen inexistente o un dato obligatorio ausente detienen la compilación con el motivo.
 
 `publicacion: "borrador"` o `"privado"` deja fuera la página, sus imágenes y sus modelos. El repositorio es público: lo reservado no debe subirse a él.
 

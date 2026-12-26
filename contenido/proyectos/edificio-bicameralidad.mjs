@@ -2,7 +2,7 @@ export default {
   slug: "edificio-bicameralidad",
   titulo: "Edificio de la Bicameralidad",
   subtitulo: "Adicionales y coordinación de proyecto",
-  periodo: { inicio: 2026, fin: 2026, etiqueta: "Junio a agosto de 2026" },
+  periodo: { inicio: "2026-06", fin: "2026-08", etiqueta: "Junio a agosto de 2026" },
   lugar: "Jr. Abancay, Lima",
   disciplinas: ["Gestión y presupuestos", "Obra", "BIM"],
   tipologia: "Equipamiento",

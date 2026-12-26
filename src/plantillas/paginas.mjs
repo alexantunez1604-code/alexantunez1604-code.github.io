@@ -3,6 +3,7 @@ import { esc, slug, si, img, amp, pagina, portada, tarjeta, linea, cierre } from
 import { bloques, foto, figura } from "./bloques.mjs";
 import { metodo } from "./metodo.mjs";
 import { visor } from "./visor.mjs";
+import { clave, anios } from "../../tools/sitio/datos.mjs";
 
 const cab = (titulo, texto) => `<header class="pg"><div class="ancho pg-f"><h1>${titulo}</h1>${si(texto, `<p>${texto}</p>`)}</div></header>`;
 const destacados = (D) => D.proyectos.filter((p) => p.destacado).sort((a, b) => a.destacado - b.destacado);
@@ -12,7 +13,7 @@ const cuenta = (D, campo) => { const c = new Map(); D.proyectos.forEach((p) => [
 
 /* ---------- inicio ---------- */
 export function inicio(D) {
-  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas");
+  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca");
   /* composición: anchos distintos por fila, según el formato de cada imagen */
   const cl = ["s7", "s5", "s5", "s7", "s6", "s6"], sz = { s7: "(max-width:800px) 92vw, 56vw", s5: "(max-width:800px) 92vw, 40vw", s6: "(max-width:800px) 92vw, 48vw" };
   return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
@@ -25,10 +26,10 @@ export function inicio(D) {
   <div class="hx-ov ancho">
     <div class="hx-id">
       <h1><span class="nm1">Alexander</span> <span class="nm2">Antúnez</span></h1>
-      <p class="hx-rol">Coordinador BIM y de obra. Bachiller en Arquitectura. Lima, Perú.</p>
+      <p class="hx-rol">${S.cargo}. Bachiller en Arquitectura. ${S.ciudad}.</p>
       <p class="hx-cta"><a class="bot bot-c" href="/proyectos/">Explorar proyectos</a><a class="bot" href="/archivo/">Archivo completo</a></p>
     </div>
-    <p class="hx-cap"><a href="/proyectos/pumarrinri-amazon-lodge/"><b>Módulo 3A · Pumarrinri Amazon Lodge</b></a><span>Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez</span></p>
+    <p class="hx-cap"><a href="/proyectos/${pum.slug}/"><b>Módulo 3A · ${esc(pum.titulo)}</b></a><span>${esc(pum.creditos.map((c) => c.join(": ")).join(" · "))}</span></p>
     <div class="hx-bar" id="xbar">
       <p class="hx-hint" aria-hidden="true">Despiece</p>
       <ol class="hx-lv" id="xlv" aria-label="Niveles del modelo"></ol>
@@ -44,7 +45,7 @@ export function inicio(D) {
 
 <section class="sec metodo" id="metodo" aria-labelledby="t-met"><div class="ancho">
   <header class="st"><h2 id="t-met">Un proyecto, cinco etapas</h2><p>Del boceto a la estructura montada: lo que se dibujó, contrastado con lo que se construyó.</p></header>
-  ${metodo()}
+  ${metodo(hua)}
 </div></section>
 
 <section class="sec acc-arch" aria-labelledby="t-arc"><div class="ancho rej">
@@ -80,7 +81,7 @@ ${cierre()}` });
 /* ---------- archivo ---------- */
 export function archivo(D) {
   const dis = cuenta(D, "disciplinas"), op = (l, c) => l.filter((x) => c.get(x)).map((x) => `<option value="${slug(x)}">${x}</option>`).join("");
-  return pagina(D, { ruta: "/archivo/", titulo: "Archivo", actual: "/archivo/", clase: "p-arch", js: "archivo", descripcion: `Archivo completo: ${D.proyectos.length} proyectos, obras, concursos, investigación y docencia, con búsqueda y filtros por disciplina, tipología y naturaleza.`, migas: [["Inicio", "/"], ["Archivo"]], cuerpo: `
+  return pagina(D, { ruta: "/archivo/", titulo: "Archivo", actual: "/archivo/", clase: "p-arch", js: "archivo", descripcion: `Archivo completo: ${D.proyectos.length} proyectos, obras, concursos, investigación y docencia, con búsqueda y filtros por disciplina, tipología, naturaleza y año.`, migas: [["Inicio", "/"], ["Archivo"]], cuerpo: `
 ${cab("Archivo", "Todo el trabajo publicado, en un solo índice.")}
 <div class="ancho">
 <form class="fil" id="fil" role="search" aria-label="Filtrar el archivo">
@@ -89,12 +90,14 @@ ${cab("Archivo", "Todo el trabajo publicado, en un solo índice.")}
   <fieldset class="fil-d" id="fil-d"><legend>Disciplina</legend><button type="button" data-d="" aria-pressed="true">Todas</button>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<button type="button" data-d="${slug(d)}" aria-pressed="false">${d} <i>${dis.get(d)}</i></button>`).join("")}</fieldset>
   <div class="fil-s" id="fil-s"><label>Tipología<select name="tipologia"><option value="">Todas</option>${op(D.TIPOLOGIAS, cuenta(D, "tipologia"))}</select></label>
   <label>Naturaleza<select name="naturaleza"><option value="">Todas</option>${op(D.NATURALEZAS, cuenta(D, "naturaleza"))}</select></label>
+  <label>Año<select name="anio"><option value="">Todos</option>${[...new Set(D.proyectos.flatMap(anios))].sort((a, b) => b - a).map((a) => `<option>${a}</option>`).join("")}</select></label>
   <label>Orden<select name="orden"><option value="">Más reciente</option><option value="antiguo">Más antiguo</option><option value="nombre">Alfabético</option></select></label></div>
 </form>
 <div class="res"><p id="res" role="status">${D.proyectos.length} registros</p><button type="button" class="mas" id="limpiar" hidden>Quitar filtros</button><div class="vis" role="group" aria-label="Forma de ver"><button type="button" data-v="" aria-pressed="true">Índice</button><button type="button" data-v="galeria" aria-pressed="false">Galería</button></div></div>
-<ol class="arch" id="arch" data-vista="indice">${D.proyectos.map((p, i) => `<li class="ar" data-dis="${p.disciplinas.map(slug).join(" ")}" data-tip="${p.tipologia ? slug(p.tipologia) : ""}" data-nat="${slug(p.naturaleza)}" data-ini="${p.periodo?.inicio || ""}" data-i="${i}" data-q="${esc([p.titulo, p.subtitulo, p.lugar, p.resumen, p.tipologia, p.naturaleza, p.disciplinas.join(" "), p.participacion?.cargo, p.creditos.flat().join(" ")].filter(Boolean).join(" "))}"><a href="/proyectos/${p.slug}/">
+<div class="arch-c"><div class="arch-g"><p class="ar-h" id="arh" aria-hidden="true"><span>Proyecto</span><span>Disciplinas</span><span>Tipología</span><span>Naturaleza</span><span>Fecha</span></p>
+<ol class="arch" id="arch" data-vista="indice">${D.proyectos.map((p, i) => `<li class="ar" data-dis="${p.disciplinas.map(slug).join(" ")}" data-tip="${p.tipologia ? slug(p.tipologia) : ""}" data-nat="${slug(p.naturaleza)}" data-anios="${anios(p).join(" ")}" data-orden="${clave(p) || ""}" data-i="${i}" data-q="${esc([p.titulo, p.subtitulo, p.lugar, p.resumen, p.tipologia, p.naturaleza, p.disciplinas.join(" "), p.participacion?.cargo, p.creditos.flat().join(" "), p.periodo?.etiqueta, anios(p).join(" "), p.estado].filter(Boolean).join(" "))}"><a href="/proyectos/${p.slug}/">
   <span class="ar-i${si(!p.portada.src, " tj-d")}">${portada({ ...p, portada: { ...p.portada, alt: "" } }, D, { sizes: "(max-width:700px) 92vw, 31vw" })}</span>
-  <span class="ar-n"><b>${esc(p.titulo)}</b><small>${esc(p.subtitulo)}</small></span><span class="ar-d">${p.disciplinas.join(", ")}</span><span class="ar-t">${esc(p.naturaleza)}</span><span class="ar-f">${esc(p.periodo?.etiqueta || "")}</span></a></li>`).join("")}</ol>
+  <span class="ar-n"><b>${esc(p.titulo)}</b><small>${esc(p.subtitulo)}</small></span><span class="ar-d">${p.disciplinas.join(", ")}</span><span class="ar-m">${si(p.tipologia || p.estado, () => `<span class="ar-p">${si(p.tipologia, () => `<span>${esc(p.tipologia)}</span>`)}${si(p.estado, () => `<em>${esc(p.estado)}</em>`)}</span>`)}<span class="ar-t">${esc(p.naturaleza)}</span></span><span class="ar-f">${esc(p.periodo?.etiqueta || "")}</span></a></li>`).join("")}</ol></div><div class="arch-p" id="arp" aria-hidden="true"></div></div>
 <div class="vac" id="vac" hidden><h2>Ningún registro coincide</h2><p>Prueba con otra palabra o quita alguno de los filtros.</p><button type="button" class="bot" id="limpiar2">Quitar filtros</button></div>
 <p class="arch-b">Los modelos que se recorren en 3D también están reunidos en la <a href="/bim/">biblioteca BIM</a>.</p>
 </div>` });
@@ -117,11 +120,11 @@ export function ficha(p, D) {
 <div class="fd rej"><dl class="dl fd-d">${datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
 ${si(p.creditos.length, `<div class="fd-c"><h2>Créditos</h2><dl class="dl">${p.creditos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`)}</div>
 ${si(sueltos.length, `<ul class="fn">${sueltos.map(([v, t]) => `<li><b>${esc(v)}</b><span>${esc(t)}</span></li>`).join("")}</ul>`)}
-${si(esM, () => `<section class="metodo fm" id="metodo"><header class="st"><h2>Cinco etapas</h2><p>Del boceto a la estructura montada.</p></header>${metodo()}</section>`)}
+${si(esM, () => `<section class="metodo fm" id="metodo"><header class="st"><h2>Cinco etapas</h2><p>Del boceto a la estructura montada.</p></header>${metodo(p)}</section>`)}
 ${bloques(p, D)}
 </div>
 </article>
-<aside class="sec rel" aria-labelledby="t-rel"><div class="ancho"><header class="st"><h2 id="t-rel">Relacionados</h2><a class="mas" href="/proyectos/${sig.slug}/">Siguiente: ${esc(sig.titulo)}</a></header><div class="sel3">${rel.map((r) => tarjeta(r, D, { sizes: "(max-width:700px) 92vw, 31vw" })).join("")}</div></div></aside>
+<aside class="sec rel" aria-labelledby="t-rel"><div class="ancho"><header class="st"><h2 id="t-rel">${rel.length ? "Relacionados" : "Seguir viendo"}</h2><a class="mas" href="/proyectos/${sig.slug}/">Siguiente: ${esc(sig.titulo)}</a></header><div class="sel3">${rel.map((r) => tarjeta(r, D, { sizes: "(max-width:700px) 92vw, 31vw" })).join("")}</div></div></aside>
 ${cierre()}` });
 }
 
@@ -156,6 +159,7 @@ export function perfil(D) {
 <div class="ancho">
 <section class="blo"><div class="blo-t"><h2>Cómo trabajo</h2></div><div class="blo-c"><dl class="dl">${D.PRINCIPIOS.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>
 <section class="blo" id="trayectoria"><div class="blo-t"><h2>Trayectoria</h2></div><div class="blo-c tra">${[...D.TRAYECTORIA].reverse().sort((a, b) => /Universidad/.test(a.n) - /Universidad/.test(b.n)).map((j) => `<article data-empleador="${esc(j.n)}"><header><h3>${j.r}</h3><p>${j.n}</p><p class="tj-m">${j.sub}</p></header><ul class="lis">${j.pts.map((t) => `<li>${t}</li>`).join("")}</ul></article>`).join("")}</div></section>
+${((l) => si(l.length, () => `<section class="blo" id="docencia"><div class="blo-t"><h2>Docencia</h2><p><a class="mas" href="/archivo/?disciplina=docencia">Ver en el archivo</a></p></div><div class="blo-c"><ul class="doc">${l.map((p) => `<li><h3><a href="/proyectos/${p.slug}/">${esc(p.titulo)}</a></h3><p class="tj-m">${[p.participacion?.cargo, p.creditos.find((c) => c[0] === "Institución")?.[1], p.periodo?.etiqueta].filter(Boolean).map(esc).join(" · ")}</p><p>${esc(p.resumen)}</p></li>`).join("")}</ul></div></section>`))(D.proyectos.filter((p) => p.disciplinas.includes("Docencia")))}
 <section class="blo blo-a" id="criterio"><div class="blo-t"><h2>Criterio de diseño</h2><p>Así ubico mi criterio en ocho ejes. Cada eje va de un polo al otro; el punto marca dónde me ubico.</p></div><div class="blo-c rej2">
   <ul class="tens in" id="tens">${D.EJES.map(([a, b, v]) => `<li class="ten"><span aria-hidden="true">${a}</span><i aria-hidden="true"><b style="left:${Math.max(4, Math.min(96, v))}%"></b></i><span aria-hidden="true">${b}</span><em class="vh">${a} o ${b}: ${v} de 100</em></li>`).join("")}</ul>
   ${figura({ figura: "diseno", cifra: "3 formatos", rotulo: "Dibujo para entender el lugar", leyenda: ["Croquis a mano", "Observaciones", "Tablero con tecnígrafo"] })}</div></section>

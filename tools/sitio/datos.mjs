@@ -8,6 +8,13 @@ import { filas } from "../hechos.mjs";
 const RAIZ = path.resolve(import.meta.dirname, "../..");
 const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "bloques"];
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
+/* Un campo opcional que falta equivale a vacío, en publicados y en borradores: ninguna plantilla tiene que comprobarlo */
+const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", destacado: null, participacion: null, creditos: [], datos: [], relacionados: [], activos: [], menciones: {} };
+const completar = (o) => ({ ...VACIOS, ...Object.fromEntries(Object.entries(o).filter(([k, v]) => v != null || !(k in VACIOS))) });
+/* Clave temporal en meses. Sin mes confirmado, el año entero: empieza en enero y termina en diciembre. Se ordena por el final y luego por el inicio */
+const mes = (f, sin) => { const [a, m] = String(f).split("-"); return a * 12 + (Number(m) || sin); };
+export const clave = (p) => (p.periodo ? mes(p.periodo.fin, 12) * 1e5 + mes(p.periodo.inicio, 1) : 0);
+export const anios = (p) => { if (!p.periodo) return []; const [a, b] = [p.periodo.inicio, p.periodo.fin].map((f) => parseInt(f, 10)); return Array.from({ length: b - a + 1 }, (_, i) => a + i); };
 const cargar = (f) => import(`${pathToFileURL(f).href}?v=${fs.statSync(f).mtimeMs}`);
 
 /* Resuelve las citas «[[slug:clave]]» de los datos comunes con el texto que guarda cada proyecto publicado. Lo que queda vacío desaparece. */
@@ -76,13 +83,15 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const { default: REG } = await cargar(path.join(RAIZ, "src/bimreg.js"));
   const modelos = Object.fromEntries(REG.models.map((m) => [m.slug, m]));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && (!x.startsWith("_") || simular[x.slice(1, -4)]))) {
-    const o = alterarFicha((await cargar(path.join(dir, f))).default), p = simular[o.slug] ? { ...o, publicacion: simular[o.slug] } : o, mal = (t) => fallos.push(`${f}: ${t}`);
+    const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), p = simular[o.slug] ? { ...o, publicacion: simular[o.slug] } : o, mal = (t) => fallos.push(`${f}: ${t}`);
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
     OBLIGATORIOS.forEach((k) => p[k] || mal(`falta «${k}»`));
     if (p.slug + ".mjs" !== f.replace(/^_/, "")) mal("el nombre del archivo debe ser igual al slug");
     (p.disciplinas || []).forEach((d) => sitio.DISCIPLINAS.includes(d) || mal(`disciplina «${d}» fuera del vocabulario`));
     if (p.tipologia && !sitio.TIPOLOGIAS.includes(p.tipologia)) mal(`tipología «${p.tipologia}» fuera del vocabulario`);
     if (!sitio.NATURALEZAS.includes(p.naturaleza)) mal(`naturaleza «${p.naturaleza}» fuera del vocabulario`);
+    if (p.periodo) { const F = /^\d{4}(-(0[1-9]|1[0-2]))?$/, { inicio, fin, etiqueta } = p.periodo; if (!F.test(inicio) || !F.test(fin)) mal("periodo: inicio y fin van como 2026 o \"2026-02\""); else if (mes(inicio, 1) > mes(fin, 12)) mal("periodo: termina antes de empezar"); if (!etiqueta) mal("periodo sin etiqueta"); }
+    ["disciplinas", "creditos", "datos", "relacionados", "activos", "bloques"].forEach((k) => p[k] && !Array.isArray(p[k]) && mal(`«${k}» debe ser una lista`));
     if (p.publicacion && !["publicado", "borrador", "privado"].includes(p.publicacion)) mal("publicacion debe ser publicado, borrador o privado");
     if (p.naturaleza === "Colaboración profesional" && !(p.creditos || []).length) mal("una colaboración debe llevar créditos");
     const fotos = [p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])].filter((x) => x && x.src);
@@ -96,10 +105,12 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   if (fallos.length) throw new Error("Contenido con errores:\n - " + fallos.join("\n - "));
   revisarCitas(sitio, todos);
   /* del más reciente al más antiguo; los que no tienen fecha confirmada van al final */
-  publicos.sort((a, b) => (b.periodo?.fin || 0) - (a.periodo?.fin || 0) || (b.periodo?.inicio || 0) - (a.periodo?.inicio || 0) || a.titulo.localeCompare(b.titulo, "es"));
+  publicos.sort((a, b) => clave(b) - clave(a) || a.titulo.localeCompare(b.titulo, "es"));
   /* Catálogo público: solo lo que usa algún proyecto publicado. Los modelos e imágenes que solo pertenecen a borradores
      o privados se devuelven en «reservados», y el generador los retira de la salida. */
-  const visible = new Map(publicos.map((p) => [p.slug, p])), lista = publicos.map((p) => ({ ...p, relacionados: (p.relacionados || []).filter((s) => visible.has(s)) }));
+  const visible = new Map(publicos.map((p) => [p.slug, p])), afin = (p, q) => p.disciplinas.filter((d) => q.disciplinas.includes(d)).length * 2 + (p.tipologia && p.tipologia === q.tipologia ? 1 : 0);
+  /* sin relacionados escritos, se proponen los tres más afines por disciplina y tipología */
+  const lista = publicos.map((p) => ({ ...p, relacionados: p.relacionados.length ? p.relacionados.filter((s) => visible.has(s)) : publicos.filter((q) => q !== p && afin(p, q)).sort((a, b) => afin(p, b) - afin(p, a)).slice(0, 3).map((q) => q.slug) }));
   const slugs = (l) => new Set(l.flatMap((p) => (p.bloques || []).flatMap((b) => b.slugs || []))), fotos = (l) => new Set(l.flatMap((p) => [...(p.activos || []).map((src) => ({ src })), p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])]).filter((x) => x?.src).map((x) => x.src));
   const ocultos = todos.filter((p) => !visible.has(p.slug)), sp = slugs(publicos), fp = fotos(publicos), so = [...slugs(ocultos)].filter((s) => !sp.has(s)), fo = [...fotos(ocultos)].filter((x) => !fp.has(x));
   Object.keys(modelos).filter((s) => !sp.has(s) && !so.includes(s)).forEach((s) => { throw new Error(`El modelo «${s}» no pertenece a ningún proyecto`); });

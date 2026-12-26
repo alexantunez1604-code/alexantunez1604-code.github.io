@@ -2,7 +2,7 @@ export default {
   slug: "la-huaraca",
   titulo: "La Huaraca",
   subtitulo: "Estructura metálica del patio-teatro",
-  periodo: { inicio: 2023, fin: 2023, etiqueta: "Febrero de 2023" },
+  periodo: { inicio: "2023-02", fin: "2023-02", etiqueta: "Febrero de 2023" },
   lugar: "Lomas de Carabayllo, Lima Norte",
   disciplinas: ["Diseño", "BIM", "Obra"],
   tipologia: "Equipamiento",

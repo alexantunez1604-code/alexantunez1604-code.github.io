@@ -2,7 +2,7 @@ export default {
   slug: "monte-alegre",
   titulo: "Monte Alegre",
   subtitulo: "Enchape de 23 baños",
-  periodo: { inicio: 2026, fin: 2026, etiqueta: "Abril a mayo de 2026" },
+  periodo: { inicio: "2026-04", fin: "2026-05", etiqueta: "Abril a mayo de 2026" },
   lugar: "Surco, Lima",
   disciplinas: ["Obra"],
   tipologia: "Vivienda",

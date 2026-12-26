@@ -2,7 +2,7 @@ export default {
   slug: "tiendas-3a",
   titulo: "Tiendas 3A",
   subtitulo: "Tienda para Grupo AJE",
-  periodo: { inicio: 2026, fin: 2026, etiqueta: "Febrero a marzo de 2026" },
+  periodo: { inicio: "2026-02", fin: "2026-03", etiqueta: "Febrero a marzo de 2026" },
   lugar: "La Victoria, Lima",
   disciplinas: ["Obra"],
   tipologia: "Comercial",

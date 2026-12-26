@@ -2,7 +2,7 @@ export default {
   slug: "maestria-esan",
   titulo: "Maestría en Gestión y Desarrollo Inmobiliario",
   subtitulo: "Cátedra en ESAN",
-  periodo: { inicio: 2023, fin: 2023, etiqueta: "2023-2, de agosto a diciembre de 2023" },
+  periodo: { inicio: "2023-08", fin: "2023-12", etiqueta: "2023-2, de agosto a diciembre de 2023" },
   lugar: null,
   disciplinas: ["Docencia"],
   tipologia: "Formación",

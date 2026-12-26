@@ -14,6 +14,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 8 | `7a75c1a` | Rechazada | 9.3 | 6.96 (califica la versión publicada de referencia) |
 | 1 | 9 | `8c939b4` | Rechazada | 9.4 | 7.00 (califica la versión publicada de referencia) |
 | 1 | 10 | `c0ce540` | **Aprobada** | 9.6 | 7.00 (califica la versión publicada de referencia) |
+| 2 | 1 | `a43919f` | Rechazada | 8.6 | 8.56 (primera nota del rediseño) |
 
 ## Etapa 1 · Iteración 1
 
@@ -135,3 +136,19 @@ Codex dio por resuelta E1-17 y aprobó la etapa. Dejó tres observaciones bajas,
 |---|---|---|---|
 | E1-29 | baja | El barrido no copia cantidades aisladas («1 mm», «144 ml», «320 m²»), y el informe lo presentaba como exhaustivo | Atendida en la documentación, pendiente de que Codex la verifique: el alcance figura en `tools/sitio/prueba.mjs` y en la sección 4 del plan |
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Pendientes: corresponden a las etapas 2 a 6 |
+
+## Etapa 2 · Iteración 1
+
+Codex dio por resueltas E1-09, E1-18, E1-22 y E1-29, y la parte de E1-08 propia de esta etapa. Validó que la biblioteca BIM se abra desde Archivo, las fichas y el pie, y que las fechas sin confirmar se omitan.
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E2-01 | alta | Faltaba filtrar por año, y la búsqueda no incluía el periodo | Atendida: filtro «Año» por inclusión en el intervalo, en la dirección, el historial, el contador, la limpieza y el menú de celular |
+| E2-02 | media | El índice omitía tipología y estado, y en celular también la naturaleza | Atendida: columnas propias con encabezado; en celular, una línea compacta sin valores vacíos |
+| E2-03 | media | El orden por fecha desempataba por título | Atendida: las fechas admiten mes confirmado y se ordena por final e inicio; «Más antiguo» es el inverso exacto |
+| E2-04 | media | La imagen al pasar el cursor tapaba filas | Atendida: desde 1280 px tiene una columna reservada; por debajo, las imágenes quedan en Galería |
+| E2-05 | media | Un proyecto sin los campos opcionales rompía la compilación | Atendida: los campos ausentes equivalen a vacío antes de validar y dibujar |
+| E2-06 | media | El Método y la portada repetían a mano datos de las fichas | Atendida: título, lugar, cifras, encargo, rol, ficha, estado, fecha, pie y créditos salen del registro |
+| E2-07 | media | Perfil no enlazaba a Docencia | Atendida: bloque generado desde los registros publicados |
+| E2-08 | baja | La documentación no distinguía galería, destacados e inicio | Atendida: plantilla y README; pruebas de un alta ordinaria y dos destacadas |
+| E2-09 a E2-14 | baja | Participación en el encabezado, Método en celular, ampliación con teclado, miniaturas BIM, imagen social, copia y rendimiento | Corresponden a las etapas 3 a 6. El ancho de 1366 px ya se agregó a las pruebas |
