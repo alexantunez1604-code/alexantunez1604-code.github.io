@@ -15,6 +15,12 @@ export default {
   datos: [["12", "informes técnicos de adicionales sustentados ante el comitente"], ["+68.1 %", "de metrado ejecutado sobre el contractual, validado con el as-built modelado en BIM"], ["197", "puntos de drenaje de equipos de aire acondicionado, verificados en campo contra el proyecto aprobado"]],
   portada: { src: "pr-fr-5.webp", alt: "Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vidrio en el último nivel.", encuadre: "45% 40%" },
   relacionados: ["las-lagunas", "monte-alegre", "gocta-andes-lodge"],
+  /* frases de este proyecto que se citan en Perfil */
+  menciones: {
+    edificio: "Edificio de la Bicameralidad (Jr. Abancay)",
+    informes: "12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.",
+    diferencia: "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM."
+  },
   bloques: [
     { tipo: "cifras", titulo: "Lo sustentado", cifras: [
       { clave: "inf", valor: "12", n: 12, lecturas: { uno: "Informe {k} de {n}, con evidencia fotográfica georreferenciada." }, texto: "informes técnicos de adicionales sustentados ante el comitente", alt: "Doce hojas apiladas, una por cada informe técnico" },

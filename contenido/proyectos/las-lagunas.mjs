@@ -15,6 +15,13 @@ export default {
   datos: [["4", "viviendas de dos pisos y azotea, cada una con piscina"], ["1,275 m²", "de área construida, suma de las cuatro viviendas"]],
   portada: { src: "ob-lag-2.webp", titulo: "Encofrado de techo, casa 3", detalle: "Las Lagunas, La Molina.", alt: "Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", encuadre: "50% 45%" },
   relacionados: ["monte-alegre", "tiendas-3a", "casa-nilo"],
+  /* frases de este proyecto que se citan en Perfil */
+  menciones: {
+    lagunas: "Las Lagunas, La Molina",
+    coordinacion: "Coordinación en obra de 4 viviendas de dos pisos y azotea, cada una con piscina.",
+    seguimiento: "Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance.",
+    modelado: "Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas."
+  },
   bloques: [
     { tipo: "barras", titulo: "Área construida por vivienda", unidad: "m²", barras: [["Casa 1", 320], ["Casa 2", 345], ["Casa 3", 370], ["Casa 4", 240]], nota: "Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea." },
     { tipo: "alcance", titulo: "Alcance", items: ["Coordinación de las obras de excavación, concreto, albañilería de ladrillo y ladrillo pastelero, tarrajeo, piscinas e instalaciones sanitarias y eléctricas.", "Seguimiento de partidas en campo, con metrados para valorizaciones y control de avance.", "Modelado as-built en Revit de las cuatro viviendas: arquitectura, estructuras, sanitarias y eléctricas."], exigio: "Cuatro viviendas de áreas construidas distintas, de 240 a 370 m², cada una con piscina, y todos sus frentes de obra por coordinar. La casa 3 salvaba una luz de 7.8 m en su sala. La casa 4, la de menor área, sumaba una complejidad propia: una piscina en la azotea." },

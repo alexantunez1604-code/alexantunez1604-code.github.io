@@ -8,6 +8,7 @@
    Un dato que solo queda en el JavaScript no cuenta como publicado, salvo los textos de interacción, que siempre vivieron ahí.
    Las ausencias aceptadas se justifican una por una en docs/auditoria/excepciones.json */
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { filas, referencia } from "./hechos.mjs";
@@ -59,8 +60,8 @@ async function base(ref) {
   const ya = new Set(it.map((e) => clave(e[2]))); ["main", "bim", "portada"].forEach((a) => deCodigo(git("show", `${ref}:src/${a}.js`)).forEach((t) => ya.has(clave(t)) || add("interacción", a + ".js", norm(t))));
   const vistos = new Set(), elementos = it.filter(([t, c, x, d]) => { const k = t + "|" + c + "|" + clave(x) + "|" + (d?.activo || ""); return !vistos.has(k) && vistos.add(k); }).map(([tipo, contexto, texto, d], i) => { const a = d?.activo; return { id: "T" + String(i + 1).padStart(4, "0"), tipo, contexto, texto, ...d, ...(a ? { proyecto: deActivo(a) } : {}) }; });
   const src = [html, js, ...["src/bim.js", "src/portada.js"].map((f) => git("show", `${ref}:${f}`))].join("\n");
-  const activos = git("ls-tree", "-r", "-l", ref, "public").trim().split("\n").map((l) => { const [, , , , kb, f] = l.match(/^(\S+) (\S+) (\S+)\s+(\d+)\t(.+)$/), n = path.basename(f), der = n.match(/^(.*)-(640|1200)\.webp$/);
-    return { ruta: f.replace("public/", ""), bytes: +kb, categoria: /\.bim$/.test(n) ? "modelo BIM" : /\.glb$/.test(n) ? "modelo 3D de portada" : der ? "variante responsiva" : /^bx-/.test(n) ? "miniatura de modelo" : /webp$/.test(n) ? "imagen original" : "icono o tarjeta social", ...(der ? { derivado_de: `img/${der[1]}.webp` } : {}), proyecto: deActivo(n), uso: /\.bim$/.test(n) ? "por slug desde bimreg.js" : src.includes(n) ? "referenciado" : "sin referencia" }; });
+  const activos = git("ls-tree", "-r", "-l", ref, "public").trim().split("\n").map((l) => { const [, , , , kb, f] = l.match(/^(\S+) (\S+) (\S+)\s+(\d+)\t(.+)$/), huella = l.split(/\s+/)[2], n = path.basename(f), der = n.match(/^(.*)-(640|1200)\.webp$/);
+    return { ruta: f.replace("public/", ""), bytes: +kb, huella, categoria: /\.bim$/.test(n) ? "modelo BIM" : /\.glb$/.test(n) ? "modelo 3D de portada" : der ? "variante responsiva" : /^bx-/.test(n) ? "miniatura de modelo" : /webp$/.test(n) ? "imagen original" : "icono o tarjeta social", ...(der ? { derivado_de: `img/${der[1]}.webp` } : {}), proyecto: deActivo(n), uso: /\.bim$/.test(n) ? "por slug desde bimreg.js" : src.includes(n) ? "referenciado" : "sin referencia" }; });
   const modelos = REG.models.map((m) => ({ slug: m.slug, credito: m.credit, elementos: m.n, visibles: m.shown, tipos: m.types, niveles: m.levels, origen: `${m.app} → ${m.schema}` }));
   const cta = {}; elementos.forEach((e) => (cta[e.tipo] = (cta[e.tipo] || 0) + 1)); activos.forEach((a) => (cta["activo: " + a.categoria] = (cta["activo: " + a.categoria] || 0) + 1));
   fs.writeFileSync(path.join(AUD, "inventario-base.json"), JSON.stringify({ referencia: ref, resumen: cta, modelos, elementos, activos }, null, 1) + "\n");
@@ -87,6 +88,8 @@ function destinos(e) {
   if (e.tipo === "modelo" || e.tipo === "crédito") return { exigir: [`bim/#${e.contexto}`, `${P(MODELOS[e.contexto])[0]}#${e.contexto}`] };
   return { alguna: DESTINO[e.contexto.split("/")[0]] || ["*"] };
 }
+/* huella de git del contenido de un archivo (en los de texto, sin depender del salto de línea de Windows) */
+const huella = (b, f) => { if (/\.(svg|txt|xml|json)$/.test(f)) b = Buffer.from(b.toString("utf8").replace(/\r\n/g, "\n")); return createHash("sha1").update(`blob ${b.length}\0`).update(b).digest("hex"); };
 const VISIBLE = /\b(?:alt|data-t|data-d|data-l|data-c|data-n|data-x|data-k|aria-label|placeholder|content)="([^"]*)"/g;
 /* lo que una página dice de otro proyecto (relacionados, navegación) no prueba su propio contenido */
 const ajeno = /<aside class="sec rel"[\s\S]*?<\/aside>|<nav\b[\s\S]*?<\/nav>/g;
@@ -95,7 +98,7 @@ function leerDist(dir) {
   const html = {}, js = []; const ver = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) ver(p); else if (/\.html$/.test(f)) html[path.relative(dir, p).replace(/\\/g, "/").replace(/index\.html$/, "")] = fs.readFileSync(p, "utf8"); else if (/\.(js|css)$/.test(f)) js.push(fs.readFileSync(p, "utf8")); } }; ver(dir);
   return { html, js: js.join("\n") };
 }
-function comparar(dir, { html, js }, silencio) {
+function comparar(dir, { html, js, bytes = {} }, silencio) {
   const B = JSON.parse(fs.readFileSync(path.join(AUD, "inventario-base.json"), "utf8")), fx = path.join(AUD, "excepciones.json"), X = fs.existsSync(fx) ? JSON.parse(fs.readFileSync(fx, "utf8")) : { textos: [], activos: [] };
   const pag = Object.fromEntries(Object.entries(html).map(([r, h]) => [r, bolsaDe(h)]));
   for (const m of (html["bim/"] || "").matchAll(/<a\b[^>]*data-slug="([^"]+)"[\s\S]*?<\/a>/g)) pag[`bim/#${m[1]}`] = bolsaDe(m[0]);     // cada modelo se comprueba dentro de su propia tarjeta
@@ -121,21 +124,26 @@ function comparar(dir, { html, js }, silencio) {
   const fh = path.join(AUD, "hechos.json"), H = fs.existsSync(fh) ? JSON.parse(fs.readFileSync(fh, "utf8")).paginas : {}, sinH = []; let nh = 0;
   for (const [r, l] of Object.entries(H)) { const hay = new Map(); filas(html[r] || "").forEach((f) => { const k = f.join("\u0001"); hay.set(k, (hay.get(k) || 0) + 1); }); for (const { fila } of l) { nh++; const k = fila.join("\u0001"), n = hay.get(k) || 0; if (n) hay.set(k, n - 1); else sinH.push({ id: "/" + r, tipo: "hecho", contexto: r, texto: fila.join(" | ") }); } }
   const sinA = B.activos.filter((a) => { if (motivoA.has(a.ruta)) return false; if (!fs.existsSync(path.join(dir, a.ruta))) return true; return a.uso !== "sin referencia" && !/\.bim$/.test(a.ruta) && !todo.includes(path.basename(a.ruta)); });
+  /* identidad: cada archivo conservado tiene el mismo contenido que en la referencia, salvo los regenerados a propósito */
+  const regen = new Map((X.regenerados || []).map((g) => [g.ruta, g.motivo])), distinto = (a) => { const p = path.join(dir, a.ruta); return (bytes[a.ruta] || fs.existsSync(p)) && huella(bytes[a.ruta] || fs.readFileSync(p), a.ruta) !== a.huella; };
+  const cambiados = B.activos.filter(distinto), sinI = cambiados.filter((a) => !regen.has(a.ruta));
   const ociosas = [...motivoT.keys()].filter((k) => !usados.has(k));
   if (!silencio) {
     console.log(`Textos: ${B.elementos.length} · en su destino ${B.elementos.length - faltan.length - justificados.length - repartidos.length} · repartidos en campos y verificados ${repartidos.length} · ausencias justificadas ${justificados.length} · faltan ${faltan.length}`);
     console.log(`Activos: ${B.activos.length} · justificados ${motivoA.size} · faltan o sin uso ${sinA.length}`);
+    console.log(`Contenido de los archivos: ${B.activos.length - cambiados.length} idénticos a la referencia · regenerados y justificados ${cambiados.length - sinI.length} · cambiados sin justificar ${sinI.length}`);
+    sinI.forEach((a) => console.log(`  CAMBIÓ ${a.ruta}`));
     console.log(`Hechos: ${nh} filas de datos · distintas o ausentes ${sinH.length}`);
     sinH.forEach((h) => console.log(`  FALTA hecho en ${h.id}: ${h.texto.slice(0, 200)}`));
     faltan.forEach((e) => console.log(`  FALTA ${e.id} [${e.tipo} · ${e.contexto}${e.activo ? " · " + path.basename(e.activo) : ""}] ${e.texto}${e.detalle ? " | " + e.detalle : ""}\n        debía estar en ${e.donde.slice(0, 160)}${e.otra.length ? " · está en /" + e.otra.slice(0, 3).join(", /") : e.codigo ? " · solo en el código" : ""}`)); sinA.forEach((a) => console.log(`  FALTA activo ${a.ruta} (${a.categoria})`));
     ociosas.forEach((k) => console.log("  AVISO excepción sin uso: " + k));
   }
-  return { faltan, sinH, sinA, ociosas, traza };
+  return { faltan, sinI, sinH, sinA, ociosas, traza };
 }
 
 const [modo, arg] = process.argv.slice(2);
 if (modo === "base") await base(arg);
-else if (modo === "comparar") { const r = comparar(arg, leerDist(arg)); process.exit(r.faltan.length || r.sinH.length || r.sinA.length ? 1 : 0); }
+else if (modo === "comparar") { const r = comparar(arg, leerDist(arg)); process.exit(r.faltan.length || r.sinH.length || r.sinI.length || r.sinA.length ? 1 : 0); }
 else if (modo === "hechos") {
   const ref = JSON.parse(fs.readFileSync(path.join(AUD, "inventario-base.json"), "utf8")).referencia, js = git("show", `${ref}:src/main.js`), reg = git("show", `${ref}:src/bimreg.js`);
   const R = Function(reg.replace(/^[\s\S]*?export default/, "return "))().models.map((m) => [m, [m.n, m.shown, m.types].map((n) => n.toLocaleString("en-US")), `${m.app} → ${m.schema}`, `${m.title} · ${m.proj}`, `${m.n.toLocaleString("en-US")} elementos · ${m.types.toLocaleString("en-US")} tipos · ${m.levels} niveles`]);
@@ -181,10 +189,12 @@ else if (modo === "prueba") {
     ["nada, pero el dibujo de los 12 informes muestra 11", (M) => { const r = "proyectos/edificio-bicameralidad/"; M.html[r] = M.html[r].replace('data-total="12"', 'data-total="11"'); }, (e) => e.tipo === "hecho" && /data-total=12/.test(e.texto)],
     ["nada, pero se intercambian las lecturas de Complejidad y Área edificada", (M) => { const r = "proyectos/paisaje-costero-tuquillo/", l = ["Complejidad", "Área edificada"].map((n) => M.html[r].match(new RegExp(`<dt>${n}, r = [^<]*</dt><dd>([^<]*)`))[1]); M.html[r] = M.html[r].split(l[0]).join("\u0002").split(l[1]).join(l[0]).split("\u0002").join(l[1]); }, (e) => e.tipo === "hecho" && /\| Complejidad, r/.test(e.texto)],
     ["nada, pero La Huaraca y Pumarrinri intercambian su fecha en la galería", (M) => { const r = "proyectos/", a = "<dd>Febrero de 2023</dd>", b = /(pumarrinri-amazon-lodge[\s\S]*?)<dd>2025<\/dd>/; M.html[r] = M.html[r].replace(a, "\u0002").replace(b, (t, x) => x + a).replace("\u0002", "<dd>2025</dd>"); }, (e) => e.tipo === "hecho" && /la-huaraca/.test(e.texto) && /Febrero de 2023/.test(e.texto)],
+    ["nada, pero la tarjeta relacionada de Pumarrinri, dentro de Gocta, dice 2024", (M) => { const r = "proyectos/gocta-andes-lodge/", i = M.html[r].indexOf('<aside class="sec rel"'); M.html[r] = M.html[r].slice(0, i) + M.html[r].slice(i).replace(/(pumarrinri-amazon-lodge[\s\S]*?)2025/, "$12024"); }, (e) => e.tipo === "hecho" && /^en relacionados.*pumarrinri.*2025/.test(e.texto)],
+    ["nada, pero una fotografía cambia de contenido con el mismo nombre", (M) => { M.bytes = { "img/ob-lag-2.webp": Buffer.from("otra foto") }; }, (e) => e.tipo === "archivo" && e.texto === "img/ob-lag-2.webp"],
     ["nada, pero una correlación negativa se dibuja como positiva", (M) => { const r = "proyectos/paisaje-costero-tuquillo/"; M.html[r] = M.html[r].replace('<b class="neg"', '<b class="pos"'); }, (e) => e.tipo === "hecho" && /signo=neg/.test(e.texto)],
     ["nada, pero los informes usan el dibujo de los puntos", (M) => { const r = "proyectos/edificio-bicameralidad/"; M.html[r] = M.html[r].replace('data-k="inf"', 'data-k="dre"'); }, (e) => e.tipo === "hecho" && /data-k=inf/.test(e.texto)],
     ["la explicación del metrado sobre base 100", (M) => { const t = "168.1 sobre esa base de 100"; M.js = sin(M.js, t); for (const r in M.html) M.html[r] = sin(M.html[r], t); }, (e) => e.tipo === "interacción"]
   ];
-  for (const [n, quitar, es] of casos) { const M = { html: { ...D.html }, js: D.js }; quitar(M); const q = comparar(arg, M, true), f = [...q.faltan, ...q.sinH].filter((e) => !previo.has(e.id)), ok = f.some(es); bien &&= ok; console.log(`${ok ? "detectado" : "NO DETECTADO"} · se retira ${n} → ${f.slice(0, 4).map((e) => e.id + " " + e.tipo).join(", ") || "nada"}`); }
+  for (const [n, quitar, es] of casos) { const M = { html: { ...D.html }, js: D.js }; quitar(M); const q = comparar(arg, M, true), f = [...q.faltan, ...q.sinH, ...q.sinI.map((a) => ({ id: a.ruta, tipo: "archivo", texto: a.ruta }))].filter((e) => !previo.has(e.id)), ok = f.some(es); bien &&= ok; console.log(`${ok ? "detectado" : "NO DETECTADO"} · se retira ${n} → ${f.slice(0, 4).map((e) => e.id + " " + e.tipo).join(", ") || "nada"}`); }
   process.exit(bien ? 0 : 1);
 } else { console.log("Uso: base <commit> | comparar <dist> | prueba <dist>"); process.exit(2); }

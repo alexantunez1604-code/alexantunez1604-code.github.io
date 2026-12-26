@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
-import { leer, propias } from "./datos.mjs";
+import { leer, propias, llano } from "./datos.mjs";
 const raiz = path.resolve(import.meta.dirname, "../..");
 const compilar = (casos, dir) => new Promise((r) => execFile(process.execPath, [path.join(raiz, "node_modules/vite/bin/vite.js"), "build", "--outDir", dir, "--emptyOutDir", "--logLevel", "error"], { cwd: raiz, env: { ...process.env, SITIO_SIMULAR: Object.entries(casos).map((x) => x.join(":")).join(",") } }, (e, so, se) => r({ bien: !e, texto: so + se })));
 const CASOS = [
@@ -31,7 +31,7 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
     }
     for (const s of Object.keys(casos).filter((x) => casos[x] !== "publicado")) { no(archivos.has(`proyectos/${s}/index.html`), `existe la página de ${s}`); no(texto.includes(`proyectos/${s}/`), `queda un enlace a ${s}`); }
     /* ningún texto propio de un proyecto oculto, ni en las páginas ni dentro del JavaScript */
-    const plano = texto.replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+    const plano = llano(texto.replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
     for (const p of COMPLETO.proyectos.filter((q) => casos[q.slug])) { const l = propias(p, D.TEXTOS_COMPARTIDOS, COMPLETO.modelos); frases += l.length; for (const t of l) no(plano.includes(t), `queda un texto de ${p.slug}: «${t.slice(0, 70)}»`); }
     for (const f of D.reservados.archivos) { no(archivos.has(f), `se publicó ${f}`); no(texto.includes(path.basename(f)), `se sigue pidiendo ${f}`); }
     for (const s of D.reservados.modelos) no(new RegExp(`slug"?: ?["'\`]${s}["'\`]`).test(texto), `el registro del navegador incluye ${s}`);
@@ -54,5 +54,15 @@ for (const estado of ["publicado", "privado", "borrador"]) {
   }
   if (estado !== "publicado") { const D = await leer({ "gocta-andes-lodge": estado }); let e = ""; try { D.revisar({ "index.html": "<p>Gocta Andes Lodge</p>" }); } catch (x) { e = x.message; } salida.push([`Gocta ${estado}, escrito dentro de una plantilla`, "la compilación se rechaza", e ? [] : ["se aceptó"]]); }
 }
+/* textos reales con espacio inseparable, en mayúsculas o breves: copiarlos sin citar también se rechaza */
+const enPerfil = (t) => [(s) => ({ ...s, TRAYECTORIA: s.TRAYECTORIA.map((j, i) => (i ? j : { ...j, pts: [...j.pts, t] })) })], enCasaH = (t) => [undefined, (p) => (p.slug === "casa-h" ? { ...p, participacion: { ...p.participacion, alcance: t } } : p)];
+for (const [slug, donde, cambio, frases] of [
+  ["edificio-bicameralidad", "Perfil", enPerfil, ["12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.", "Diferencia de +68.1\u00a0% entre el metrado contractual y el modelado en BIM.", "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM."]],
+  ["gocta-andes-lodge", "Casa H", enCasaH, ["351 uniones", "Acero A36: 13 piezas + pernería", "GOCTA ANDES LODGE", "Podio de concreto, 351\u202funiones"]]
+]) for (const estado of ["privado", "borrador"]) for (const t of frases) {
+  const e = await leer({ [slug]: estado }, ...cambio(t)).then(() => "", (x) => x.message);
+  salida.push([`«${t.slice(0, 44)}» en ${donde}, con ${slug} ${estado}`, "la compilación se rechaza", /no está publicado/.test(e) ? [] : [e || "se aceptó"]]);
+}
+{ const e = await leer({}, (s) => ({ ...s, SITIO: { ...s.SITIO, descripcion: "[[casa-h:inexistente]]" } })).then(() => "", (x) => x.message); salida.push(["Cita a un texto que no existe", "la compilación se rechaza", /no existe/.test(e) ? [] : ["se aceptó"]]); }
 for (const [n, nota, f] of salida) console.log(f.length ? `FALLA ${n}\n - ${f.slice(0, 8).join("\n - ")}` : `bien  ${n}: ${nota}`);
 process.exit(salida.some((x) => x[2].length) ? 1 : 0);

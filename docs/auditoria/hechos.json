@@ -4,7 +4,7 @@
   "fila": "la referencia ya reunía estos datos con el mismo rótulo", "parcial": "los datos están completos en la referencia, con otro rótulo o en lugares distintos", "nuevo": "clasificación o redacción añadida por la nueva estructura"
  },
  "resumen": {
-  "fila": 203, "parcial": 63, "nuevo": 176
+  "fila": 203, "parcial": 63, "nuevo": 236
  },
  "paginas": { "": [
    {
@@ -33,35 +33,35 @@
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "data-c=12", "12", "m", "de alto" ]
+    "fila": [ "en relacionados", "data-c=12", "12", "m", "de alto" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "data-c=3", "3", "t", "de acero" ]
+    "fila": [ "en relacionados", "data-c=3", "3", "t", "de acero" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "data-c=1.5", "1.5", "meses", "del encargo al montaje" ]
+    "fila": [ "en relacionados", "data-c=1.5", "1.5", "meses", "del encargo al montaje" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas." ]
+    "fila": [ "en relacionados", "Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas." ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte" ]
+    "fila": [ "en relacionados", "Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay" ]
+    "fila": [ "en relacionados", "Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura" ]
+    "fila": [ "en relacionados", "Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Un proyecto, cinco etapas", "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
+    "fila": [ "en relacionados", "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
    },
    {
     "respaldo": "fila",
@@ -630,6 +630,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Detalle de las láminas", "data-lb=/img/co-al-4.webp", "data-t=Detalle de la lámina L02", "imagen=/img/co-al-4.webp", "alt=Detalle de la lámina L02: axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposición.", "Detalle de L02.", "Axonometría de los atrios y las zonas de trabajo y de exposición." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/nuevo-pabellon-faua/", "imagen=/img/por-pabellon.webp", "alt=Render del pabellón: un volumen alto con lamas verticales y remate rojo en voladizo, junto a un paseo con árboles.", "Nuevo Pabellón FAUA", "Arquitectura entre patios", "Concursos" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/paisaje-costero-tuquillo/", "Paisaje costero de Tuquillo", "Investigación · disertación", "Investigación" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/la-huaraca/", "imagen=/img/puck-obra-1.webp", "alt=Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela.", "La Huaraca", "Estructura metálica del patio-teatro", "Diseño · Febrero de 2023" ]
    } ], "proyectos/alpes-2/": [
    {
     "respaldo": "nuevo",
@@ -690,6 +702,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Lo que se controló", "de enchape en baños y cocinas", "360 m²", "15 m² por departamento × 24" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/monte-alegre/", "imagen=/img/ob-ma-1.webp", "alt=Muro revestido en patrón espiga, con el borde superior cortado en zigzag.", "Monte Alegre", "Enchape de 23 baños", "Obra · Abril a mayo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/tiendas-3a/", "imagen=/img/ob-ti-7.webp", "alt=Fachada de la tienda terminada, con letrero y arco de globos en el ingreso.", "Tiendas 3A", "Tienda para Grupo AJE", "Obra · Febrero a marzo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "alt=Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra · 2024 a 2025" ]
    } ], "proyectos/casa-h/": [
    {
     "respaldo": "nuevo",
@@ -722,6 +746,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Modelo BIM", "imagen=/img/cub-casa-h.webp", "Casa H", "Casa H, encargo independiente de 2024 para una persona natural. Modelo de diseño en Revit: volumetría y distribución por niveles.", "Proyecto y modelo: Alexander Antúnez, 2024", "424 elementos · 63 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-violeta/", "imagen=/img/cub-casa-violeta.webp", "alt=Modelo de diseño de Casa Violeta.", "Casa Violeta", "Casa habitación", "Arquitectura · 2022" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-nilo/", "imagen=/img/cub-casa-nilo.webp", "alt=Modelo de diseño de Casa Nilo.", "Casa Nilo", "Vivienda", "Arquitectura · 2022" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/mastil-2/", "imagen=/img/cub-mastil-2.webp", "alt=Modelo de diseño de Mástil 2.", "Mástil 2", "Proyecto con BERMEZ y SRT", "Arquitectura · 2024" ]
    } ], "proyectos/casa-nilo/": [
    {
     "respaldo": "nuevo",
@@ -758,6 +794,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Modelo BIM", "imagen=/img/cub-casa-nilo.webp", "Casa Nilo", "Casa Nilo, proyecto de 2022 desarrollado para BERMEZ, para un tercero. Modelo de diseño en Revit: volumetría y distribución por niveles.", "Proyecto y modelo: Alexander Antúnez, 2022 · para BERMEZ", "804 elementos · 76 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-violeta/", "imagen=/img/cub-casa-violeta.webp", "alt=Modelo de diseño de Casa Violeta.", "Casa Violeta", "Casa habitación", "Arquitectura · 2022" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-h/", "imagen=/img/cub-casa-h.webp", "alt=Modelo de diseño de Casa H.", "Casa H", "Encargo particular", "Arquitectura · 2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "alt=Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra · 2024 a 2025" ]
    } ], "proyectos/casa-violeta/": [
    {
     "respaldo": "nuevo",
@@ -794,6 +842,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Modelo BIM", "imagen=/img/cub-casa-violeta.webp", "Casa Violeta", "Casa habitación en Huarmey, sobre un lote de 10×20 m. Proyecto y modelo de Alexander Antúnez, 2022. El entorno se recortó a 5 m alrededor de la vivienda.", "Proyecto y modelo: Alexander Antúnez, 2022", "88 elementos · 38 tipos · 2 niveles" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-nilo/", "imagen=/img/cub-casa-nilo.webp", "alt=Modelo de diseño de Casa Nilo.", "Casa Nilo", "Vivienda", "Arquitectura · 2022" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-h/", "imagen=/img/cub-casa-h.webp", "alt=Modelo de diseño de Casa H.", "Casa H", "Encargo particular", "Arquitectura · 2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/mastil-2/", "imagen=/img/cub-mastil-2.webp", "alt=Modelo de diseño de Mástil 2.", "Mástil 2", "Proyecto con BERMEZ y SRT", "Arquitectura · 2024" ]
    } ], "proyectos/creatividad-01-faua-uni/": [
    {
     "respaldo": "nuevo",
@@ -854,6 +914,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en La cátedra", "Lo que dejó en mi práctica", "Aprecio el estudio de la arquitectura y su enseñanza sin sesgos. Conservo un criterio propio, sin dejar de influir en el de otros." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/maestria-esan/", "Maestría en Gestión y Desarrollo Inmobiliario", "Cátedra en ESAN", "Docencia · 2023-2, de agosto a diciembre de 2023" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/revit-i-oasis-studio/", "Revit I", "Curso de Oasis Studio", "Docencia" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/alameda-central-uni/", "imagen=/img/por-alameda.webp", "alt=Render de la alameda: una plaza de piso rojizo con estudiantes, árboles altos y, al fondo, un pabellón de ladrillo con celosía.", "Alameda Central UNI", "Tramo FAUA, FIC y Pabellón J", "Concursos" ]
    } ], "proyectos/edificio-bicameralidad/": [
    {
     "respaldo": "parcial",
@@ -958,6 +1030,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Registro en obra", "data-lb=/img/pr-fr-5.webp", "data-t=Trabajos en fachada desde andamio", "imagen=/img/pr-fr-5.webp", "alt=Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vidrio en el último nivel.", "Fachada.", "Trabajos en la fachada desde andamio." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "alt=Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra · 2024 a 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/monte-alegre/", "imagen=/img/ob-ma-1.webp", "alt=Muro revestido en patrón espiga, con el borde superior cortado en zigzag.", "Monte Alegre", "Enchape de 23 baños", "Obra · Abril a mayo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "alt=Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura.", "Gocta Andes Lodge", "Módulos 1A y 1B", "BIM · 2025" ]
    } ], "proyectos/gocta-andes-lodge/": [
    {
     "respaldo": "nuevo",
@@ -1002,6 +1086,18 @@
    {
     "respaldo": "parcial",
     "fila": [ "en Una unión, pieza por pieza", "aria-label=351 uniones. Metálicas, modeladas como elementos propios · Gocta 1B", "351 uniones", "Podio de concreto", "Madera quinilla: CM2-A y CM2-B", "Acero A36: 13 piezas + pernería", "Metálicas, modeladas como elementos propios · Gocta 1B" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/pumarrinri-amazon-lodge/", "imagen=/img/cub-pumarrinri-mod3a.webp", "alt=Modelo BIM del Módulo 3A de Pumarrinri Amazon Lodge: edificación de madera sobre terreno en pendiente.", "Pumarrinri Amazon Lodge", "Módulo 3A y baños de recepción", "BIM · 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/plantilla-estructural-lod-300/", "imagen=/img/cub-plantilla-jjcc.webp", "alt=Modelo de la plantilla estructural en acero y concreto.", "Plantilla estructural LOD 300", "Acero y concreto", "BIM" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/hotel-tucan-suites/", "imagen=/img/cub-hotel-tucan.webp", "alt=Modelo BIM del Hotel Tucán Suites, de varios niveles, sobre su terreno.", "Hotel Tucán Suites", "Levantamiento 3D en BIM", "BIM · 2025" ]
    } ], "proyectos/hotel-tucan-suites/": [
    {
     "respaldo": "nuevo",
@@ -1038,6 +1134,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Modelo BIM", "imagen=/img/cub-hotel-tucan.webp", "Hotel Tucán Suites", "Levantamiento 3D en BIM del Hotel Tucán Suites, ordenado por niveles, con sus puertas, ventanas, escaleras y muros cortina. Para la web, el modelo se giró 21.75° para alinear el edificio con los ejes del visor, y el terreno se reconstruyó como una superficie continua: donde el IFC no lo cubría se completó con la cota más cercana.", "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "2,394 elementos · 76 tipos · 6 niveles" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "alt=Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura.", "Gocta Andes Lodge", "Módulos 1A y 1B", "BIM · 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/pumarrinri-amazon-lodge/", "imagen=/img/cub-pumarrinri-mod3a.webp", "alt=Modelo BIM del Módulo 3A de Pumarrinri Amazon Lodge: edificación de madera sobre terreno en pendiente.", "Pumarrinri Amazon Lodge", "Módulo 3A y baños de recepción", "BIM · 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/mastil-2/", "imagen=/img/cub-mastil-2.webp", "alt=Modelo de diseño de Mástil 2.", "Mástil 2", "Proyecto con BERMEZ y SRT", "Arquitectura · 2024" ]
    } ], "proyectos/la-huaraca/": [
    {
     "respaldo": "parcial",
@@ -1081,35 +1189,35 @@
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "data-c=12", "12", "m", "de alto" ]
+    "fila": [ "en relacionados", "data-c=12", "12", "m", "de alto" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "data-c=3", "3", "t", "de acero" ]
+    "fila": [ "en relacionados", "data-c=3", "3", "t", "de acero" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "data-c=1.5", "1.5", "meses", "del encargo al montaje" ]
+    "fila": [ "en relacionados", "data-c=1.5", "1.5", "meses", "del encargo al montaje" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas." ]
+    "fila": [ "en relacionados", "Encargo", "La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas." ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte" ]
+    "fila": [ "en relacionados", "Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en Lomas de Carabayllo, Lima Norte" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay" ]
+    "fila": [ "en relacionados", "Alcance", "Estructura metálica de 3 toneladas de acero, ejecutada en febrero de 2023. La cubierta es un proyecto aparte, a cargo de la administración de Puckllay" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura" ]
+    "fila": [ "en relacionados", "Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura" ]
    },
    {
     "respaldo": "fila",
-    "fila": [ "en Cinco etapas", "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
+    "fila": [ "en relacionados", "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
    },
    {
     "respaldo": "fila",
@@ -1146,6 +1254,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en El encargo", "Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/pumarrinri-amazon-lodge/", "imagen=/img/cub-pumarrinri-mod3a.webp", "alt=Modelo BIM del Módulo 3A de Pumarrinri Amazon Lodge: edificación de madera sobre terreno en pendiente.", "Pumarrinri Amazon Lodge", "Módulo 3A y baños de recepción", "BIM · 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "alt=Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura.", "Gocta Andes Lodge", "Módulos 1A y 1B", "BIM · 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/alameda-central-uni/", "imagen=/img/por-alameda.webp", "alt=Render de la alameda: una plaza de piso rojizo con estudiantes, árboles altos y, al fondo, un pabellón de ladrillo con celosía.", "Alameda Central UNI", "Tramo FAUA, FIC y Pabellón J", "Concursos" ]
    } ], "proyectos/las-lagunas/": [
    {
     "respaldo": "nuevo",
@@ -1242,6 +1362,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Registro en obra", "data-lb=/img/ob-lag-9.webp", "data-t=Sala y cocina en acabados", "imagen=/img/ob-lag-9.webp", "alt=Sala y cocina amplias con piso brillante, cielo raso de drywall y ventanales.", "Acabados.", "Sala y cocina en etapa de acabados." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/monte-alegre/", "imagen=/img/ob-ma-1.webp", "alt=Muro revestido en patrón espiga, con el borde superior cortado en zigzag.", "Monte Alegre", "Enchape de 23 baños", "Obra · Abril a mayo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/tiendas-3a/", "imagen=/img/ob-ti-7.webp", "alt=Fachada de la tienda terminada, con letrero y arco de globos en el ingreso.", "Tiendas 3A", "Tienda para Grupo AJE", "Obra · Febrero a marzo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-nilo/", "imagen=/img/cub-casa-nilo.webp", "alt=Modelo de diseño de Casa Nilo.", "Casa Nilo", "Vivienda", "Arquitectura · 2022" ]
    } ], "proyectos/maestria-esan/": [
    {
     "respaldo": "nuevo",
@@ -1286,6 +1418,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en La cátedra", "Lo que aprendí", "Aprendí a revisar y validar ideas de rentabilidad inmobiliaria y a sacar adelante proyectos con propuestas rentables, partiendo del análisis de la realidad peruana." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/creatividad-01-faua-uni/", "Creatividad 01", "Cátedra en la FAUA-UNI", "Docencia · Ciclos 2023-1 y 2023-2" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/revit-i-oasis-studio/", "Revit I", "Curso de Oasis Studio", "Docencia" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/edificio-bicameralidad/", "imagen=/img/pr-fr-5.webp", "alt=Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vidrio en el último nivel.", "Edificio de la Bicameralidad", "Adicionales y coordinación de proyecto", "Gestión y presupuestos · Junio a agosto de 2026" ]
    } ], "proyectos/mastil-2/": [
    {
     "respaldo": "nuevo",
@@ -1318,6 +1462,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Modelo BIM", "imagen=/img/cub-mastil-2.webp", "Mástil 2", "Mástil 2, proyecto de 2024 desarrollado para BERMEZ y SRT, en asociación, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.", "Proyecto y modelo: Alexander Antúnez, 2024 · para BERMEZ y SRT, en asociación", "841 elementos · 50 tipos · 7 niveles" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-h/", "imagen=/img/cub-casa-h.webp", "alt=Modelo de diseño de Casa H.", "Casa H", "Encargo particular", "Arquitectura · 2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-nilo/", "imagen=/img/cub-casa-nilo.webp", "alt=Modelo de diseño de Casa Nilo.", "Casa Nilo", "Vivienda", "Arquitectura · 2022" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "alt=Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra · 2024 a 2025" ]
    } ], "proyectos/monte-alegre/": [
    {
     "respaldo": "parcial",
@@ -1402,6 +1558,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Registro en obra", "data-lb=/img/ob-ma-6.webp", "data-t=Piso decorativo y zócalo", "imagen=/img/ob-ma-6.webp", "alt=Piso decorativo con zócalo del mismo diseño, junto a un mueble de baño.", "Pisos.", "Piso decorativo con su zócalo, junto al mueble de baño." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/alpes-2/", "Alpes 2", "Edificio multifamiliar de 11 pisos", "Obra · 2023 a 2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/tiendas-3a/", "imagen=/img/ob-ti-7.webp", "alt=Fachada de la tienda terminada, con letrero y arco de globos en el ingreso.", "Tiendas 3A", "Tienda para Grupo AJE", "Obra · Febrero a marzo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "alt=Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra · 2024 a 2025" ]
    } ], "proyectos/nuevo-pabellon-faua/": [
    {
     "respaldo": "nuevo",
@@ -1434,6 +1602,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Láminas", "data-lb=/img/co-pb-3.webp", "data-t=Nuevo Pabellón FAUA, lámina 3", "imagen=/img/co-pb-3.webp", "alt=Lámina 3 de «Arquitectura entre patios»: isometría de la fachada, dos detalles a escala 1:500, cuatro alzados, isometría de flujos, recorrido solar y selección de especies vegetales.", "Lámina 3.", "Detalles de fachada y paisajismo: alzados, recorrido solar y selección de especies." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/alameda-central-uni/", "imagen=/img/por-alameda.webp", "alt=Render de la alameda: una plaza de piso rojizo con estudiantes, árboles altos y, al fondo, un pabellón de ladrillo con celosía.", "Alameda Central UNI", "Tramo FAUA, FIC y Pabellón J", "Concursos" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/paisaje-costero-tuquillo/", "Paisaje costero de Tuquillo", "Investigación · disertación", "Investigación" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-violeta/", "imagen=/img/cub-casa-violeta.webp", "alt=Modelo de diseño de Casa Violeta.", "Casa Violeta", "Casa habitación", "Arquitectura · 2022" ]
    } ], "proyectos/paisaje-costero-tuquillo/": [
    {
     "respaldo": "nuevo",
@@ -1550,6 +1730,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Correlación con la preferencia del paisaje", "Vegetación, r = +0.054", "Sin relación. En esta playa la vegetación son sobre todo algas en zonas rocosas y ocupa muy poco de la imagen, así que este indicador no mide bien su efecto." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/alameda-central-uni/", "imagen=/img/por-alameda.webp", "alt=Render de la alameda: una plaza de piso rojizo con estudiantes, árboles altos y, al fondo, un pabellón de ladrillo con celosía.", "Alameda Central UNI", "Tramo FAUA, FIC y Pabellón J", "Concursos" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/nuevo-pabellon-faua/", "imagen=/img/por-pabellon.webp", "alt=Render del pabellón: un volumen alto con lamas verticales y remate rojo en voladizo, junto a un paseo con árboles.", "Nuevo Pabellón FAUA", "Arquitectura entre patios", "Concursos" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-violeta/", "imagen=/img/cub-casa-violeta.webp", "alt=Modelo de diseño de Casa Violeta.", "Casa Violeta", "Casa habitación", "Arquitectura · 2022" ]
    } ], "proyectos/plantilla-estructural-lod-300/": [
    {
     "respaldo": "nuevo",
@@ -1578,6 +1770,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Modelo BIM", "imagen=/img/cub-plantilla-jjcc.webp", "Plantilla estructural LOD 300", "Plantilla estructural LOD 300 en acero y concreto. Es un modelo de muestra para un estudio de ingeniería que quería implementar BIM; la desarrollé en Revit para JJCC Ingenieros.", "Plantilla desarrollada por Alexander Antúnez para JJCC Ingenieros · modelo de muestra", "1,799 elementos · 49 tipos · 3 niveles" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "alt=Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura.", "Gocta Andes Lodge", "Módulos 1A y 1B", "BIM · 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/casa-h/", "imagen=/img/cub-casa-h.webp", "alt=Modelo de diseño de Casa H.", "Casa H", "Encargo particular", "Arquitectura · 2024" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/edificio-bicameralidad/", "imagen=/img/pr-fr-5.webp", "alt=Fachada de la edificación cubierta por andamios, con operarios trabajando en el friso superior y un paño de vidrio en el último nivel.", "Edificio de la Bicameralidad", "Adicionales y coordinación de proyecto", "Gestión y presupuestos · Junio a agosto de 2026" ]
    } ], "proyectos/pumarrinri-amazon-lodge/": [
    {
     "respaldo": "nuevo",
@@ -1618,6 +1822,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Modelos del conjunto", "imagen=/img/cub-pumarrinri-banos.webp", "Baños de recepción", "Baños nuevos de la recepción del Pumarrinri Amazon Lodge, con estructura de madera.", "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "709 elementos · 55 tipos · 3 niveles" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "alt=Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura.", "Gocta Andes Lodge", "Módulos 1A y 1B", "BIM · 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/la-huaraca/", "imagen=/img/puck-obra-1.webp", "alt=Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela.", "La Huaraca", "Estructura metálica del patio-teatro", "Diseño · Febrero de 2023" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/hotel-tucan-suites/", "imagen=/img/cub-hotel-tucan.webp", "alt=Modelo BIM del Hotel Tucán Suites, de varios niveles, sobre su terreno.", "Hotel Tucán Suites", "Levantamiento 3D en BIM", "BIM · 2025" ]
    } ], "proyectos/revit-i-oasis-studio/": [
    {
     "respaldo": "nuevo",
@@ -1686,6 +1902,18 @@
    {
     "respaldo": "parcial",
     "fila": [ "en Sesión por sesión", "7", "Integración final y cierre del proyecto", "Revisión integral del proyecto.", "Ajustes finales del modelo y de los planos.", "Presentación del proyecto completo.", "Criterio pedagógico.", "Aprendizaje integrador: se consolida lo trabajado sesión a sesión en un solo resultado coherente.", "Lo que se logra.", "El estudiante entrega un proyecto arquitectónico básico, técnicamente coherente y documentado en Revit." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/creatividad-01-faua-uni/", "Creatividad 01", "Cátedra en la FAUA-UNI", "Docencia · Ciclos 2023-1 y 2023-2" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/maestria-esan/", "Maestría en Gestión y Desarrollo Inmobiliario", "Cátedra en ESAN", "Docencia · 2023-2, de agosto a diciembre de 2023" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/plantilla-estructural-lod-300/", "imagen=/img/cub-plantilla-jjcc.webp", "alt=Modelo de la plantilla estructural en acero y concreto.", "Plantilla estructural LOD 300", "Acero y concreto", "BIM" ]
    } ], "proyectos/tiendas-3a/": [
    {
     "respaldo": "parcial",
@@ -1774,6 +2002,18 @@
    {
     "respaldo": "fila",
     "fila": [ "en Registro en obra", "data-lb=/img/ob-ti-8.webp", "data-t=Fachada de noche", "imagen=/img/ob-ti-8.webp", "alt=Fachada de la tienda de noche, con el letrero iluminado.", "Entrega.", "Fachada terminada, de noche." ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/monte-alegre/", "imagen=/img/ob-ma-1.webp", "alt=Muro revestido en patrón espiga, con el borde superior cortado en zigzag.", "Monte Alegre", "Enchape de 23 baños", "Obra · Abril a mayo de 2026" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/las-lagunas/", "imagen=/img/ob-lag-2.webp", "alt=Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", "Las Lagunas", "Cuatro viviendas en La Molina", "Obra · 2024 a 2025" ]
+   },
+   {
+    "respaldo": "nuevo",
+    "fila": [ "en relacionados", "ficha=/proyectos/alpes-2/", "Alpes 2", "Edificio multifamiliar de 11 pisos", "Obra · 2023 a 2024" ]
    } ]
  }
 }

@@ -15,6 +15,11 @@ export default {
   datos: [["24", "departamentos controlados"], ["≈ 25", "actas de observaciones corregidas en dos semanas de trabajo"]],
   portada: { dibujo: "celdas", n: 24, columnas: 8, rotulo: "24 departamentos", alt: "Cuadrícula de 24 celdas, una por cada departamento controlado" },
   relacionados: ["monte-alegre", "tiendas-3a", "las-lagunas"],
+  /* frases de este proyecto que se citan en Perfil */
+  menciones: {
+    edificio: "edificio multifamiliar Alpes 2, 11 pisos",
+    alpes: "Alpes 2: 24 departamentos controlados y unas 25 actas de observaciones corregidas en dos semanas de trabajo."
+  },
   bloques: [
     { tipo: "departamentos", titulo: "Lo que se controló", n: 24, lectura: "Departamento {k} de {n}: 6 ml de mueblería, 6 puertas y 15 m² de enchape.", nota: "Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno.", totales: [["144 ml", "de mueblería de melamina", "6 ml por departamento × 24"], ["144", "puertas", "6 por departamento × 24"], ["360 m²", "de enchape en baños y cocinas", "15 m² por departamento × 24"]], pie: "Los totales son el producto de las cantidades por departamento por los 24 departamentos." },
     { tipo: "alcance", titulo: "Alcance", items: ["Mueblería de melamina, puertas y enchapes de baños y cocinas en cada departamento.", "Observaciones registradas en acta y levantadas de forma continua.", "El cargo incluía además ventanas, pintura y luminarias, con supervisión diaria de acabados."], exigio: "Un control repetitivo y sostenido: las mismas tres líneas de control en 24 departamentos, con observaciones que se levantaban de forma continua." }

@@ -15,6 +15,10 @@ export default {
   datos: [["11", "días calendario de ejecución, en horarios extendidos"], ["20", "operarios a cargo, en seis partidas"]],
   portada: { src: "ob-ti-7.webp", alt: "Fachada de la tienda terminada, con letrero y arco de globos en el ingreso." },
   relacionados: ["monte-alegre", "las-lagunas", "alpes-2"],
+  /* frases de este proyecto que se citan en Perfil */
+  menciones: {
+    tiendas: "Tiendas 3A (Grupo AJE, La Victoria): coordinador adjunto del residente, con 20 operarios a cargo; tienda entregada en 11 días calendario."
+  },
   bloques: [
     { tipo: "dias", titulo: "Once días", dias: 11, rotulo: "Seis partidas, 20 operarios a cargo", partidas: ["Drywall", "Sanitarias", "Eléctricas", "Albañilería", "Pintura", "Enchapes"], nota: "Arriba, los once días calendario hasta la entrega. Abajo, las partidas con operarios a cargo." },
     { tipo: "alcance", titulo: "Alcance", items: ["Coordinación de los 20 operarios de las seis partidas.", "Coordinación con la partida eléctrica.", "Del levantamiento de medidas a la entrega final."], exigio: "Ejecutar en once días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la mudanza de sus productos." },

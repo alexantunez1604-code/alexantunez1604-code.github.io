@@ -22,6 +22,7 @@ export default {
   datos: [],
   portada: { src: "por-alameda.webp", alt: "Descripción de la imagen para quien no la ve." },
   relacionados: [],
+  /* menciones: { clave: "Frase de este proyecto que Perfil cita con [[slug:clave]]" }, */
   bloques: [
     { tipo: "alcance", titulo: "Alcance", items: ["Primer punto.", "Segundo punto."] }
   ]

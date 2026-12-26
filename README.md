@@ -27,6 +27,7 @@ El sitio está publicado en https://alexantunez1604-code.github.io/ (repositorio
 Después de `npm run build`:
 - `npm test`: navegación, archivo, visor, Método, contacto y anchos en Chrome, con WebGL, sin WebGL y con movimiento reducido.
 - `npm run inventario`: nada de la versión 2.12 se perdió ni cambió de proyecto o de fila. Si un dato cambia a propósito: `node tools/inventario.mjs hechos dist`.
+- Citar un proyecto en Perfil: la frase se guarda en `menciones` de su ficha y `contenido/sitio.mjs` la referencia con `[[slug:clave]]`. Copiarla a mano detiene la compilación.
 - `npm run privacidad`: lo no publicado queda fuera y un proyecto nuevo aparece en todos los listados.
 
 ## Estructura

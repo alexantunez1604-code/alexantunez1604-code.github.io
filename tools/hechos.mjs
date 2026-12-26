@@ -25,13 +25,14 @@ export function arbol(html) {
 const andar = (n, f, padre, sup = []) => { if (typeof n === "string") return; f(n, padre, sup); n.h.forEach((h) => andar(h, f, n, [...sup, n])); };
 export const hojas = (n) => { const l = []; const v = (e) => { l.push(...(e.a || [])); e.h.forEach((h) => (typeof h === "string" ? l.push(h) : v(h))); }; v(n); return l; };
 const esFila = (n, p) => (n.t === "div" && p?.t === "dl") || /(^| )(num|fg|cr|m-fig|bl|mo|ten|oxa|pr-f|ar|tj|ft|fp|dias)( |$)/.test(n.c) || (n.t === "li" && /pasos|fn|fre/.test(p?.c || "")) || (n.t === "details" && p?.c === "ses") || (n.t === "article" && n.at?.["data-empleador"]);
-/* a quién pertenece una fila: el proyecto de su tarjeta o, si no, el título de su sección */
-const duenio = (sup) => { for (const s of [...sup].reverse()) { if (/(^| )(pr-f|tj|mo)( |$)/.test(s.c)) { const f = hojas(s).find((x) => x.startsWith("ficha=")); if (f) return "en " + f; } if (s.t === "section") { let t; andar(s, (n) => { if (!t && /^h[1-3]$/.test(n.t)) t = hojas(n).join(" "); }); if (t) return "en " + t; } } return "en la cabecera"; };
+/* a quién pertenece una fila: el proyecto de su tarjeta o, si no, el título de su sección. Las tarjetas relacionadas se
+   guardan aparte: comprueban sus datos, pero no prueban el contenido de la ficha que las muestra */
+const duenio = (sup) => { for (const s of [...sup].reverse()) { if (s.t === "aside") return "en relacionados"; if (/(^| )(pr-f|tj|mo)( |$)/.test(s.c)) { const f = hojas(s).find((x) => x.startsWith("ficha=")); if (f) return "en " + f; } if (s.t === "section") { let t; andar(s, (n) => { if (!t && /^h[1-3]$/.test(n.t)) t = hojas(n).join(" "); }); if (t) return "en " + t; } } return "en la cabecera"; };
 const RUIDO = /^(Recorre el dibujo|Recorrer en 3D|aria-label=Ampliar|: )/;
 
 /* filas de una página; las que enumeran (los once días) se guardan juntas */
 export function filas(html) {
-  const out = []; andar(arbol(html.replace(/<aside class="sec rel"[\s\S]*?<\/aside>/, "")), (n, p, sup) => { if (esFila(n, p)) { let l = hojas(n).filter((x) => !RUIDO.test(x)); if (/(^| )dias( |$)/.test(n.c)) l = [...l.filter((x) => x.includes("=")), "secuencia=" + l.filter((x) => !x.includes("=")).join(" ")]; if (l.length) out.push([duenio(sup), ...l]); } });
+  const out = []; andar(arbol(html), (n, p, sup) => { if (esFila(n, p)) { let l = hojas(n).filter((x) => !RUIDO.test(x)); if (/(^| )dias( |$)/.test(n.c)) l = [...l.filter((x) => x.includes("=")), "secuencia=" + l.filter((x) => !x.includes("=")).join(" ")]; if (l.length) out.push([duenio(sup), ...l]); } });
   return out;
 }
 

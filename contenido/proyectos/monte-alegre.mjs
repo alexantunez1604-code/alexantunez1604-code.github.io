@@ -15,6 +15,10 @@ export default {
   datos: [["2,981 m²", "de enchape controlados, con valorización semanal"], ["23", "baños enchapados, 46 ambientes"], ["9", "departamentos, en 3 niveles"]],
   portada: { src: "ob-ma-1.webp", alt: "Muro revestido en patrón espiga, con el borde superior cortado en zigzag." },
   relacionados: ["alpes-2", "tiendas-3a", "las-lagunas"],
+  /* frases de este proyecto que se citan en Perfil */
+  menciones: {
+    monte: "Monte Alegre (Surco): 23 baños y 46 ambientes enchapados en 9 departamentos, unos 2,981 m² controlados con valorización semanal."
+  },
   bloques: [
     { tipo: "cifras", titulo: "Lo controlado", cifras: [
       { clave: "ench", valor: "2,981 m²", n: 2981, lecturas: { uno: "{k} m² controlados. Cada celda es 1 m²." }, texto: "de enchape controlados, con valorización semanal", alt: "Cuadrícula de 2,981 celdas, una por cada metro cuadrado de enchape controlado" }

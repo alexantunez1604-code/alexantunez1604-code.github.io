@@ -5,13 +5,13 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { medidas } from "./recursos.mjs";
 const RAIZ = path.resolve(import.meta.dirname, "../..");
-const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "datos", "portada", "relacionados", "activos", "modelo3d", "bloques"];
+const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "bloques"];
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
 const cargar = (f) => import(`${pathToFileURL(f).href}?v=${fs.statSync(f).mtimeMs}`);
 
-/* Resuelve las menciones «[[slug|texto]]» de los datos comunes contra lo publicado. Lo que queda vacío desaparece. */
+/* Resuelve las citas «[[slug:clave]]» de los datos comunes con el texto que guarda cada proyecto publicado. Lo que queda vacío desaparece. */
 export function resolver(x, visible) {
-  const texto = (t) => t.replace(/\[\[([a-z0-9-]+)\|([\s\S]*?)\]\]/g, (_, s, c) => (visible.has(s) ? c : ""));
+  const texto = (t) => t.replace(/\[\[([a-z0-9-]+):([a-z0-9]+)(?:\|([^\]]*))?\]\]/g, (m, s, k, pre = "") => { if (!visible.has(s)) return ""; const p = visible.get(s), v = k === "titulo" ? p.titulo : p.menciones?.[k]; if (!v) throw new Error(`contenido/sitio.mjs cita ${m}, que no existe en contenido/proyectos/${s}.mjs`); return pre + v; });
   if (typeof x === "string") return texto(x);
   if (Array.isArray(x)) return x.map((y) => resolver(y, visible)).filter((y, i) => y !== "" || x[i] === "").filter((y) => y !== undefined);
   if (x && typeof x === "object") {
@@ -21,15 +21,22 @@ export function resolver(x, visible) {
   return x;
 }
 const textos = (x) => (typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(textos) : []);
-/* Frases que delatan a un proyecto: su título, sus cifras de cuatro signos o más (un «197» suelto coincidiría con medidas y
-   coordenadas), todos sus textos largos y las descripciones de sus modelos. Solo se descuentan los TEXTOS_COMPARTIDOS de contenido/sitio.mjs. */
+/* Para comparar: sin tildes, mayúsculas, espacios especiales ni puntuación que no cambie el dato */
+export const llano = (t) => t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\u2212\u2013\u2014]/g, "-").replace(/["'«»“”‘’]/g, "").replace(/[.,;:](?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+/* Frases que delatan a un proyecto: su título, sus menciones, todo lo que dicen sus figuras, cualquier texto con una cifra o de más de
+   24 letras, y las descripciones de sus modelos. Solo se descuentan los TEXTOS_COMPARTIDOS de contenido/sitio.mjs. El cargo no cuenta:
+   es un dato laboral que Perfil conserva. */
 export function propias(p, compartidos, modelos = {}) {
-  const suyos = textos({ s: p.subtitulo, r: p.resumen, a: p.participacion, d: p.datos, b: p.bloques, o: p.portada, m: (p.bloques || []).flatMap((b) => b.slugs || []).map((s) => modelos[s]?.lede || "") }).filter((t) => t.length > 32 && !/[/]|webp/.test(t));
-  const cifras = textos([p.datos, (p.bloques || []).flatMap((b) => (b.cifras || []).map((c) => c.valor))]).filter((t) => /^\W*\d[\d,.]{3,}/.test(t));
-  return [...new Set([p.titulo, ...cifras, ...suyos])].filter((t) => !compartidos.includes(t));
+  const B = p.bloques || [], figuras = B.filter((b) => b.figura).map((b) => [b.cifra, b.rotulo, b.leyenda]), fuera = new Set(compartidos.map(llano));
+  const sueltos = textos({ s: p.subtitulo, r: p.resumen, a: p.participacion?.alcance, d: p.datos, b: B, o: p.portada, m: B.flatMap((b) => b.slugs || []).map((s) => modelos[s]?.lede || "") }).filter((t) => !/^[\w-]+\.webp$|^\/|^[a-z0-9-]+$/.test(t) && (t.length > 24 || (/\d/.test(t) && /[\d,.]{4,}|\d.*\p{L}{2,}/u.test(t) && t.length > 5)));
+  const pares = textos([]).concat((p.datos || []).map(([v, t]) => `${v} ${t}`));
+  return [...new Set([p.titulo, ...Object.values(p.menciones || {}), ...textos(figuras).filter((t) => t.length > 5), ...pares, ...sueltos].map(llano))].filter((t) => !fuera.has(t));
 }
-/* Primera frase propia de p que aparece en un texto; el título, como palabra completa */
-export const delata = (p, texto, compartidos, modelos) => propias(p, compartidos, modelos).find((t) => (t === p.titulo ? new RegExp(`(^|[^\\p{L}\\d])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\d])`, "u").test(texto) : texto.includes(t)));
+/* Primera frase propia de p que aparece, completa, en un texto */
+export function delata(p, texto, compartidos, modelos) {
+  const T = llano(texto), letra = /[\p{L}\d]/u;
+  return propias(p, compartidos, modelos).find((t) => { for (let i = T.indexOf(t); i >= 0; i = T.indexOf(t, i + 1)) if (!(letra.test(T[i - 1] || " ") && letra.test(t[0])) && !(letra.test(T[i + t.length] || " ") && letra.test(t.at(-1)))) return true; return false; });
+}
 
 /* simular: { slug: "privado" | "borrador" } cambia la publicación en memoria; lo usa tools/sitio/prueba.mjs */
 /* alterar y alterarFicha: cambian los datos comunes o una ficha en memoria; también son solo para esa prueba */
@@ -61,7 +68,7 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   publicos.sort((a, b) => (b.periodo?.fin || 0) - (a.periodo?.fin || 0) || (b.periodo?.inicio || 0) - (a.periodo?.inicio || 0) || a.titulo.localeCompare(b.titulo, "es"));
   /* Catálogo público: solo lo que usa algún proyecto publicado. Los modelos e imágenes que solo pertenecen a borradores
      o privados se devuelven en «reservados», y el generador los retira de la salida. */
-  const visible = new Set(publicos.map((p) => p.slug)), lista = publicos.map((p) => ({ ...p, relacionados: (p.relacionados || []).filter((s) => visible.has(s)) }));
+  const visible = new Map(publicos.map((p) => [p.slug, p])), lista = publicos.map((p) => ({ ...p, relacionados: (p.relacionados || []).filter((s) => visible.has(s)) }));
   const slugs = (l) => new Set(l.flatMap((p) => (p.bloques || []).flatMap((b) => b.slugs || []))), fotos = (l) => new Set(l.flatMap((p) => [...(p.activos || []).map((src) => ({ src })), p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])]).filter((x) => x?.src).map((x) => x.src));
   const ocultos = todos.filter((p) => !visible.has(p.slug)), sp = slugs(publicos), fp = fotos(publicos), so = [...slugs(ocultos)].filter((s) => !sp.has(s)), fo = [...fotos(ocultos)].filter((x) => !fp.has(x));
   Object.keys(modelos).filter((s) => !sp.has(s) && !so.includes(s)).forEach((s) => { throw new Error(`El modelo «${s}» no pertenece a ningún proyecto`); });
@@ -70,17 +77,17 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const { DEPENDENCIAS, ANCLAS, TEXTOS_COMPARTIDOS, ...comun } = { ...sitio }, fijos = new Set(DEPENDENCIAS.map(([s]) => s));
   const escrito = (v) => textos(resolver({ ...comun, COORDINACION: comun.COORDINACION.filter((c) => !c[2] || v.has(c[2])) }, v)).join("\n");
   for (const p of publicos) if (!fijos.has(p.slug)) {
-    const queda = delata(p, escrito(new Set([...visible].filter((s) => s !== p.slug))), TEXTOS_COMPARTIDOS, modelos);
-    if (queda) throw new Error(`contenido/sitio.mjs menciona a «${p.titulo}» sin marcarlo: «${queda.slice(0, 90)}». Usa [[${p.slug}|…]].`);
+    const queda = delata(p, escrito(new Map([...visible].filter(([s]) => s !== p.slug))), TEXTOS_COMPARTIDOS, modelos);
+    if (queda) throw new Error(`contenido/sitio.mjs menciona a «${p.titulo}» sin marcarlo: «${queda.slice(0, 90)}». Guárdalo en «menciones» de ese proyecto y cítalo con [[${p.slug}:clave]].`);
   }
   /* y nada de lo que no se publica puede estar escrito en los datos comunes ni en la ficha de otro proyecto */
-  const final = [escrito(visible), ...textos(publicos.map(({ relacionados, slug, ...p }) => p))].join("\n");
-  for (const p of ocultos) { const queda = delata(p, final, TEXTOS_COMPARTIDOS, modelos); if (queda) throw new Error(`«${p.titulo}» no está publicado, pero sus datos siguen escritos en otro lugar sin marcar: «${queda.slice(0, 90)}». En contenido/sitio.mjs usa [[${p.slug}|…]]; en otra ficha, retíralo.`); }
+  const final = [escrito(visible), ...textos(publicos.map(({ relacionados, slug, menciones, ...p }) => p))].join("\n");
+  for (const p of ocultos) { const queda = delata(p, final, TEXTOS_COMPARTIDOS, modelos); if (queda) throw new Error(`«${p.titulo}» no está publicado, pero sus datos siguen escritos en otro lugar sin marcar: «${queda.slice(0, 90)}». En contenido/sitio.mjs cítalo con [[${p.slug}:clave]]; en otra ficha, retíralo.`); }
   const variantes = (x) => [x, x.replace(".webp", "-640.webp"), x.replace(".webp", "-1200.webp")];
   const existe = (x) => fs.existsSync(path.join(RAIZ, "public", x));
   const reservados = { modelos: so, archivos: [...new Set([...ocultos.filter((p) => p.modelo3d).map((p) => "models/" + p.modelo3d), ...so.flatMap((s) => [`models/m-${s}.bim`, `img/bx-${s}.webp`, ...variantes(`cub-${s}.webp`).map((x) => "img/" + x)]), ...fo.flatMap((x) => variantes(x).map((y) => "img/" + y))])].filter(existe) };
   /* última barrera, sobre las páginas ya generadas: cubre también lo que escriban las plantillas */
-  const revisar = (mapa) => { for (const [r, h] of Object.entries(mapa)) { const t = h.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"); for (const p of ocultos) { const queda = delata(p, t, TEXTOS_COMPARTIDOS, modelos); if (queda) throw new Error(`/${r} contiene datos de «${p.titulo}», que no está publicado, sin marcar: «${queda.slice(0, 90)}»`); } } return mapa; };
+  const revisar = (mapa) => { for (const [r, h] of Object.entries(mapa)) { const t = h.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"); for (const p of ocultos) { const queda = delata(p, t + "\n" + t.replace(/<[^>]+>/g, " "), TEXTOS_COMPARTIDOS, modelos); if (queda) throw new Error(`/${r} contiene datos de «${p.titulo}», que no está publicado, sin marcar: «${queda.slice(0, 90)}»`); } } return mapa; };
   /* referencias transversales resueltas contra lo publicado */
   const ruta = (u) => { const m = u.match(/^\/proyectos\/([^/]+)\//); return m && !visible.has(m[1]) ? "/archivo/" : u; }, hayCoord = sitio.COORDINACION.some((c) => !c[2] || visible.has(c[2]));
   const comunes = { ANCLAS: Object.fromEntries(Object.entries(sitio.ANCLAS).map(([k, u]) => [k, !hayCoord && u === "/bim/#coord-bim" ? "/bim/" : ruta(u)])), COORDINACION: sitio.COORDINACION.filter((c) => !c[2] || visible.has(c[2])) };

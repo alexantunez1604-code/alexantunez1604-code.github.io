@@ -6219,6 +6219,7 @@
   {
    "ruta": "apple-touch-icon.png",
    "bytes": 3868,
+   "huella": "a9e744cb2f028c4b22a47387abc69096a345ae54",
    "categoria": "icono o tarjeta social",
    "proyecto": "sitio",
    "uso": "referenciado"
@@ -6226,6 +6227,7 @@
   {
    "ruta": "favicon-32.png",
    "bytes": 738,
+   "huella": "9ef9f323b50c9a6c9e27d243dc7992a951e8f1a1",
    "categoria": "icono o tarjeta social",
    "proyecto": "sitio",
    "uso": "referenciado"
@@ -6233,6 +6235,7 @@
   {
    "ruta": "favicon.ico",
    "bytes": 3580,
+   "huella": "8423f911418a0e280a76127ccceefb2a430220de",
    "categoria": "icono o tarjeta social",
    "proyecto": "sitio",
    "uso": "sin referencia"
@@ -6240,6 +6243,7 @@
   {
    "ruta": "favicon.svg",
    "bytes": 153,
+   "huella": "543c1f867ced01c3d3d6a403ac6538503a417f60",
    "categoria": "icono o tarjeta social",
    "proyecto": "sitio",
    "uso": "referenciado"
@@ -6247,6 +6251,7 @@
   {
    "ruta": "img/bx-casa-h.webp",
    "bytes": 16946,
+   "huella": "0265261543ebf6a6dba159fd6435967527c0c810",
    "categoria": "miniatura de modelo",
    "proyecto": "casa-h",
    "uso": "referenciado"
@@ -6254,6 +6259,7 @@
   {
    "ruta": "img/bx-casa-nilo.webp",
    "bytes": 21770,
+   "huella": "8bb7e651cd27ca70c43d42ed827e19827ecf38f9",
    "categoria": "miniatura de modelo",
    "proyecto": "casa-nilo",
    "uso": "referenciado"
@@ -6261,6 +6267,7 @@
   {
    "ruta": "img/bx-casa-violeta.webp",
    "bytes": 8564,
+   "huella": "c3cd0e29f4e8cafb4b44b4779c8fb490f3efdc3c",
    "categoria": "miniatura de modelo",
    "proyecto": "casa-violeta",
    "uso": "referenciado"
@@ -6268,6 +6275,7 @@
   {
    "ruta": "img/bx-gocta-1a.webp",
    "bytes": 18322,
+   "huella": "6b5699cb3df0b47a4d219ea8f2df5e3b4d5543cb",
    "categoria": "miniatura de modelo",
    "proyecto": "gocta-andes-lodge",
    "uso": "referenciado"
@@ -6275,6 +6283,7 @@
   {
    "ruta": "img/bx-gocta-1b.webp",
    "bytes": 20312,
+   "huella": "26fb447cab799e302ef4d72152c4fb6e885b43cb",
    "categoria": "miniatura de modelo",
    "proyecto": "gocta-andes-lodge",
    "uso": "referenciado"
@@ -6282,6 +6291,7 @@
   {
    "ruta": "img/bx-hotel-tucan.webp",
    "bytes": 19240,
+   "huella": "c61f1676b394f52aac69072503ee10e9b39f6265",
    "categoria": "miniatura de modelo",
    "proyecto": "hotel-tucan-suites",
    "uso": "referenciado"
@@ -6289,6 +6299,7 @@
   {
    "ruta": "img/bx-mastil-2.webp",
    "bytes": 15592,
+   "huella": "b350128edc3563ad158caa1958b94ead4115ccc2",
    "categoria": "miniatura de modelo",
    "proyecto": "mastil-2",
    "uso": "referenciado"
@@ -6296,6 +6307,7 @@
   {
    "ruta": "img/bx-plantilla-jjcc.webp",
    "bytes": 52398,
+   "huella": "a073b91f43461eecd0a46d325c17af3e593f73ca",
    "categoria": "miniatura de modelo",
    "proyecto": "plantilla-estructural-lod-300",
    "uso": "referenciado"
@@ -6303,6 +6315,7 @@
   {
    "ruta": "img/bx-pumarrinri-banos.webp",
    "bytes": 15280,
+   "huella": "bed048f3c968701cba2b870cdd251f2787001e83",
    "categoria": "miniatura de modelo",
    "proyecto": "pumarrinri-amazon-lodge",
    "uso": "referenciado"
@@ -6310,6 +6323,7 @@
   {
    "ruta": "img/bx-pumarrinri-mod3a.webp",
    "bytes": 21244,
+   "huella": "45d4d69b9f3ab6c43b93173cb955a2620e1e9659",
    "categoria": "miniatura de modelo",
    "proyecto": "pumarrinri-amazon-lodge",
    "uso": "referenciado"
@@ -6317,6 +6331,7 @@
   {
    "ruta": "img/co-al-1-640.webp",
    "bytes": 86744,
+   "huella": "7c3db7e08ce69219732b19368245ccd57b10c0e5",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-al-1.webp",
    "proyecto": "alameda-central-uni",
@@ -6325,6 +6340,7 @@
   {
    "ruta": "img/co-al-1.webp",
    "bytes": 342456,
+   "huella": "a605f3e892beba9c5cabcff2ea2c22ad7c7e84e3",
    "categoria": "imagen original",
    "proyecto": "alameda-central-uni",
    "uso": "referenciado"
@@ -6332,6 +6348,7 @@
   {
    "ruta": "img/co-al-2-640.webp",
    "bytes": 96236,
+   "huella": "1a9473a27128c143a31a18393b0c8991c58badea",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-al-2.webp",
    "proyecto": "alameda-central-uni",
@@ -6340,6 +6357,7 @@
   {
    "ruta": "img/co-al-2.webp",
    "bytes": 390788,
+   "huella": "6b8e48f60a1b5b93b1b9d6d0d10e10a5e866ee5d",
    "categoria": "imagen original",
    "proyecto": "alameda-central-uni",
    "uso": "referenciado"
@@ -6347,6 +6365,7 @@
   {
    "ruta": "img/co-al-3-1200.webp",
    "bytes": 102854,
+   "huella": "524b545a620eae0c20e19ba262d76e0d8db283eb",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-al-3.webp",
    "proyecto": "alameda-central-uni",
@@ -6355,6 +6374,7 @@
   {
    "ruta": "img/co-al-3-640.webp",
    "bytes": 34168,
+   "huella": "875ca1fb72c884271b26cdea72173a0aac1ac4d5",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-al-3.webp",
    "proyecto": "alameda-central-uni",
@@ -6363,6 +6383,7 @@
   {
    "ruta": "img/co-al-3.webp",
    "bytes": 201866,
+   "huella": "0e48161ef22711602017b6bf95277edb6a778a23",
    "categoria": "imagen original",
    "proyecto": "alameda-central-uni",
    "uso": "referenciado"
@@ -6370,6 +6391,7 @@
   {
    "ruta": "img/co-al-4-1200.webp",
    "bytes": 84518,
+   "huella": "a859ddf950eeaf3c5cef7a637bd1bfd1af77a12e",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-al-4.webp",
    "proyecto": "alameda-central-uni",
@@ -6378,6 +6400,7 @@
   {
    "ruta": "img/co-al-4-640.webp",
    "bytes": 25922,
+   "huella": "fcac326d0487359d0cf8fe3601810573dd95c037",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-al-4.webp",
    "proyecto": "alameda-central-uni",
@@ -6386,6 +6409,7 @@
   {
    "ruta": "img/co-al-4.webp",
    "bytes": 143514,
+   "huella": "f9d24ded01369b807769a3ec900ac8fde626fae0",
    "categoria": "imagen original",
    "proyecto": "alameda-central-uni",
    "uso": "referenciado"
@@ -6393,6 +6417,7 @@
   {
    "ruta": "img/co-pb-1-640.webp",
    "bytes": 60630,
+   "huella": "860131f20f8d61ce96b30f2f6d6fec0c67534245",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-pb-1.webp",
    "proyecto": "nuevo-pabellon-faua",
@@ -6401,6 +6426,7 @@
   {
    "ruta": "img/co-pb-1.webp",
    "bytes": 171592,
+   "huella": "2d6d346622e72ad19d56c8e4c43c7f3ff11e2cde",
    "categoria": "imagen original",
    "proyecto": "nuevo-pabellon-faua",
    "uso": "referenciado"
@@ -6408,6 +6434,7 @@
   {
    "ruta": "img/co-pb-2-640.webp",
    "bytes": 58382,
+   "huella": "2f006021ef88eba336dff1f7fbe3fb62a946d77b",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-pb-2.webp",
    "proyecto": "nuevo-pabellon-faua",
@@ -6416,6 +6443,7 @@
   {
    "ruta": "img/co-pb-2.webp",
    "bytes": 138164,
+   "huella": "6da46bbc19821a960731d9010e3a5b79c10ce3a9",
    "categoria": "imagen original",
    "proyecto": "nuevo-pabellon-faua",
    "uso": "referenciado"
@@ -6423,6 +6451,7 @@
   {
    "ruta": "img/co-pb-3-640.webp",
    "bytes": 39428,
+   "huella": "ea0a4c8fae4ded7499c0dc23bdc9d3b6b7cddfd0",
    "categoria": "variante responsiva",
    "derivado_de": "img/co-pb-3.webp",
    "proyecto": "nuevo-pabellon-faua",
@@ -6431,6 +6460,7 @@
   {
    "ruta": "img/co-pb-3.webp",
    "bytes": 109328,
+   "huella": "a4539c213f043295c535a92dbd765dd164855c73",
    "categoria": "imagen original",
    "proyecto": "nuevo-pabellon-faua",
    "uso": "referenciado"
@@ -6438,6 +6468,7 @@
   {
    "ruta": "img/hero-3d.webp",
    "bytes": 95720,
+   "huella": "e66e8c8fcb2b5dbd1fd2f7b5450fe3d4c825d846",
    "categoria": "imagen original",
    "proyecto": "inicio: portada 3D",
    "uso": "referenciado"
@@ -6445,6 +6476,7 @@
   {
    "ruta": "img/ob-lag-1-1200.webp",
    "bytes": 217100,
+   "huella": "d85f8a157a66f2ab70ab4975b1f500566c94da76",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-1.webp",
    "proyecto": "las-lagunas",
@@ -6453,6 +6485,7 @@
   {
    "ruta": "img/ob-lag-1-640.webp",
    "bytes": 65878,
+   "huella": "486b22a81978d8074fcf7b225c9b23169798a704",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-1.webp",
    "proyecto": "las-lagunas",
@@ -6461,6 +6494,7 @@
   {
    "ruta": "img/ob-lag-1.webp",
    "bytes": 325264,
+   "huella": "3f3227a0618eebdddcb3f2f7e5b1ae6b3e7a6287",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6468,6 +6502,7 @@
   {
    "ruta": "img/ob-lag-2-1200.webp",
    "bytes": 128176,
+   "huella": "384ada449eb6dfa34696485182487878d6ce61d5",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-2.webp",
    "proyecto": "las-lagunas",
@@ -6476,6 +6511,7 @@
   {
    "ruta": "img/ob-lag-2-640.webp",
    "bytes": 44746,
+   "huella": "c47860d60a7a910133351fe2f8036b1685dc670d",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-2.webp",
    "proyecto": "las-lagunas",
@@ -6484,6 +6520,7 @@
   {
    "ruta": "img/ob-lag-2.webp",
    "bytes": 196300,
+   "huella": "691f06115bdfebe05447fd18b2d7048ee35ca053",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6491,6 +6528,7 @@
   {
    "ruta": "img/ob-lag-3-640.webp",
    "bytes": 119320,
+   "huella": "1959f0465297fbe3abb7f1652a9993f8f7996edd",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-3.webp",
    "proyecto": "las-lagunas",
@@ -6499,6 +6537,7 @@
   {
    "ruta": "img/ob-lag-3.webp",
    "bytes": 370762,
+   "huella": "dd1d4cd4d8fdf2c24044287049bd724dceac58fd",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6506,6 +6545,7 @@
   {
    "ruta": "img/ob-lag-4-1200.webp",
    "bytes": 145354,
+   "huella": "bea9ed1996f88921d4c0816edf697a224bbd34fb",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-4.webp",
    "proyecto": "las-lagunas",
@@ -6514,6 +6554,7 @@
   {
    "ruta": "img/ob-lag-4-640.webp",
    "bytes": 49240,
+   "huella": "dd50413c3b42e7cde146d8994dbce86caa2ddd92",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-4.webp",
    "proyecto": "las-lagunas",
@@ -6522,6 +6563,7 @@
   {
    "ruta": "img/ob-lag-4.webp",
    "bytes": 232698,
+   "huella": "f4402c597693fde12e0140f72ab5372aeb0b046f",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6529,6 +6571,7 @@
   {
    "ruta": "img/ob-lag-5-640.webp",
    "bytes": 37502,
+   "huella": "e42082e11929721d6910ed5a0c10176511efae54",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-5.webp",
    "proyecto": "las-lagunas",
@@ -6537,6 +6580,7 @@
   {
    "ruta": "img/ob-lag-5.webp",
    "bytes": 132392,
+   "huella": "63beaffd81af49986ddd07c26f55a191b0b897a5",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6544,6 +6588,7 @@
   {
    "ruta": "img/ob-lag-6-1200.webp",
    "bytes": 81176,
+   "huella": "572d068455eda9e69c4c293a21f0e044400ecb8d",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-6.webp",
    "proyecto": "las-lagunas",
@@ -6552,6 +6597,7 @@
   {
    "ruta": "img/ob-lag-6-640.webp",
    "bytes": 29706,
+   "huella": "a59198c0e77ae729273d7b54dfcc2035180cf6d9",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-6.webp",
    "proyecto": "las-lagunas",
@@ -6560,6 +6606,7 @@
   {
    "ruta": "img/ob-lag-6.webp",
    "bytes": 125816,
+   "huella": "f40f7bc70b259be10f1e188eefcdd262f8cc0b50",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6567,6 +6614,7 @@
   {
    "ruta": "img/ob-lag-7-1200.webp",
    "bytes": 183326,
+   "huella": "d2b4fd43d1b35a94e382a64f4448c69a2eb1b9de",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-7.webp",
    "proyecto": "las-lagunas",
@@ -6575,6 +6623,7 @@
   {
    "ruta": "img/ob-lag-7-640.webp",
    "bytes": 65508,
+   "huella": "bc35667e10158bff122f6c49093e9ccfe3a314da",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-7.webp",
    "proyecto": "las-lagunas",
@@ -6583,6 +6632,7 @@
   {
    "ruta": "img/ob-lag-7.webp",
    "bytes": 262386,
+   "huella": "9c8826d712128c02ec1cd8ddad3616df41c38608",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6590,6 +6640,7 @@
   {
    "ruta": "img/ob-lag-8-1200.webp",
    "bytes": 89684,
+   "huella": "b7bbd293494185ab868e7d2fe64fc68f4d9ad119",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-8.webp",
    "proyecto": "las-lagunas",
@@ -6598,6 +6649,7 @@
   {
    "ruta": "img/ob-lag-8-640.webp",
    "bytes": 33814,
+   "huella": "a5e11ca2a28774df727f19d5de05f979a7d02b34",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-8.webp",
    "proyecto": "las-lagunas",
@@ -6606,6 +6658,7 @@
   {
    "ruta": "img/ob-lag-8.webp",
    "bytes": 135946,
+   "huella": "147cc5cb25d1d0ae874db74049c1f060dee1d06d",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6613,6 +6666,7 @@
   {
    "ruta": "img/ob-lag-9-1200.webp",
    "bytes": 50714,
+   "huella": "8f285c1010b79cd5284dd4b40e1e2560ff9de714",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-9.webp",
    "proyecto": "las-lagunas",
@@ -6621,6 +6675,7 @@
   {
    "ruta": "img/ob-lag-9-640.webp",
    "bytes": 19742,
+   "huella": "7955df498f9b9a492cbcd24fff9f656a8ed20a81",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-lag-9.webp",
    "proyecto": "las-lagunas",
@@ -6629,6 +6684,7 @@
   {
    "ruta": "img/ob-lag-9.webp",
    "bytes": 76106,
+   "huella": "bef4f43239ebd31eb890b648327c448f621f5e75",
    "categoria": "imagen original",
    "proyecto": "las-lagunas",
    "uso": "referenciado"
@@ -6636,6 +6692,7 @@
   {
    "ruta": "img/ob-ma-1-640.webp",
    "bytes": 23610,
+   "huella": "ac71a0cb8cc4cd395b4805f90bcd0da54c83b780",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-1.webp",
    "proyecto": "monte-alegre",
@@ -6644,6 +6701,7 @@
   {
    "ruta": "img/ob-ma-1.webp",
    "bytes": 61072,
+   "huella": "6e387fbebcc85b141b7e1f86cea061f89077466a",
    "categoria": "imagen original",
    "proyecto": "monte-alegre",
    "uso": "referenciado"
@@ -6651,6 +6709,7 @@
   {
    "ruta": "img/ob-ma-2-1200.webp",
    "bytes": 30318,
+   "huella": "4bf54fdea7ecbbc78b441ba385d75137044083bb",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-2.webp",
    "proyecto": "monte-alegre",
@@ -6659,6 +6718,7 @@
   {
    "ruta": "img/ob-ma-2-640.webp",
    "bytes": 15024,
+   "huella": "90ec1920a764bbca29a1ba54c27feebe9cd74f8f",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-2.webp",
    "proyecto": "monte-alegre",
@@ -6667,6 +6727,7 @@
   {
    "ruta": "img/ob-ma-2.webp",
    "bytes": 40774,
+   "huella": "f6e0a2a04bb377f87a3aacfde85d77a7ae074aea",
    "categoria": "imagen original",
    "proyecto": "monte-alegre",
    "uso": "referenciado"
@@ -6674,6 +6735,7 @@
   {
    "ruta": "img/ob-ma-3-1200.webp",
    "bytes": 87616,
+   "huella": "057b57b4d56248477dab628d0c2347a3cebf1eed",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-3.webp",
    "proyecto": "monte-alegre",
@@ -6682,6 +6744,7 @@
   {
    "ruta": "img/ob-ma-3-640.webp",
    "bytes": 34882,
+   "huella": "a8cf9be9239d377dcb5b420fa267cdff6a0e286f",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-3.webp",
    "proyecto": "monte-alegre",
@@ -6690,6 +6753,7 @@
   {
    "ruta": "img/ob-ma-3.webp",
    "bytes": 133326,
+   "huella": "df8f99d951a1d158c4b3b54acfebe6fa02ff3ceb",
    "categoria": "imagen original",
    "proyecto": "monte-alegre",
    "uso": "referenciado"
@@ -6697,6 +6761,7 @@
   {
    "ruta": "img/ob-ma-4-1200.webp",
    "bytes": 31678,
+   "huella": "2e1de9634fcfa31eeafd3b5a5dea0096120759be",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-4.webp",
    "proyecto": "monte-alegre",
@@ -6705,6 +6770,7 @@
   {
    "ruta": "img/ob-ma-4-640.webp",
    "bytes": 13848,
+   "huella": "ed7986807cb703a3993b21fbed7e9aafa2bdbc03",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-4.webp",
    "proyecto": "monte-alegre",
@@ -6713,6 +6779,7 @@
   {
    "ruta": "img/ob-ma-4.webp",
    "bytes": 51200,
+   "huella": "6f98e9f19a9dbc793ca5a5007b42dc197235955e",
    "categoria": "imagen original",
    "proyecto": "monte-alegre",
    "uso": "referenciado"
@@ -6720,6 +6787,7 @@
   {
    "ruta": "img/ob-ma-5-1200.webp",
    "bytes": 25246,
+   "huella": "427b207571afe0afa0c7f831a225f37b9d2d395a",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-5.webp",
    "proyecto": "monte-alegre",
@@ -6728,6 +6796,7 @@
   {
    "ruta": "img/ob-ma-5-640.webp",
    "bytes": 12054,
+   "huella": "0e75bed8a86e72878e4a8a4222f714158923b3f3",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-5.webp",
    "proyecto": "monte-alegre",
@@ -6736,6 +6805,7 @@
   {
    "ruta": "img/ob-ma-5.webp",
    "bytes": 34148,
+   "huella": "e2cf16035bdabb7a94310753c1936cb4a20b6504",
    "categoria": "imagen original",
    "proyecto": "monte-alegre",
    "uso": "referenciado"
@@ -6743,6 +6813,7 @@
   {
    "ruta": "img/ob-ma-6-1200.webp",
    "bytes": 42730,
+   "huella": "2ac524c56546be476a27744de2ec1bf4dbb95fb2",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-6.webp",
    "proyecto": "monte-alegre",
@@ -6751,6 +6822,7 @@
   {
    "ruta": "img/ob-ma-6-640.webp",
    "bytes": 19606,
+   "huella": "a6850350575a8d21f83fdb666918ed13c6204fef",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ma-6.webp",
    "proyecto": "monte-alegre",
@@ -6759,6 +6831,7 @@
   {
    "ruta": "img/ob-ma-6.webp",
    "bytes": 57898,
+   "huella": "12fe3d6e5f0679e948d18e5597aef56fc7da5568",
    "categoria": "imagen original",
    "proyecto": "monte-alegre",
    "uso": "referenciado"
@@ -6766,6 +6839,7 @@
   {
    "ruta": "img/ob-ti-1-1200.webp",
    "bytes": 118110,
+   "huella": "6127b99a05a6417d498633f328d985cbac49c32a",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-1.webp",
    "proyecto": "tiendas-3a",
@@ -6774,6 +6848,7 @@
   {
    "ruta": "img/ob-ti-1-640.webp",
    "bytes": 44058,
+   "huella": "a85a9372f3cc086fee711ec9dc45c8f5102073ce",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-1.webp",
    "proyecto": "tiendas-3a",
@@ -6782,6 +6857,7 @@
   {
    "ruta": "img/ob-ti-1.webp",
    "bytes": 213062,
+   "huella": "70c1b4dda16bda2128a44d07a5a863db432057b1",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6789,6 +6865,7 @@
   {
    "ruta": "img/ob-ti-2-1200.webp",
    "bytes": 51082,
+   "huella": "67f0760bd820a9a24d257b1edbb582c77a6e26bb",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-2.webp",
    "proyecto": "tiendas-3a",
@@ -6797,6 +6874,7 @@
   {
    "ruta": "img/ob-ti-2-640.webp",
    "bytes": 20980,
+   "huella": "7d69cba2dd95f949cae61b5e445f5017f6858906",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-2.webp",
    "proyecto": "tiendas-3a",
@@ -6805,6 +6883,7 @@
   {
    "ruta": "img/ob-ti-2.webp",
    "bytes": 81428,
+   "huella": "05d2618649dc11c3dc40d3096124e839d75e5155",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6812,6 +6891,7 @@
   {
    "ruta": "img/ob-ti-3-1200.webp",
    "bytes": 26342,
+   "huella": "53a1fb5545c37c58c796c55aac49f121f93f2827",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-3.webp",
    "proyecto": "tiendas-3a",
@@ -6820,6 +6900,7 @@
   {
    "ruta": "img/ob-ti-3-640.webp",
    "bytes": 12398,
+   "huella": "fb2307aab8ac1d8686747a2b19334483d8a40110",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-3.webp",
    "proyecto": "tiendas-3a",
@@ -6828,6 +6909,7 @@
   {
    "ruta": "img/ob-ti-3.webp",
    "bytes": 40584,
+   "huella": "eec4f4125876ab0d7c86a855fed892429b001a61",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6835,6 +6917,7 @@
   {
    "ruta": "img/ob-ti-4-1200.webp",
    "bytes": 51198,
+   "huella": "43ce35aa5569b910d5ae614b17296a99d9937cf6",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-4.webp",
    "proyecto": "tiendas-3a",
@@ -6843,6 +6926,7 @@
   {
    "ruta": "img/ob-ti-4-640.webp",
    "bytes": 20378,
+   "huella": "f8422a4fde615f166207de2f7b4af06ad8859555",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-4.webp",
    "proyecto": "tiendas-3a",
@@ -6851,6 +6935,7 @@
   {
    "ruta": "img/ob-ti-4.webp",
    "bytes": 87626,
+   "huella": "9c2b74b6fffd0534ad004fde205246d711801e98",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6858,6 +6943,7 @@
   {
    "ruta": "img/ob-ti-5-640.webp",
    "bytes": 63480,
+   "huella": "dac81772347b812f501374d829cd68b18266f0dc",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-5.webp",
    "proyecto": "tiendas-3a",
@@ -6866,6 +6952,7 @@
   {
    "ruta": "img/ob-ti-5.webp",
    "bytes": 118478,
+   "huella": "a7005d7c0965ea3b90af31dffd13b9bab8ec93b2",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6873,6 +6960,7 @@
   {
    "ruta": "img/ob-ti-6-640.webp",
    "bytes": 68654,
+   "huella": "7522e65043945266a802cb0fdff8b406c9a72484",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-6.webp",
    "proyecto": "tiendas-3a",
@@ -6881,6 +6969,7 @@
   {
    "ruta": "img/ob-ti-6.webp",
    "bytes": 130164,
+   "huella": "cf74473611c5f72a81f2f831a1e9f9c037c86357",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6888,6 +6977,7 @@
   {
    "ruta": "img/ob-ti-7-1200.webp",
    "bytes": 116070,
+   "huella": "fc2422041220c4d0cefd288df51777df0fb1b77f",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-7.webp",
    "proyecto": "tiendas-3a",
@@ -6896,6 +6986,7 @@
   {
    "ruta": "img/ob-ti-7-640.webp",
    "bytes": 45410,
+   "huella": "d61dc27b5466ea6867fa3012de080b5dfddc70dc",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-7.webp",
    "proyecto": "tiendas-3a",
@@ -6904,6 +6995,7 @@
   {
    "ruta": "img/ob-ti-7.webp",
    "bytes": 189406,
+   "huella": "4844ed4e2eedf0395977fb9adbff7742a6b4a9ea",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6911,6 +7003,7 @@
   {
    "ruta": "img/ob-ti-8-640.webp",
    "bytes": 32264,
+   "huella": "ad42932d0b6561671ceb488224ca21a2a67adc32",
    "categoria": "variante responsiva",
    "derivado_de": "img/ob-ti-8.webp",
    "proyecto": "tiendas-3a",
@@ -6919,6 +7012,7 @@
   {
    "ruta": "img/ob-ti-8.webp",
    "bytes": 94552,
+   "huella": "2c2a721a7c5fdb8f249622170906bb051799da47",
    "categoria": "imagen original",
    "proyecto": "tiendas-3a",
    "uso": "referenciado"
@@ -6926,6 +7020,7 @@
   {
    "ruta": "img/pr-fr-2-640.webp",
    "bytes": 38346,
+   "huella": "15fd1838794f8b4fae98e08c3b5f7afe71743319",
    "categoria": "variante responsiva",
    "derivado_de": "img/pr-fr-2.webp",
    "proyecto": "edificio-bicameralidad",
@@ -6934,6 +7029,7 @@
   {
    "ruta": "img/pr-fr-2.webp",
    "bytes": 121078,
+   "huella": "f36af4582a1522b6c5fda7eec3746e90d73c0a81",
    "categoria": "imagen original",
    "proyecto": "edificio-bicameralidad",
    "uso": "referenciado"
@@ -6941,6 +7037,7 @@
   {
    "ruta": "img/pr-fr-3-1200.webp",
    "bytes": 57130,
+   "huella": "bd14f9a5d229646285a0a8bce18b16409a054fa7",
    "categoria": "variante responsiva",
    "derivado_de": "img/pr-fr-3.webp",
    "proyecto": "edificio-bicameralidad",
@@ -6949,6 +7046,7 @@
   {
    "ruta": "img/pr-fr-3-640.webp",
    "bytes": 24986,
+   "huella": "956f11bbe1a1872f720194f48636845db8edaf0c",
    "categoria": "variante responsiva",
    "derivado_de": "img/pr-fr-3.webp",
    "proyecto": "edificio-bicameralidad",
@@ -6957,6 +7055,7 @@
   {
    "ruta": "img/pr-fr-3.webp",
    "bytes": 80014,
+   "huella": "f45ed6071052576970b9b89f87c734858841ec82",
    "categoria": "imagen original",
    "proyecto": "edificio-bicameralidad",
    "uso": "referenciado"
@@ -6964,6 +7063,7 @@
   {
    "ruta": "img/pr-fr-4-640.webp",
    "bytes": 102904,
+   "huella": "11269581ecdc2bda83ee90d78268854e388bd266",
    "categoria": "variante responsiva",
    "derivado_de": "img/pr-fr-4.webp",
    "proyecto": "edificio-bicameralidad",
@@ -6972,6 +7072,7 @@
   {
    "ruta": "img/pr-fr-4.webp",
    "bytes": 159782,
+   "huella": "65a3480c3069388ada7a8d56cb623b0a23404e83",
    "categoria": "imagen original",
    "proyecto": "edificio-bicameralidad",
    "uso": "referenciado"
@@ -6979,6 +7080,7 @@
   {
    "ruta": "img/pr-fr-5-1200.webp",
    "bytes": 115266,
+   "huella": "841d79a701952b507083c458aa67bb1733c878f0",
    "categoria": "variante responsiva",
    "derivado_de": "img/pr-fr-5.webp",
    "proyecto": "edificio-bicameralidad",
@@ -6987,6 +7089,7 @@
   {
    "ruta": "img/pr-fr-5-640.webp",
    "bytes": 46638,
+   "huella": "252726d61b5f42744eacd7e46ee498a916eff001",
    "categoria": "variante responsiva",
    "derivado_de": "img/pr-fr-5.webp",
    "proyecto": "edificio-bicameralidad",
@@ -6995,6 +7098,7 @@
   {
    "ruta": "img/pr-fr-5.webp",
    "bytes": 161186,
+   "huella": "8fe7461aaef21782bddb44c121b47da5e7c23754",
    "categoria": "imagen original",
    "proyecto": "edificio-bicameralidad",
    "uso": "referenciado"
@@ -7002,6 +7106,7 @@
   {
    "ruta": "img/puck-boceto-1200.webp",
    "bytes": 181124,
+   "huella": "1b375e7934308e166b16541dad0335d8d7aa13b9",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-boceto.webp",
    "proyecto": "la-huaraca",
@@ -7010,6 +7115,7 @@
   {
    "ruta": "img/puck-boceto-640.webp",
    "bytes": 72696,
+   "huella": "463a9c0e07740a6576fde0cb9dc815819c751162",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-boceto.webp",
    "proyecto": "la-huaraca",
@@ -7018,6 +7124,7 @@
   {
    "ruta": "img/puck-boceto.webp",
    "bytes": 294012,
+   "huella": "69ebddff47421bee65ccb1fd84de79e6ea41780a",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7025,6 +7132,7 @@
   {
    "ruta": "img/puck-det03-640.webp",
    "bytes": 30644,
+   "huella": "a88dd5390f591908273983d3431df08589ccff3c",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-det03.webp",
    "proyecto": "la-huaraca",
@@ -7033,6 +7141,7 @@
   {
    "ruta": "img/puck-det03.webp",
    "bytes": 76146,
+   "huella": "cd59e56a11ac03e0d1d2941887f1769b9f0c8159",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7040,6 +7149,7 @@
   {
    "ruta": "img/puck-det05-640.webp",
    "bytes": 18546,
+   "huella": "26b58a091cd5bb3ad102b970d847d101268a1c12",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-det05.webp",
    "proyecto": "la-huaraca",
@@ -7048,6 +7158,7 @@
   {
    "ruta": "img/puck-det05.webp",
    "bytes": 45562,
+   "huella": "ad9bc7dc786a09cfc8eedd2279c60c539fe347b4",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7055,6 +7166,7 @@
   {
    "ruta": "img/puck-lamina-a05-1200.webp",
    "bytes": 55072,
+   "huella": "73a1a1d42b0744af83f7003795e5e64e76f8bac7",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-lamina-a05.webp",
    "proyecto": "la-huaraca",
@@ -7063,6 +7175,7 @@
   {
    "ruta": "img/puck-lamina-a05-640.webp",
    "bytes": 18460,
+   "huella": "61b5c28e16531b72ded4b569f9dd28d8149f8205",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-lamina-a05.webp",
    "proyecto": "la-huaraca",
@@ -7071,6 +7184,7 @@
   {
    "ruta": "img/puck-lamina-a05.webp",
    "bytes": 212248,
+   "huella": "d64b04c313a18fe463fafecada8b11166c56a092",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7078,6 +7192,7 @@
   {
    "ruta": "img/puck-modelo-1200.webp",
    "bytes": 57274,
+   "huella": "011dc13f39d09d1e10a133ebcfe364576e12ee90",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-modelo.webp",
    "proyecto": "la-huaraca",
@@ -7086,6 +7201,7 @@
   {
    "ruta": "img/puck-modelo-640.webp",
    "bytes": 18636,
+   "huella": "4bb34f218e53ce172bc09d9b8e8bb89af8399120",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-modelo.webp",
    "proyecto": "la-huaraca",
@@ -7094,6 +7210,7 @@
   {
    "ruta": "img/puck-modelo.webp",
    "bytes": 269960,
+   "huella": "855473597ac455b1a62fe8e968db84eff05add29",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7101,6 +7218,7 @@
   {
    "ruta": "img/puck-obra-1-640.webp",
    "bytes": 93122,
+   "huella": "c0b1146e955ae729af70f2c70db30c5dcd7544c9",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-obra-1.webp",
    "proyecto": "la-huaraca",
@@ -7109,6 +7227,7 @@
   {
    "ruta": "img/puck-obra-1.webp",
    "bytes": 239174,
+   "huella": "6aeae66b7937238e86cd9127fa2f4b7057e94e64",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7116,6 +7235,7 @@
   {
    "ruta": "img/puck-obra-2-640.webp",
    "bytes": 31770,
+   "huella": "e1c4433be6940ec29e01e8718e4e556580438874",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-obra-2.webp",
    "proyecto": "la-huaraca",
@@ -7124,6 +7244,7 @@
   {
    "ruta": "img/puck-obra-2.webp",
    "bytes": 45904,
+   "huella": "52e801f4cbcd46cbf9072b8231c0c5bd9d8f824f",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7131,6 +7252,7 @@
   {
    "ruta": "img/puck-obra-3-640.webp",
    "bytes": 22360,
+   "huella": "4580088c76df7a6be0fa9eb04561d6569441725d",
    "categoria": "variante responsiva",
    "derivado_de": "img/puck-obra-3.webp",
    "proyecto": "la-huaraca",
@@ -7139,6 +7261,7 @@
   {
    "ruta": "img/puck-obra-3.webp",
    "bytes": 31388,
+   "huella": "bc6bbd294de9bc84668ae516f8b063ae9153b2c8",
    "categoria": "imagen original",
    "proyecto": "la-huaraca",
    "uso": "referenciado"
@@ -7146,6 +7269,7 @@
   {
    "ruta": "img/sk-elev-1200.webp",
    "bytes": 110414,
+   "huella": "2654d872ded285a37e4217c79b94967a3d2342b0",
    "categoria": "variante responsiva",
    "derivado_de": "img/sk-elev.webp",
    "proyecto": "perfil: cuaderno",
@@ -7154,6 +7278,7 @@
   {
    "ruta": "img/sk-elev-640.webp",
    "bytes": 42584,
+   "huella": "bc3111e98199045afbcde0606efc46988d7286b0",
    "categoria": "variante responsiva",
    "derivado_de": "img/sk-elev.webp",
    "proyecto": "perfil: cuaderno",
@@ -7162,6 +7287,7 @@
   {
    "ruta": "img/sk-elev.webp",
    "bytes": 155590,
+   "huella": "af4652180ac80f08af506c956e96b9a3fd0f5366",
    "categoria": "imagen original",
    "proyecto": "perfil: cuaderno",
    "uso": "referenciado"
@@ -7169,6 +7295,7 @@
   {
    "ruta": "img/sk-persp-640.webp",
    "bytes": 41334,
+   "huella": "7428115dea9bddd0e58caaa0ad92d168f6b42b0a",
    "categoria": "variante responsiva",
    "derivado_de": "img/sk-persp.webp",
    "proyecto": "perfil: cuaderno",
@@ -7177,6 +7304,7 @@
   {
    "ruta": "img/sk-persp.webp",
    "bytes": 70690,
+   "huella": "8275fe7b829387b7047378f052e2e57347a7908f",
    "categoria": "imagen original",
    "proyecto": "perfil: cuaderno",
    "uso": "referenciado"
@@ -7184,6 +7312,7 @@
   {
    "ruta": "img/sk-plan-640.webp",
    "bytes": 203560,
+   "huella": "7535f40496d1a91dd4fe22ec68270eb9d378e82d",
    "categoria": "variante responsiva",
    "derivado_de": "img/sk-plan.webp",
    "proyecto": "perfil: cuaderno",
@@ -7192,6 +7321,7 @@
   {
    "ruta": "img/sk-plan.webp",
    "bytes": 523426,
+   "huella": "5ef26d7867adbe672cb05cc9594f31062c2a85a9",
    "categoria": "imagen original",
    "proyecto": "perfil: cuaderno",
    "uso": "referenciado"
@@ -7199,6 +7329,7 @@
   {
    "ruta": "img/tq-panorama-1200.webp",
    "bytes": 18490,
+   "huella": "365671359524e8956447ca63d0c36db7119655c1",
    "categoria": "variante responsiva",
    "derivado_de": "img/tq-panorama.webp",
    "proyecto": "inicio: panorama",
@@ -7207,6 +7338,7 @@
   {
    "ruta": "img/tq-panorama-640.webp",
    "bytes": 8200,
+   "huella": "729a6a8aaf4a9f54ad803549d25fd8ebf5528e7a",
    "categoria": "variante responsiva",
    "derivado_de": "img/tq-panorama.webp",
    "proyecto": "inicio: panorama",
@@ -7215,6 +7347,7 @@
   {
    "ruta": "img/tq-panorama.webp",
    "bytes": 42194,
+   "huella": "9c7ddfe38dc788f69c1507f48e3825354a15ad1f",
    "categoria": "imagen original",
    "proyecto": "inicio: panorama",
    "uso": "referenciado"
@@ -7222,6 +7355,7 @@
   {
    "ruta": "models/m-casa-h.bim",
    "bytes": 155619,
+   "huella": "526cb53299f82a4618707a3b71258aa19184ad99",
    "categoria": "modelo BIM",
    "proyecto": "casa-h",
    "uso": "por slug desde bimreg.js"
@@ -7229,6 +7363,7 @@
   {
    "ruta": "models/m-casa-nilo.bim",
    "bytes": 95898,
+   "huella": "cf0910fd7350ad41d29fc421556aa3312cf244bf",
    "categoria": "modelo BIM",
    "proyecto": "casa-nilo",
    "uso": "por slug desde bimreg.js"
@@ -7236,6 +7371,7 @@
   {
    "ruta": "models/m-casa-violeta.bim",
    "bytes": 44951,
+   "huella": "1e1c4b36ea63baf74093b765dd6c5eb05cd49a46",
    "categoria": "modelo BIM",
    "proyecto": "casa-violeta",
    "uso": "por slug desde bimreg.js"
@@ -7243,6 +7379,7 @@
   {
    "ruta": "models/m-gocta-1a.bim",
    "bytes": 259849,
+   "huella": "52e4db74904131a9e224a4aafbd431c290b369ab",
    "categoria": "modelo BIM",
    "proyecto": "gocta-andes-lodge",
    "uso": "por slug desde bimreg.js"
@@ -7250,6 +7387,7 @@
   {
    "ruta": "models/m-gocta-1b.bim",
    "bytes": 210412,
+   "huella": "e69184448b147138b2b3afd206e6ed9b253531e6",
    "categoria": "modelo BIM",
    "proyecto": "gocta-andes-lodge",
    "uso": "por slug desde bimreg.js"
@@ -7257,6 +7395,7 @@
   {
    "ruta": "models/m-hotel-tucan.bim",
    "bytes": 643726,
+   "huella": "a4b0d72cbd81e7b9bb51c7af745f260580187c61",
    "categoria": "modelo BIM",
    "proyecto": "hotel-tucan-suites",
    "uso": "por slug desde bimreg.js"
@@ -7264,6 +7403,7 @@
   {
    "ruta": "models/m-mastil-2.bim",
    "bytes": 103009,
+   "huella": "6797282d8d534380d76887adddf3282f12553a29",
    "categoria": "modelo BIM",
    "proyecto": "mastil-2",
    "uso": "por slug desde bimreg.js"
@@ -7271,6 +7411,7 @@
   {
    "ruta": "models/m-plantilla-jjcc.bim",
    "bytes": 290601,
+   "huella": "9036a2de827a4aa0c35733e3ab5fd3f2bba129b1",
    "categoria": "modelo BIM",
    "proyecto": "plantilla-estructural-lod-300",
    "uso": "por slug desde bimreg.js"
@@ -7278,6 +7419,7 @@
   {
    "ruta": "models/m-pumarrinri-banos.bim",
    "bytes": 83891,
+   "huella": "a774949730edcb45d86ea3a2ca12a58c0d40c5c0",
    "categoria": "modelo BIM",
    "proyecto": "pumarrinri-amazon-lodge",
    "uso": "por slug desde bimreg.js"
@@ -7285,6 +7427,7 @@
   {
    "ruta": "models/m-pumarrinri-mod3a.bim",
    "bytes": 217889,
+   "huella": "1e38288fe2f3dae3230c8ac8fb39cf021e7fae38",
    "categoria": "modelo BIM",
    "proyecto": "pumarrinri-amazon-lodge",
    "uso": "por slug desde bimreg.js"
@@ -7292,6 +7435,7 @@
   {
    "ruta": "models/pumarrinri-modulo.glb",
    "bytes": 1489644,
+   "huella": "35e842b47cb220edf5deb6e972dc4f15d6adaaa3",
    "categoria": "modelo 3D de portada",
    "proyecto": "inicio: portada 3D",
    "uso": "referenciado"
@@ -7299,6 +7443,7 @@
   {
    "ruta": "og.png",
    "bytes": 58770,
+   "huella": "c56052285533a1b61954386ac878b4baa3ef7476",
    "categoria": "icono o tarjeta social",
    "proyecto": "sitio",
    "uso": "referenciado"
