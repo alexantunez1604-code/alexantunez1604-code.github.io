@@ -1,0 +1,63 @@
+/* Muestra de la etapa 3 (portada y ficha de Gocta). Tres ejes para toda la página: columnas 1, 5 y 9.
+   Un solo espacio entre secciones, cifras alineadas y rojo solo en lo activo */
+.m3{--sep:clamp(56px,6vw,92px)}
+.m3 :is(h1,h2,h3,.cifra,.big){font-variant-numeric:lining-nums}
+.m3 .sec{padding-block:var(--sep)}
+
+/* ficha */
+.m3 .fh{padding-block:var(--e3) var(--e3)}
+.m3 .migas{margin-bottom:var(--e2)}
+.m3 .fh-t{grid-column:1/span 8}
+.m3 .fh-r{align-self:end}
+.m3 :is(.fh-a,.fd-m){grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e3) var(--cal)}
+.m3 .fh-a{margin-top:var(--e4);padding-top:14px;border-top:1px solid var(--tinta)}
+.m3 .fh-a dt{font-size:var(--fs-b);line-height:1.4;color:var(--tinta-2)}
+.m3 .fh-a dd{font:500 var(--fs-h5)/1.15 var(--serif);font-variant-numeric:lining-nums}
+.m3 .fd-m{padding-block:var(--e3) var(--sep)}
+.m3 .fd-m dt{font-size:var(--fs-b);color:var(--tinta-2)}
+.m3 .fd-m dd{max-width:44ch;font-weight:500;line-height:1.45;text-wrap:pretty}
+.m3 .fd-m div:last-child:nth-child(4){grid-column:1/-1;padding-top:14px;border-top:1px solid var(--linea)}
+.m3 .fd-m div:last-child:nth-child(4) dd{max-width:none}
+.m3 .blo{padding-block:var(--sep)}
+
+/* cada modelo en una fila: imagen, descripción, y datos con su acceso */
+.m3 .mo{align-items:start;padding-top:var(--e3);border-top:1px solid var(--linea)}
+.m3 .mo+.mo{margin-top:var(--e3)}
+.m3 .mo-i{grid-column:1/span 4}
+.m3 .mo-t{grid-column:5/-1;grid-template-columns:subgrid;grid-template-rows:auto auto 1fr auto;column-gap:var(--cal);row-gap:10px;align-self:stretch}
+.m3 .mo-t>*{grid-column:5/-1}
+.m3 .mo-t>:is(h3,p:nth-of-type(1)){grid-column:1/span 4}
+.m3 .mo-t h3{font-size:var(--fs-h4);line-height:1}
+.m3 .mo-t>p:nth-of-type(1){grid-row:2/-1}
+.m3 .mo-d{grid-row:1;align-self:end;color:var(--tinta);font-weight:500;font-size:var(--fs-b)}
+.m3 .mo-c{grid-row:2;font-size:var(--fs-b)}
+.m3 .mo-t .bot{grid-row:4;align-self:end}
+
+.m3 .m-fig .bkey{font-size:var(--fs-m)}
+.m3 .m-fig .lbl{font-size:var(--fs-b)}
+
+/* portada */
+.m3 .hx{background:var(--papel);border-bottom:1px solid var(--linea)}
+.m3 .hx-cap{right:auto;left:calc(var(--mar) + (100% - 2*var(--mar) + var(--cal))*8/12);max-width:40ch;text-align:left}
+.m3 .tj-m{font-size:var(--fs-b)}
+.m3 .sel{row-gap:var(--sep)}
+.m3 .sel :is(.s8,.s4) .tj-i{height:clamp(280px,31vw,450px)}
+.m3 .sel .s4 .tj-i>img[src*="cub-"]{object-fit:contain}
+.m3 .sel .tj-i:has(>img[src*="cub-"]){background:#E8E7E3}
+.m3 .aa-t{grid-column:1/span 8}
+.m3 .aa-l{grid-column:9/-1}
+@media (max-width:1000px){
+  .m3 .mo-i{grid-column:1/-1}
+  .m3 .mo-t{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start}
+  .m3 .mo-t>*,.m3 .mo-t .bot{align-self:flex-start}
+}
+@media (max-width:800px){
+  .m3 .sel{row-gap:40px}
+  .m3 .sel :is(.s8,.s4){grid-column:1/-1}
+  .m3 .sel :is(.s8,.s4) .tj-i{height:auto;aspect-ratio:4/3}
+  .m3 .hx-cap{left:auto;max-width:none}
+  .m3 .fh-r{margin-top:var(--e2)}
+  .m3 .fh-a{grid-template-columns:1fr;gap:12px;margin-top:var(--e3)}
+  .m3 .fd-m{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2) var(--cal)}
+  .m3 .fd-m div:last-child{grid-column:1/-1}
+}

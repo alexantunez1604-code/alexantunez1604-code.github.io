@@ -96,8 +96,9 @@ main:focus{outline:0}
 .tj-s{margin-top:6px;line-height:1.4}
 .tj-m{margin-top:2px;font-size:var(--fs-m);color:var(--tinta-2)}
 .sel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e5) var(--cal)}
+.sel .s8{grid-column:span 8}.sel .s4{grid-column:span 4}
 .sel .s7{grid-column:span 7}.sel .s5{grid-column:span 5}.sel .s6{grid-column:span 6}
-.sel :is(.s7,.s5) .tj-i{aspect-ratio:auto;height:clamp(320px,37vw,560px)}
+.sel :is(.s8,.s4,.s7,.s5) .tj-i{aspect-ratio:auto;height:clamp(320px,37vw,560px)}
 .sel .s6 .tj-i{aspect-ratio:3/2}
 .sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4) var(--cal)}
 .sel3 h3{font-size:var(--fs-h5)}

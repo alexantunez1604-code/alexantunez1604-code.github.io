@@ -10,12 +10,20 @@ let E = {};
 const mas = $("mas");
 mas.addEventListener("click", () => mas.setAttribute("aria-expanded", f.classList.toggle("abierto")));
 const leer = () => { const p = new URLSearchParams(location.search); CAMPOS.forEach((k) => { const v = p.get(k) || ""; E[k] = valido[k] && !valido[k].has(v) ? "" : v; }); };
-/* en pantallas anchas, el índice reserva una columna para la imagen del registro señalado: no tapa ninguna fila */
-const zona = $("arp"), cabe = matchMedia("(min-width:1280px)"); let vista = null;
+/* en pantallas anchas, media presentación es del registro señalado: su imagen llena el panel y al pie van los datos que la fila no repite */
+const panel = $("arp"), zona = $("arz"), cabe = matchMedia("(min-width:1080px)"); let vista = null;
 function mostrar(l) {
-  if (!cabe.matches || E.vista) return; if (!l) { vista?.classList.remove("on"); vista = null; zona.replaceChildren(); return; }
+  if (!cabe.matches || E.vista) return; if (!l) { vista?.classList.remove("on"); vista = null; zona.replaceChildren(); $("art").replaceChildren(); return; }
   if (l === vista && zona.firstChild) return; vista?.classList.remove("on"); vista = l; l.classList.add("on");
-  const c = l.querySelector(".ar-i").cloneNode(true); c.querySelectorAll("img").forEach((i) => { i.loading = "eager"; i.sizes = "300px"; }); zona.replaceChildren(c);
+  const c = l.querySelector(".ar-i").cloneNode(true), img = c.querySelector("img"), antes = zona.firstElementChild;
+  if (img) { img.loading = "eager"; img.sizes = /cub-/.test(img.getAttribute("src")) ? "46vw" : "max(46vw, 120vh)"; c.classList.toggle("mod", /cub-/.test(img.getAttribute("src"))); }
+  /* la imagen anterior queda debajo hasta que la nueva carga y termina de aparecer */
+  if (antes) antes.className = "arp-v"; zona.replaceChildren(c, ...(antes ? [antes] : []));
+  const ver = () => { c.classList.add("ve"); setTimeout(() => { if (c.isConnected && c.classList.contains("ve")) [...zona.children].forEach((x) => x !== c && !x.classList.contains("ar-i") && x.remove()); }, 320); };
+  img ? img.decode().then(ver, ver) : requestAnimationFrame(ver);
+  panel.href = l.querySelector("a").href;
+  const e = (t, x) => { const n = document.createElement(t); n.textContent = x; return n; };
+  $("art").replaceChildren(e("b", l.querySelector("b").textContent), e("span", [...l.querySelectorAll(".ar-p > *, .ar-t")].map((x) => x.textContent).join(" · ")));
 }
 ["pointerover", "focusin"].forEach((t) => ol.addEventListener(t, (e) => { const l = e.target.closest(".ar"); if (l) mostrar(l); }));
 cabe.addEventListener("change", () => mostrar(vista && !vista.hidden ? vista : ol.querySelector(".ar:not([hidden])")));
