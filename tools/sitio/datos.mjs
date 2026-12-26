@@ -36,14 +36,14 @@ const parejas = (x, u = "") => {
 const lecturas = (x) => (!x || typeof x !== "object" ? [] : [...textos([x.lectura, x.lecturas].filter(Boolean)).flatMap((t) => t.replaceAll("{n}", x.n ?? "").split("{k}")), ...Object.values(x).flatMap(lecturas)]);
 /* Un párrafo entero y cada una de sus frases */
 const frases = (t) => (t.length > 24 ? [t, ...t.split(/(?<=[.;:!?])\s+/).filter((f) => f.length > 24)] : [t]);
-/* Frases que delatan a un proyecto: su título, sus menciones, lo que dicen sus figuras, las cifras con su descripción, cualquier texto
+/* Frases que delatan a un proyecto: su título, su subtítulo si lleva un nombre propio o una cifra, sus créditos, sus menciones, lo que dicen sus figuras, las cifras con su descripción, cualquier texto
    que combine letras y cifras o pase de 24 letras, y la descripción y el crédito de sus modelos. Solo se descuentan los TEXTOS_COMPARTIDOS de
    contenido/sitio.mjs. No cuentan el cargo, el empleador ni las fechas del empleo: son datos laborales que Perfil conserva. */
 export function propias(p, compartidos, modelos = {}) {
   const B = p.bloques || [], figuras = B.filter((b) => b.figura).map((b) => [b.cifra, b.rotulo, b.leyenda]), fuera = new Set(compartidos.flatMap(frases).map(llano));
   const dato = (t) => t.length > 24 || (t.length > 7 && /\d/.test(t) && /\p{L}{3,}/u.test(t));
-  const sueltos = textos({ s: p.subtitulo, r: p.resumen, a: p.participacion?.alcance, c: (p.creditos || []).map((c) => c[1]), b: B, o: p.portada, m: B.flatMap((b) => b.slugs || []).map((s) => [modelos[s]?.lede || "", modelos[s]?.credit || ""]) }).filter((t) => !/^[\w-]+\.webp$|^\/|^[a-z0-9-]+$/.test(t));
-  return [...new Set([p.titulo, ...Object.values(p.menciones || {}).flatMap(frases), ...textos(figuras).filter((t) => t.length > 5), ...[...textos(p.datos), ...parejas(p.datos), ...parejas(B), ...lecturas(B), ...sueltos].flatMap(frases).filter(dato)].map(llano))].filter((t) => !fuera.has(t));
+  const sueltos = textos({ s: p.subtitulo, r: p.resumen, a: p.participacion?.alcance, b: B, o: p.portada, m: B.flatMap((b) => b.slugs || []).map((s) => [modelos[s]?.lede || "", modelos[s]?.credit || ""]) }).filter((t) => !/^[\w-]+\.webp$|^\/|^[a-z0-9-]+$/.test(t));
+  return [...new Set([p.titulo, ...(/\p{Ll} .*\p{Lu}|\d/u.test(p.subtitulo) ? [p.subtitulo] : []), ...(p.creditos || []).map((c) => c[1]), ...Object.values(p.menciones || {}).flatMap(frases), ...textos(p.datos).filter((t) => /^\W*\d[\d,.]{3,}/.test(t)), ...textos(figuras).filter((t) => t.length > 5), ...[...textos(p.datos), ...parejas(p.datos), ...parejas(B), ...lecturas(B), ...sueltos].flatMap(frases).filter(dato)].map(llano))].filter((t) => !fuera.has(t));
 }
 /* Toda cita de los datos comunes debe apuntar a un proyecto y a una clave que existan, esté publicado o no: una errata no puede borrar una frase */
 export function revisarCitas(sitio, todos) {

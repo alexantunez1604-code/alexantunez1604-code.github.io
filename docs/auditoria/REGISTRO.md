@@ -121,5 +121,7 @@ Codex dio por resueltas E1-25, E1-26, E1-27 y E1-28. Quedó abierta una observac
 
 | Id | Severidad | Observación | Estado |
 |---|---|---|---|
-| E1-17 | media | La guardia aceptaba las lecturas que los gráficos escriben al recorrerlos («Departamento 1 de 24…») | Atendida: se protege lo que rodea al número señalado, con el total ya puesto, así que vale para cualquier número. Además se protege cada frase de un párrafo por separado, los créditos (el comitente de Bicameralidad no lo estaba) y el crédito de los modelos. El barrido copia ahora 374 datos, frases y lecturas; todos se rechazan |
+| E1-17 | media | La guardia aceptaba las lecturas que los gráficos escriben al recorrerlos («Departamento 1 de 24…») | Atendida: se protege lo que rodea al número señalado, con el total ya puesto, así que vale para cualquier número. Además se protege cada frase de un párrafo por separado, los créditos (el comitente de Bicameralidad no lo estaba) y el crédito de los modelos. El barrido copia ahora 372 datos, frases y lecturas; todos se rechazan |
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
+
+La primera ejecución de la iteración 10 (`74d62e0`) se cortó por el límite de uso de la cuenta de Codex y no dio veredicto ni nota. Su registro parcial señalaba que el cliente de Tiendas 3A («Grupo AJE») no estaba protegido; se corrigió antes de repetirla, con cuatro pruebas por estado editorial.
