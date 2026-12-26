@@ -10,3 +10,4 @@
 @media (min-width:861px){.vc-lg .iso.fig-bim{left:20%;top:20px;bottom:36px}}
 /* en celular el rótulo ocupa dos líneas: la unión se apoya por encima */
 @media (max-width:620px){.iso.fig-bim{bottom:56px}}
+@media (max-width:420px){.iso.fig-bim{left:55%;right:4px}}

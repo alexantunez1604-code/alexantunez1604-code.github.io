@@ -2,6 +2,12 @@
 
 Registro de las tandas de trabajo. Las entradas más antiguas (v0.9 a v1.9) describen recursos que ya no están en el sitio (vidrio, papel arrugado, letra manuscrita, texturas); se conservan solo como historia.
 
+## Sin versión: ajustes de estilo
+- Espaciado de rótulos en tres valores (`--ls-1` a `--ls-3`) en lugar de 19, y texto mínimo de 12 px (antes 11).
+- Menú: «Presentación» se divide en «Método» y «Quién soy», cada uno con su propia marca de sección activa.
+- Presupuestos: los tres gráficos, sus indicaciones y sus pies quedan alineados. El aviso rojo de la tarjeta BIM pasa a texto sin inclinación.
+- Biblioteca de modelos sin desbordes en celulares angostos.
+
 ## Sin versión: fallos visuales y rendimiento en equipos lentos
 - Método: el boceto entra completo en su hoja (escritorio) y su rótulo ya no cae encima (celular); las cinco etapas y «Ficha completa» entran en pantallas de poca altura.
 - Presupuestos: los 197 puntos ya no quedan tapados por su indicación. BIM en celular: el rótulo de dos líneas no toca el podio.
