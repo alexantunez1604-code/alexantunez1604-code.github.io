@@ -16,8 +16,11 @@ export const DISCIPLINAS = ["Arquitectura", "Diseño", "BIM", "Obra", "Gestión 
 export const TIPOLOGIAS = ["Vivienda", "Hotelería", "Equipamiento", "Comercial", "Paisaje y urbanismo", "Formación"];
 export const NATURALEZAS = ["Proyecto propio", "Colaboración profesional", "Experiencia de obra", "Propuesta presentada a concurso", "Investigación", "Modelo de muestra", "Docencia"];
 
-/* Frases que varias fichas repiten a propósito, y el encabezado que la biblioteca BIM comparte con la ficha de Bicameralidad. Cualquier otra coincidencia entre un proyecto oculto y lo publicado se rechaza. */
-export const TEXTOS_COMPARTIDOS = ["Fotografías del registro de obra, publicadas con autorización.", "Coordinación sobre el modelo"];
+/* Frases que varias fichas repiten a propósito, y el encabezado que la biblioteca BIM comparte con la ficha de Bicameralidad.
+   La segunda línea son términos generales del oficio, no datos de un proyecto; la tercera, créditos que comparten varios modelos. Cualquier otra coincidencia entre un proyecto oculto y lo publicado se rechaza. */
+export const TEXTOS_COMPARTIDOS = ["Fotografías del registro de obra, publicadas con autorización.", "Coordinación sobre el modelo",
+  "Modelado y coordinación BIM", "Gestión y coordinación de proyecto", "Drywall, acabados e instalaciones sanitarias", "Modelo de diseño en Revit", "Volumetría y distribución por niveles",
+  "Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez", "Proyecto y modelo: Alexander Antúnez, 2022", "Proyecto y modelo: Alexander Antúnez, 2024"];
 
 /* Experiencias de páginas generales que dependen de un proyecto. Si ese proyecto deja de estar publicado, la compilación
    se detiene: hay que decidir qué ocupa su lugar antes de publicar. */

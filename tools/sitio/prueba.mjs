@@ -33,7 +33,7 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
     for (const s of Object.keys(casos).filter((x) => casos[x] !== "publicado")) { no(archivos.has(`proyectos/${s}/index.html`), `existe la página de ${s}`); no(texto.includes(`proyectos/${s}/`), `queda un enlace a ${s}`); }
     /* ningún texto propio de un proyecto oculto, ni en las páginas ni dentro del JavaScript */
     const plano = llano(texto.replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
-    for (const p of COMPLETO.proyectos.filter((q) => casos[q.slug])) { const l = propias(p, D.TEXTOS_COMPARTIDOS, COMPLETO.modelos); frases += l.length; for (const t of l) no(plano.includes(t), `queda un texto de ${p.slug}: «${t.slice(0, 70)}»`); }
+    for (const p of COMPLETO.proyectos.filter((q) => casos[q.slug])) { const l = propias(p, [...D.TEXTOS_COMPARTIDOS, ...D.TRAYECTORIA.map((j) => j.n)], COMPLETO.modelos); frases += l.length; for (const t of l) no(plano.includes(t), `queda un texto de ${p.slug}: «${t.slice(0, 70)}»`); }
     for (const f of D.reservados.archivos) { no(archivos.has(f), `se publicó ${f}`); no(texto.includes(path.basename(f)), `se sigue pidiendo ${f}`); }
     for (const s of D.reservados.modelos) no(new RegExp(`slug"?: ?["'\`]${s}["'\`]`).test(texto), `el registro del navegador incluye ${s}`);
     for (const f of archivos) if (f.endsWith(".html")) for (const m of leerF(f).matchAll(/(?:href|src|data-lb)="\/([^"#?]*)/g)) { const u = m[1] === "" || m[1].endsWith("/") ? m[1] + "index.html" : m[1]; no(!archivos.has(u), `${f} apunta a /${m[1]}, que no existe`); }
@@ -61,7 +61,8 @@ for (const [slug, donde, cambio, frases] of [
   ["edificio-bicameralidad", "Perfil", enPerfil, ["12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.", "Diferencia de +68.1\u00a0% entre el metrado contractual y el modelado en BIM.", "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM."]],
   ["gocta-andes-lodge", "Casa H", enCasaH, ["351 uniones", "Acero A36: 13 piezas + pernería", "GOCTA ANDES LODGE", "Podio de concreto, 351\u202funiones"]],
   ["alpes-2", "Casa H", enCasaH, ["144 puertas", "360 m² de enchape en baños y cocinas"]],
-  ["las-lagunas", "Casa H", enCasaH, ["Casa 1: 320 m²", "Piscina de la casa 1"]]
+  ["las-lagunas", "Casa H", enCasaH, ["Casa 1: 320 m²", "Piscina de la casa 1"]],
+  ...[["Casa H", enCasaH], ["Perfil", enPerfil]].flatMap(([d, f]) => [["alpes-2", d, f, ["Departamento 1 de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape.", "Departamento 24 de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape.", "de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape."]], ["edificio-bicameralidad", d, f, ["Informe 3 de 12, con evidencia fotográfica georreferenciada.", "de 12, con evidencia fotográfica georreferenciada.", "Punto 120 de 197, contrastado con el proyecto aprobado.", "de 197, contrastado con el proyecto aprobado."]], ["monte-alegre", d, f, ["1,204 m² controlados. Cada celda es 1 m².", "m² controlados. Cada celda es 1 m²."]]])
 ]) for (const estado of ["privado", "borrador"]) for (const t of frases) {
   const e = await leer({ [slug]: estado }, ...cambio(t)).then(() => "", (x) => x.message);
   salida.push([`«${t.slice(0, 44)}» en ${donde}, con ${slug} ${estado}`, "la compilación se rechaza", /no está publicado/.test(e) ? [] : [e || "se aceptó"]]);
@@ -80,6 +81,11 @@ for (const [nombre, simular, cambio] of [
     const h = web[`proyectos/${p.slug}/index.html`].replace(/<aside class="sec rel"[\s\S]*?<\/aside>|<(script|style|svg|nav|header class="cab|footer)\b[\s\S]*?<\/(script|style|svg|nav|header|footer)>/g, "").match(/<main[\s\S]*<\/main>/)[0], nodos = h.split(/<\/?(?:p|dt|dd|li|h[1-6]|span|small|div|figcaption|strong|b|td|th|summary|a|section|article)\b[^>]*>/).map((t) => t.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()).filter(Boolean);
     /* el botón del visor no es un dato */
     const conDato = nodos.filter((t) => t !== "Recorrer en 3D" && t.length > 7 && /\p{L}{3,}/u.test(t) && /\d/.test(t.replaceAll(p.periodo?.etiqueta || "\u0001", "").replace(/(19|20)\d\d(?!\d)/g, "")));
+    /* además, cada frase larga de la ficha por separado, y lo que sus gráficos escriben al recorrerlos */
+    const sueltos = [...COMPLETO.TEXTOS_COMPARTIDOS, ...COMPLETO.TRAYECTORIA.map((j) => j.n), ...p.disciplinas, p.participacion?.cargo || "", "Recorre el dibujo con el cursor o el dedo.", "Escríbeme con el tipo de encargo, la ubicación y el plazo previsto."].filter(Boolean).sort((a, b) => b.length - a.length);     // cargo, empleador, disciplinas e interfaz no se protegen
+    const resto = (t) => sueltos.reduce((a, x) => a.replaceAll(x, ""), t).replace(/[^\p{L}]/gu, "").length;
+    const largas = nodos.flatMap((t) => t.split(/(?<=[.;:!?])\s+/)).filter((t) => t.length > 24 && !COMPLETO.TEXTOS_COMPARTIDOS.map(llano).includes(llano(t)) && resto(t) > 11), G = [...h.matchAll(/data-l="([^"]*)"/g)].flatMap(([, l], i) => { const t = l.replace(/&quot;/g, '"'), n = [...h.matchAll(/data-total="(\d*)"/g)][i]?.[1] || (h.match(/class="oxa-g"[\s\S]*?<\/div>/)?.[0].match(/<i>/g) || []).length; return (t[0] === "{" && t[1] === '"' ? Object.values(JSON.parse(t)) : [t]).filter((x) => x.includes("{k}")).flatMap((x) => [1, 7].map((k) => x.replace("{k}", k).replace("{n}", n))); });
+    conDato.push(...largas, ...G);
     for (const estado of ["privado", "borrador"]) {
       casos++; let D; try { D = await leer({ [p.slug]: estado }); const m = D.revisar(rutas(D)); if (Object.values(m).some((t) => t.includes(`proyectos/${p.slug}/`))) fallos.push(`queda un enlace a ${p.slug}`); if (p.slug === "edificio-bicameralidad" && !/id="coord-bim"[\s\S]*?proyectos\/las-lagunas\//.test(m["bim/index.html"])) fallos.push("la biblioteca pierde la coordinación de Las Lagunas"); } catch (e) { fallos.push(`${p.slug} ${estado}: ${e.message}`); continue; }
       for (const t of new Set(conDato)) { datos++; let e = ""; try { D.revisar({ "prueba.html": `<p>Se ve así: ${t}</p>` }); } catch (x) { e = x.message; } if (!e) fallos.push(`se aceptó «${t.slice(0, 90)}» de ${p.slug}, ${estado}`); }

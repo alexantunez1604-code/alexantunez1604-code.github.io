@@ -12,6 +12,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 6 | `d9399d5` | Rechazada | 9.0 | 6.94 (califica la versión publicada de referencia) |
 | 1 | 7 | `6ab8cc5` | Rechazada | 9.2 | 6.94 (califica la versión publicada de referencia) |
 | 1 | 8 | `7a75c1a` | Rechazada | 9.3 | 6.96 (califica la versión publicada de referencia) |
+| 1 | 9 | `8c939b4` | Rechazada | 9.4 | 7.00 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -112,4 +113,13 @@ Codex dio por resueltas E1-23 y E1-24. Quedaron abiertas o aparecieron:
 | E1-26 | media | Una errata en el nombre del proyecto de una cita borraba la frase en silencio | Atendida: `revisarCitas` comprueba citas, filas de coordinación, dependencias y anclas contra el catálogo completo. Cuatro pruebas |
 | E1-27 | baja | El cajetín del Método figuraba como «en relacionados» | Atendida: tiene su propio dueño; quedan exactamente 60 tarjetas relacionadas |
 | E1-28 | baja | La excepción de `hero-3d.webp` valía para cualquier contenido | Atendida: guarda la huella aprobada. Un control negativo |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
+
+## Etapa 1 · Iteración 9
+
+Codex dio por resueltas E1-25, E1-26, E1-27 y E1-28. Quedó abierta una observación:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-17 | media | La guardia aceptaba las lecturas que los gráficos escriben al recorrerlos («Departamento 1 de 24…») | Atendida: se protege lo que rodea al número señalado, con el total ya puesto, así que vale para cualquier número. Además se protege cada frase de un párrafo por separado, los créditos (el comitente de Bicameralidad no lo estaba) y el crédito de los modelos. El barrido copia ahora 374 datos, frases y lecturas; todos se rechazan |
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
