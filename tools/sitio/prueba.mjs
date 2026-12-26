@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { leer, propias, llano } from "./datos.mjs";
+import { rutas } from "../../src/plantillas/rutas.mjs";
 const raiz = path.resolve(import.meta.dirname, "../..");
 const compilar = (casos, dir) => new Promise((r) => execFile(process.execPath, [path.join(raiz, "node_modules/vite/bin/vite.js"), "build", "--outDir", dir, "--emptyOutDir", "--logLevel", "error"], { cwd: raiz, env: { ...process.env, SITIO_SIMULAR: Object.entries(casos).map((x) => x.join(":")).join(",") } }, (e, so, se) => r({ bien: !e, texto: so + se })));
 const CASOS = [
@@ -58,11 +59,33 @@ for (const estado of ["publicado", "privado", "borrador"]) {
 const enPerfil = (t) => [(s) => ({ ...s, TRAYECTORIA: s.TRAYECTORIA.map((j, i) => (i ? j : { ...j, pts: [...j.pts, t] })) })], enCasaH = (t) => [undefined, (p) => (p.slug === "casa-h" ? { ...p, participacion: { ...p.participacion, alcance: t } } : p)];
 for (const [slug, donde, cambio, frases] of [
   ["edificio-bicameralidad", "Perfil", enPerfil, ["12 informes técnicos de adicionales con evidencia fotográfica georreferenciada.", "Diferencia de +68.1\u00a0% entre el metrado contractual y el modelado en BIM.", "Diferencia de +68.1 % entre el metrado contractual y el modelado en BIM."]],
-  ["gocta-andes-lodge", "Casa H", enCasaH, ["351 uniones", "Acero A36: 13 piezas + pernería", "GOCTA ANDES LODGE", "Podio de concreto, 351\u202funiones"]]
+  ["gocta-andes-lodge", "Casa H", enCasaH, ["351 uniones", "Acero A36: 13 piezas + pernería", "GOCTA ANDES LODGE", "Podio de concreto, 351\u202funiones"]],
+  ["alpes-2", "Casa H", enCasaH, ["144 puertas", "360 m² de enchape en baños y cocinas"]],
+  ["las-lagunas", "Casa H", enCasaH, ["Casa 1: 320 m²", "Piscina de la casa 1"]]
 ]) for (const estado of ["privado", "borrador"]) for (const t of frases) {
   const e = await leer({ [slug]: estado }, ...cambio(t)).then(() => "", (x) => x.message);
   salida.push([`«${t.slice(0, 44)}» en ${donde}, con ${slug} ${estado}`, "la compilación se rechaza", /no está publicado/.test(e) ? [] : [e || "se aceptó"]]);
 }
-{ const e = await leer({}, (s) => ({ ...s, SITIO: { ...s.SITIO, descripcion: "[[casa-h:inexistente]]" } })).then(() => "", (x) => x.message); salida.push(["Cita a un texto que no existe", "la compilación se rechaza", /no existe/.test(e) ? [] : ["se aceptó"]]); }
-for (const [n, nota, f] of salida) console.log(f.length ? `FALLA ${n}\n - ${f.slice(0, 8).join("\n - ")}` : `bien  ${n}: ${nota}`);
+for (const [nombre, simular, cambio] of [
+  ["Cita a una clave que no existe", {}, (s) => ({ ...s, SITIO: { ...s.SITIO, descripcion: "[[casa-h:inexistente]]" } })],
+  ["Cita a una clave que no existe, de un proyecto privado", { "casa-h": "privado" }, (s) => ({ ...s, SITIO: { ...s.SITIO, descripcion: "[[casa-h:inexistente]]" } })],
+  ["Cita con una errata en el nombre del proyecto", {}, (s) => ({ ...s, TRAYECTORIA: JSON.parse(JSON.stringify(s.TRAYECTORIA).replace("[[edificio-bicameralidad:informes]]", "[[edificio-bicamerralidad:informes]]")) })],
+  ["Fila de coordinación con una errata en el proyecto", {}, (s) => ({ ...s, COORDINACION: s.COORDINACION.map((c, i) => (i ? c : [c[0], c[1], "bicameralida"])) })]
+]) { const e = await leer(simular, cambio).then(() => "", (x) => x.message); salida.push([nombre, "la compilación se rechaza", /referencias que no existen/.test(e) ? [] : [e || "se aceptó"]]); }
+/* cada proyecto que puede ocultarse, por separado y en los dos estados: las páginas se generan sin él, y ningún dato con cifras de su ficha
+   puede escribirse en otra página. Los datos se toman del HTML con un extractor propio, distinto del que usa la guardia */
+{
+  const fijos = new Set(COMPLETO.DEPENDENCIAS.map(([s]) => s)), web = rutas(COMPLETO), fallos = []; let casos = 0, datos = 0;
+  for (const p of COMPLETO.proyectos.filter((q) => !fijos.has(q.slug))) {
+    const h = web[`proyectos/${p.slug}/index.html`].replace(/<aside class="sec rel"[\s\S]*?<\/aside>|<(script|style|svg|nav|header class="cab|footer)\b[\s\S]*?<\/(script|style|svg|nav|header|footer)>/g, "").match(/<main[\s\S]*<\/main>/)[0], nodos = h.split(/<\/?(?:p|dt|dd|li|h[1-6]|span|small|div|figcaption|strong|b|td|th|summary|a|section|article)\b[^>]*>/).map((t) => t.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim()).filter(Boolean);
+    /* el botón del visor no es un dato */
+    const conDato = nodos.filter((t) => t !== "Recorrer en 3D" && t.length > 7 && /\p{L}{3,}/u.test(t) && /\d/.test(t.replaceAll(p.periodo?.etiqueta || "\u0001", "").replace(/(19|20)\d\d(?!\d)/g, "")));
+    for (const estado of ["privado", "borrador"]) {
+      casos++; let D; try { D = await leer({ [p.slug]: estado }); const m = D.revisar(rutas(D)); if (Object.values(m).some((t) => t.includes(`proyectos/${p.slug}/`))) fallos.push(`queda un enlace a ${p.slug}`); if (p.slug === "edificio-bicameralidad" && !/id="coord-bim"[\s\S]*?proyectos\/las-lagunas\//.test(m["bim/index.html"])) fallos.push("la biblioteca pierde la coordinación de Las Lagunas"); } catch (e) { fallos.push(`${p.slug} ${estado}: ${e.message}`); continue; }
+      for (const t of new Set(conDato)) { datos++; let e = ""; try { D.revisar({ "prueba.html": `<p>Se ve así: ${t}</p>` }); } catch (x) { e = x.message; } if (!e) fallos.push(`se aceptó «${t.slice(0, 90)}» de ${p.slug}, ${estado}`); }
+    }
+  }
+  salida.push(["Cada proyecto oculto por separado", `${casos} casos se generan sin él; ${datos} datos copiados de su ficha, todos rechazados`, fallos]);
+}
+for (const [n, nota, f] of salida) console.log(f.length ? `FALLA ${n}\n - ${f.slice(0, 40).join("\n - ")}` : `bien  ${n}: ${nota}`);
 process.exit(salida.some((x) => x[2].length) ? 1 : 0);

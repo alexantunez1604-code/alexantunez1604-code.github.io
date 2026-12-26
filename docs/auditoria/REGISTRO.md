@@ -11,6 +11,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 1 | 5 | `9731230` | Rechazada | 8.9 | 6.91 (califica la versión publicada de referencia) |
 | 1 | 6 | `d9399d5` | Rechazada | 9.0 | 6.94 (califica la versión publicada de referencia) |
 | 1 | 7 | `6ab8cc5` | Rechazada | 9.2 | 6.94 (califica la versión publicada de referencia) |
+| 1 | 8 | `7a75c1a` | Rechazada | 9.3 | 6.96 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -98,4 +99,17 @@ Codex dio por resueltas E1-19, E1-20, E1-21 y E1-22. Quedaron abiertas o apareci
 | E1-17 | media | La guardia no reconocía textos propios con espacio inseparable, en mayúsculas o breves («351 uniones») | Atendida de raíz: las frases de un proyecto que cita Perfil viven en su propia ficha (`menciones`) y `contenido/sitio.mjs` solo las referencia con `[[slug:clave]]`. La guardia compara sin tildes, mayúsculas, espacios especiales ni puntuación, y protege menciones, rótulos de figuras, pares de cifra y texto, y todo texto con cifras. Quince pruebas negativas más, con los ejemplos de Codex |
 | E1-23 | baja | Las 60 tarjetas relacionadas quedaban fuera de los hechos | Atendida: son filas propias («en relacionados»), sin contar como prueba del contenido de la ficha. Un control negativo |
 | E1-24 | baja | Se comprobaba que los archivos existieran, no que fueran los mismos | Atendida: el inventario guarda la huella de git de los 145 archivos y `comparar` la exige. 144 idénticos; `img/hero-3d.webp` se regeneró a propósito y consta en `excepciones.json`. Un control negativo |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |
+
+## Etapa 1 · Iteración 8
+
+Codex dio por resueltas E1-23 y E1-24. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-17 | media | La guardia no reconocía totales, barras ni títulos breves de fotografías («144 puertas», «Casa 1: 320 m²», «Piscina de la casa 1») | Atendida: además de los campos, se dibuja la ficha oculta y se protege todo dato con cifras que muestra. Un barrido copia cada dato de cada ficha a otra página: 112 casos, todos rechazados |
+| E1-25 | media | Ocultar solo Bicameralidad detenía la compilación por un encabezado compartido (fallo introducido en la iteración 8) | Atendida: el encabezado está en `TEXTOS_COMPARTIDOS`. La prueba oculta por separado los doce proyectos que pueden ocultarse, en privado y en borrador |
+| E1-26 | media | Una errata en el nombre del proyecto de una cita borraba la frase en silencio | Atendida: `revisarCitas` comprueba citas, filas de coordinación, dependencias y anclas contra el catálogo completo. Cuatro pruebas |
+| E1-27 | baja | El cajetín del Método figuraba como «en relacionados» | Atendida: tiene su propio dueño; quedan exactamente 60 tarjetas relacionadas |
+| E1-28 | baja | La excepción de `hero-3d.webp` valía para cualquier contenido | Atendida: guarda la huella aprobada. Un control negativo |
 | E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |

@@ -253,7 +253,8 @@
  "regenerados": [
   {
    "ruta": "img/hero-3d.webp",
-   "motivo": "Imagen fija de la portada, vuelta a generar desde el mismo modelo (models/pumarrinri-3a) con el encuadre del visor, para que el paso de la imagen al modelo 3D no salte. La anterior sigue en la versión de referencia."
+   "motivo": "Imagen fija de la portada, vuelta a generar desde el mismo modelo (models/pumarrinri-3a) con el encuadre del visor, para que el paso de la imagen al modelo 3D no salte. La anterior sigue en la versión de referencia.",
+   "huella": "33acf470487e526a5e5ba018373c0d6a9b9630d3"
   }
  ]
 }
