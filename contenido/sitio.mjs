@@ -73,7 +73,7 @@ export const MODALIDADES = [
 export const COORDINACION = [
   ["Modelo central en la nube","Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.","edificio-bicameralidad"],
   ["Interferencias validadas en campo","Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra.","edificio-bicameralidad"],
-  ["As-built de cuatro viviendas","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de [[las-lagunas:empresa]].","las-lagunas"]
+  ["As-built de [[las-lagunas:viviendas]]","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las [[las-lagunas:viviendas]] de [[las-lagunas:empresa]].","las-lagunas"]
 ];
 
 export const SERVICIOS = {

@@ -6,12 +6,12 @@ import "./docencia.css";
 import SVG from "./docencia.gen.js";
 import { partsAt } from "./docencia.geo.mjs";
 import { capas } from "./capas.js";
-import { SESIONES, dice } from "./docencia.model.mjs";
+import { dice } from "./docencia.model.mjs";
 
 const TURN = 0.38, HOLD = 0.75, EACH = TURN + HOLD;
 const smooth = (t) => t * t * (3 - 2 * t);
 
-export function mount(stage, card, caption) {
+export function mount(stage, card, caption, SESIONES) {
   stage.innerHTML = SVG;
   const pinta = capas(stage.querySelector('[data-part="aula"]'));
   const resting = caption ? caption.textContent : "";
@@ -32,7 +32,7 @@ export function mount(stage, card, caption) {
       const u = clock - i * EACH;
       n = i + 1;
       turn = i === 0 ? 0 : 1 - smooth(Math.min(1, u / TURN));
-      say(dice(i));
+      say(dice(i, SESIONES));
     } else say(resting);
     const key = n + ":" + turn.toFixed(3);
     if (key !== drawn) { pinta(partsAt(n, turn)); drawn = key; }

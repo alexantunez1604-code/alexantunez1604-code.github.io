@@ -12,8 +12,9 @@ export default {
   resumen: "Asistencia principal de la cátedra de {{credito:Docente}}, en el primer ciclo de la carrera.",
   participacion: { cargo: "Asistente principal de cátedra", alcance: "Críticas, evaluaciones y acompañamiento de los alumnos." },
   creditos: [["Docente","Augusto Ortiz de Zevallos"],["Institución","FAUA-UNI"]],
-  datos: [["53","alumnos en cada ciclo"],["2","cierres de ciclo: EXPO FAUA 2023-1 y 2023-2"]],
-  portada: { dibujo: "celdas", n: "{{dato:alumnos|n}}", columnas: 10, rotulo: "53 alumnos por ciclo", alt: "53 celdas, una por cada alumno a cargo en cada ciclo" },
+  cantidades: { alumnos: 53, cierres: 2 },
+  datos: [["{{cantidad:alumnos}}","alumnos en cada ciclo"],["{{cantidad:cierres}}","cierres de ciclo: EXPO FAUA 2023-1 y 2023-2"]],
+  portada: { dibujo: "celdas", n: "{{cantidad:alumnos}}", columnas: 10, rotulo: "{{cantidad:alumnos}} alumnos por ciclo", alt: "{{cantidad:alumnos}} celdas, una por cada alumno a cargo en cada ciclo" },
   relacionados: ["maestria-esan","revit-i-oasis-studio","alameda-central-uni"],
   /* lo que citan el inicio y Proyectos */
   menciones: { institucion: "{{credito:Institución}}" },

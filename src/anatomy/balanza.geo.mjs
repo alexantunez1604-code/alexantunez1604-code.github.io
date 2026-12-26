@@ -2,7 +2,7 @@
    Mundo en unidades de ~1 px: x e y en el suelo, z hacia arriba. El brazo va a lo largo de x. */
 import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
-import { PHI_MAX, WEIGHT_R, H_CONTRACTUAL, H_EXCESO, phiOf } from "./balanza.model.mjs";
+import { PHI_MAX, WEIGHT_R, H_CONTRACTUAL, alturaDe, phiOf } from "./balanza.model.mjs";
 
 export const WIDTH = 400;
 export const HEIGHT = 250;
@@ -171,10 +171,10 @@ function weight(x, z, h, className) {
   );
 }
 
-/* La pesa del 68.1 % adicional, en el hueco del platillo del ejecutado. Se mueve con su platillo y además cae al llegar. */
+/* La pesa del metrado adicional, en el hueco del platillo del ejecutado. Se mueve con su platillo y además cae al llegar. */
 export const DROP = 30;
-function excesoSvg() {
-  return weight(SIDES.ejecutado + SLOT, PAN_Z + 2.2, H_EXCESO, "w-exceso");
+export function excesoSvg(exceso) {
+  return weight(SIDES.ejecutado + SLOT, PAN_Z + 2.2, alturaDe(exceso), "w-exceso");
 }
 
 /* Varilla delantera y travesaño que apoya sobre la cuchilla: van delante del brazo. */
@@ -237,7 +237,7 @@ export function figureBody(phi, padTop) {
     column(),
     cheek(-8, -4),
     scale(),
-    live("low-ejecutado", panLow("ejecutado") + live("exceso", excesoSvg()), hangOffset("ejecutado", phi)),
+    live("low-ejecutado", panLow("ejecutado") + live("exceso", ""), hangOffset("ejecutado", phi)),
     live("beam", beamSvg(phi)),
     live("needle", needleSvg(phi)),
     cheek(4, 8),

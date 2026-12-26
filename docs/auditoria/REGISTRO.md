@@ -18,6 +18,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | 2 | 2 | `cdf8ea3` | Rechazada | 9.0 | 8.83 |
 | 2 | 3 | `6d0852c` | Rechazada | 9.2 | 8.94 |
 | 2 | 4 | `4ce6285` | Rechazada | 9.3 | 9.02 |
+| 2 | 5 | `89ebfdb` | Rechazada | 9.3 | 9.10 |
 
 ## Etapa 1 · Iteración 1
 
@@ -188,4 +189,16 @@ Codex dio por resueltas E2-18 y E2-19. Quedaron abiertas o aparecieron:
 | E2-16 | media | Mástil 2 repetía «BERMEZ y SRT» en su subtítulo, sin la precisión del crédito | Atendida: el crédito separa el nombre de su precisión (`["Para", "BERMEZ y SRT", "en asociación"]`) y el subtítulo cita el nombre |
 | E2-20 | media | Lugares, fechas y empresas repetidos en portada, fichas y coordinación BIM | Atendida con un barrido: se cambia un campo a la vez en los 20 proyectos (116 cambios) y se busca el valor anterior, entero y por partes, en todas las zonas donde aparece el proyecto. Las seis coincidencias que describen otro hecho están listadas en la prueba |
 | E2-21 | baja | El registro BIM conservaba etiquetas con años | Atendida: no tenían uso y se retiraron; el registro se regeneró |
+| E2-09 a E2-14 | baja | Ver iteraciones 1 a 3 | Corresponden a las etapas 3 a 6 |
+
+## Etapa 2 · Iteración 5
+
+Codex dio por resueltas E2-16 y E2-21. Quedaron abiertas o aparecieron:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E2-20 | media | «Fractal» en cuatro ampliaciones; nombres, lugar y páginas de los cajones de Concursos escritos en el guion | Atendida: el crédito guarda su nombre corto; cajones, sesiones, tolerancia y porcentaje llegan a las figuras desde la ficha |
+| E2-22 | media | Cifras breves, multiplicaciones, totales y alternativos repetidos | Atendida: cada cifra vive una vez en «cantidades»; totales y productos se calculan, también en letras; lo enumerado debe coincidir con lo declarado |
+| E2-23 | baja | Una parte inexistente devolvía la última | Atendida: detiene la compilación y nombra proyecto y cita |
+| E2-24 | baja | La balanza y las barras tenían 68.1 fijo; la lectura del fiel pisaba la cifra | Atendida antes de su etapa: geometría y proporciones salen de la ficha y la cifra principal permanece |
 | E2-09 a E2-14 | baja | Ver iteraciones 1 a 3 | Corresponden a las etapas 3 a 6 |

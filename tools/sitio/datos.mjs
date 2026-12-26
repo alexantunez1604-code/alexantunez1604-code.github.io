@@ -6,10 +6,10 @@ import { pathToFileURL } from "node:url";
 import { medidas } from "./recursos.mjs";
 import { filas } from "../hechos.mjs";
 const RAIZ = path.resolve(import.meta.dirname, "../..");
-const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "bloques"];
+const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "cantidades", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "bloques"];
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
 /* Un campo opcional que falta equivale a vacío, en publicados y en borradores: ninguna plantilla tiene que comprobarlo */
-const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", destacado: null, participacion: null, creditos: [], datos: [], relacionados: [], activos: [], menciones: {} };
+const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", destacado: null, participacion: null, creditos: [], cantidades: {}, datos: [], relacionados: [], activos: [], menciones: {} };
 const completar = (o) => ({ ...VACIOS, ...Object.fromEntries(Object.entries(o).filter(([k, v]) => v != null || !(k in VACIOS))) });
 /* Clave temporal en meses. Sin mes confirmado, el año entero: empieza en enero y termina en diciembre. Se ordena por el final y luego por el inicio */
 /* El crédito de un modelo sale de su proyecto: nadie lo escribe dos veces. En los propios se agrega el año, y «Para» cierra la línea */
@@ -21,20 +21,29 @@ export function creditoModelo(p) {
 }
 /* Citas dentro de una ficha y en las descripciones de sus modelos. Así un nombre, un lugar, una fecha, una cifra o una atribución se escriben una sola vez:
      {{titulo}} {{subtitulo}} {{lugar}} {{periodo}}   el campo completo; con :0 o :1, solo esa parte entre comas ({{lugar:0}})
-     {{credito:Rótulo}}  {{entidad:Rótulo}}           el crédito con su precisión, o solo el nombre
-     {{dato:rótulo}}                                  el valor de «datos» cuyo rótulo empieza así
-   Variantes al final: |min y |may (primera letra), |n (solo el número), |palabra y |ultima (primera o última palabra). */
-const VARIANTE = { min: (v) => v[0].toLowerCase() + v.slice(1), may: (v) => v[0].toUpperCase() + v.slice(1), n: (v) => v.match(/[\d.,]*\d/)?.[0], palabra: (v) => v.split(" ")[0], ultima: (v) => v.split(" ").at(-1) };
-const credito = (c) => c && c.slice(1).filter(Boolean).join(", ");
+     {{credito:Rótulo}} {{entidad:Rótulo}} {{corto:Rótulo}}   el crédito con su precisión, solo el nombre, o el nombre corto
+     {{cantidad:clave}}                               una cifra de «cantidades», también con sumas y productos: {{cantidad:viviendas*area+patio}}
+     {{meses}}                                        cuántos meses abarca el periodo
+   Variantes al final, una o varias: |min y |may (primera letra), |letras (once), |palabra (la primera).
+   Una cita que no se puede resolver, incluida una parte que no existe, detiene la compilación. */
+const LETRAS = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte".split(" ");
+export const enLetras = (n) => LETRAS[n] || String(n);
+const cifra = (v) => (typeof v === "string" ? Number(v.replace(/,/g, "")) : v);
+const VARIANTE = { min: (v) => v[0].toLowerCase() + v.slice(1), may: (v) => v[0].toUpperCase() + v.slice(1), letras: enLetras, palabra: (v) => v.split(" ")[0] };
+const entidad = (c) => c && (typeof c[1] === "object" ? c[1] : { nombre: c[1] });
+const credito = (c) => c && [entidad(c).nombre, entidad(c).precision].filter(Boolean).join(", ");
+/* suma y producto de cifras con nombre; un texto («2008») solo se cita tal cual */
+const calcular = (e, q) => { if (typeof q[e] === "string") return q[e]; const v = e.split("+").reduce((s, t) => s + t.split("*").reduce((m, f) => m * (/^[\d.]+$/.test(f) ? Number(f) : typeof q[f] === "number" ? q[f] : NaN), 1), 0); return Number.isFinite(v) ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : undefined; };
 export function citar(x, p, mal) {
   const valor = (k) => {
     const [, t, r] = k.match(/^([a-z]+)(?::(.+))?$/) || [], c = (p.creditos || []).find((y) => y[0] === r);
-    if (t === "credito") return credito(c); if (t === "entidad") return c?.[1]; if (t === "dato") return (p.datos || []).find((y) => y[1].startsWith(r))?.[0];
+    if (t === "credito") return credito(c); if (t === "entidad") return entidad(c)?.nombre; if (t === "corto") return entidad(c)?.corto || entidad(c)?.nombre;
+    if (t === "cantidad") return calcular(r || "", p.cantidades || {}); if (t === "meses") return p.periodo && /-/.test(p.periodo.inicio) && /-/.test(p.periodo.fin) ? String(mes(p.periodo.fin) - mes(p.periodo.inicio) + 1) : undefined;
     const v = { titulo: p.titulo, subtitulo: p.subtitulo, lugar: p.lugar, periodo: p.periodo?.etiqueta }[t]; if (!v || r == null) return v;
-    const l = v.split(", "); return /^\d$/.test(r) ? l[r] ?? l.at(-1) : undefined;
+    const l = v.split(", "); return /^\d$/.test(r) ? l[r] : undefined;
   };
-  const de = (t) => t.replace(/\{\{([^}|]*)(?:\|([a-z]+))?\}\}/g, (m, k, f) => { let v = valor(k); if (v?.includes("{{")) v = de(v); if (v && f) v = VARIANTE[f]?.(v); if (!v) { mal(`cita ${m}, que no existe en contenido/proyectos/${p.slug}.mjs`); return ""; } return v; });
-  return typeof x === "string" ? de(x) : Array.isArray(x) ? x.map((y) => citar(y, p, mal)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => { const v = citar(y, p, mal); return [k, (k === "n" || k === "dias") && typeof v === "string" ? Number(v.replace(/,/g, "")) : v]; })) : x;      // el total de un gráfico es el mismo dato, como número
+  const de = (t) => t.replace(/\{\{([^}|]*)((?:\|[a-z]+)*)\}\}/g, (m, k, f) => { let v = valor(k); if (v?.includes("{{")) v = de(v); for (const x of f.split("|").slice(1)) v = v && VARIANTE[x]?.(v); if (!v) { mal(`cita ${m}, que no existe en contenido/proyectos/${p.slug}.mjs`); return ""; } return v; });
+  return typeof x === "string" ? de(x) : Array.isArray(x) ? x.map((y) => citar(y, p, mal)) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, y]) => { const v = citar(y, p, mal); return [k, (k === "n" || k === "dias" || k === "cuenta") && typeof v === "string" ? cifra(v) : k === "barras" ? v.map(([t, n]) => [t, cifra(n)]) : v]; })) : x;      // el total de un gráfico es el mismo dato, como número
 }
 const mes = (f, sin) => { const [a, m] = String(f).split("-"); return a * 12 + (Number(m) || sin); };
 export const clave = (p) => (p.periodo ? mes(p.periodo.fin, 12) * 1e5 + mes(p.periodo.inicio, 1) : 0);
@@ -109,6 +118,9 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && (!x.startsWith("_") || simular[x.slice(1, -4)]))) {
     const o = completar(alterarFicha((await cargar(path.join(dir, f))).default)), mal = (t) => fallos.push(`${f}: ${t}`), p = { ...citar(o, o, mal), ...(simular[o.slug] ? { publicacion: simular[o.slug] } : {}) };
     p.creditos = p.creditos.map((c) => [c[0], credito(c)]);
+    /* cada cifra se escribe una vez, en «cantidades»; aquí solo se cita. Y lo que se cuenta debe coincidir con lo que se enumera */
+    o.datos.forEach(([v]) => /\d/.test(v.replace(/\{\{[^}]*\}\}/g, "")) && mal(`«datos» lleva la cifra «${v}» escrita; guárdala en «cantidades» y cítala con {{cantidad:clave}}`));
+    p.bloques?.forEach((b) => { const l = b.barras || b.partidas || b.sesiones; if (b.cuenta != null && l && b.cuenta !== l.length) mal(`«${b.titulo}» enumera ${l.length} y la cantidad declarada es ${b.cuenta}`); });
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
     OBLIGATORIOS.forEach((k) => o[k] || mal(`falta «${k}»`));
     if (p.slug + ".mjs" !== f.replace(/^_/, "")) mal("el nombre del archivo debe ser igual al slug");

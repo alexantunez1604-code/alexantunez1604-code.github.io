@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
-import { leer, propias, llano } from "./datos.mjs";
+import { leer, propias, llano, enLetras } from "./datos.mjs";
 import { rutas } from "../../src/plantillas/rutas.mjs";
 import { esc } from "../../src/plantillas/base.mjs";
 const raiz = path.resolve(import.meta.dirname, "../..");
@@ -19,7 +19,7 @@ const CASOS = [
   ["La Huaraca privada", { "la-huaraca": "privado" }, "la-huaraca"],
   ["Pumarrinri en borrador", { "pumarrinri-amazon-lodge": "borrador" }, "pumarrinri-amazon-lodge"]
 ];
-const COMPLETO = await leer();
+const COMPLETO = await leer(), mayus = (t) => t[0].toUpperCase() + t.slice(1);
 const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sitio-")), fallos = [], no = (c, t) => c && fallos.push(t), c = await compilar(casos, dir); let nota = "", frases = 0;
   if (detiene) { no(c.bien, "la compilación debió detenerse"); no(!c.texto.includes(`«${detiene}» no está publicado`), "falta el motivo"); nota = "la compilación se detiene y explica la dependencia"; }
@@ -53,7 +53,7 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
   for (const [n, per, motivo] of [["mal escrito", { inicio: "2026-13", fin: 2026, etiqueta: "2026" }, /inicio y fin/], ["invertido", { inicio: "2026-05", fin: "2026-02", etiqueta: "2026" }, /antes de empezar/]]) { const e = await leer({ plantilla: "borrador" }, igual, minima({ periodo: per })).then(() => "", (x) => x.message); salida.push([`Periodo ${n}`, "la compilación se rechaza", motivo.test(e) ? [] : [e || "se aceptó"]]); }
   for (const [n, destacado, sitios] of [["ordinaria", null, [true, false, false]], ["destacada en primer lugar", 0.5, [true, true, true]], ["destacada en octavo lugar", 8, [true, true, false]]]) { const D = await leer({ plantilla: "publicado" }, igual, minima({ destacado })), w = rutas(D), v = ["archivo/index.html", "proyectos/index.html", "index.html"].map((r) => en(w[r])), li = w["archivo/index.html"].match(/<li class="ar"(?:(?!<\/li>)[\s\S])*proyectos\/plantilla\/[\s\S]*?<\/li>/)?.[0] || ""; salida.push([`Alta ${n}`, "aparece donde corresponde: archivo, proyectos, inicio", [...(String(v) === String(sitios) ? [] : ["apareció en " + v]), ...(/class="ar-n"/.test(li) && /class="ar-i[\s\S]*<img/.test(li) ? [] : ["le falta su fila de índice o su imagen de galería"])]]); }
   /* una sola fuente: el cambio en la ficha llega a todas las páginas que lo muestran */
-  const cambia = (p) => (p.slug === "la-huaraca" ? { ...p, titulo: "Título Prueba", lugar: "Lugar Prueba", resumen: "Resumen de prueba.", estado: "Estado Prueba", periodo: { ...p.periodo, etiqueta: "Fecha Prueba" }, participacion: { ...p.participacion, alcance: "Rol de prueba." }, datos: p.datos.map(([v, r]) => [r === "de alto" ? "99 m" : v, r]), creditos: [["Institución", "Escuela Prueba"], ["Equipo", "Equipo Prueba"]] } : p.slug === "pumarrinri-amazon-lodge" ? { ...p, titulo: "Lodge Prueba", creditos: [["Proyecto", "Estudio Prueba"]] } : p);
+  const cambia = (p) => (p.slug === "la-huaraca" ? { ...p, titulo: "Título Prueba", lugar: "Lugar Prueba", resumen: "Resumen de prueba.", estado: "Estado Prueba", periodo: { ...p.periodo, etiqueta: "Fecha Prueba" }, participacion: { ...p.participacion, alcance: "Rol de prueba." }, cantidades: { ...p.cantidades, alto: 99 }, creditos: [["Institución", "Escuela Prueba"], ["Equipo", "Equipo Prueba"]] } : p.slug === "pumarrinri-amazon-lodge" ? { ...p, titulo: "Lodge Prueba", creditos: [["Proyecto", "Estudio Prueba"]] } : p);
   const w = rutas(await leer({}, igual, cambia)), f = [], met = (h) => h.match(/<div class="etp"[\s\S]*?class="pl-scan"[\s\S]*?<\/span>[\s\S]*?<\/span>/)[0];
   for (const r of ["index.html", "proyectos/la-huaraca/index.html"]) { const m = met(w[r]); for (const t of ["Título Prueba", "Lugar Prueba", "Resumen de prueba.", "Estado Prueba · fecha prueba", "Rol de prueba.", ">99<", ">99 m<", "Escuela Prueba", "Equipo Prueba"]) if (!m.includes(t)) f.push(`${r}: el Método no muestra «${t}»`); if (/>12<|>12 m<|Ejecutada · febrero/.test(m)) f.push(`${r}: queda un dato anterior`); if (/AOZ Arquitectos|Escuela de Teatro Puckllay/.test(w[r])) f.push(`${r}: queda un crédito anterior`); }
   if (!/hx-cap[\s\S]{0,120}Módulo 3A · Lodge Prueba[\s\S]{0,60}Proyecto: Estudio Prueba</.test(w["index.html"])) f.push("la portada no toma el título y el crédito de su proyecto");
@@ -63,9 +63,10 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
   quiere("proyectos/pumarrinri-amazon-lodge/index.html", "Estudio Prueba", 3); quiere("proyectos/pumarrinri-amazon-lodge/index.html", B, 0); quiere("bim/index.html", "Proyecto: Estudio Prueba", 2); quiere("bim/index.html", "<small>Lodge Prueba</small>", 2); quiere("bim/index.html", "<small>Pumarrinri Amazon Lodge</small>", 0); quiere("bim/index.html", B, n(antes["bim/index.html"], B) - 2); quiere("index.html", "Estudio Prueba", 1); quiere("index.html", B, 0);
   for (const r of ["proyectos/gocta-andes-lodge/index.html", "proyectos/hotel-tucan-suites/index.html"]) if (n(w[r], B) !== n(antes[r], B)) g.push(`${r} cambió y no debía`);
   salida.push(["Un cambio de estudio en Pumarrinri", "llega a la portada, su ficha, sus dos modelos y la biblioteca, sin tocar otros proyectos", g]);
-  /* un campo a la vez, en cada proyecto: título, subtítulo, lugar, fecha, cada crédito y cada dato. Ni el valor anterior ni sus partes (nombres unidos por «y»,
+  /* un campo a la vez, en cada proyecto: título, subtítulo, lugar, fecha, cada crédito y su nombre corto. Ni el valor anterior ni sus partes (nombres unidos por «y»,
      lugares entre comas) pueden quedar en su ficha y sus metadatos, su fila del archivo, sus tarjetas, sus modelos, el Método, la portada ni la coordinación.
      Perfil conserva los datos laborales, que son independientes */
+  const NOMBRE = { "alpes-2.mueble": "ml|mueb", "alpes-2.puertas": "puertas|por dep", "revit-i-oasis-studio.sesiones": "sesi[oó]n|lámina", "revit-i-oasis-studio.horas": "horas? por|de (3|tres) h", "la-huaraca.alto": "alto", "la-huaraca.meses": "meses" };
   const viejos = []; let cambios = 0;
   /* coincidencias que describen otro hecho: se listan una por una */
   const HECHOS = {
@@ -89,17 +90,41 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
   const hay = (h, v) => { const re = new RegExp(`(?<![\\p{L}\\d])${esc(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d])`, "u"), m = h.match(re); return m && h.slice(Math.max(0, m.index - 50), m.index + 60).replace(/\s+/g, " "); };
   const crudos = new Map(); await leer({}, igual, (q) => (crudos.set(q.slug, q), q));
   for (const p of COMPLETO.proyectos) {
-    const o = crudos.get(p.slug), casos = [["titulo", p.titulo, { titulo: "Obra Nueva" }], ["subtitulo", p.subtitulo, { subtitulo: "Subtítulo nuevo" }], ...(p.lugar ? [["lugar", p.lugar, { lugar: "Sitio Nuevo, Otra Ciudad" }]] : []), ...(p.periodo ? [["fecha", p.periodo.etiqueta, { periodo: { inicio: 1999, fin: 1999, etiqueta: "Fecha nueva, de 1999" } }]] : []),
-      ...p.creditos.map((c, k) => ["crédito " + c[0], c[1], { creditos: o.creditos.map((x, y) => (y === k ? [x[0], "Entidad Nueva"] : x)) }]), ...p.datos.map((d, k) => ["dato " + d[1].slice(0, 18), d[0], { datos: o.datos.map((x, y) => (y === k ? ["777 u", x[1]] : x)) }])];
+    const o = crudos.get(p.slug), casos = [["titulo", p.titulo, { titulo: "Obra Nueva" }], ["subtitulo", p.subtitulo, { subtitulo: "Subtítulo nuevo" }], ...(p.lugar ? [["lugar", p.lugar, { lugar: "Sitio Nuevo, Otra Ciudad" }]] : []), ...(p.periodo ? [["fecha", p.periodo.etiqueta, { periodo: { inicio: "1999-01", fin: "1999-03", etiqueta: "Fecha nueva, de 1999" } }]] : []),
+      ...p.creditos.map((c, k) => ["crédito " + c[0], c[1] + (o.creditos[k][1].corto ? `, ${o.creditos[k][1].corto}` : ""), { creditos: o.creditos.map((x, y) => (y === k ? [x[0], "Entidad Nueva"] : x)) }])];
     const A = zonas(antes, p);
     for (const [campo, v, cambio] of casos) {
       cambios++; let Z; try { Z = zonas(rutas(await leer({}, igual, (q) => (q.slug === p.slug ? { ...q, ...cambio } : q))), p); } catch (e) { viejos.push(`${p.slug}, ${campo}: ${e.message.slice(0, 160)}`); continue; }
       for (const t of partes(v)) for (const [z, h] of Object.entries(Z)) { const m = hay(h, t); if (m && hay(A[z], t) && ![...HECHOS[""], ...(HECHOS[p.slug] || [])].some((x) => m.includes(x))) viejos.push(`${p.slug}, ${campo}, ${z}: queda «${t}» en «${m}»`); }
     }
   }
-  { const W = rutas(await leer({}, igual, (q) => ({ ...q, datos: q.slug === "alpes-2" ? [["18", "departamentos controlados"], q.datos[1]] : q.slug === "tiendas-3a" ? [["9", q.datos[0][1]], q.datos[1]] : q.slug === "edificio-bicameralidad" ? [["15", q.datos[0][1]], ...q.datos.slice(1)] : q.datos }))), c = (r, x) => (W[`proyectos/${r}/index.html`].match(x) || []).length, f = [];
-    if (c("alpes-2", /<i>\d+<\/i>/g) !== 18) f.push("el gráfico de Alpes 2 no sigue a su dato"); if (!/class="dias" aria-label="9 días/.test(W["proyectos/tiendas-3a/index.html"])) f.push("los días de Tiendas 3A no siguen a su dato"); if (!/data-total="15"/.test(W["proyectos/edificio-bicameralidad/index.html"])) f.push("los informes de Bicameralidad no siguen a su dato");
-    salida.push(["Un dato con gráfico cambiado", "el dibujo usa la cantidad nueva", f]); }
+  /* las cantidades: se cambia una por una. La cifra anterior no puede quedar, ni en números ni en letras, en ningún texto de la ficha, sus alternativos,
+     sus lecturas ni las zonas que la citan; o bien la compilación se detiene porque lo enumerado ya no coincide. Las de un solo dígito se buscan junto a su sustantivo */
+  const sinCambio = []; let nCant = 0, rechazos = 0;
+  const OTRAS = { "monte-alegre": ["Cada celda es 1 m²"], "edificio-bicameralidad": ["es la base, 100"], "paisaje-costero-tuquillo": ["20 registros:"] };
+  const visibles = (h) => h.replace(/<(i|li)>\d+<\/\1>/g, " ").replace(/<(style|script)[\s\S]*?<\/\1>/g, " ").replace(/ (href|src|srcset|sizes|class|id|style|width|height|data-(?!l=|alt|q)[a-z-]+)="[^"]*"/g, " ").replace(/&quot;/g, '"');
+  for (const p of COMPLETO.proyectos) for (const [k, v] of Object.entries(p.cantidades)) {
+    nCant++; const nuevo = typeof v === "string" ? "1987" : v > 1000 ? 1777 : v === 37 ? 41 : 37; let W;
+    try { W = rutas(await leer({}, igual, (q) => (q.slug === p.slug ? { ...q, cantidades: { ...q.cantidades, [k]: nuevo } } : q))); } catch (e) { if (/enumera/.test(e.message)) rechazos++; else sinCambio.push(`${p.slug}, ${k}: ${e.message.slice(0, 140)}`); continue; }
+    const Z = zonas(W, p), A = zonas(antes, p), num = v.toLocaleString("en-US").replace(/^(\d{4})$/, "$1"), f = [num, ...(enLetras(v) !== String(v) ? [enLetras(v), mayus(enLetras(v))] : [])];
+    const uso = (zs, t) => Object.entries(zs).flatMap(([z, h]) => { const re = new RegExp(`(?<![\\p{L}\\d.,-])${t.replace(/\./g, "\\.")}(?![\\p{L}\\d]|[.,-]\\d)[ \\u00a0]?(?:\\p{L}+ ?){0,2}`, "gu"), x = visibles(h); return [...x.matchAll(re)].map((m) => `[${m[0].trim()}] ${z}: «${x.slice(Math.max(0, m.index - 30), m.index + m[0].length + 20).replace(/\s+/g, " ")}»`); });
+    const quedan = f.flatMap((x) => uso(Z, x)), habia = f.flatMap((x) => uso(A, x)), nv = nuevo.toLocaleString("en-US"), hay2 = uso(Z, nv);
+    const otros = Object.entries(p.cantidades).some(([o, x]) => o !== k && x === v);
+    for (const q of quedan) if (!(OTRAS[p.slug] || []).some((x) => q.includes(x))) { if (otros || String(num).length < 2) { if (quedan.length < habia.length && !new RegExp(NOMBRE[p.slug + "." + k] || k.slice(0, 5), "i").test(q.match(/^\[(.*?)\]/)[1])) continue; } sinCambio.push(`${p.slug}, ${k}=${v}: queda en ${q}`); }
+    if (!hay2.length) sinCambio.push(`${p.slug}, ${k}: la cifra nueva no aparece`);
+  }
+  salida.push(["Una cantidad cambiada a la vez, también las de uno a tres dígitos", `${nCant} cantidades; ${rechazos} se rechazan porque lo enumerado no coincide y las demás llegan a todos sus textos, alternativos y lecturas`, sinCambio]);
+  { const cant = { "alpes-2": { departamentos: 18 }, "tiendas-3a": { dias: 9, operarios: 17 }, "edificio-bicameralidad": { informes: 15, drenaje: 175, exceso: 50 }, "paisaje-costero-tuquillo": { paginas: 55 }, "las-lagunas": { casa1: 330 } }, W = rutas(await leer({}, igual, (q) => ({ ...q, cantidades: { ...q.cantidades, ...cant[q.slug] }, ...(q.slug === "paisaje-costero-tuquillo" ? { lugar: "Playa Nueva, Costa" } : {}) }))), f = [];
+    const pide = (r, ...l) => l.forEach((x) => { if (!W[r].replace(/&quot;/g, '"').replace(/\u00a0/g, " ").includes(x)) f.push(`${r}: falta «${x}»`); });
+    pide("proyectos/alpes-2/index.html", "18 departamentos", "<b>108 ml</b><span>6 ml por departamento × 18</span>", "<b>108</b><span>6 por departamento × 18</span>", "<b>270 m²</b><span>15 m² por departamento × 18</span>", "por los 18 departamentos"); if (W["proyectos/alpes-2/index.html"].match(/<i>\d+<\/i>/g).length !== 18) f.push("Alpes 2 no dibuja 18 celdas");
+    pide("proyectos/tiendas-3a/index.html", "nueve días calendario", 'aria-label="9 días calendario"', "Diecisiete operarios", "17 operarios a cargo", "los 17 operarios"); pide("perfil/index.html", "con 17 operarios", "en 9 días");
+    pide("proyectos/edificio-bicameralidad/index.html", 'data-total="15"', "Quince hojas", "Matriz de 175 puntos", "+50 %", "150 sobre esa base", "--b:66.7%", '"exceso":"50"');
+    pide("index.html", "Playa Nueva, Costa · informe de 55 páginas", "Informe: 55 páginas", '"paginas":55'); pide("proyectos/las-lagunas/index.html", "1,285 m²", "330 m²");
+    salida.push(["Cifras cambiadas en cinco fichas", "rótulos, multiplicaciones, totales, proporciones, cajones y Perfil salen calculados", f]); }
+  for (const [n, cambio, espera] of [["Una cita a una parte que no existe", (p) => (p.slug === "casa-violeta" ? { ...p, resumen: "En {{lugar:9}}." } : p), /casa-violeta\.mjs: cita \{\{lugar:9\}\}/], ["Un lugar de una sola parte donde se cita la segunda", (p) => (p.slug === "paisaje-costero-tuquillo" ? { ...p, lugar: "Tuquillo" } : p), /tuquillo\.mjs: cita \{\{lugar:1\}\}/], ["Una cifra escrita en «datos» en vez de citarla", (p) => (p.slug === "alpes-2" ? { ...p, datos: [["18", "departamentos controlados"]] } : p), /alpes-2\.mjs: «datos» lleva la cifra «18»/], ["Cuatro barras y cinco viviendas declaradas", (p) => (p.slug === "las-lagunas" ? { ...p, cantidades: { ...p.cantidades, viviendas: 5 } } : p), /enumera 4 y la cantidad declarada es 5/]]) { const e = await leer({}, igual, cambio).then(() => "", (x) => x.message); salida.push([n, "la compilación se rechaza y nombra el proyecto", espera.test(e) ? [] : [e || "se aceptó"]]); }
+  { const dir = path.join(raiz, "src/anatomy"), f = []; for (const a of fs.readdirSync(dir).filter((x) => /\.(js|mjs)$/.test(x))) { const x = fs.readFileSync(path.join(dir, a), "utf8"); for (const p of COMPLETO.proyectos) for (const v of [p.titulo, p.lugar?.split(", ")[0], ...p.creditos.map((c) => c[1])]) if (v && v !== "Lima" && v !== "Alexander Antúnez" && x.includes(v)) f.push(`src/anatomy/${a} escribe «${v}»`); if (/68\.1.?%|42 páginas|21 horas|351 uniones|galga de 1/i.test(x)) f.push(`src/anatomy/${a} guarda una cifra de una ficha`); }
+    const { default: U } = await import("../../src/anatomy/union.data.js"), g = COMPLETO.proyectos.find((p) => p.slug === "gocta-andes-lodge"); if (U.fuente.uniones !== g.cantidades.uniones) f.push(`el modelo tiene ${U.fuente.uniones} uniones y la ficha dice ${g.cantidades.uniones}`);
+    salida.push(["Las figuras interactivas no guardan nombres ni cifras de las fichas", "lo que narran llega por data-l desde la página", f]); }
   salida.push(["Un campo cambiado a la vez, en los 20 proyectos", `${cambios} cambios; ni el valor anterior ni sus partes quedan en ficha, metadatos, archivo, tarjetas, modelos, portada, Método o coordinación`, viejos]);
   { const e = await leer({}, igual, (p) => (p.slug === "mastil-2" ? { ...p, bloques: [...p.bloques, { tipo: "modelos", titulo: "Otro", slugs: ["gocta-1b"] }] } : p)).then(() => "", (x) => x.message); salida.push(["Un modelo reclamado por dos proyectos", "la compilación se rechaza y nombra a ambos", /gocta-1b/.test(e) && /mastil-2/.test(e) && /gocta-andes-lodge/.test(e) ? [] : [e || "se aceptó"]]); }
   { const e = await leer({}, igual, (p) => (p.slug === "la-huaraca" ? { ...p, creditos: [["Institución", "Escuela"]] } : p)).then(() => "", (x) => x.message); salida.push(["Una fila cita un crédito que no existe", "la compilación se rechaza", /cita \{\{credito:Equipo\}\}/.test(e) ? [] : [e || "se aceptó"]]); }

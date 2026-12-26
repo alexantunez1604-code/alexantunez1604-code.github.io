@@ -9,19 +9,20 @@ export default {
   naturaleza: "Experiencia de obra",
   estado: "Ejecutada",
   destacado: null,
-  resumen: "Una tienda ejecutada en once días calendario, del levantamiento de medidas a la entrega final.",
-  participacion: { cargo: "Coordinador adjunto del residente", alcance: "Veinte operarios a cargo, en seis partidas." },
+  resumen: "Una tienda ejecutada en {{cantidad:dias|letras}} días calendario, del levantamiento de medidas a la entrega final.",
+  participacion: { cargo: "Coordinador adjunto del residente", alcance: "{{cantidad:operarios|letras|may}} operarios a cargo, en {{cantidad:partidas|letras}} partidas." },
   creditos: [["Empresa", "Proyectos DMD"], ["Cliente", "Grupo AJE"]],
-  datos: [["11", "días calendario de ejecución, en horarios extendidos"], ["20", "operarios a cargo, en seis partidas"]],
+  cantidades: { dias: 11, operarios: 20, partidas: 6 },
+  datos: [["{{cantidad:dias}}", "días calendario de ejecución, en horarios extendidos"], ["{{cantidad:operarios}}", "operarios a cargo, en {{cantidad:partidas|letras}} partidas"]],
   portada: { src: "ob-ti-7.webp", alt: "Fachada de la tienda terminada, con letrero y arco de globos en el ingreso." },
   relacionados: ["monte-alegre", "las-lagunas", "alpes-2"],
   /* frases de este proyecto que se citan en Perfil */
   menciones: {
-    tiendas: "{{titulo}} ({{credito:Cliente}}, {{lugar:0}}): coordinador adjunto del residente, con {{dato:operarios}} operarios a cargo; tienda entregada en {{dato:días}} días calendario."
+    tiendas: "{{titulo}} ({{credito:Cliente}}, {{lugar:0}}): coordinador adjunto del residente, con {{cantidad:operarios}} operarios a cargo; tienda entregada en {{cantidad:dias}} días calendario."
   },
   bloques: [
-    { tipo: "dias", titulo: "Once días", dias: "{{dato:días|n}}", rotulo: "Seis partidas, 20 operarios a cargo", partidas: ["Drywall", "Sanitarias", "Eléctricas", "Albañilería", "Pintura", "Enchapes"], nota: "Arriba, los once días calendario hasta la entrega. Abajo, las partidas con operarios a cargo." },
-    { tipo: "alcance", titulo: "Alcance", items: ["Coordinación de los 20 operarios de las seis partidas.", "Coordinación con la partida eléctrica.", "Del levantamiento de medidas a la entrega final."], exigio: "Ejecutar en once días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la mudanza de sus productos." },
+    { tipo: "dias", cuenta: "{{cantidad:partidas}}", titulo: "{{cantidad:dias|letras|may}} días", dias: "{{cantidad:dias}}", rotulo: "{{cantidad:partidas|letras|may}} partidas, {{cantidad:operarios}} operarios a cargo", partidas: ["Drywall", "Sanitarias", "Eléctricas", "Albañilería", "Pintura", "Enchapes"], nota: "Arriba, los {{cantidad:dias|letras}} días calendario hasta la entrega. Abajo, las partidas con operarios a cargo." },
+    { tipo: "alcance", titulo: "Alcance", items: ["Coordinación de los {{cantidad:operarios}} operarios de las {{cantidad:partidas|letras}} partidas.", "Coordinación con la partida eléctrica.", "Del levantamiento de medidas a la entrega final."], exigio: "Ejecutar en {{cantidad:dias|letras}} días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la mudanza de sus productos." },
     { tipo: "galeria", titulo: "Registro en obra", nota: "Fotografías del registro de obra, publicadas con autorización.", fotos: [
       { src: "ob-ti-1.webp", rotulo: "Fachada", pie: "Trabajos en la fachada, con andamio.",
         titulo: "Fachada en obra", detalle: "{{titulo}}, {{lugar:0}}.",

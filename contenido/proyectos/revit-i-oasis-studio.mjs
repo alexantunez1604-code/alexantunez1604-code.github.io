@@ -12,14 +12,15 @@ export default {
   resumen: "Curso {{titulo}}, de nivel básico a intermedio: aprender haciendo, sobre un proyecto real.",
   participacion: { cargo: "Docente principal", alcance: "Nivel básico a intermedio, virtual, sobre un solo proyecto: vivienda unifamiliar." },
   creditos: [["Institución","Oasis Studio"]],
-  datos: [["21","horas en 4 semanas, 3 horas por sesión"],["7","sesiones"]],
-  portada: { dibujo: "sesiones", n: "{{dato:sesiones|n}}", rotulo: "7 sesiones de 3 horas", alt: "Siete láminas, una por cada sesión del curso" },
+  cantidades: { sesiones: 7, horas: 3, semanas: 4 },
+  datos: [["{{cantidad:sesiones*horas}}","horas en {{cantidad:semanas}} semanas, {{cantidad:horas}} horas por sesión"],["{{cantidad:sesiones}}","sesiones"]],
+  portada: { dibujo: "sesiones", n: "{{cantidad:sesiones}}", rotulo: "{{cantidad:sesiones}} sesiones de {{cantidad:horas}} horas", alt: "{{cantidad:sesiones|letras|may}} láminas, una por cada sesión del curso" },
   relacionados: ["creatividad-01-faua-uni","maestria-esan","plantilla-estructural-lod-300"],
   /* lo que citan el inicio y Proyectos */
   menciones: { institucion: "{{credito:Institución}}" },
   bloques: [
-    { tipo: "figura", titulo: "Una sesión en pantalla", figura: "docencia", rotulo: "{{titulo}} · {{credito:Institución}} · 7 sesiones", cifra: "21 horas", leyenda: ["Diapositiva: sesión de 3 h", "Sesión en pantalla", "Un proyecto: vivienda"] },
-    { tipo: "sesiones", titulo: "Sesión por sesión", nota: "Siete sesiones de tres horas.", sesiones: [
+    { tipo: "figura", titulo: "Una sesión en pantalla", figura: "docencia", rotulo: "{{titulo}} · {{credito:Institución}} · {{cantidad:sesiones}} sesiones", cifra: "{{cantidad:sesiones*horas}} horas", leyenda: ["Diapositiva: sesión de {{cantidad:horas}} h", "Sesión en pantalla", "Un proyecto: vivienda"] },
+    { tipo: "sesiones", cuenta: "{{cantidad:sesiones}}", titulo: "Sesión por sesión", nota: "{{cantidad:sesiones|letras|may}} sesiones de {{cantidad:horas|letras}} horas.", sesiones: [
       ['Estructura','Introducción a Revit y estructura del proyecto arquitectónico',['Configuración inicial del archivo, unidades, niveles y ejes.','Vistas básicas: plantas, cortes y 3D.','Navegación eficiente y primeros atajos.'],'Comprensión estructural del sistema, evitando el modelado prematuro: primero se entiende cómo piensa Revit.','El estudiante comprende la lógica base del programa y estructura correctamente un archivo arquitectónico desde cero.'],
       ['Muros','Muros y configuración espacial básica',['Muros perimetrales e interiores de la vivienda.','Alturas y restricciones de los muros.','Revisión del proyecto con cortes automáticos.'],'Aprendizaje espacial y no gráfico: entender el proyecto en sección y volumen, no solo en planta.','El estudiante modela la envolvente básica del proyecto y comprende cómo las decisiones en planta afectan el espacio tridimensional.'],
       ['Vanos y losas','Vanos y losas: construcción del espacio habitable',['Inserción y ajuste de puertas y ventanas.','Losas de entrepiso y de techo.','Revisión espacial del proyecto en 3D.'],'Aprendizaje contextualizado: cada herramienta responde a una necesidad arquitectónica real.','El estudiante configura espacios habitables coherentes y empieza a leer su proyecto como un conjunto funcional y espacial.'],

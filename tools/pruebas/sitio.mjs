@@ -1,5 +1,5 @@
 /* Pruebas del sitio compilado en un navegador real. Uso: npx vite build && node tools/pruebas/sitio.mjs [grupo...]
-   Grupos: rutas, navegacion, archivo, bim, metodo, graficos, contacto, anchos. Los grupos corren en paralelo, de tres en tres. */
+   Grupos: rutas, navegacion, archivo, bim, metodo, graficos, contacto, figuras, anchos. Los grupos corren en paralelo, de tres en tres. */
 import fs from "node:fs";
 import path from "node:path";
 import { serve, open, sleep } from "./navegador.mjs";
@@ -94,6 +94,18 @@ const G = {
     const p = await open(); await ir(p, "/contacto/?tema=modelado-y-coordinacion-bim"); ok("contacto", "el tema llega marcado", await p.ev("document.querySelector('#topics [aria-pressed=true]').dataset.t==='Modelado y coordinación BIM'&&document.getElementById('subjT').textContent.includes('Modelado')"));
     await p.ev("(()=>{const e=document.getElementById('encU');e.value='Surco, Lima';e.dispatchEvent(new Event('input',{bubbles:true}))})()"); ok("contacto", "el mensaje se arma y va al correo", await p.ev("document.getElementById('encPv').textContent.includes('Ubicación: Surco, Lima')&&decodeURIComponent(document.getElementById('encMail').href).includes('Surco, Lima')"));
     await ir(p, "/contacto/?tema=informe-de-investigacion"); ok("contacto", "pedido del informe", await p.ev("document.getElementById('subjT').textContent.includes('Informe de investigación')")); await p.close();
+  },
+  /* lo que narran las figuras sale de la ficha; la cifra grande no cambia mientras se mueven */
+  async figuras() {
+    const p = await open(1440, 900);
+    for (const [r, k, n, ms] of [["/", "concursos", "los tres cajones con sus láminas y páginas", 7500], ["/proyectos/revit-i-oasis-studio/", "docencia", "las siete sesiones de la ficha", 9500], ["/proyectos/edificio-bicameralidad/", "balanza", "el porcentaje de la ficha", 5200], ["/proyectos/monte-alegre/", "obra", "la tolerancia de la ficha", 5600]]) {
+      await ir(p, r); await p.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+      await p.ev(`document.querySelector('[data-fig=${k}]').scrollIntoView({block:'center'})`); await espera(p, `!!document.querySelector('[data-fig=${k}] .iso svg')`); await sleep(300);
+      const v = JSON.parse(await p.ev(`(async()=>{const e=document.querySelector('[data-fig=${k}]'),c=e.querySelector('.m-fig'),l=e.querySelector('.lbl'),b=e.querySelector('.big'),s=new Set([l.textContent]),g=new Set([b.textContent]);c.dispatchEvent(new PointerEvent('pointerenter'));const t=performance.now();while(performance.now()-t<${ms}){await new Promise(r=>setTimeout(r,60));s.add(l.textContent);g.add(b.textContent)}return JSON.stringify({s:[...s],g:[...g],l:JSON.parse(e.dataset.l)})})()`));
+      const pide = k === "concursos" ? v.l.map((x) => x.dice) : k === "docencia" ? v.l.map((x, i) => `Sesión ${i + 1} de ${v.l.length} · ${x}`) : k === "balanza" ? ["Contractual = ejecutado", `+${v.l.exceso} % de metrado adicional`] : [v.l.galga];
+      ok("figuras", `${k}: narra ${n}`, pide.length && pide.every((x) => v.s.includes(x)), JSON.stringify(v.s)); ok("figuras", `${k}: la cifra principal permanece`, v.g.length === 1, v.g.join(" | "));
+    }
+    await p.close();
   },
   async anchos() {
     const p = await open(), mal = [], chico = []; for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]]) { await p.size(w, h); for (const r of ["/", "/proyectos/", "/archivo/", "/bim/", "/perfil/", "/contacto/", "/proyectos/la-huaraca/", "/proyectos/edificio-bicameralidad/", "/proyectos/revit-i-oasis-studio/", "/proyectos/paisaje-costero-tuquillo/", "/proyectos/alpes-2/", "/proyectos/tiendas-3a/"]) { await ir(p, r, 230); const d = await p.ev("document.documentElement.scrollWidth-document.documentElement.clientWidth"); if (d > 0) mal.push(`${r}@${w}: ${d}`); if (w === 360) { const t = await p.ev("[...document.querySelectorAll('main *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&parseFloat(getComputedStyle(e).fontSize)<12&&e.getClientRects().length&&!e.closest('[aria-hidden=true]')).length"); if (t) chico.push(`${r}: ${t}`); } } }

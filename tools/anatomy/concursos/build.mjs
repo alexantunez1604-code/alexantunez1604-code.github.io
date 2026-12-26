@@ -11,7 +11,7 @@ const OUT = join(dirname(fileURLToPath(import.meta.url)), "../../../src/anatomy/
 const svg = k.figureSvg({
   width: WIDTH,
   height: HEIGHT,
-  label: `Planero de tres cajones: ${CAJONES.map((c) => (c.laminas ? `${c.titulo}, ${c.laminas} láminas` : `${c.titulo}, un informe de ${c.paginas} páginas`)).join("; ")}. Al pasar el cursor se abre cada cajón.`,
+  label: `Planero de ${CAJONES.length} cajones, uno por trabajo. Al pasar el cursor se abre cada cajón.`,
   body: [`<g data-part="planero">${bodyAt(CAJONES.map(() => 0))}</g>`],
 });
 const framed = svg.replace(/viewBox="[^"]*"/, `viewBox="${viewAt(0)}"`);

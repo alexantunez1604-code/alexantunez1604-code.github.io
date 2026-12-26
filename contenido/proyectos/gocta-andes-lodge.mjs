@@ -9,14 +9,15 @@ export default {
   naturaleza: "Colaboración profesional",
   estado: null,
   destacado: 3,
-  resumen: "Dos módulos del conjunto: el 1B, con pilares y vigas en acero, concreto y madera y 351 uniones metálicas modeladas como elementos propios; y el 1A, que separa por fase lo existente de lo nuevo.",
+  resumen: "Dos módulos del conjunto: el 1B, con pilares y vigas en acero, concreto y madera y {{cantidad:uniones}} uniones metálicas modeladas como elementos propios; y el 1A, que separa por fase lo existente de lo nuevo.",
   participacion: { cargo: null, alcance: "Modelado y coordinación BIM. Coordinación con JJCC Ingenieros para resolver incompatibilidades." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],
+  cantidades: { uniones: 351, piezas: 13 },
   datos: [],
   portada: { src: "cub-gocta-1b.webp", alt: "Modelo BIM del Módulo 1B de {{titulo}}, con cubierta, muros y estructura." },
   relacionados: ["pumarrinri-amazon-lodge","plantilla-estructural-lod-300","hotel-tucan-suites"],
   bloques: [
     { tipo: "modelos", titulo: "Modelos del conjunto", slugs: ["gocta-1b","gocta-1a"] },
-    { tipo: "figura", titulo: "Una unión, pieza por pieza", figura: "bim", rotulo: "Metálicas, modeladas como elementos propios · {{titulo|palabra}} 1B", cifra: "351 uniones", leyenda: ["Podio de concreto", "Madera quinilla: CM2-A y CM2-B", "Acero A36: 13 piezas + pernería"] }
+    { tipo: "figura", titulo: "Una unión, pieza por pieza", figura: "bim", rotulo: "Metálicas, modeladas como elementos propios · {{titulo|palabra}} 1B", cifra: "{{cantidad:uniones}} uniones", leyenda: ["Podio de concreto", "Madera quinilla: CM2-A y CM2-B", "Acero A36: {{cantidad:piezas}} piezas + pernería"] }
   ]
 };

@@ -8,7 +8,7 @@ const N = (n) => Number(n).toLocaleString("en-US");
 export const modelo = (m) => `<article class="mo" data-modelo="${m.slug}"><a class="mo-i" href="/bim/?modelo=${m.slug}#visor" tabindex="-1" aria-hidden="true">${img({ src: `cub-${m.slug}.webp`, alt: "" }, { sizes: "(max-width:700px) 92vw, 44vw" })}</a>
   <div class="mo-t"><h3>${esc(m.title)}</h3><p>${esc(m.lede)}</p>${si(m.credit, `<p class="mo-c">${esc(m.credit)}</p>`)}<p class="mo-d">${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</p><a class="bot" href="/bim/?modelo=${m.slug}#visor">Recorrer en 3D<span class="vh">: ${esc(m.title)}</span></a></div></article>`;
 
-export const figura = (b) => `<div class="fig" data-fig="${b.figura}"><div class="m-fig" tabindex="0" role="group" aria-label="${esc(`${b.cifra}. ${b.rotulo}`)}">
+export const figura = (b) => `<div class="fig" data-fig="${b.figura}"${si(b.lecturas, () => ` data-l="${esc(JSON.stringify(b.lecturas))}"`)}><div class="m-fig" tabindex="0" role="group" aria-label="${esc(`${b.cifra}. ${b.rotulo}`)}">
   <div class="big">${esc(b.cifra)}</div><ul class="bkey">${b.leyenda.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
   <div class="fig-${{ balanza: "bal", obra: "obra", bim: "bim", docencia: "doc", concursos: "con", diseno: "dis" }[b.figura]} iso" aria-hidden="true"></div>
   <span class="lbl" aria-live="polite">${esc(b.rotulo)}</span></div></div>`;
@@ -16,8 +16,9 @@ export const figura = (b) => `<div class="fig" data-fig="${b.figura}"><div class
 const T = {
   ficha: (b) => sec(b.titulo, defs(b.filas), "", b.nota),
   modelos: (b, p, D) => sec(b.titulo, b.slugs.map((s) => modelo(D.modelos[s])).join(""), "blo-a"),
-  figura: (b) => sec(b.titulo, figura(b)),
-  cifras: (b) => sec(b.titulo, `<div class="nums">${b.cifras.map((c) => `<div class="num on" data-k="${c.clave}" data-total="${c.n || ""}" data-l="${esc(JSON.stringify(c.lecturas))}"><strong>${esc(c.valor)}</strong><p>${esc(c.texto)}</p><div class="viz" role="img" aria-label="${esc(c.alt)}"></div><p class="vd" aria-live="polite">Recorre el dibujo con el cursor o el dedo.</p></div>`).join("")}</div>`, "blo-a"),
+  /* la figura de Docencia narra las sesiones que enumera la ficha */
+  figura: (b, p) => sec(b.titulo, figura(b.figura === "docencia" ? { ...b, lecturas: p.bloques.find((x) => x.tipo === "sesiones").sesiones.map((s) => s[0]) } : b)),
+  cifras: (b) => sec(b.titulo, `<div class="nums">${b.cifras.map((c) => `<div class="num on"${si(c.clave === "met", () => ` style="--b:${(1e4 / (100 + c.n)).toFixed(1)}%"`)} data-k="${c.clave}" data-total="${c.clave === "met" ? "" : c.n}" data-l="${esc(JSON.stringify(c.lecturas))}"><strong>${esc(c.valor)}</strong><p>${esc(c.texto)}</p><div class="viz" role="img" aria-label="${esc(c.alt)}"></div><p class="vd" aria-live="polite">Recorre el dibujo con el cursor o el dedo.</p></div>`).join("")}</div>`, "blo-a"),
   pasos: (b) => sec(b.titulo, `<ol class="pasos">${b.pasos.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>`),
   barras: (b) => { const m = Math.max(...b.barras.map((x) => x[1])); return sec(b.titulo, `<dl class="bars">${b.barras.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd><i style="width:${(v / m * 100).toFixed(1)}%"></i><b>${v} ${b.unidad}</b></dd></div>`).join("")}</dl>`, "", b.nota); },
   alcance: (b) => sec(b.titulo, `<ul class="lis">${b.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${si(b.exigio, `<div class="exi"><h3>Lo que exigió</h3><p>${esc(b.exigio)}</p></div>`)}`),

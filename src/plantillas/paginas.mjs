@@ -3,17 +3,18 @@ import { esc, slug, si, img, amp, pagina, portada, tarjeta, linea, cierre } from
 import { bloques, foto, figura } from "./bloques.mjs";
 import { metodo } from "./metodo.mjs";
 import { visor } from "./visor.mjs";
-import { clave, anios } from "../../tools/sitio/datos.mjs";
+import { clave, anios, enLetras as letras } from "../../tools/sitio/datos.mjs";
 
 const cab = (titulo, texto) => `<header class="pg"><div class="ancho pg-f"><h1>${titulo}</h1>${si(texto, `<p>${texto}</p>`)}</div></header>`;
 const destacados = (D) => D.proyectos.filter((p) => p.destacado).sort((a, b) => a.destacado - b.destacado);
-const letras = (n) => ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"][n] || String(n), mayus = (t) => t[0].toUpperCase() + t.slice(1);
+const mayus = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (n) => Number(n).toLocaleString("en-US");
 const cuenta = (D, campo) => { const c = new Map(); D.proyectos.forEach((p) => [p[campo]].flat().filter(Boolean).forEach((v) => c.set(v, (c.get(v) || 0) + 1))); return c; };
 
 /* ---------- inicio ---------- */
 export function inicio(D) {
-  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), nCon = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso").length, inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo").menciones.paginas;
+  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), nCon = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso").length, inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo").menciones;
+  const caj = ["alameda-central-uni", "nuevo-pabellon-faua"].map((s) => D.proyectos.find((p) => p.slug === s)).map((p) => ({ titulo: p.titulo, laminas: p.bloques.find((b) => b.tipo === "laminas" && !b.ancho).fotos.length }));
   /* composición: anchos distintos por fila, según el formato de cada imagen */
   const cl = ["s7", "s5", "s5", "s7", "s6", "s6"], sz = { s7: "(max-width:800px) 92vw, 56vw", s5: "(max-width:800px) 92vw, 40vw", s6: "(max-width:800px) 92vw, 48vw" };
   return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
@@ -50,7 +51,7 @@ export function inicio(D) {
 
 <section class="sec acc-arch" aria-labelledby="t-arc"><div class="ancho rej">
   <div class="aa-t"><h2 id="t-arc">Archivo permanente</h2><p class="lead">${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p class="acc"><a class="bot" href="/archivo/">Abrir el archivo</a></p>
-    ${figura({ figura: "concursos", cifra: `${nCon} propuestas`, rotulo: "presentadas a concurso · y una investigación", leyenda: ["Láminas: 2 + 3", `Informe: ${inf}`, "Un cajón por trabajo"] })}</div>
+    ${figura({ figura: "concursos", cifra: `${nCon} propuestas`, rotulo: "presentadas a concurso · y una investigación", lecturas: [...caj.map((c) => ({ dice: `${c.titulo} · ${c.laminas} láminas`, laminas: c.laminas })), { dice: inf.cajon, paginas: Number(inf.hojas) }], leyenda: [`Láminas: ${caj.map((c) => c.laminas).join(" + ")}`, `Informe: ${inf.paginas}`, "Un cajón por trabajo"] })}</div>
   <nav class="aa-l" aria-label="Archivo por disciplina"><ul>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}<li><a href="/bim/"><span>Biblioteca de modelos BIM</span><i>${Object.keys(D.modelos).length}</i></a></li></ul></nav>
 </div></section>
 

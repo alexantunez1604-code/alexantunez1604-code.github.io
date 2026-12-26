@@ -6,7 +6,7 @@ import sys,json,zlib,struct,os,re,html
 OUT=sys.argv[1] if len(sys.argv)>1 else 'public/models'
 REG=[
  dict(slug='gocta-1b',g='inf',title='Módulo 1B',
-  lede='Módulo 1B del {{titulo}}: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.'),
+  lede='Módulo 1B del {{titulo}}: pilares y vigas en acero, concreto y madera, con {{cantidad:uniones}} uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.'),
  dict(slug='gocta-1a',g='inf',title='Módulo 1A',
   lede='Módulo 1A del {{titulo}}. El modelo separa por fase lo existente (309 elementos) de lo nuevo; el modo Fase del visor lo muestra.'),
  dict(slug='hotel-tucan',g='inf',title='{{titulo}}',proj='{{subtitulo}}',

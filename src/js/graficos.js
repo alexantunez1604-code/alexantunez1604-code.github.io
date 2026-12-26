@@ -12,6 +12,7 @@ const leer = (t, k, n) => t.replace("{k}", k).replace("{n}", n);
 const V = {
   /* informes: hojas apiladas */
   inf(viz, vd, n, L) {
+    viz.style.setProperty("--u", Math.max(1, n - 1));
     const h = Array.from({ length: n }, (_, k) => { const e = crear("i", "sh1"); e.style.setProperty("--k", k); e.dataset.n = String(k + 1).padStart(2, "0"); viz.append(e); return e; });
     const ver = (k) => { h.forEach((s, i) => s.classList.toggle("hv", i === k)); vd.textContent = k < 0 ? REPOSO : leer(L.uno, k + 1, n); };
     seguir(viz, (e) => { const b = viz.getBoundingClientRect(); ver(Math.max(0, Math.min(n - 1, Math.round((e.clientX - b.left - 20) / ((b.width - 40) / (n - 1)))))); }, () => ver(-1));

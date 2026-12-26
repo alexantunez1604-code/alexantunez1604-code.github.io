@@ -7,18 +7,19 @@ import "./kit/iso.css";
 import "./balanza.css";
 import { translateAlong } from "./kit/iso-kit.mjs";
 import SVG from "./balanza.gen.js";
-import { P, PAD_UP, PAD_DOWN, DROP, beamSvg, needleSvg, padSvg, knobMarkSvg, hangOffset, padLimit } from "./balanza.geo.mjs";
-import { PHI_TARGET, EXCESO, lectura } from "./balanza.model.mjs";
+import { P, PAD_UP, PAD_DOWN, DROP, beamSvg, needleSvg, padSvg, knobMarkSvg, hangOffset, padLimit, excesoSvg } from "./balanza.geo.mjs";
+import { phiOf } from "./balanza.model.mjs";
 
 const STIFF = 30, DAMP = 5;            // ω₀ ≈ 5.5 rad/s, ζ ≈ 0.45: un vaivén y se asienta
 /* Fases y su duración en segundos; "swing" dura hasta que el fiel se asienta. */
 const STEPS = { lift: 1.0, equal: 1.3, drop: 0.55 };
 const NEXT = { lift: "equal", equal: "drop", drop: "swing" };
 const smooth = (t) => t * t * (3 - 2 * t);
-/* Rótulo de cada fase; en reposo vuelve el texto original de la tarjeta. */
-const SAYS = { lift: "Contractual = ejecutado", equal: "Contractual = ejecutado", drop: `+${EXCESO} % de metrado adicional`, swing: `+${EXCESO} % de metrado adicional` };
 
-export function mount(stage, readout, card, caption) {
+export function mount(stage, card, caption, { exceso: cifra }) {
+  /* Rótulo de cada fase; en reposo vuelve el texto de la tarjeta. La cifra grande no cambia: es el dato, no la lectura del fiel */
+  const PHI_TARGET = phiOf(Number(cifra)), mas = `+${cifra} % de metrado adicional`;
+  const SAYS = { lift: "Contractual = ejecutado", equal: "Contractual = ejecutado", drop: mas, swing: mas };
   const resting = caption ? caption.textContent : "";
   let said = resting, swap = 0;
   const say = (text) => {
@@ -35,6 +36,7 @@ export function mount(stage, readout, card, caption) {
   const pads = { ejecutado: part("pad-ejecutado"), contractual: part("pad-contractual") };
   const hang = ["ejecutado", "contractual"].map((side) => [side, part("low-" + side), part("high-" + side)]);
 
+  exceso.innerHTML = excesoSvg(Number(cifra));
   let phi = PHI_TARGET, rate = 0, pad = PAD_DOWN;
   let lift = 0, shown = 1;             // pesa roja: altura sobre el platillo (0..1 de DROP) y opacidad
   let phase = "rest", clock = 0, last = 0, frame = 0, visible = false;
@@ -51,8 +53,6 @@ export function mount(stage, readout, card, caption) {
     }
     exceso.setAttribute("transform", translateAlong(P, [0, 0, lift * DROP]));
     exceso.setAttribute("opacity", shown.toFixed(3));
-    const text = lectura(phi);
-    if (readout.textContent !== text) readout.textContent = text;
     say(SAYS[phase] || resting);
   }
 

@@ -11,7 +11,7 @@ export default {
   destacado: null,
   resumen: "Proyecto desarrollado para {{credito:Para}}, para un cliente particular. Modelo de diseño en Revit: volumetría y distribución por niveles.",
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
-  creditos: [["Proyecto y modelo","Alexander Antúnez"],["Para","BERMEZ y SRT", "en asociación"]],
+  creditos: [["Proyecto y modelo","Alexander Antúnez"],["Para",{ nombre: "BERMEZ y SRT", precision: "en asociación" }]],
   datos: [],
   portada: { src: "cub-mastil-2.webp", alt: "Modelo de diseño de {{titulo}}." },
   relacionados: ["casa-h","casa-nilo","las-lagunas"],

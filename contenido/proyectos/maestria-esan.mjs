@@ -13,7 +13,7 @@ export default {
   participacion: { cargo: "Asistente principal de cátedra", alcance: "Organización de la clase, las presentaciones y las notas del docente." },
   creditos: [["Docente","Augusto Ortiz de Zevallos"],["Institución","ESAN"]],
   datos: [],
-  portada: { dibujo: "meses", n: 5, rotulo: "{{periodo:1|may}}", alt: "Cinco franjas, una por cada mes de la cátedra" },
+  portada: { dibujo: "meses", n: "{{meses}}", rotulo: "{{periodo:1|may}}", alt: "{{meses|letras|may}} franjas, una por cada mes de la cátedra" },
   relacionados: ["creatividad-01-faua-uni","revit-i-oasis-studio","edificio-bicameralidad"],
   /* lo que citan el inicio y Proyectos */
   menciones: { institucion: "{{credito:Institución}}" },

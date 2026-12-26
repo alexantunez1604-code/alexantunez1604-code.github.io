@@ -5,7 +5,7 @@ export default {
    "slug": "gocta-1b",
    "g": "inf",
    "title": "Módulo 1B",
-   "lede": "Módulo 1B del {{titulo}}: pilares y vigas en acero, concreto y madera, con 351 uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.",
+   "lede": "Módulo 1B del {{titulo}}: pilares y vigas en acero, concreto y madera, con {{cantidad:uniones}} uniones metálicas modeladas como elementos propios, más muros y cubierta. Cada elemento lleva su familia, tipo, nivel y cantidades.",
    "n": 2181,
    "shown": 2099,
    "types": 130,

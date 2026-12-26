@@ -1,9 +1,9 @@
 /* Geometría de la figura de Docencia: un proyector de carrusel con 7 diapositivas, una por sesión
-   del curso Revit I, que proyecta sobre una pantalla la misma vivienda unifamiliar, más avanzada en
+   del curso Revit, que proyecta sobre una pantalla la misma vivienda unifamiliar, más avanzada en
    cada sesión. Mundo en unidades de ~1 px: x a lo largo (la pantalla en −x), y en profundidad, z arriba. */
 import * as k from "./kit/iso-kit.mjs";
 import * as G from "./kit/lathe.mjs";
-import { SESIONES } from "./docencia.model.mjs";
+import { PASOS } from "./docencia.model.mjs";
 import { fija } from "./capas.js";
 
 export const WIDTH = 400;
@@ -15,7 +15,7 @@ const DESK_H = 5, FOOT_H = 5;
 const BODY = { x: 10, y: -22, w: 60, d: 44, r: 3 }, BODY_Z = [0, 20];
 const LENS = { y: 0, z: 11 };
 const TRAY = { x: 42, y: 0, r: 23, z: BODY_Z[1] };
-const N = SESIONES.length;
+const N = PASOS;
 const SCREEN = { x: -70, y: [-42, 42], z: [22, 84] };
 const IMG = { y: [36, -36], z: [27, 79] };            // imagen proyectada: u va de +y a −y (izquierda a derecha en pantalla)
 

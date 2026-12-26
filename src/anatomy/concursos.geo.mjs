@@ -1,5 +1,5 @@
 /* Geometría de la figura de Concursos: un planero de tres cajones. Arriba, las láminas de Alameda
-   Central UNI; al medio, las del Nuevo Pabellón FAUA; abajo, el informe de Tuquillo (pieza roja).
+   Central UNI; al medio, las del el pabellón; abajo, el informe del paisaje (pieza roja).
    Mundo en unidades de ~1 px: x a lo ancho, y hacia el frente (+y), z hacia arriba.
    Un cajón abierto se dibuja solo por fuera del mueble; dentro queda el hueco oscuro. */
 import * as k from "./kit/iso-kit.mjs";
@@ -92,7 +92,7 @@ function cajon(i, t, open) {
       }
     } else {
       const x0 = -32, x1 = 30, s0 = INNER + y - DEPTH + 10, s1 = INNER + y - 10, v0 = Math.max(INNER, s0);
-      const h = 4.2;                                     // 42 páginas
+      const h = c.paginas / 10;                          // el grosor sigue a las páginas
       if (s1 - v0 > 0.5) {
         out.push(box(x0, x1, v0, s1, floor, floor + h, RED, 2, 0.3));
         if (s0 >= INNER) out.push(box(x0, x0 + 4, s0, s1, floor + h, floor + h + 0.4, RED, 1, 0));   // lomo

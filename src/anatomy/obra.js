@@ -6,14 +6,14 @@ import "./obra.css";
 import { translateAlong } from "./kit/iso-kit.mjs";
 import SVG from "./obra.gen.js";
 import { P, GAUGE_RANGE, levelSvg } from "./obra.geo.mjs";
-import { TILT, TOLERANCIA_MM } from "./obra.model.mjs";
+import { TILT } from "./obra.model.mjs";
 
 const STEPS = { lean: 0.6, plumb: 1.6, gauge: 2.4 };
 const NEXT = { lean: "plumb", plumb: "gauge", gauge: "rest" };
-const SAYS = { lean: "Verticalidad, con nivel", plumb: "Verticalidad, con nivel", gauge: `Juntas, con galga de ${TOLERANCIA_MM} mm` };
 const smooth = (t) => t * t * (3 - 2 * t);
 
-export function mount(stage, card, caption) {
+export function mount(stage, card, caption, L) {
+  const SAYS = { lean: "Verticalidad, con nivel", plumb: "Verticalidad, con nivel", gauge: L.galga };
   stage.innerHTML = SVG;
   const svg = stage.querySelector("svg");
   const level = svg.querySelector('[data-part="level"]'), gauge = svg.querySelector('[data-part="gauge"]');

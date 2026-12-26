@@ -15,10 +15,10 @@
 .v-met .r2{top:70px}
 .v-met .lb2{position:absolute;z-index:1;padding-right:5px;background:var(--papel);left:0;top:-20px;font-weight:500;font-size:var(--fs-s);color:var(--tinta-2)}
 .v-met .mbar{position:relative;height:30px;transform-origin:0 50%;transition:filter .3s}
-.v-met .mb1{width:59.5%;background:var(--tinta)}
+.v-met .mb1{width:var(--b);background:var(--tinta)}
 .v-met .mb2{width:100%;display:flex}
-.v-met .mb2 .base{width:59.5%;background:var(--tinta)}
-.v-met .ref{position:absolute;left:59.5%;top:34px;height:62px;border-left:1.5px dashed rgba(var(--tinta-rgb),.55);transform-origin:0 0}
+.v-met .mb2 .base{width:var(--b);background:var(--tinta)}
+.v-met .ref{position:absolute;left:var(--b);top:34px;height:62px;border-left:1.5px dashed rgba(var(--tinta-rgb),.55);transform-origin:0 0}
 .v-met.hd .diff{transform:scaleY(1.28)}
 .v-met .row.r1.hv .mbar,.v-met .row.r2.hv .base{filter:brightness(1.18)}
 .v-dre{height:auto;min-height:150px;display:grid;grid-template-columns:repeat(20,1fr);grid-auto-rows:1fr;align-content:center;gap:0}
@@ -43,12 +43,12 @@
 .ct b.pos{left:50%;transform-origin:0 50%;background:var(--acento)}
 .corr.in .ct b{transform:none}
 .cr:hover .ct b,.cr.hv .ct b{filter:brightness(1.2)}
-.v-inf .sh1{position:absolute;bottom:0;width:58px;height:86px;left:calc(var(--k)*(100% - 58px)/11);transform-origin:50% 100%;transition:transform .5s var(--out),box-shadow .5s,border-color .3s;z-index:var(--k);background:var(--hoja-2);border:1px solid var(--tinta);box-shadow:none;transform:none}
+.v-inf .sh1{position:absolute;bottom:0;width:58px;height:86px;left:calc(var(--k)*(100% - 58px)/var(--u));transform-origin:50% 100%;transition:transform .5s var(--out),box-shadow .5s,border-color .3s;z-index:var(--k);background:var(--hoja-2);border:1px solid var(--tinta);box-shadow:none;transform:none}
 .v-inf .sh1::before{content:"";position:absolute;left:8px;right:8px;top:11px;height:1.5px;background:var(--tinta);box-shadow:0 7px 0 var(--linea-2),0 14px 0 var(--linea-2),0 21px 0 var(--linea-2),0 28px 0 var(--linea-2)}
 .v-inf .sh1::after{content:attr(data-n);position:absolute;right:7px;bottom:6px;font-weight:500;font-size:var(--fs-m);color:var(--tinta-2)}
 .v-inf .sh1.hv{z-index:30;transform:translateY(-18px);box-shadow:none;border-color:var(--acento)}
 .v-inf .sh1.hv::before{background:var(--acento)}
-.v-met .mb2 .diff{width:40.5%;position:relative;transform-origin:0 50%;transition:transform .35s var(--out);background:var(--acento)}
+.v-met .mb2 .diff{width:calc(100% - var(--b));position:relative;transform-origin:0 50%;transition:transform .35s var(--out);background:var(--acento)}
 .v-met .diff b{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-weight:700;letter-spacing:var(--ls-1);font-size:var(--fs-b);color:var(--blanco);text-shadow:none}
 .tens{display:grid;border-top:1px solid var(--tinta)}
 .ten{display:grid;grid-template-columns:minmax(70px,1fr) 2.2fr minmax(70px,1fr);gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea);outline:0;transition:background-color .3s}

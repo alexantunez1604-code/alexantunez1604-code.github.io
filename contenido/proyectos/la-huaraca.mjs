@@ -11,8 +11,9 @@ export default {
   destacado: 1,
   resumen: "Cubrir todo el patio-teatro, como primera etapa para techarlo después. Estructura nueva, anclada sobre las columnas y los muros existentes.",
   participacion: { cargo: null, alcance: "Diseño, modelado, documentación, coordinación y supervisión de la ejecución." },
-  creditos: [["Institución", "Escuela de Teatro Puckllay"], ["Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado"]],
-  datos: [["12 m", "de alto"], ["3 t", "de acero"], ["1.5 meses", "del encargo al montaje"]],
+  creditos: [["Institución", { nombre: "Escuela de Teatro Puckllay", corto: "Puckllay" }], ["Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado"]],
+  cantidades: { alto: 12, acero: 3, meses: 1.5 },
+  datos: [["{{cantidad:alto}} m", "de alto"], ["{{cantidad:acero}} t", "de acero"], ["{{cantidad:meses}} meses", "del encargo al montaje"]],
   portada: { src: "puck-obra-1.webp", alt: "Estructura metálica pintada de rojo vista desde abajo, montada sobre el muro de ladrillo de la escuela.", encuadre: "50% 35%", pie: "Solo la estructura roja corresponde a este proyecto." },
   relacionados: ["pumarrinri-amazon-lodge", "gocta-andes-lodge", "alameda-central-uni"],
   /* imágenes que usa el Método (src/plantillas/metodo.mjs) y que pertenecen a este proyecto */
@@ -22,7 +23,7 @@ export default {
     { tipo: "ficha", titulo: "El encargo", filas: [
       ["Encargo", "La escuela necesitaba una estructura que cubriera todo {{titulo}}, su patio-teatro: primera etapa para techarlo después y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas."],
       ["Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en {{lugar}}"],
-      ["Alcance", "Estructura metálica de {{dato:de acero|n}} toneladas de acero, ejecutada en {{periodo|min}}. La cubierta es un proyecto aparte, a cargo de la administración de {{credito:Institución|ultima}}"],
+      ["Alcance", "Estructura metálica de {{cantidad:acero}} toneladas de acero, ejecutada en {{periodo|min}}. La cubierta es un proyecto aparte, a cargo de la administración de {{corto:Institución}}"],
       ["Plazo y recursos", "Un mes y medio del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura"],
       ["Equipo", "{{credito:Equipo}}"]
     ] }

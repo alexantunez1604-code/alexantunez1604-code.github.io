@@ -21,12 +21,14 @@ export default {
   resumen: "Una frase que diga qué es y qué se hizo.",
   participacion: { cargo: "Cargo", alcance: "Qué se hizo, con verbos concretos." },
   creditos: [["Estudio", "Nombre"]],
-  datos: [],
+  cantidades: {},                                           // { viviendas: 4, area: 320 }: cada cifra se escribe solo aquí y se cita
+  datos: [],                                                // [["{{cantidad:viviendas}}", "viviendas"], ["{{cantidad:viviendas*area}} m²", "de área construida"]]
   portada: { src: "por-alameda.webp", alt: "Descripción de la imagen para quien no la ve." },
   relacionados: [],                                         // vacío: se proponen tres por disciplina y tipología
   /* menciones: { clave: "Frase de este proyecto que Perfil cita con [[slug:clave]]" }, */
   /* dentro de esta ficha, «{{titulo}}», «{{lugar}}», «{{periodo}}» o «{{credito:Estudio}}» repiten ese dato sin volver a escribirlo.
-     Todas las citas y sus variantes están en citar(), en tools/sitio/datos.mjs. Un crédito puede llevar una precisión aparte: ["Para", "A y B", "en asociación"] */
+     Todas las citas y sus variantes están en citar(), en tools/sitio/datos.mjs. Un crédito puede llevar nombre corto y precisión:
+     ["Para", { nombre: "Constructora A y B", corto: "A y B", precision: "en asociación" }] */
   bloques: [
     { tipo: "alcance", titulo: "Alcance", items: ["Primer punto.", "Segundo punto."] }
   ]
