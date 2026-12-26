@@ -1,5 +1,5 @@
-"""Registro de los 10 modelos BIM de la ventana 01. Textos de Alex/CV + cifras medidas en cada IFC.
-Uso: python3 tools/bim/registry.py <carpeta_out_con_.bim> → escribe src/bimreg.js y las tarjetas de la biblioteca en index.html"""
+"""Registro de los 10 modelos BIM . Textos de Alex/CV + cifras medidas en cada IFC.
+Uso: python3 tools/bim/registry.py <carpeta_out_con_.bim> → escribe src/bimreg.js. Las tarjetas y fichas las arma la plantilla del sitio (src/plantillas/)"""
 import sys,json,zlib,struct,os,re,html
 OUT=sys.argv[1] if len(sys.argv)>1 else '../bim/out'
 CRED_B='Proyecto: Bienestudio Arquitectura · Modelado y coordinación BIM: Alexander Antúnez'
@@ -38,22 +38,4 @@ for r in REG:
     if r['slug']=='casa-violeta': r['schema']='IFC2X3'
 # --- src/bimreg.js
 open('src/bimreg.js','w',encoding='utf-8').write('/* generado por tools/bim/registry.py: no editar a mano */\nexport default '+json.dumps({'models':REG,'groups':GROUPS},ensure_ascii=False,indent=1)+';\n')
-# --- tarjetas
-alts={'inf':'coloreado por sistemas constructivos','mue':'coloreado por sistemas constructivos','dis':'coloreado por sistemas'}
-def card(r):
-    e=html.escape
-    return (f'<button type="button" class="bxc" data-slug="{r["slug"]}" aria-pressed="false">'
-      f'<span class="bxc-im"><img src="img/bx-{r["slug"]}.webp" alt="Vista 3D del modelo {e(r["title"])} ({e(r["proj"])}), {alts[r["g"]]}." loading="lazy" width="640" height="420"></span>'
-      f'<span class="bxc-t"><b>{e(r["title"])}</b><small>{e(r["proj"])}</small></span>'
-      f'<span class="bxc-n"><i><b>{fmt(r["n"])}</b> elementos</i><i><b>{r["types"]}</b> tipos</i><i><b>{r["levels"]}</b> niveles</i></span>'
-      f'<span class="bxc-g"><span class="tech">{e(" · ".join(r["tags"]) if r["tags"] else r["app"]+" · "+r["schema"])}</span><span class="bxc-go tech">Abrir modelo</span></span></button>')
-parts=[]
-order=['inf','mue','dis'];tot=len(REG)
-for gi,g in enumerate(order,1):
-    rs=[r for r in REG if r['g']==g]
-    parts.append(f'<section class="bxg" aria-labelledby="bxg-{g}"><header class="bxg-h"><span class="tech">Grupo {gi} de 3 · {len(rs)} {"modelos" if len(rs)>1 else "modelo"}</span><h4 id="bxg-{g}">{html.escape(GROUPS[g][0])}</h4><p>{html.escape(GROUPS[g][1])}</p></header><div class="bxgrid" style="--n:{len(rs)}">'+''.join(card(r) for r in rs)+'</div></section>')
-snip='<!--BIM:CARDS-->'+''.join(parts)+'<!--/BIM:CARDS-->'
-s=open('index.html',encoding='utf-8').read()
-s=re.sub(r'<!--BIM:CARDS-->.*?<!--/BIM:CARDS-->',lambda m:snip,s,flags=re.S)
-open('index.html','w',encoding='utf-8').write(s)
 print('ok',[(r['slug'],r['n'],r['types'],r['levels'],r['kb']) for r in REG])

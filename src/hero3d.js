@@ -33,11 +33,11 @@ export function createHero(opts){
   controls.autoRotate=false;controls.autoRotateSpeed=.7;
   canvas.style.touchAction='pan-y';
 
-  scene.add(new THREE.HemisphereLight(0xffffff,0x8d979e,1.05));
+  scene.add(new THREE.HemisphereLight(0xffffff,0xa09c92,1.05));
   var sun=new THREE.DirectionalLight(0xffffff,2.3);scene.add(sun);scene.add(sun.target);
-  var fill=new THREE.DirectionalLight(0xdfe8ee,.55);scene.add(fill);
+  var fill=new THREE.DirectionalLight(0xf3efe6,.55);scene.add(fill);
 
-  var INK=0x14181C,ACC=new THREE.Color(0xC8402F);
+  var INK=0x181B1C,ACC=new THREE.Color(0xB63E30);
   var LV=[
     {k:['terreno','cimentacion','losas','contencion','detalle'],t:'Suelo',s:'Cimentación, losas, muros de contención y detalles'},
     {k:['estructura','entrepiso'],t:'Estructura de madera',s:'Pilares y vigas'},
@@ -51,16 +51,16 @@ export function createHero(opts){
   var pLine=new THREE.Plane(new THREE.Vector3(0,-1,0),-1e4),pFill=new THREE.Plane(new THREE.Vector3(0,-1,0),-1e4);
   function mat(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m||0,side:THREE.DoubleSide,clippingPlanes:[pFill]})}
   var MAT={
-    terreno:mat(0xc3cacf,1),
-    cimentacion:mat(0xa7b0b6,.95),
-    losas:mat(0xd2d8dc,.95),
-    contencion:mat(0x9aa4ab,1),
-    detalle:mat(0x7d8890,.8,.05),
-    estructura:mat(0x6c7780,.7,.05),
-    entrepiso:mat(0xb1b9bf,.85),
-    muros:mat(0xe7eaec,.92),
-    carpinteria:new THREE.MeshPhysicalMaterial({color:0x9db0be,roughness:.12,metalness:0,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:[pFill]}),
-    cubierta:mat(0x2b3138,.55,.25)
+    terreno:mat(0xcfccc4,1),
+    cimentacion:mat(0xb1ada4,.95),
+    losas:mat(0xdbd8d1,.95),
+    contencion:mat(0xa6a299,1),
+    detalle:mat(0x8a867e,.8,.05),
+    estructura:mat(0x7a7269,.7,.05),
+    entrepiso:mat(0xbab6ad,.85),
+    muros:mat(0xeeece7,.92),
+    carpinteria:new THREE.MeshPhysicalMaterial({color:0xaab4b6,roughness:.12,metalness:0,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:[pFill]}),
+    cubierta:mat(0x2a2c2c,.55,.25)
   };
   var EDGE={terreno:0,cimentacion:.34,losas:.16,contencion:.22,detalle:.3,estructura:.42,entrepiso:.2,muros:.38,carpinteria:0,cubierta:0};
   var base={},edges={},bcol={};Object.keys(MAT).forEach(function(k){base[k]={o:MAT[k].opacity,t:MAT[k].transparent,w:MAT[k].depthWrite};bcol[k]=MAT[k].color.clone();edges[k]=[]});

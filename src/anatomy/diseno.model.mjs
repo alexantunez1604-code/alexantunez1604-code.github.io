@@ -2,7 +2,7 @@
    crítica de proyecto, apoyo en tus modelos y consultas a medida. El croquis es el de la tarjeta
    (public/img/sk-persp.webp, 1873 × 908 px); las marcas rojas ocupan el mismo lugar que tenían sobre él. */
 
-export const CROQUIS = { src: "img/sk-persp.webp", w: 1873, h: 908 };
+export const CROQUIS = { src: "/img/sk-persp.webp", w: 1873, h: 908 };
 
 /* cada formato con su marca, en coordenadas de la lámina (u de izquierda a derecha, v de arriba abajo) */
 const elipse = (cu, cv, ru, rv, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * 1.05 + (i / n) * Math.PI * 2; return [cu + ru * Math.cos(a), cv + rv * Math.sin(a)]; });

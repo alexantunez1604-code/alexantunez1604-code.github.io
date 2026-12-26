@@ -1,15 +1,15 @@
 import { createBimViewer, SYS, MG, lvlColor, F } from './bimviewer.js';
 import REG from './bimreg.js';
 
-/* Ventana 01 · biblioteca de modelos BIM y su visor.
-   Todo lo que se muestra sale del archivo .bim de cada modelo (geometría + datos del IFC); los textos salen de bimreg.js. */
+/* Visor de modelos BIM: controles y panel de datos.
+   Todo lo que muestra sale del archivo .bim de cada modelo (geometría + datos del IFC). La ficha básica, la imagen y el crédito
+   los pone la página (src/js/bim-pagina.js) y existen aunque el visor no pueda iniciar. */
 var $ = function (id) { return document.getElementById(id); };
 var by = {}; REG.models.forEach(function (m) { by[m.slug] = m; });
 var n0 = function (n) { return Number(n).toLocaleString('en-US'); };
 var nf = function (n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
 function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
-var KIND = { inf: 'Modelo de información BIM', mue: 'Plantilla de muestra', dis: 'Modelo de diseño' };
 
 export function initBim(o) {
   o = o || {};
@@ -171,25 +171,20 @@ export function initBim(o) {
 
   /* ---------- carga de un modelo ---------- */
   var loader = $('bxload');
-  function open(slug, opt) {
-    var m = by[slug]; if (!m || !V) return Promise.resolve();
-    opt = opt || {};
-    if (cur === slug && V.ready()) { if (opt.scroll) $('visor').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return Promise.resolve(); }
+  function open(slug) {
+    var m = by[slug]; if (!m || !V) return Promise.resolve(false);
+    if (cur === slug && V.ready()) { return Promise.resolve(true); }
     cur = slug; metBuilt = false;
-    document.querySelectorAll('.bxc').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.slug === slug); });
-    $('bxK').textContent = KIND[m.g]; $('bxT').textContent = m.title + (m.g === 'inf' ? ' · ' + m.proj : ''); $('bxL').textContent = m.lede;
-    $('bxCred').textContent = m.credit; $('bxCred').hidden = !m.credit;
     loader.textContent = 'Cargando ' + m.title; loader.classList.remove('off');
     V.select(null);
-    if (opt.scroll) $('visor').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    return V.load('models/m-' + slug + '.bim', { b64: b64 }).then(function (h) {
-      if (!h || cur !== slug) return;
+    return V.load('/models/m-' + slug + '.bim', { b64: b64 }).then(function (h) {
+      if (!h || cur !== slug) return true;
       H = h; fillModel(m); buildQuality(m); clear($('bxMet')); $('bxMetN').textContent = '';
       var mode = 'sis'; V.setMode(mode); setModeBtn(mode); $('bxEx').value = 0; setExK('lvl');
       V.sec.enable(false); syncSec(V.sec.state()); setTab('mod'); showSel(null);
       $('bxR').setAttribute('aria-pressed', V.isAuto());
-      loader.classList.add('off');
-    }).catch(function (e) { console.error(e); loader.textContent = 'No se pudo cargar el modelo 3D'; loader.classList.remove('off'); });
+      loader.classList.add('off'); return true;
+    }).catch(function (e) { console.warn('modelo no disponible:', e.message); if (cur === slug) cur = null; loader.classList.add('off'); return false; });
   }
   function setModeBtn(m) {
     document.querySelectorAll('#bxModes .bxb').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === m); });
@@ -210,6 +205,5 @@ export function initBim(o) {
   $('bxR').addEventListener('click', function () { var on = !V.isAuto(); V.auto(on); $('bxR').setAttribute('aria-pressed', on); });
   $('bxX').addEventListener('click', function () { V.reset(); });
   wireSec();
-  document.querySelectorAll('.bxc').forEach(function (c) { c.addEventListener('click', function () { open(c.dataset.slug, { scroll: true }); }); });
   return { open: open, V: V, setMode: function (m) { V.setMode(m); setModeBtn(m); } };
 }

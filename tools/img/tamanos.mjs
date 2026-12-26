@@ -1,7 +1,7 @@
 /* Genera los tamaños menores de las fotos y láminas de public/img (foto-640.webp y foto-1200.webp) para que
    cada pantalla descargue solo lo que muestra. El original se conserva: lo usa la vista ampliada.
    Usa el Chrome instalado, sin dependencias nuevas. Después hay que citarlos en el srcset de index.html.
-   Uso: node tools/img/tamanos.mjs            (en otra ruta de Chrome: CHROME=... node tools/img/tamanos.mjs) */
+   Uso: node tools/img/tamanos.mjs [prefijo]         (en otra ruta de Chrome: CHROME=... node tools/img/tamanos.mjs) */
 import { spawn } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const DIR = join(dirname(fileURLToPath(import.meta.url)), "../../public/img");
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const WIDTHS = [640, 1200], QUALITY = 0.82, PORT = 9333, WORTH = 0.75;   // no se guarda si ahorra menos del 25 %
-const names = readdirSync(DIR).filter((f) => /^(ob|pr|sk|co|puck|tq)-.*\.webp$/.test(f) && !/-(640|1200)\.webp$/.test(f));
+const names = readdirSync(DIR).filter((f) => /^(cub|por|ob|pr|sk|co|puck|tq)-.*\.webp$/.test(f) && !/-(640|1200)\.webp$/.test(f)).filter((f) => !process.argv[2] || f.startsWith(process.argv[2]));
 
 const profile = mkdtempSync(join(tmpdir(), "tamanos-"));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, "--no-first-run", "about:blank"], { stdio: "ignore" });

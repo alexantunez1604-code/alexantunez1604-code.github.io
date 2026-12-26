@@ -13,7 +13,7 @@ export default {
   participacion: null,
   creditos: [],
   datos: [],
-  portada: { src: "co-al-4.webp", alt: "Axonometría de la alameda con sus atrios, las zonas de trabajo y la zona de exposición." },
+  portada: { src: "por-alameda.webp", titulo: "Alameda Central UNI", detalle: "Render de la lámina 2.", alt: "Render de la alameda: una plaza de piso rojizo con estudiantes, árboles altos y, al fondo, un pabellón de ladrillo con celosía." },
   relacionados: ["nuevo-pabellon-faua","paisaje-costero-tuquillo","la-huaraca"],
   bloques: [
     { tipo: "laminas", titulo: "Láminas", fotos: [

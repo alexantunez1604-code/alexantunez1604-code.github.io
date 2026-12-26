@@ -25,19 +25,39 @@ export const ANCLAS = {
 };
 
 export const FRENTES = [
-  { titulo: "Modelado y coordinación BIM", disciplina: "BIM", lead: "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha.", demuestra: "Rigor de modelado y coordinación entre especialidades",
-    items: ["Modelado en Revit de proyectos y de lo construido", "Levantamiento 3D de edificaciones existentes", "Metrados que salen del propio modelo", "Detección de incompatibilidades entre especialidades", "Propuesta de soluciones constructivas con los especialistas", "Formación de practicantes y reducción de retrabajos"], nota: "Revit · IFC · Autodesk Construction Cloud" },
-  { titulo: "Supervisión y coordinación de obra", disciplina: "Obra", lead: "He llevado obras con calidad: acabados, avance, contratistas y detalles resueltos en campo.", demuestra: "Obra llevada con calidad: acabados, avance y contratistas",
-    items: ["Calidad de acabados", "Coordinación de partidas", "Control de avance"], nota: "Datos de control y fotografías de obra" },
-  { titulo: "Presupuestos y adicionales", disciplina: "Gestión y presupuestos", lead: "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado.", demuestra: "Sustento de costos, metrados y adicionales",
-    items: ["Informes técnicos de adicionales", "Metrados", "Presupuestos"], nota: "Drywall · acabados · instalaciones sanitarias" },
-  { titulo: "Concursos e investigación", disciplina: "Concursos", lead: "Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el paisaje costero de Tuquillo.", demuestra: "Rigor y método, con mirada propia", items: [], nota: "Paisaje costero de Tuquillo, Huarmey, 2008 a 2023" },
-  { titulo: "Docencia", disciplina: "Docencia", lead: "Cátedra universitaria y curso de Revit: lo que enseñé y lo que aprendí enseñando.", demuestra: "Capacidad de transmitir lo que hago", items: [], nota: "Oasis Studio · FAUA-UNI · ESAN" }
+  { titulo: "Modelado y coordinación BIM", disciplina: "BIM", lead: "He armado y coordinado modelos desde cero, y me he integrado a modelos ya en marcha.",
+    datos: [["Demuestra", "Rigor de modelado y coordinación entre especialidades"], ["Entrega", "Modelos 3D, metrados y expedientes coordinados"], ["Herramientas", "Revit · IFC · Autodesk Construction Cloud"]] },
+  { titulo: "Supervisión y coordinación de obra", disciplina: "Obra", lead: "He llevado obras con calidad: acabados, avance, contratistas y detalles resueltos en campo.",
+    datos: [["Demuestra", "Obra llevada con calidad: acabados, avance y contratistas"], ["Frentes", "Calidad de acabados · coordinación de partidas · control de avance"], ["Evidencia", "Datos de control y fotografías de obra"]] },
+  { titulo: "Presupuestos y adicionales", disciplina: "Gestión y presupuestos", lead: "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado.",
+    datos: [["Demuestra", "Sustento de costos, metrados y adicionales"], ["Frentes", "Drywall · acabados · instalaciones sanitarias"], ["Entrega", "Informes técnicos de adicionales, metrados, presupuestos"]] },
+  { titulo: "Concursos e investigación", disciplina: "Concursos", lead: "Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el paisaje costero de Tuquillo.",
+    datos: [["Demuestra", "Rigor y método, con mirada propia"], ["Formato", "Láminas de concursos · Informe de 42 páginas"]] },
+  { titulo: "Docencia", disciplina: "Docencia", lead: "Cátedra universitaria y curso de Revit: lo que enseñé y lo que aprendí enseñando.",
+    datos: [["Demuestra", "Capacidad de transmitir lo que hago"], ["Rol", "Docente principal · asistente principal de cátedra"], ["Instituciones", "Oasis Studio · FAUA-UNI · ESAN"]] }
+];
+
+export const PRESENTACION = {
+  titulo: "Primero que funcione.",
+  parrafos: ["Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima. Empecé en estudios de arquitectura, modelando y desarrollando planimetría; después pasé a la supervisión de calidad y a la coordinación de obra. Por eso leo un proyecto desde los dos lados: cómo se dibuja y cómo se construye.",
+    "Pienso con la mano antes que con la computadora: dibujo, corrijo y recién entonces paso a Revit."],
+  epigrafe: ["La gracia, más bella aún que la belleza.", "Jean de La Fontaine", "Adonis"]
+};
+
+/* Biblioteca BIM: cómo se trabaja y qué se coordinó */
+export const MODALIDADES = [
+  ["Desde cero","Armé modelos con el detalle que necesita quien construye",["Modelado en Revit de proyectos y de lo construido","Levantamiento 3D de edificaciones existentes","Metrados que salen del propio modelo"]],
+  ["Integrándome a un modelo en marcha","Coordiné con los especialistas sobre lo que ya existía",["Detección de incompatibilidades entre especialidades","Propuesta de soluciones constructivas con los especialistas","Formación de practicantes y reducción de retrabajos"]]
+];
+export const COORDINACION = [
+  ["Modelo central en la nube","Modelado a LOD 350 para el modelo central en Autodesk Construction Cloud, como aporte al as-built.",["Edificio de la Bicameralidad","/proyectos/edificio-bicameralidad/"]],
+  ["Interferencias validadas en campo","Interferencias eléctricas, sanitarias, de HVAC y de pintura, detectadas en el modelo y validadas en obra."],
+  ["As-built de cuatro viviendas","Modelado en Revit de arquitectura, estructuras, sanitarias y eléctricas de las cuatro viviendas de BERMEZ.",["Las Lagunas","/proyectos/las-lagunas/"]]
 ];
 
 export const SERVICIOS = {
   lead: "Un servicio de profesional a profesional, o a estudiante: crítica de proyecto, apoyo en tus modelos y consultas a medida sobre tu proyecto.",
-  items: [["Crítica de proyecto", "Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución."], ["Apoyo en tus modelos", "Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD."], ["Consultas a medida", "Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance."]]
+  items: [["Crítica de proyecto", "Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución."], ["Apoyo en tus modelos", "Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD."], ["Consultas a medida", "Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance."], ["Demuestra", "Criterio de proyecto y capacidad de apoyar a otros"], ["Para quién", "Profesionales y estudiantes de arquitectura"], ["Herramientas", "Revit · AutoCAD · SketchUp"]]
 };
 
 export const PRINCIPIOS = [

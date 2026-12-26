@@ -5,6 +5,7 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | Etapa | Iteración | Commit | Veredicto | Etapa | Matriz ponderada |
 |---|---|---|---|---|---|
 | 1 | 1 | `9ba9ac0` | Rechazada | 6.8 | 6.83 (califica la versión publicada de referencia) |
+| 1 | 2 | `badbd3b` | Rechazada | 8.1 | 6.90 (califica la versión publicada de referencia) |
 
 ## Etapa 1 · Iteración 1
 
@@ -19,3 +20,15 @@ Auditor externo: Codex (ChatGPT), invocado con `codex exec` en modo de solo lect
 | E1-07 | media | Decisiones del propietario y borradores fuera del contrato | Atendida: sección 4 y validador `tools/sitio/datos.mjs` |
 | E1-08 | baja | Navegación móvil recortada, cartel rojo y tarjetas cargadas | Prevista para las etapas 2, 3 y 6 |
 | E1-09 | baja | Panel vacío sin WebGL y cifras que parten de cero | Prevista para las etapas 4 y 5 |
+
+## Etapa 1 · Iteración 2
+
+Codex dio por resueltas E1-04, E1-05 y E1-06. Las demás siguieron abiertas:
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| E1-01 | alta | El comparador buscaba en una bolsa global: un crédito repetido podía perderse en un modelo, y un dato que solo quedara en el JavaScript pasaba. Faltaban textos que escriben los gráficos | Atendida: cada elemento se busca en su página de destino (los modelos, en su tarjeta y en su ficha), el JavaScript no cuenta como publicado, se añadieron 54 textos de interacción y la prueba tiene siete controles negativos, todos detectados |
+| E1-02 | media | 82 pies de ampliación mal contados; se perdía la asociación entre foto y descripción | Atendida: 45 ampliaciones leídas de `data-lb`, con ruta, título, descripción y proyecto |
+| E1-03 | media | Tuquillo y Perfil figuraban como migrados sin estarlo | Atendida: estudio, lectura, presentación, modalidades y coordinación viven en `contenido/`; `docs/auditoria/trazabilidad.md` da el destino de los 944 elementos |
+| E1-07 | media | Los modelos de proyectos no publicados seguían en el catálogo | Atendida: el catálogo sale de los proyectos publicados; páginas, modelos, imágenes exclusivas y registro quedan fuera de la salida. `node tools/sitio/prueba.mjs` lo comprueba con un privado y un borrador |
+| E1-08 y E1-09 | baja | Navegación, cartel y visor sin WebGL | Corresponden a las etapas 2 a 6 |

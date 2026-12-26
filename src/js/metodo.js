@@ -1,0 +1,67 @@
+/* Método: cinco hojas que se apilan sobre una mesa de dibujo al desplazar la página.
+   La fijación es position:sticky, sin interceptar la rueda; aquí solo se calcula la posición de cada hoja. */
+import "../css/metodo.css";
+import "@fontsource/barlow-condensed/latin-500.css";
+import "@fontsource/barlow-condensed/latin-600.css";
+import { $, todos, quieto } from "./comun.js";
+
+const etp = $("etp");
+if (etp) {
+  const TRAMO = 600, AT = [0, 1.45, 2.45, 3.45, 4.6], CAMBIO = [0, 1.1, 2.1, 3.1, 4.1, 5];     // px por etapa; punto de reposo; cambio de etapa activa
+  const marco = etp.firstElementChild, hojas = todos(".pl-st", etp), S = hojas.length, lis = todos("#etNav li", etp), bot = todos("#etNav button", etp), pares = todos(".pl-pairs .pr", etp);
+  const sello = etp.querySelector(".pl-stamp"), mas = $("etMore"), fi = $("etFicha"), xb = $("etClose"), mq = matchMedia("(min-width:720px) and (min-height:480px)");
+  const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  let modo = "", actual = -1, s = 0, meta = 0, cuadro = 0, io = null, relojes = [];
+  etp.style.setProperty("--tramo", S * TRAMO + "px");
+
+  const ficha = (on) => { fi.classList.toggle("open", on); mas.setAttribute("aria-expanded", on); fi.setAttribute("aria-hidden", !on); fi.inert = !on; xb.tabIndex = on ? 0 : -1; };
+  mas.addEventListener("click", () => ficha(!fi.classList.contains("open")));
+  xb.addEventListener("click", () => { ficha(false); mas.focus(); });
+  etp.addEventListener("keydown", (e) => { if (e.key === "Escape" && fi.classList.contains("open")) { ficha(false); mas.focus(); } });
+
+  /* plano y obra: cada par se marca al pasar el cursor y una vez al llegar a la etapa */
+  const marcar = (k) => pares.forEach((p, j) => p.classList.toggle("hl", j === k)), parar = () => { relojes.forEach(clearTimeout); relojes = []; };
+  const recorrer = () => { parar(); if (!quieto) relojes = [[700, 0], [2300, 1], [3900, -1]].map(([t, k]) => setTimeout(marcar, t, k)); };
+  pares.forEach((p, k) => { p.addEventListener("pointerenter", () => { parar(); marcar(k); }); p.addEventListener("pointerleave", () => marcar(-1)); });
+
+  function dibujar(v) {
+    const eo = hojas.map((_, k) => (k ? 1 - (1 - cl((v - (k - 0.25)) / 0.7)) ** 3 : 1));
+    hojas.forEach((h, k) => {
+      if (eo[k] <= 0) { h.style.visibility = "hidden"; return; }
+      const d = eo.slice(k + 1).reduce((a, x) => a + x, 0), en = quieto ? 0 : 1 - eo[k], st = h.style;
+      st.visibility = "visible"; st.opacity = Math.min(1, eo[k] * 3).toFixed(3);
+      st.transform = `translate(calc(${(en * 58).toFixed(2)}% - ${(d * 18).toFixed(1)}px),calc(${(en * 16).toFixed(2)}% - ${(d * 24).toFixed(1)}px)) rotate(${(en * 5.5).toFixed(2)}deg)`;
+      st.setProperty("--en", en.toFixed(3)); st.setProperty("--en2", Math.min(1, en * 1.6).toFixed(3)); st.setProperty("--dim", Math.min(d, 2.2).toFixed(3));
+    });
+    const i = CAMBIO.findIndex((c, k) => v < CAMBIO[k + 1]);
+    const a = i < 0 ? S - 1 : i;
+    if (a !== actual) {
+      actual = a; lis.forEach((l, k) => { l.classList.toggle("on", k === a); l.classList.toggle("ok", k < a); }); bot.forEach((b, k) => b.setAttribute("aria-pressed", k === a));
+      hojas.forEach((h, k) => (h.inert = k !== a));
+      if (fi.classList.contains("open")) ficha(false);
+      if (a === 3) recorrer(); else { parar(); marcar(-1); }
+    }
+    lis.forEach((l, k) => l.style.setProperty("--f", (k < a ? 1 : k > a ? 0 : cl((v - CAMBIO[k]) / (CAMBIO[k + 1] - CAMBIO[k]))).toFixed(3)));
+    sello.classList.toggle("on", v > S - 0.75);
+  }
+  const inicioPx = () => etp.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(marco).top) || 0);
+  const leer = () => { meta = Math.min(S, Math.max(0, ((scrollY - inicioPx()) / (S * TRAMO)) * S)); };
+  /* la hoja sigue a la página con una inercia corta; se detiene sola al alcanzarla */
+  const paso = () => { cuadro = 0; s += (meta - s) * 0.22; if (Math.abs(meta - s) < 0.002) s = meta; dibujar(s); if (s !== meta) cuadro = requestAnimationFrame(paso); };
+  addEventListener("scroll", () => { if (modo !== "pin") return; leer(); if (quieto) { s = AT[CAMBIO.findLastIndex((c) => c <= meta)] ?? AT[S - 1]; dibujar(s); } else if (!cuadro && s !== meta) cuadro = requestAnimationFrame(paso); }, { passive: true });
+
+  bot.forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.i;
+    if (modo === "pin") scrollTo({ top: inicioPx() + AT[i] * TRAMO, behavior: quieto ? "auto" : "smooth" });
+    else hojas[i].scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+  }));
+
+  function decidir() {
+    const m = mq.matches ? "pin" : "flat"; if (m === modo) return; modo = m; actual = -1; parar(); marcar(-1); ficha(false); io?.disconnect();
+    hojas.forEach((h) => { h.style.cssText = ""; h.inert = false; h.classList.remove("in"); }); lis.forEach((l) => l.style.removeProperty("--f"));
+    etp.classList.toggle("pin", m === "pin"); etp.classList.toggle("flat", m === "flat");
+    if (m === "pin") { leer(); s = meta; dibujar(s); }
+    else { io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); hojas.forEach((h) => (quieto ? h.classList.add("in") : io.observe(h))); }
+  }
+  mq.addEventListener("change", decidir); decidir();
+}

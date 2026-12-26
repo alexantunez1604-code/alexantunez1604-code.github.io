@@ -1,0 +1,55 @@
+/* Genera las páginas del sitio como HTML estático a partir de contenido/ y src/plantillas/.
+   Cada ruta existe como carpeta con su index.html: se puede abrir o recargar directamente en GitHub Pages. */
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { leer } from "./datos.mjs";
+const RAIZ = path.resolve(import.meta.dirname, "../..").replace(/\\/g, "/");
+
+const SIMULAR = Object.fromEntries((process.env.SITIO_SIMULAR || "").split(",").filter(Boolean).map((x) => x.split(":")));
+let reservados = { modelos: [], archivos: [] };
+async function paginas() {
+  const dir = `${RAIZ}/src/plantillas`, v = Math.max(...fs.readdirSync(dir).map((f) => fs.statSync(`${dir}/${f}`).mtimeMs));
+  const { rutas } = await import(`${pathToFileURL(`${dir}/rutas.mjs`).href}?v=${v}`);
+  const D = await leer(SIMULAR);
+  reservados = D.reservados;
+  return rutas(D);
+}
+
+export default function sitio() {
+  let mapa, salida;
+  const id = (ruta) => `${RAIZ}/${ruta}`;
+  return {
+    name: "sitio",
+    enforce: "pre",
+    async config() {
+      mapa = await paginas();
+      return { appType: "mpa", build: { rollupOptions: { input: Object.fromEntries(Object.keys(mapa).filter((r) => r.endsWith(".html")).map((r) => [r.replace(/\/?index\.html$|\.html$/, "") || "inicio", id(r)])) } } };
+    },
+    resolveId(s) { const r = s.replace(/\\/g, "/"); if (r.startsWith(RAIZ + "/") && mapa[r.slice(RAIZ.length + 1)] != null) return r; },
+    load(s) { const r = s.replace(/\\/g, "/"); if (r.startsWith(RAIZ + "/") && r.endsWith(".html")) return mapa[r.slice(RAIZ.length + 1)]; },
+    configResolved(c) { salida = path.resolve(c.root, c.build.outDir); },
+    /* el registro BIM que llega al navegador solo contiene los modelos publicados */
+    transform(t, s) {
+      if (!reservados.modelos.length || !s.replace(/\\/g, "/").endsWith("src/bimreg.js")) return;
+      const R = Function(t.replace(/^[\s\S]*?export default/, "return "))(); R.models = R.models.filter((m) => !reservados.modelos.includes(m.slug));
+      return "export default " + JSON.stringify(R);
+    },
+    closeBundle() { for (const f of reservados.archivos) fs.rmSync(path.join(salida, f), { force: true }); },
+    generateBundle() { for (const [r, t] of Object.entries(mapa)) if (!r.endsWith(".html")) this.emitFile({ type: "asset", fileName: r, source: t }); },
+    configureServer(s) {
+      s.watcher.add([`${RAIZ}/contenido`, `${RAIZ}/src/plantillas`]);
+      s.watcher.on("change", (f) => /[\\/](contenido|plantillas)[\\/]/.test(f) && s.ws.send({ type: "full-reload" }));
+      s.middlewares.use(async (q, r, sig) => {
+        const u = decodeURIComponent(q.url.split("?")[0]);
+        if (!/(\/|\.html|sitemap\.xml|robots\.txt)$/.test(u)) return sig();
+        try {
+          const m = await paginas(), k = (u.endsWith("/") ? u + "index.html" : u).slice(1), t = m[k] ?? m["404.html"];
+          r.statusCode = m[k] ? 200 : 404;
+          r.setHeader("content-type", k.endsWith(".xml") ? "application/xml" : k.endsWith(".txt") ? "text/plain" : "text/html; charset=utf-8");
+          r.end(k.endsWith(".xml") || k.endsWith(".txt") ? t : await s.transformIndexHtml(u, t));
+        } catch (e) { sig(e); }
+      });
+    }
+  };
+}

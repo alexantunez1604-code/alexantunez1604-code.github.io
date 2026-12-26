@@ -16,6 +16,17 @@ export default {
   portada: { dibujo: "correlaciones", rotulo: "Correlación con la preferencia", alt: "Gráfico de barras con la correlación de ocho indicadores visuales con la preferencia del paisaje" },
   relacionados: ["alameda-central-uni", "nuevo-pabellon-faua", "casa-violeta"],
   bloques: [
-    { tipo: "correlaciones" }
+    { tipo: "ficha", titulo: "El estudio", nota: "Es el mismo sitio de mi proyecto de titulación.", filas: [
+      ["Pregunta", "La playa de Tuquillo cambió mucho en los últimos años. ¿Cómo afectó esa alteración de los indicadores visuales a lo que prefieren ver los estudiantes (muestra estándar) y los residentes de Huarmey?"],
+      ["Método", "Fotografías de la playa tomadas entre 2008 y 2023, medidas con software de análisis de imagen, y encuestas a 100 estudiantes (muestra estándar) y 20 residentes de Huarmey. Análisis con el coeficiente de correlación de Pearson."],
+      ["Resultado", "Los residentes prefieren más su propio paisaje que la muestra estándar, pero ambos grupos bajaron su preferencia a lo largo de los años."],
+      ["Conclusión", "La preferencia del paisaje de Tuquillo disminuyó mucho entre 2008 y 2023 en todas las zonas, por los cambios en los indicadores visuales evaluados."]
+    ] },
+    /* los ocho coeficientes están en contenido/sitio.mjs (CORRELACIONES) */
+    { tipo: "correlaciones", titulo: "Correlación con la preferencia del paisaje",
+      nota: "Muestra estándar, coeficiente de Pearson (r). «Explica» es r al cuadrado: la parte de la variación de la preferencia que acompaña a cada factor. Toca o pasa el cursor por una fila.",
+      guia: "Cada barra mide cuánto sube o baja la preferencia cuando cambia un indicador visual. A la izquierda, la preferencia baja; a la derecha, sube." },
+    { tipo: "lectura", titulo: "Lectura de conjunto", texto: "Pesa más lo que se construye y se complica que lo natural: los cuatro factores negativos explican entre 30 % y 46 % de la preferencia; el mejor factor positivo, 10 %. Coincide con la conclusión del informe: la preferencia por la playa bajó entre 2008 y 2023 al alterarse sus indicadores visuales. Son correlaciones: muestran asociación, no prueban causa.",
+      enlace: ["Pedir el informe completo", "/contacto/?tema=informe-de-investigacion"] }
   ]
 };

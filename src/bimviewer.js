@@ -71,7 +71,7 @@ export function createBimViewer(opts) {
   controls.enableDamping = true; controls.dampingFactor = .08; controls.maxPolarAngle = Math.PI * 0.495; controls.screenSpacePanning = false;
   controls.autoRotate = !reduce; controls.autoRotateSpeed = .7;
   canvas.style.touchAction = ''; /* lo decide el CSS: en celular un dedo desplaza la página; «Girar con un dedo» y el corte lo reservan para el modelo */
-  scene.add(new THREE.HemisphereLight(0xe1e5e8, 0x1f2428, 1.1));
+  var hemi = new THREE.HemisphereLight(0xe1e5e8, 0x1f2428, 1.1); scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xffffff, 2.0); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = .03;
   scene.add(sun); scene.add(sun.target);
 
@@ -131,6 +131,7 @@ export function createBimViewer(opts) {
     if (mode === 'sis') hex = SYS[H.sys[e[F.sys]]].c;
     else if (mode === 'mat') hex = MG[H.mg[e[F.mg]]].c;
     else if (mode === 'niv') hex = e[F.lvl] === H.lv.length - 1 ? '#6A757D' : lvlColor(e[F.lvl], H.lv.length - 1);
+    else if (mode === 'maq') { var k = H.sys[e[F.sys]]; hex = k === 'ter' ? '#C2BEB2' : k === 'cub' ? '#CFCABD' : k === 'lsa' ? '#DAD6CB' : k === 'car' ? '#B9C0BF' : k === 'uni' ? '#B7B2A6' : '#F1EEE6'; }   /* maqueta: solo para las portadas (tools/bim/portadas.mjs) */
     else if (mode === 'fase') hex = PH[e[F.phase] >= 0 ? H.strs[e[F.phase]] : 'Sin fase'] || PH['Sin fase'];
     else hex = SYS[H.sys[e[F.sys]]].n;
     return _c.set(hex);
@@ -145,6 +146,8 @@ export function createBimViewer(opts) {
       }
       c.geom.attributes.color.needsUpdate = true;
     });
+    var mq = mode === 'maq'; if (groundMesh) groundMesh.material.color.set(mq ? '#C2BEB2' : '#4B585F');
+    hemi.groundColor.set(mq ? '#8C877B' : '#1F2428'); hemi.intensity = mq ? 1.9 : 1.1;
     EDM.opacity = mode === 'nat' ? .5 : .38; need = true;
   }
 

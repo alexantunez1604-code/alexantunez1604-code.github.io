@@ -1,0 +1,64 @@
+/* Portada con el Módulo 3A en 3D. La imagen fija está desde el primer momento; el modelo la reemplaza cuando termina de cargar. */
+import "../css/portada.css";
+import { $, quieto as reduce } from "./comun.js";
+export function portada3d(){
+  var stage=$('h3stage');if(!stage)return;
+  var cv=$('h3cv'),view=$('h3view'),rail=$('xrail'),knob=$('xknob'),fillEl=$('xfill'),lvEl=$('xlv'),barEl=$('xbar'),tip=$('h3tip'),ov=document.querySelector('.hx-ov'),H=null,v=0,lis=[];
+
+  /* sin WebGL, sin aceleración gráfica o con el ahorro de datos activo queda la imagen fija */
+  function off(){stage.classList.add('off');if(barEl)barEl.hidden=true}
+  if(!window.WebGL2RenderingContext||(navigator.connection&&navigator.connection.saveData)){off();return}
+
+  /* barra vertical: arrastrarla hacia arriba abre el modelo */
+  function setV(x,fromUser){
+    x=x<0?0:x>1?1:x;v=x;
+    knob.style.bottom='calc('+(x*100).toFixed(2)+'% - 8px)';fillEl.style.height=(x*100).toFixed(2)+'%';
+    rail.setAttribute('aria-valuenow',Math.round(x*100));
+    barEl.classList.toggle('open',x>.05);ov.classList.toggle('xo',x>.05);
+    if(fromUser)barEl.classList.remove('nudge');
+    if(H)H.setExplode(x);
+  }
+  function fromY(y){var r=rail.getBoundingClientRect();return 1-(y-r.top)/r.height}
+  var drag=false;
+  rail.addEventListener('pointerdown',function(e){drag=true;rail.setPointerCapture(e.pointerId);barEl.classList.add('drag');setV(fromY(e.clientY),true);e.preventDefault()});
+  rail.addEventListener('pointermove',function(e){if(drag)setV(fromY(e.clientY),true)});
+  function endDrag(e){if(!drag)return;drag=false;barEl.classList.remove('drag');try{rail.releasePointerCapture(e.pointerId)}catch(x){}}
+  rail.addEventListener('pointerup',endDrag);rail.addEventListener('pointercancel',endDrag);
+  rail.addEventListener('keydown',function(e){
+    var k=e.key,d=0;
+    if(k==='ArrowUp'||k==='ArrowRight')d=.1;else if(k==='ArrowDown'||k==='ArrowLeft')d=-.1;else if(k==='PageUp')d=.3;else if(k==='PageDown')d=-.3;
+    else if(k==='Home'){setV(0,true);e.preventDefault();return}else if(k==='End'){setV(1,true);e.preventDefault();return}
+    if(d){setV(v+d,true);e.preventDefault()}
+  });
+
+  function start(){
+    import('../hero3d.js').then(function(m){
+      H=m.createHero({stage:view,canvas:cv,reduce:reduce,tip:tip,still:!!import.meta.env.VITE_DEBUG&&/[?&]snap/.test(location.search)});
+      if(import.meta.env.VITE_DEBUG&&/[?&](snap|dbg)/.test(location.search))window.__h3=H;
+      /* niveles en el margen de la barra, de abajo hacia arriba */
+      lvEl.textContent='';
+      H.levels.forEach(function(l,i){
+        var li=document.createElement('li');
+        li.innerHTML='<button type="button"><b>0'+(i+1)+'</b><em>'+l.t+'</em></button><small>'+l.s+'</small>';
+        var b=li.firstChild;
+        b.addEventListener('mouseenter',function(){if(v>.05)H.focus(i)});b.addEventListener('mouseleave',function(){H.focus(null)});
+        b.addEventListener('focus',function(){if(v>.05)H.focus(i)});b.addEventListener('blur',function(){H.focus(null)});
+        b.addEventListener('click',function(){if(v>.05)H.focus(i)});
+        lvEl.appendChild(li);lis[i]=li;
+      });
+      H.on(function(s){
+        if(s.focus!==undefined){lis.forEach(function(li,j){li.classList.toggle('f',s.focus===j);li.classList.toggle('dim',s.focus!==null&&s.focus!==j)});barEl.classList.toggle('foc',s.focus!==null)}
+        if(s.intro==='done'){barEl.classList.add('ready');if(!reduce&&v<.01)barEl.classList.add('nudge')}
+      });
+      return H.load('/models/pumarrinri-modulo.glb');
+    }).then(function(){
+      stage.classList.add('on');H.render();
+      barEl.classList.add('show');
+      H.intro();
+      if(v>0)H.setExplode(v);
+    }).catch(function(e){console.warn('modelo 3D no disponible',e);off()});
+  }
+  /* se carga después de pintar la portada, para que el texto aparezca primero */
+  var go=function(){setTimeout(start,reduce?200:120)};
+  if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});
+}

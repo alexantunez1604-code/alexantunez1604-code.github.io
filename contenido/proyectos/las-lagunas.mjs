@@ -13,7 +13,7 @@ export default {
   participacion: { cargo: "Coordinador de obra", alcance: "Coordinación en obra, metrados para valorizaciones, control de avance y modelado as-built." },
   creditos: [["Empresa", "BERMEZ"]],
   datos: [["4", "viviendas de dos pisos y azotea, cada una con piscina"], ["1,275 m²", "de área construida, suma de las cuatro viviendas"]],
-  portada: { src: "ob-lag-6.webp", alt: "Vaso de piscina de concreto en la azotea, con tuberías en los muros y vista a las viviendas vecinas y a los cerros." },
+  portada: { src: "ob-lag-2.webp", titulo: "Encofrado de techo, casa 3", detalle: "Las Lagunas, La Molina.", alt: "Encofrado de techo de una vivienda, con puntales de madera y varillas de acero en espera sobre un muro de concreto.", encuadre: "50% 45%" },
   relacionados: ["monte-alegre", "tiendas-3a", "casa-nilo"],
   bloques: [
     { tipo: "barras", titulo: "Área construida por vivienda", unidad: "m²", barras: [["Casa 1", 320], ["Casa 2", 345], ["Casa 3", 370], ["Casa 4", 240]], nota: "Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea." },

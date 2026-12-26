@@ -9,13 +9,14 @@ const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas"
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
 const cargar = (f) => import(`${pathToFileURL(f).href}?v=${fs.statSync(f).mtimeMs}`);
 
-export async function leer() {
+/* simular: { slug: "privado" | "borrador" } cambia la publicación en memoria; lo usa tools/sitio/prueba.mjs */
+export async function leer(simular = {}) {
   const sitio = await cargar(path.join(RAIZ, "contenido/sitio.mjs"));
   const dir = path.join(RAIZ, "contenido/proyectos"), todos = [], fallos = [];
   const { default: REG } = await cargar(path.join(RAIZ, "src/bimreg.js"));
   const modelos = Object.fromEntries(REG.models.map((m) => [m.slug, m]));
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".mjs") && !x.startsWith("_"))) {
-    const p = (await cargar(path.join(dir, f))).default, mal = (t) => fallos.push(`${f}: ${t}`);
+    const o = (await cargar(path.join(dir, f))).default, p = simular[o.slug] ? { ...o, publicacion: simular[o.slug] } : o, mal = (t) => fallos.push(`${f}: ${t}`);
     Object.keys(p).forEach((k) => CAMPOS.includes(k) || mal(`campo desconocido «${k}»`));
     OBLIGATORIOS.forEach((k) => p[k] || mal(`falta «${k}»`));
     if (p.slug + ".mjs" !== f) mal("el nombre del archivo debe ser igual al slug");
@@ -29,10 +30,18 @@ export async function leer() {
     (p.bloques || []).flatMap((b) => b.slugs || []).forEach((s) => modelos[s] || mal(`modelo BIM «${s}» inexistente`));
     todos.push(p);
   }
-  const publicos = todos.filter((p) => (p.publicacion || "publicado") === "publicado"), ids = new Set(publicos.map((p) => p.slug));
-  todos.forEach((p) => (p.relacionados || []).forEach((s) => ids.has(s) || fallos.push(`${p.slug}: relacionado «${s}» inexistente o no publicado`)));
+  const publicos = todos.filter((p) => (p.publicacion || "publicado") === "publicado"), ids = new Set(todos.map((p) => p.slug));
+  todos.forEach((p) => (p.relacionados || []).forEach((s) => ids.has(s) || fallos.push(`${p.slug}: relacionado «${s}» inexistente`)));
   if (fallos.length) throw new Error("Contenido con errores:\n - " + fallos.join("\n - "));
   /* del más reciente al más antiguo; los que no tienen fecha confirmada van al final */
   publicos.sort((a, b) => (b.periodo?.fin || 0) - (a.periodo?.fin || 0) || (b.periodo?.inicio || 0) - (a.periodo?.inicio || 0) || a.titulo.localeCompare(b.titulo, "es"));
-  return { ...sitio, proyectos: publicos, modelos, grupos: REG.groups };
+  /* Catálogo público: solo lo que usa algún proyecto publicado. Los modelos e imágenes que solo pertenecen a borradores
+     o privados se devuelven en «reservados», y el generador los retira de la salida. */
+  const visible = new Set(publicos.map((p) => p.slug)), lista = publicos.map((p) => ({ ...p, relacionados: (p.relacionados || []).filter((s) => visible.has(s)) }));
+  const slugs = (l) => new Set(l.flatMap((p) => (p.bloques || []).flatMap((b) => b.slugs || []))), fotos = (l) => new Set(l.flatMap((p) => [p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])]).filter((x) => x?.src).map((x) => x.src));
+  const ocultos = todos.filter((p) => !visible.has(p.slug)), sp = slugs(publicos), fp = fotos(publicos), so = [...slugs(ocultos)].filter((s) => !sp.has(s)), fo = [...fotos(ocultos)].filter((x) => !fp.has(x));
+  Object.keys(modelos).filter((s) => !sp.has(s) && !so.includes(s)).forEach((s) => { throw new Error(`El modelo «${s}» no pertenece a ningún proyecto`); });
+  const variantes = (x) => [x, x.replace(".webp", "-640.webp"), x.replace(".webp", "-1200.webp")];
+  const reservados = { modelos: so, archivos: [...so.flatMap((s) => [`models/m-${s}.bim`, `img/bx-${s}.webp`, ...variantes(`cub-${s}.webp`).map((x) => "img/" + x)]), ...fo.flatMap((x) => variantes(x).map((y) => "img/" + y))] };
+  return { ...sitio, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados };
 }

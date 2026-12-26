@@ -43,3 +43,7 @@ Cada registro vive en `contenido/proyectos/<identificador>.mjs` y se publica en 
 - **Se escribe** en cada registro: título, resumen, participación, créditos, disciplinas, fechas confirmadas, imágenes y relaciones.
 - **Se calcula** con `tools/bim/registry.py` desde cada `.bim`: elementos, tipos, niveles, peso y versión de origen. Queda en `src/bimreg.js`, que no se edita a mano.
 - **Se genera** al compilar: páginas, tarjetas, conteos de filtros, metadatos y `sitemap.xml`.
+
+## Estado de la migración
+
+Migrado y comprobado: los 944 elementos y los 145 activos de la referencia. El destino de cada uno está en `docs/auditoria/trazabilidad.md`; las ausencias aceptadas y su motivo, en `docs/auditoria/excepciones.json`. El estudio de Tuquillo está en su registro (bloques `ficha`, `correlaciones` y `lectura`); la presentación de Perfil, las modalidades y la coordinación BIM, en `contenido/sitio.mjs`.

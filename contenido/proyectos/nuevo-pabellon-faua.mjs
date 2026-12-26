@@ -13,7 +13,7 @@ export default {
   participacion: null,
   creditos: [],
   datos: [],
-  portada: { src: "co-pb-2.webp", alt: "Lámina 2 de «Arquitectura entre patios»: sección renderizada con los cerros al fondo, axonometría del conjunto, sección en rojo y cuatro vistas de los patios.", encuadre: "50% 12%" },
+  portada: { src: "por-pabellon.webp", titulo: "Nuevo Pabellón FAUA", detalle: "Render de la lámina 1.", alt: "Render del pabellón: un volumen alto con lamas verticales y remate rojo en voladizo, junto a un paseo con árboles." },
   relacionados: ["alameda-central-uni","paisaje-costero-tuquillo","casa-violeta"],
   bloques: [
     { tipo: "laminas", titulo: "Láminas", fotos: [

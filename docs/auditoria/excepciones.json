@@ -1,0 +1,239 @@
+{
+ "textos": [
+  {
+   "motivo": "Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo.",
+   "textos": [
+    "BIM Obra Presupuestos Diseño Concursos Docencia Método Quién soy Contacto",
+    "BIM Obra Presupuestos Diseño Concursos Docencia Método Quién soy",
+    "Mi trabajo",
+    "Abrir ventana",
+    "Cerrar ventana",
+    "Abrir modelo",
+    "Repetir",
+    "Ver el proceso",
+    "01 BIM",
+    "02 Obra",
+    "03 Presupuestos",
+    "04 Diseño",
+    "05 Concursos",
+    "06 Docencia",
+    "Hoja 01 / 06",
+    "Ventana 01 de 06",
+    "Hoja 02 / 06",
+    "Ventana 02 de 06",
+    "Hoja 03 / 06",
+    "Ventana 03 de 06",
+    "Hoja 04 / 06",
+    "Ventana 04 de 06",
+    "Hoja 05 / 06",
+    "Ventana 05 de 06",
+    "Hoja 06 / 06",
+    "Ventana 06 de 06",
+    "Hoja 01 / 03",
+    "Obra 01 / 04",
+    "Obra 02 / 04",
+    "Obra 03 / 04",
+    "Obra 04 / 04",
+    "Grupo 1 de 3 · 5 modelos",
+    "Grupo 2 de 3 · 1 modelo",
+    "Grupo 3 de 3 · 4 modelos",
+    "Consultarme sobre esto",
+    "Perfil y recorrido",
+    "Quién soy",
+    "Mi criterio de diseño",
+    "Método",
+    "No se pudo cargar el modelo 3D",
+    "Ventana abierta",
+    "No se pudo cargar el visor 3D"
+   ]
+  },
+  {
+   "motivo": "Instrucciones de uso de una pantalla que ya no existe o que se redactaron de nuevo para la página que la reemplaza.",
+   "textos": [
+    "Seis frentes. Cada uno reúne lo que puedo demostrar, con sus datos y sus pruebas.",
+    "Aquí viven los modelos 3D que puedes recorrer",
+    "Biblioteca de modelos",
+    "Diez modelos de Revit. Elige uno y recórrelo en 3D.",
+    "Elige una obra para ver mi cargo, lo que controlé, sus cifras y lo que exigió.",
+    "Láminas de mi cuaderno: toca una para verla completa.",
+    "Dos propuestas para el campus de la UNI. Toca una lámina para ampliarla.",
+    "Completa el cajetín con el tipo de encargo, la ubicación y el plazo previsto. El mensaje se arma solo: lo abres en tu correo o lo copias.",
+    "Mi forma de pensar, mi recorrido y con qué trabajo.",
+    "de 197 puntos verificados en campo."
+   ]
+  },
+  {
+   "motivo": "Etiqueta de una tabla; el dato que rotulaba sigue publicado y se comprueba por separado.",
+   "textos": [
+    "Enfoque",
+    "Modalidad",
+    "Duración",
+    "Cierre de ciclo",
+    "Periodo",
+    "Puesto",
+    "Criterio pedagógico:"
+   ]
+  }
+ ],
+ "activos": [],
+ "repartidos": [
+  {
+   "texto": "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado. Lo logrado en Fractal, con datos.",
+   "en": "proyectos/edificio-bicameralidad/",
+   "partes": [
+    "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado",
+    "Fractal Construcciones Generales"
+   ]
+  },
+  {
+   "texto": "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado ante el comitente. Aquí está lo que logré en Fractal, con datos.",
+   "en": "proyectos/edificio-bicameralidad/",
+   "partes": [
+    "Gestión y coordinación de proyecto: del hallazgo en campo al adicional sustentado ante el comitente",
+    "Fractal Construcciones Generales"
+   ]
+  },
+  {
+   "texto": "De profesional a profesional o a estudiante: crítica de proyecto, apoyo en modelos y consultas a medida.",
+   "en": "perfil/",
+   "partes": [
+    "de profesional a profesional, o a estudiante",
+    "Crítica de proyecto",
+    "Consultas a medida"
+   ]
+  },
+  {
+   "texto": "Crítica de proyecto · apoyo en modelos · consultas a medida",
+   "en": "perfil/",
+   "partes": [
+    "Crítica de proyecto",
+    "Apoyo en tus modelos",
+    "Consultas a medida"
+   ]
+  },
+  {
+   "texto": "Desde cero · integrándome a un modelo en marcha",
+   "en": "bim/",
+   "partes": [
+    "Desde cero",
+    "Integrándome a un modelo en marcha"
+   ]
+  },
+  {
+   "texto": "Bienestudio 2025",
+   "en": "proyectos/gocta-andes-lodge/",
+   "partes": [
+    "Bienestudio Arquitectura",
+    "2025"
+   ]
+  },
+  {
+   "texto": "Alpes 2 · Las Lagunas · Tiendas 3A · Monte Alegre",
+   "en": "archivo/",
+   "partes": [
+    "Alpes 2",
+    "Las Lagunas",
+    "Tiendas 3A",
+    "Monte Alegre"
+   ]
+  },
+  {
+   "texto": "Edificio multifamiliar de 11 pisos · 2023 a 2024",
+   "en": "proyectos/alpes-2/",
+   "partes": [
+    "Edificio multifamiliar de 11 pisos",
+    "2023 a 2024"
+   ]
+  },
+  {
+   "texto": "Cuatro viviendas en La Molina · 2024 a 2025",
+   "en": "proyectos/las-lagunas/",
+   "partes": [
+    "Cuatro viviendas en La Molina",
+    "2024 a 2025"
+   ]
+  },
+  {
+   "texto": "Tienda para Grupo AJE · feb. a mar. 2026",
+   "en": "proyectos/tiendas-3a/",
+   "partes": [
+    "Tienda para Grupo AJE",
+    "Febrero a marzo de 2026"
+   ]
+  },
+  {
+   "texto": "Enchape de 23 baños, Surco · abr. a may. 2026",
+   "en": "proyectos/monte-alegre/",
+   "partes": [
+    "Enchape de 23 baños",
+    "Surco",
+    "Abril a mayo de 2026"
+   ]
+  },
+  {
+   "texto": "Edificio Monte Alegre, Surco",
+   "en": "proyectos/monte-alegre/",
+   "partes": [
+    "Monte Alegre",
+    "Surco"
+   ]
+  },
+  {
+   "texto": "Edificio de la Bicameralidad (Jr. Abancay)",
+   "en": "proyectos/edificio-bicameralidad/",
+   "partes": [
+    "Edificio de la Bicameralidad",
+    "Jr. Abancay"
+   ]
+  },
+  {
+   "texto": "Alameda Central UNI · Nuevo Pabellón FAUA",
+   "en": "proyectos/alameda-central-uni/",
+   "partes": [
+    "Alameda Central UNI",
+    "Nuevo Pabellón FAUA"
+   ]
+  },
+  {
+   "texto": "Paisaje costero de Tuquillo, Huarmey, 2008 a 2023",
+   "en": "proyectos/paisaje-costero-tuquillo/",
+   "partes": [
+    "Paisaje costero de Tuquillo",
+    "Huarmey",
+    "2008 a 2023"
+   ]
+  },
+  {
+   "texto": "Presentada al concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, categoría Disertación. Es el mismo sitio de mi proyecto de titulación.",
+   "en": "proyectos/paisaje-costero-tuquillo/",
+   "partes": [
+    "Concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, categoría Disertación",
+    "Es el mismo sitio de mi proyecto de titulación."
+   ]
+  },
+  {
+   "texto": "Fui docente principal del curso Revit I en Oasis Studio y asistente principal de cátedra de Augusto Ortiz de Zevallos, en la FAUA-UNI y en ESAN. Aquí está lo que enseñé y cómo lo enseñé.",
+   "en": "proyectos/",
+   "partes": [
+    "Docente principal",
+    "asistente principal de cátedra",
+    "Oasis Studio · FAUA-UNI · ESAN"
+   ]
+  },
+  {
+   "texto": "Curso Revit I · nivel básico a intermedio",
+   "en": "proyectos/revit-i-oasis-studio/",
+   "partes": [
+    "Revit I",
+    "básico a intermedio"
+   ]
+  },
+  {
+   "texto": "de 24: 6 ml de mueblería, 6 puertas y 15 m² de enchape.",
+   "en": "código",
+   "partes": [
+    "6 ml de mueblería, 6 puertas y 15 m² de enchape."
+   ]
+  }
+ ]
+}
