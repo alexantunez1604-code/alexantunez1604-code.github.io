@@ -1,4 +1,8 @@
-import os
+import os,math
+def fina(v,d):
+    """redondeo con d decimales como mínimo y cuatro cifras significativas como mínimo: ninguna medida pequeña se pierde"""
+    if v is None or v==0: return v
+    return round(v,max(d,3-math.floor(math.log10(abs(v)))))
 # Carpeta con los IFC (ver 02_INSUMOS/modelos_ifc/LEEME.txt) y carpeta de trabajo; ambas se pueden cambiar con variables de entorno
 U=os.environ.get("BIM_IFC_DIR", r"C:\Users\alexa\Desktop\Portafolio\3D_para_revisar")
 S=os.environ.get("BIM_WORK_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "_trabajo"))

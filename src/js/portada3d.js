@@ -3,7 +3,7 @@ import "../css/portada.css";
 import { $, quieto as reduce } from "./comun.js";
 export function portada3d(){
   var stage=$('h3stage');if(!stage)return;
-  var cv=$('h3cv'),view=$('h3view'),rail=$('xrail'),knob=$('xknob'),fillEl=$('xfill'),lvEl=$('xlv'),barEl=$('xbar'),tip=$('h3tip'),ov=document.querySelector('.hx-ov'),H=null,v=0,lis=[],usada=false;
+  var cv=$('h3cv'),view=$('h3view'),rail=$('xrail'),knob=$('xknob'),fillEl=$('xfill'),lvEl=$('xlv'),barEl=$('xbar'),tip=$('h3tip'),ov=document.querySelector('.hx-ov'),H=null,v=0,giroB=$('h3giro'),lis=[],usada=false;
 
   /* sin WebGL, sin aceleración gráfica o con el ahorro de datos activo queda la imagen fija */
   function off(){stage.classList.add('off');if(barEl)barEl.hidden=true}
@@ -31,9 +31,23 @@ export function portada3d(){
     if(d){setV(v+d,true);e.preventDefault()}
   });
 
+  /* pausa del giro: la decisión se recuerda. Con movimiento reducido la maqueta empieza quieta y solo gira si se le pide */
+  function quiere(){try{return localStorage.getItem('giro')!=='no'}catch(x){return true}}
+  function rotulo(){giroB.textContent=H.auto()?'Pausar giro':'Girar la maqueta'}
+  giroB.addEventListener('click',function(){H.auto(!H.auto());usada=true;try{localStorage.setItem('giro',H.auto()?'si':'no')}catch(x){}rotulo()});
+  function mandos(){
+    rotulo();giroB.hidden=false;cv.tabIndex=0;cv.setAttribute('role','application');
+    cv.setAttribute('aria-label',cv.getAttribute('aria-label')+' Con teclado, las flechas la giran.');
+  }
+  cv.addEventListener('keydown',function(e){
+    var g={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key];
+    if(g&&H&&!e.ctrlKey&&!e.metaKey&&!e.altKey){H.girar(g[0],g[1]);usada=true;e.preventDefault()}
+  });
+
   function start(){
+    performance.mark('maqueta-pedida');
     import('../hero3d.js').then(function(m){return new Promise(function(r){setTimeout(function(){r(m)},0)})}).then(function(m){
-      H=m.createHero({stage:view,canvas:cv,reduce:reduce,tip:tip,still:!!import.meta.env.VITE_DEBUG&&/[?&]snap/.test(location.search)});
+      H=m.createHero({stage:view,canvas:cv,reduce:reduce,giro:quiere(),tip:tip,still:!!import.meta.env.VITE_DEBUG&&/[?&]snap/.test(location.search)});
       if(import.meta.env.VITE_DEBUG&&/[?&](snap|dbg)/.test(location.search))window.__h3=H;
       /* niveles en el margen de la barra, de abajo hacia arriba */
       lvEl.textContent='';
@@ -51,25 +65,28 @@ export function portada3d(){
       });
       return H.load('/models/pumarrinri-modulo.glb');
     }).then(function(){
-      H.render();stage.classList.add('on');   /* mismo encuadre que la imagen fija: el cambio no se nota */
-      if(v>0)H.setExplode(v);else if(!reduce)setTimeout(muestra,1500);
+      H.render();stage.classList.add('on');mandos();   /* mismo encuadre que la imagen fija: el cambio no se nota */
+      if(v>0)H.setExplode(v);else if(!reduce&&H.auto())setTimeout(muestra,1500);
     }).catch(function(e){console.warn('modelo 3D no disponible',e);off()});
   }
   /* una sola vez, si nadie tocó la barra: el modelo se abre un tercio y se cierra, para mostrar que se puede despiezar */
   function muestra(){
     var t0=performance.now(),D=3600;
     requestAnimationFrame(function paso(t){
-      if(usada)return;var k=(t-t0)/D;if(k>=1){setV(0);return}
+      if(usada||!H.auto())return;var k=(t-t0)/D;if(k>=1){setV(0);return}
       setV(Math.max(0,.36*Math.sin(Math.PI*Math.max(0,k))));requestAnimationFrame(paso);
     });
   }
   view.addEventListener('pointerdown',function(){usada=true});
   /* la imagen fija es la misma vista; el 3D se prepara a la primera señal de interés, y así abrir la página no ocupa el procesador.
-     Con el cursor basta moverlo sobre la portada; con el dedo hay que tocar la maqueta o la barra, para no estorbar a quien solo desplaza */
+     Con el cursor basta moverlo sobre la portada; con el dedo hay que tocar la maqueta, arrastrarla de lado o usar la barra: quien pasa de largo desplazando la página no la carga */
   var pedida=false,pide=function(){if(!pedida){pedida=true;start()}};
   barEl.inert=false;barEl.classList.add('show');
   stage.closest('.hx').addEventListener('pointermove',function(e){if(e.pointerType==='mouse')pide()},{passive:true});
-  view.addEventListener('pointerdown',pide);barEl.addEventListener('pointerdown',pide);
+  var dedo=null;
+  view.addEventListener('pointerdown',function(e){dedo=[e.clientX,e.clientY]});
+  view.addEventListener('pointermove',function(e){if(dedo&&e.pointerType!=='mouse'){var x=Math.abs(e.clientX-dedo[0]);if(x>10&&x>Math.abs(e.clientY-dedo[1]))pide()}});
+  view.addEventListener('pointercancel',function(){dedo=null});view.addEventListener('click',pide);barEl.addEventListener('pointerdown',pide);
   barEl.addEventListener('focusin',function(){usada=true;pide()});
   if(import.meta.env.VITE_DEBUG&&/[?&](snap|dbg)/.test(location.search))pide();
 }

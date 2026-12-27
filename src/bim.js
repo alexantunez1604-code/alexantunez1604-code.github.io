@@ -8,9 +8,10 @@ var $ = function (id) { return document.getElementById(id); };
 var by = {}; REG.models.forEach(function (m) { by[m.slug] = m; });
 var n0 = function (n) { return Number(n).toLocaleString('en-US'); };
 var nf = function (n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
-/* cantidad con los decimales de costumbre, o con más si así redondearía a cero una medida que existe. El archivo guarda hasta max decimales:
-   un cero guardado es una medida positiva menor que ese límite (en los IFC de origen ningún volumen vale cero) */
-var cant = function (v, d, max, u) { if (v > 0) for (; d < max && !+Number(v).toFixed(d); d++); return (+Number(v).toFixed(d) ? nf(v, d) : '< ' + nf(Math.pow(10, -max), max)) + (u ? ' ' + u : ''); };
+/* una sola política para ficha, metrados y materiales: d decimales como mínimo y los que hagan falta para tres cifras significativas.
+   El archivo guarda cuatro (tools/bim/cantidades.py). max limita los decimales de lo que se mide sobre la malla, como la envolvente */
+var DV = 3, DA = 2, DL = 2;
+var cant = function (v, d, u, max) { v = Number(v); max = max || 9; for (; v > 0 && d < max && v * Math.pow(10, d) < 99.5; d++); return (v > 0 && !+v.toFixed(d) ? '< ' + nf(Math.pow(10, -d), d) : nf(v, d)) + (u ? ' ' + u : ''); };
 function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
 
@@ -79,17 +80,17 @@ export function initBim(o) {
     row(dl, 'Fase de creación', str(e[F.phase]));
     row(dl, 'Función', str(e[F.fun]));
     row(dl, 'Código de montaje', str(e[F.cod]));
-    if (e[F.vol] != null) row(dl, 'Volumen', cant(e[F.vol], 3, 4, 'm³'));
-    if (e[F.area] != null) row(dl, 'Área', cant(e[F.area], 2, 3, 'm²'));
-    if (e[F.len] != null) row(dl, 'Longitud', cant(e[F.len], 2, 3, 'm'));
-    row(dl, 'Envolvente', [Math.max(info.dim.x, info.dim.z), Math.min(info.dim.x, info.dim.z), info.dim.y].map(function (v) { return cant(v, 2, 3); }).join(' × ') + ' m');
+    if (e[F.vol] != null) row(dl, 'Volumen', cant(e[F.vol], DV, 'm³'));
+    if (e[F.area] != null) row(dl, 'Área', cant(e[F.area], DA, 'm²'));
+    if (e[F.len] != null) row(dl, 'Longitud', cant(e[F.len], DL, 'm'));
+    row(dl, 'Envolvente', [Math.max(info.dim.x, info.dim.z), Math.min(info.dim.x, info.dim.z), info.dim.y].map(function (v) { return cant(v, 2, '', 3); }).join(' × ') + ' m');
     row(dl, 'ID Revit', str(e[F.tag]));
     box.appendChild(dl);
     /* propiedades del IFC, agrupadas por conjunto */
     var groups = [], map = {}, p0 = e[F.p0], pn = e[F.pn];
     for (var i = p0; i < p0 + pn; i++) {
       var ps = str(H.pr[i * 3]), g = map[ps]; if (!g) { g = map[ps] = { n: ps, r: [] }; groups.push(g); }
-      var pk = str(H.pr[i * 3 + 1]), pv = str(H.pr[i * 3 + 2]); g.r.push([pk, pk === 'Volumen' && pv === '0' && e[F.vol] != null ? cant(0, 3, 4) : pv]);
+      var pk = str(H.pr[i * 3 + 1]), pv = str(H.pr[i * 3 + 2]); g.r.push([pk, pk === 'Volumen' && pv === '0' && e[F.vol] != null ? cant(e[F.vol], DV) : pv]);
     }
     box.appendChild(el('h4', 'bxsub', 'Propiedades del IFC · ' + n0(pn) + (e[F.np] > pn ? ' de ' + n0(e[F.np]) : '')));
     box.appendChild(el('p', 'small bxempty bxen-n', (e[F.np] > pn ? 'Esta versión web muestra ' + n0(pn) + ' de las ' + n0(e[F.np]) + ' propiedades del elemento. ' : '') + 'Los números llevan hasta cuatro decimales: un 0 puede ser un valor menor.'));
@@ -100,7 +101,7 @@ export function initBim(o) {
     });
     if (wide.matches) setTab('fic');
   }
-  $('bxsGo').addEventListener('click', function () { setTab('fic'); var p = document.querySelector('.bxp'); if (p && !wide.matches) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+  $('bxsGo').addEventListener('click', function (ev) { setTab('fic'); if (!ev.detail) { var h = $('bxFic').querySelector('.bxft'); h.tabIndex = -1; h.focus({ preventScroll: wide.matches === false }); } var p = document.querySelector('.bxp'); if (p && !wide.matches) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   $('bxsX').addEventListener('click', function () { V.select(null); });
   var fr = $('bxF'); if (fr) fr.addEventListener('click', function () { var on = fr.getAttribute('aria-pressed') !== 'true'; fr.setAttribute('aria-pressed', on); $('bxs').classList.toggle('free', on); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('bxsel').hidden) V.select(null); });
@@ -166,7 +167,7 @@ export function initBim(o) {
     all.appendChild(ab); lu.appendChild(all);
     /* materiales y fases (solo se ven en esas vistas) */
     var mg = {}, vols = {}; H.el.forEach(function (e) { var k = H.mg[e[F.mg]]; mg[k] = (mg[k] || 0) + 1; if (H.sys[e[F.sys]] !== 'ter' && e[F.vol] != null) vols[k] = (vols[k] || 0) + e[F.vol]; });
-    var mu = clear($('bxMat')); H.mg.forEach(function (k) { if (!mg[k]) return; var li = el('li'), b = el('div', 'bxlt'); var sw = el('i', 'bxsw'); sw.style.background = MG[k].c; b.appendChild(sw); b.appendChild(el('span', 'bxlb', MG[k].l)); b.appendChild(el('span', 'bxct', n0(mg[k]) + (vols[k] != null ? ' · ' + cant(vols[k], 1, 4, 'm³') : ''))); li.appendChild(b); mu.appendChild(li); });
+    var mu = clear($('bxMat')); H.mg.forEach(function (k) { if (!mg[k]) return; var li = el('li'), b = el('div', 'bxlt'); var sw = el('i', 'bxsw'); sw.style.background = MG[k].c; b.appendChild(sw); b.appendChild(el('span', 'bxlb', MG[k].l)); b.appendChild(el('span', 'bxct', n0(mg[k]) + (vols[k] != null ? ' · ' + cant(vols[k], DV, 'm³') : ''))); li.appendChild(b); mu.appendChild(li); });
     var ph = {}; H.el.forEach(function (e) { var k = e[F.phase] >= 0 ? str(e[F.phase]) : 'Sin fase'; ph[k] = (ph[k] || 0) + 1; });
     var pu = clear($('bxPh')), pc = { 'Nueva construcción': '#DDE1E3', 'Existente': '#E3A74B', 'Sin fase': '#4B555C' };
     Object.keys(ph).forEach(function (k) { var li = el('li'), b = el('div', 'bxlt'); var sw = el('i', 'bxsw'); sw.style.background = pc[k] || '#7A858D'; b.appendChild(sw); b.appendChild(el('span', 'bxlb', k)); b.appendChild(el('span', 'bxct', n0(ph[k]))); li.appendChild(b); pu.appendChild(li); });
@@ -192,11 +193,11 @@ export function initBim(o) {
     metBuilt = true; var T = clear($('bxMet')), tot = 0;
     var th = el('thead'), tr = el('tr'); ['Tipo', 'Cant.', 'm³', 'm²', 'ml'].forEach(function (h, i) { tr.appendChild(el('th', i ? 'n' : null, h)); }); th.appendChild(tr); T.appendChild(th);
     var tb = el('tbody'); T.appendChild(tb);
-    /* el cuadro redondea cada suma; lo que ahí queda en cero se vuelve a sumar elemento por elemento, y «·» queda solo para lo que no trae la medida */
-    var hay = {}; H.el.forEach(function (e) { var h = hay[e[F.sys] + '|' + e[F.ft]] || (hay[e[F.sys] + '|' + e[F.ft]] = {}); [F.vol, F.area, F.len].forEach(function (f) { if (e[f] != null) h[f] = (h[f] || 0) + e[f]; }); });
+    /* las sumas vienen hechas con los valores completos del IFC; «·» queda solo para el tipo que no trae la medida */
+    var hay = {}; H.el.forEach(function (e) { var h = hay[e[F.sys] + '|' + e[F.ft]] || (hay[e[F.sys] + '|' + e[F.ft]] = {}); [F.vol, F.area, F.len].forEach(function (f) { if (e[f] != null) h[f] = true; }); });
     var fila = function (r) {
       var t = el('tr'), h = hay[r[0] + '|' + r[1]] || {}; t.appendChild(el('td', 'bxtt', H.strs[r[1]])); t.appendChild(el('td', 'n', n0(r[2])));
-      [[3, F.vol, 2, 4], [4, F.area, 1, 3], [5, F.len, 1, 3]].forEach(function (c) { t.appendChild(el('td', 'n', r[c[0]] > 0 ? cant(r[c[0]], c[2], c[3]) : h[c[1]] != null ? cant(h[c[1]], c[2], c[3]) : '·')); });
+      [[3, F.vol, DV], [4, F.area, DA], [5, F.len, DL]].forEach(function (c) { t.appendChild(el('td', 'n', h[c[1]] ? cant(r[c[0]], c[2]) : '·')); });
       return t;
     };
     H.sys.forEach(function (k, si) {
@@ -214,7 +215,7 @@ export function initBim(o) {
         });
       }
     });
-    $('bxMetN').textContent = 'Cuadro de metrados que sale del propio modelo: cantidad, volumen, área y longitud por tipo, agrupados por sistema. Cantidades tal como salen de Revit en el IFC; «·» indica que el tipo no trae esa medida y «<», que es menor que el último decimal guardado. Total: ' + n0(tot) + ' elementos (terreno aparte).';
+    $('bxMetN').textContent = 'Cuadro de metrados que sale del propio modelo: cantidad, volumen, área y longitud por tipo, agrupados por sistema. Cantidades tal como salen de Revit en el IFC; «·» indica que el tipo no trae esa medida. Total: ' + n0(tot) + ' elementos (terreno aparte).';
   }
 
   /* ---------- carga de un modelo ---------- */

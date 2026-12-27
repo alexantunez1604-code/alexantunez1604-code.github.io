@@ -30,7 +30,7 @@ export function inicio(D) {
     <img class="hx-poster" src="/img/hero-3d.webp" srcset="/img/hero-3d-640.webp 640w, /img/hero-3d-900.webp 900w, /img/hero-3d-1200.webp 1200w, /img/hero-3d.webp 1600w" sizes="(max-width:900px) 92vw, 48vw" width="1600" height="1412" fetchpriority="high" alt="Módulo 3A del ${esc(`${pum.titulo}, ${pum.frases.habitaciones}: ${pum.frases.terreno}`)}, con cubierta a dos aguas y un camino de acceso.">
     <canvas id="h3cv" aria-label="Modelo 3D del Módulo 3A. Se puede girar arrastrando; la barra vertical lo abre en cuatro niveles." role="img"></canvas>
     <div class="hx-tip" id="h3tip" hidden><b></b><span></span></div>
-  </div></figure>
+  </div><button class="hx-giro" id="h3giro" type="button" hidden>Pausar giro</button></figure>
   <div class="hx-ov ancho">
     <div class="hx-id">
       <h1><span class="nm1">Alexander</span> <span class="nm2">Antúnez</span></h1>
@@ -91,7 +91,7 @@ function accesos(p, D) {
   const m = p.bloques.flatMap((b) => b.slugs || []), l = [];
   if (p.bloques.some((b) => b.tipo === "metodo")) l.push([`/proyectos/${p.slug}/#metodo`, "Ver sus cinco etapas"]);
   if (m.length) l.push([`/bim/?modelo=${m[0]}#visor`, `Recorrer en 3D: ${D.modelos[m[0]].title}`]);
-  return si(l.length, () => `<p class="tj-l">${l.map(([u, n]) => `<a class="mas" href="${u}">${esc(n)}</a>`).join("")}</p>`);
+  return si(l.length, () => `<p class="tj-l">${l.map(([u, n]) => `<a class="mas${u.startsWith("/bim/?") ? " con-js" : ""}" href="${u}">${esc(n)}</a>`).join("")}</p>`);
 }
 export function proyectos(D) {
   const dis = cuenta(D, "disciplinas"), sz = "(max-width:900px) 92vw, 62vw";
@@ -178,8 +178,9 @@ export function bim(D) {
   const nom = (m) => esc(m.title + (m.g === "inf" ? " · " + m.proj : "")), peso = (kb) => (kb >= 1000 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB"), m0 = M[0];
   /* la ficha del primer modelo va escrita en la página; bim-pagina.js la cambia al elegir otro */
   const ficha0 = { k: KIND[m0.g], t: nom(m0), l: esc(m0.lede), d: [["Origen", esc(`${m0.app} → ${m0.schema}`)], ["Elementos en el IFC", N(m0.n)], ["En el visor", N(m0.shown)], ["Tipos de elemento", N(m0.types)], ["Niveles", m0.levels], ["Peso del modelo", peso(m0.kb)]] };
-  const li = (m) => `<li><a class="bl" href="/bim/?modelo=${m.slug}#visor" data-slug="${m.slug}" data-k="${KIND[m.g]}" data-t="${nom(m)}" data-l="${esc(m.lede)}" data-c="${esc(m.credit)}" data-o="${esc(`${m.app} → ${m.schema}`)}" data-n="${N(m.n)}" data-s="${N(m.shown)}" data-y="${N(m.types)}" data-v="${m.levels}" data-kb="${m.kb}" data-p="/proyectos/${reg[m.slug].slug}/">
-    <span class="bl-i"><img src="/img/bx-${m.slug}.webp" width="640" height="420" alt="Vista 3D del modelo ${esc(m.title)} (${esc(m.proj)}), coloreado por sistemas${m.g === "dis" ? "" : " constructivos"}." loading="lazy" decoding="async">${img({ src: `cub-${m.slug}.webp`, alt: "" }, { sizes: m.g === "mue" ? "(max-width:900px) 92vw, 62vw" : "(max-width:620px) 92vw, 46vw" })}</span><span class="bl-t"><b>${esc(m.title)}</b><small>${esc(m.proj)}</small><em>${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</em></span></a><noscript><a class="mas" href="/proyectos/${reg[m.slug].slug}/">Ver la ficha del proyecto</a></noscript></li>`;
+  /* cada tarjeta lleva de fábrica a su proyecto; bim-pagina.js la convierte en el acceso al visor cuando ya puede abrirlo */
+  const li = (m) => `<li><a class="bl" href="/proyectos/${reg[m.slug].slug}/" data-slug="${m.slug}" data-k="${KIND[m.g]}" data-t="${nom(m)}" data-l="${esc(m.lede)}" data-c="${esc(m.credit)}" data-o="${esc(`${m.app} → ${m.schema}`)}" data-n="${N(m.n)}" data-s="${N(m.shown)}" data-y="${N(m.types)}" data-v="${m.levels}" data-kb="${m.kb}" data-p="/proyectos/${reg[m.slug].slug}/">
+    <span class="bl-i"><img src="/img/bx-${m.slug}.webp" width="640" height="420" alt="Vista 3D del modelo ${esc(m.title)} (${esc(m.proj)}), coloreado por sistemas${m.g === "dis" ? "" : " constructivos"}." loading="lazy" decoding="async">${img({ src: `cub-${m.slug}.webp`, alt: "" }, { sizes: m.g === "mue" ? "(max-width:900px) 92vw, 62vw" : "(max-width:620px) 92vw, 46vw" })}</span><span class="bl-t"><b>${esc(m.title)}</b><small>${esc(m.proj)}</small><em>${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</em></span></a></li>`;
   return pagina(D, { ruta: "/bim/", titulo: "Biblioteca BIM", actual: "/archivo/", clase: "p-bim", js: "bim-pagina", descripcion: mayus(letras(M.length)) + " modelos de Revit para recorrer en 3D: sistemas, niveles, materiales, fases, fichas de elemento, metrados, calidad del IFC y cortes.", migas: [["Inicio", "/"], ["Archivo", "/archivo/"], ["Biblioteca BIM"]], cuerpo: `
 ${cab("Biblioteca BIM", D.FRENTES[0].lead + " Aquí se pueden recorrer " + letras(M.length) + ", en 3D.", '<a class="mas" href="/archivo/?disciplina=bim">Volver al archivo</a>')}
 ${indice([["#biblioteca", "Modelos", M.length], ["#modalidades", "Modalidades de trabajo"], ...(D.COORDINACION.length ? [["#coord-bim", "Coordinación"]] : [])])}

@@ -189,8 +189,8 @@ def run(m,margin=5.0,budget=150000):
             for pn,k,v in r['props'][:70]: props+= [S_(pn),S_(k),S_(v)]
         pn_=len(props)//3-p0
         table.append([S_(r['tag']),S_(r['cls']),S_(r['ft']),r['lvl'],S_(r['mat']),MG.index(r['mg']),S_(r['phase']),S_(r['fun']),
-                      SYS.index(r['sysid']),None if r['vol'] is None else round(r['vol'],4),None if r['area'] is None else round(r['area'],3),
-                      None if r['len'] is None else round(r['len'],3),S_(r['cod']),p0,pn_,1 if r['guid'] in shown else 0,len(r['props'])])
+                      SYS.index(r['sysid']),None if r['vol'] is None else fina(r['vol'],4),None if r['area'] is None else fina(r['area'],3),
+                      None if r['len'] is None else fina(r['len'],3),S_(r['cod']),p0,pn_,1 if r['guid'] in shown else 0,len(r['props'])])
     cells=[];bufP=[];bufI=[];offP=0;offI=0
     tris=0
     for (si,li),its in buckets.items():
@@ -234,7 +234,7 @@ def run(m,margin=5.0,budget=150000):
         a=agg.setdefault(k,[0,0.0,0.0,0.0,0]);a[0]+=1
         a[1]+=r['vol'] or 0;a[2]+=r['area'] or 0;a[3]+=r['len'] or 0
         a[4]+=1 if r['guid'] in shown else 0
-    sched=[[SYS.index(k[0]),S_(k[1]),a[0],round(a[1],3),round(a[2],2),round(a[3],2),a[4]] for k,a in agg.items()]
+    sched=[[SYS.index(k[0]),S_(k[1]),a[0],fina(a[1],4),fina(a[2],3),fina(a[3],3),a[4]] for k,a in agg.items()]
     sched.sort(key=lambda x:(x[0],-x[2]))
     # encuadre: si el terreno es mucho más grande que la edificación, el visor se centra en la edificación
     fc=None

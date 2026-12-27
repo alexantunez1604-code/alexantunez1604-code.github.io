@@ -336,6 +336,56 @@
    "ruta": "img/bx-pumarrinri-mod3a.webp",
    "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
    "huella": "11527684977eb1310dde7e2fa57a41e6a3e5e8d7"
+  },
+  {
+   "ruta": "models/m-casa-h.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "6f39901db65d3c56061c06bf3d21657064c11499"
+  },
+  {
+   "ruta": "models/m-casa-nilo.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "139aeb86316735699463a7045540775a09151f2d"
+  },
+  {
+   "ruta": "models/m-casa-violeta.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "1e1c4b36ea63baf74093b765dd6c5eb05cd49a46"
+  },
+  {
+   "ruta": "models/m-gocta-1a.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "5b35d1061d2f6ba6a5c835b92f04abc6eaf9daed"
+  },
+  {
+   "ruta": "models/m-gocta-1b.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "f98ee3b4ccdb2530f7f7a586905af7d9bf5a2d65"
+  },
+  {
+   "ruta": "models/m-hotel-tucan.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "67d915df277333d077a64855dde009e1a27f7f89"
+  },
+  {
+   "ruta": "models/m-mastil-2.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "ddb99ef9c90daabea1310c680382e34b84967531"
+  },
+  {
+   "ruta": "models/m-plantilla-jjcc.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "92c37a61f1eb72d6ae0e34e7a7e6f5dcc8cf19a3"
+  },
+  {
+   "ruta": "models/m-pumarrinri-banos.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "a5a5ef28d17d12546cd89e3dbed5823fe8f2c3ea"
+  },
+  {
+   "ruta": "models/m-pumarrinri-mod3a.bim",
+   "motivo": "Auditoría 3/4 (E4-09 y E4-10): las cantidades se volvieron a leer del IFC de origen con tools/bim/cantidades.py, con más cifras y sumas exactas. La geometría, los elementos y las propiedades son los mismos.",
+   "huella": "76361ca2341225733d2ca876aad7b6a7ee39be5a"
   }
  ]
 }

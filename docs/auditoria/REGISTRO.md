@@ -354,3 +354,16 @@ Correcciones, pendientes de verificación externa:
 - **Portada.** La maqueta 3D se prepara por partes. Tarda más en aparecer y frena menos el primer toque.
 
 Las pruebas nuevas de navegador se ejecutaron también sobre el código anterior y fallaron, como debían, salvo la de E7-02, que revisa algo que ya funcionaba.
+
+### Auditoría 3/4 (commit 5a66551): 9.2, rechazada
+Etapas 3 y 5 aprobadas; 4 y 6 rechazadas. Codex da por resueltas las once observaciones de 3/3. Nuevas: E4-09 (alta); E4-10, E4-11, E6-08, E6-09, E6-10 y E6-11 (medias); E6-12 y E7-03 (bajas).
+
+Correcciones, pendientes de verificación externa:
+- **E4-09 y E4-10.** `tools/bim/cantidades.py` vuelve a leer los diez IFC de origen, comprueba que cada valor publicado sea el suyo y guarda en los `.bim` al menos cuatro cifras significativas y las sumas exactas por tipo. La geometría no cambia. Ficha, metrados y materiales usan los mismos decimales, con tres cifras significativas como mínimo.
+- **E4-11.** Cada tarjeta de modelo lleva de fábrica a su proyecto y se convierte en acceso al visor cuando el programa está listo. Los accesos solo 3D de las fichas no aparecen sin JavaScript.
+- **E6-08.** El foco de las imágenes ampliables se dibuja por dentro.
+- **E6-09.** Los niveles y sistemas sin elegir ya no pierden opacidad: contorno vacío y texto tachado en el visor, peso y color en la portada.
+- **E6-10.** Con teclado, el foco acompaña a la vista en la biblioteca, en «Ver ficha» y en el índice vertical de La Huaraca.
+- **E6-11.** La portada tiene «Pausar giro», recuerda la decisión y gira con las flechas.
+- **E6-12.** Desplazar la página con el dedo sobre la maqueta ya no la descarga. Las letras se piden junto con el HTML.
+- **E7-03.** Capturas del visor a 360, 390 y 844×390. Al revisarlas se corrigió lo que mostraban: el modelo quedaba bajo, la etiqueta de selección lo tapaba y la caja de corte se salía del marco.

@@ -31,9 +31,12 @@ async function visor() {
 }
 abrir.addEventListener("click", visor);
 function elegir(slug, abrir3d) { if (slug !== actual) datos(slug); if (abrir3d || cargando) visor(); }
+enlaces.forEach((a) => { a.href = `/bim/?modelo=${a.dataset.slug}#visor`; });
 enlaces.forEach((a) => a.addEventListener("click", (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
   history.pushState(null, "", `?modelo=${a.dataset.slug}`); elegir(a.dataset.slug, true); $("visor").scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
+  /* con teclado, el foco viaja con la vista: Tab sigue por el modelo elegido y no por el catálogo que quedó atrás */
+  if (!e.detail) { $("bxT").tabIndex = -1; $("bxT").focus({ preventScroll: true }); }
 }));
 const pedido = () => { const s = new URLSearchParams(location.search).get("modelo"); return Object.hasOwn(por, s) ? s : null; };
 addEventListener("popstate", () => elegir(pedido() || enlaces[0].dataset.slug, caja.dataset.estado === "3d"));

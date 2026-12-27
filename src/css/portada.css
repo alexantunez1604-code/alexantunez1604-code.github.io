@@ -10,6 +10,9 @@
 #h3cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:grab;touch-action:pan-y}
 #h3cv:active{cursor:grabbing}
 .hx-stage.on #h3cv{opacity:1}
+.hx-giro{position:absolute;right:-192px;bottom:0;z-index:3;min-height:32px;padding:4px 0;border:0;border-bottom:1px solid var(--linea-2);background:none;font-size:var(--fs-m);font-weight:500;color:var(--tinta)}
+.hx-giro:hover{border-color:var(--acento)}
+#h3cv:focus-visible{outline-offset:-3px}
 .hx-ov{position:absolute;inset:0;pointer-events:none}
 .hx-ov :is(a,button,.hx-rail){pointer-events:auto}
 .hx-id{position:absolute;left:var(--mar);bottom:clamp(26px,5vh,52px)}
@@ -44,16 +47,19 @@
 .hx-lv small{font-size:var(--fs-m);line-height:1.35;color:var(--tinta-2);max-height:0;opacity:0;overflow:hidden;transition:opacity .3s,max-height .3s}
 .hx-lv li.f button,.hx-lv li.f button b{color:var(--acento)}
 .hx-lv li.f small{max-height:70px;opacity:1}
-.hx-lv li.dim{opacity:.38}
+.hx-lv li.dim button,.hx-lv li.dim button em{color:var(--tinta-2);font-weight:400}
+.hx-lv li.f button em{text-decoration:underline;text-underline-offset:.3em}
 .hx-tip{position:absolute;left:0;top:0;z-index:5;pointer-events:none;display:grid;gap:3px;max-width:230px;padding:9px 12px 10px;background:rgba(var(--claro-rgb),.9);border:1px solid var(--linea-2);border-left:2px solid var(--acento);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hx-tip[hidden]{display:none}
 .hx-tip b{font-weight:500;font-size:var(--fs-m);color:var(--tinta)}
 .hx-tip span{font-family:var(--sans);font-size:var(--fs-m);letter-spacing:0;text-transform:none;line-height:1.35;color:var(--tinta-2)}
-@media (max-width:1100px){.hx-stage{bottom:100px}}
+@media (max-width:1100px){.hx-stage{bottom:100px}.hx-giro{bottom:-18px}}
+@media (min-width:901px) and (max-width:1100px) and (max-height:680px){.hx-giro{right:-140px;bottom:4px}}
 @media (max-width:900px){
   .hx{height:auto;background:none}
   .hx-stage{position:relative;inset:auto;padding-right:74px;height:clamp(300px,46svh,440px);background:var(--hoja-2)}
   .hx-view{inset:0 74px 0 0}
+  .hx-giro{right:auto;left:var(--mar);bottom:8px;min-height:44px;border:0;text-decoration:underline;text-decoration-color:var(--linea-2);text-underline-offset:.35em}
   .hx-ov{position:static;padding-block:26px 8px}
   .hx-id,.hx-cap{position:static;max-width:none;text-align:left}
   .hx h1{font-size:clamp(56px,17.5vw,104px)}
@@ -63,5 +69,6 @@
   .hx-lv,.hx-lv li{max-width:128px}
   .hx-lv button em{display:none}
   .hx-lv li.f button em{display:inline}
+  .hx-lv li.f button{background:var(--hoja-2);padding-left:6px}
 }
 @media (max-width:400px){.hx-cta .bot{flex:1 1 100%}}

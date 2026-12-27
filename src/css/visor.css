@@ -68,7 +68,8 @@
 .bxli li{display:flex;align-items:stretch}
 .bxlt{flex:1;min-width:0;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 2px;background:none;border:0;border-bottom:1px solid var(--linei);color:var(--claro);text-align:left;font:inherit;font-size:var(--fs-m);cursor:pointer;transition:opacity .25s}
 .bxli.static .bxlt{cursor:default}
-.bxlt[aria-pressed="false"]{opacity:.38}
+.bxlt[aria-pressed="false"] .bxsw{background:none!important;border-color:var(--claro-2)}
+.bxlt[aria-pressed="false"] .bxlb{color:var(--claro-2);text-decoration:line-through;text-decoration-thickness:1px}
 .bxlb small{color:var(--claro-2);font-size:var(--fs-s)}
 .bxsw{display:block;width:12px;height:12px;border:1px solid rgba(var(--blanco-rgb),.28)}
 .bxct{font-weight:500;letter-spacing:var(--ls-1);font-size:var(--fs-b);color:var(--claro-2);white-space:nowrap}
@@ -154,13 +155,15 @@ html:not(.js) #bxAbrir,html:not(.js) #bxPeso{display:none}
   .bxtab{min-height:44px}
 }
 @media (max-width:620px),(max-height:520px) and (orientation:landscape){
-  .bxsel{top:auto;left:12px;right:12px;bottom:52px;width:auto;padding:7px 10px 8px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k a" "t a";align-items:center;gap:0 12px}
+  .bxsel{top:auto;left:12px;right:12px;bottom:66px;width:auto;padding:7px 10px 8px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k a" "t a";align-items:center;gap:0 12px}
   .bxsel b{grid-area:t;display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--fs-l);line-height:1.2;word-break:normal;-webkit-line-clamp:unset}
   .bxsa{grid-area:a;margin:0}
   .bxsel .bxsa .bxb.sm{min-height:34px;padding:4px 9px;font-size:var(--fs-s)}
   .bxsel .tech{grid-area:k;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--fs-xs)}
 }
 @media (max-width:400px){
+  .bxtb td,.bxtb th{padding-inline:3px}
+  .bxtb{font-size:var(--fs-xs)}
   .bxhb .bxb{padding-inline:6px;font-size:var(--fs-s);letter-spacing:var(--ls-1)}
   .bxsel .tech{letter-spacing:var(--ls-1);font-size:var(--fs-xs)}
   .bxsel .bxsa .bxb.sm{padding:4px 7px;font-size:var(--fs-s);letter-spacing:var(--ls-1)}
@@ -172,6 +175,9 @@ html:not(.js) #bxAbrir,html:not(.js) #bxPeso{display:none}
 }
 @media (max-height:520px) and (orientation:landscape){
   .bxs{height:max(230px,calc(100vh - 78px))}
+}
+@media (min-width:640px) and (max-height:520px) and (orientation:landscape){
+  .bxsel{top:12px;bottom:auto;left:auto;width:calc(100% - 330px);max-width:420px}
 }
 /* antes de abrir el 3D: imagen, aviso y botón sobre el mismo espacio */
 .bxp0{position:absolute;inset:0;z-index:6;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--modelo)}

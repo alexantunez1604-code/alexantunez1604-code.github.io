@@ -59,10 +59,10 @@ if (etp) {
   const paso = () => { cuadro = 0; if (modo !== "pin") return; s += (meta - s) * 0.22; if (Math.abs(meta - s) < 0.002) s = meta; dibujar(s); if (s !== meta) cuadro = requestAnimationFrame(paso); };
   addEventListener("scroll", () => { if (modo !== "pin") return; leer(); if (quieto) { s = AT[CAMBIO.findLastIndex((c) => c <= meta)] ?? AT[S - 1]; dibujar(s); } else if (!cuadro && s !== meta) cuadro = requestAnimationFrame(paso); }, { passive: true });
 
-  bot.forEach((b) => b.addEventListener("click", () => {
+  bot.forEach((b) => b.addEventListener("click", (e) => {
     const i = +b.dataset.i;
     if (modo === "pin") scrollTo({ top: inicioPx() + AT[i] * TRAMO, behavior: quieto ? "auto" : "smooth" });
-    else hojas[i].scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" });
+    else { hojas[i].scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }); if (!e.detail) { hojas[i].tabIndex = -1; hojas[i].focus({ preventScroll: true }); } }     // con teclado, el foco va a la hoja
   }));
 
   function decidir() {

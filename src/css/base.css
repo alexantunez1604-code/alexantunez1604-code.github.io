@@ -38,6 +38,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+/* las imágenes que se amplían llevan el foco por dentro: así no lo recorta su marco, y la línea clara lo separa de fotos oscuras o azules */
+[data-lb]:not(button):focus-visible{outline:3px solid var(--acento);outline-offset:-3px}
+[data-lb]:not(img,button):focus-visible::after{content:"";position:absolute;inset:3px;z-index:4;border:2px solid var(--blanco);pointer-events:none}
+html:not(.js) .con-js{display:none}
+html:not(.js) .sin-js-fija{pointer-events:none}
 main:focus{outline:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .saltar{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--tinta);color:var(--claro)}

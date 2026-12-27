@@ -39,6 +39,13 @@ export default function sitio() {
       const R = Function(t.replace(/^[\s\S]*?export default/, "return "))(); R.models = R.models.filter((m) => modelos[m.slug]).map((m) => modelos[m.slug]);
       return "export default " + JSON.stringify(R);
     },
+    /* las letras que todas las páginas usan se piden junto con el HTML (en la portada, también las cursivas del nombre y del lema):
+       así el texto se compone una sola vez y no cambia de letra a la vista */
+    transformIndexHtml: { order: "post", handler(h, c) {
+      if (!c.bundle) return h;
+      const usa = ["cormorant-garamond-latin-500-normal", "barlow-latin-400-normal", "barlow-latin-500-normal", ...(c.path === "/index.html" ? ["cormorant-garamond-latin-300-italic", "cormorant-garamond-latin-500-italic"] : [])];
+      return Object.keys(c.bundle).filter((f) => f.endsWith(".woff2") && usa.some((n) => f.includes(n))).map((f) => ({ tag: "link", attrs: { rel: "preload", href: "/" + f, as: "font", type: "font/woff2", crossorigin: true }, injectTo: "head" }));
+    } },
     closeBundle() { for (const f of reservados.archivos) fs.rmSync(path.join(salida, f), { force: true }); },
     generateBundle() { for (const [r, t] of Object.entries(mapa)) if (!r.endsWith(".html")) this.emitFile({ type: "asset", fileName: r, source: t }); },
     configureServer(s) {

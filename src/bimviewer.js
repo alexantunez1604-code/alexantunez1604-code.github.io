@@ -101,8 +101,10 @@ export function createBimViewer(opts) {
 
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); need = true; if (ready) fit(true);
+    renderer.setSize(w, h, false); camera.aspect = w / h; marco(w, h); need = true; if (ready) fit(true);
   }
+  /* en celular los mandos ocupan más abajo que arriba: la vista sube un poco para que el modelo quede en el espacio libre */
+  function marco(w, h) { if (w <= 620) camera.setViewOffset(w, h, 0, Math.round(h * .07), w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
   /* Encuadre exacto: la distancia y el centro con los que todos los puntos del modelo, terreno y base incluidos, caben en el marco.
      llena: parte del marco que puede ocupar, de 0 a 1 */
   var puntos = [], BASE = 2.5;
@@ -132,7 +134,9 @@ export function createBimViewer(opts) {
       a = Math.max(a, yy - ty * zz); b = Math.min(b, yy + ty * zz); dx = Math.max(dx, ro * Math.abs(Math.sin(v)) / tx - zz);
     } }
     /* subir la mira t mueve los puntos −t·cos(el) en pantalla y +t·sen(el) en profundidad: se busca la t que pide menos distancia */
-    var mejor = { d: Infinity }; for (i = -40; i <= 40; i++) { v = i / 40 * size.y; var d = Math.max((a - v * (c + ty * s)) / ty, (-b + v * (c - ty * s)) / ty, dx - v * s); if (d < mejor.d) mejor = { d: d, t: v }; }
+    var L = [], min = Infinity, mejor = null; for (i = -40; i <= 40; i++) { v = i / 40 * size.y; var A = (a - v * (c + ty * s)) / ty, B = (-b + v * (c - ty * s)) / ty, d = Math.max(A, B, dx - v * s); L.push({ d: d, t: v, q: Math.abs(A - B) }); min = Math.min(min, d); }
+    /* si manda el ancho, varias alturas de mira piden casi la misma distancia: de esas se toma la que deja el modelo centrado de arriba abajo */
+    L.forEach(function (o) { if (o.d <= min * 1.04 && (!mejor || o.q < mejor.q)) mejor = o; });
     var tgt = ctr.clone(); tgt.y += mejor.t;
     return { d: mejor.d, tgt: tgt, pos: lugar(tgt, mejor.d, az, el) };
   }
@@ -461,6 +465,12 @@ export function createBimViewer(opts) {
   }
   function secReset() { secSetAll({ x: [0, 1], y: [0, 1], z: [0, 1] }); }
   var V3 = function (x, y, z) { return new THREE.Vector3(x, y, z); };
+  /* la caja de corte entera y sus flechas caben en el marco: si a esa distancia no entran, la cámara se aleja lo justo */
+  function ir(pos, tgt, ms) {
+    var o = pos.clone().sub(tgt), D = o.length(), f = o.clone().divideScalar(-D), r = new THREE.Vector3().crossVectors(f, camera.up).normalize(), u = new THREE.Vector3().crossVectors(r, f), ty = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * .84, tx = ty * camera.aspect, m = D;
+    for (var i = 0; i < 8; i++) { var p = V3(i & 1 ? sec.max.x : sec.min.x, i & 2 ? sec.max.y : sec.min.y, i & 4 ? sec.max.z : sec.min.z).sub(tgt), z = p.dot(f); m = Math.max(m, Math.abs(p.dot(r)) / tx - z, Math.abs(p.dot(u)) / ty - z); }
+    fly(tgt.clone().addScaledVector(f, -m), tgt, ms);
+  }
   function preset(name) {
     propia = true;
     var longX = size.x >= size.z, d = home.d * 1.05, y0 = 0;
@@ -470,12 +480,12 @@ export function createBimViewer(opts) {
     }
     var y1 = Math.min(1, (y0 + 1.3 - sec.lo.y) / (sec.hi.y - sec.lo.y));
     if (name === 'full') { secReset(); fly(home.pos, home.tgt, 800); return; }
-    if (name === 'planta') { secSetAll({ x: [0, 1], y: [0, y1], z: [0, 1] }); fly(V3(vx, bbox.min.y + d * .98, vz + d * .1), V3(vx, bbox.min.y + .4, vz), 900); return; }
+    if (name === 'planta') { secSetAll({ x: [0, 1], y: [0, y1], z: [0, 1] }); ir(V3(vx, bbox.min.y + d * .98, vz + d * .1), V3(vx, bbox.min.y + .4, vz), 900); return; }
     var lon = longX ? { x: [0, 1], y: [0, 1], z: [0, .5] } : { x: [0, .5], y: [0, 1], z: [0, 1] };
     var tra = longX ? { x: [0, .5], y: [0, 1], z: [0, 1] } : { x: [0, 1], y: [0, 1], z: [0, .5] };
     var tg = V3(vx, ctr.y, vz), dl = d * .92, dt = d * .7;
-    if (name === 'long') { secSetAll(lon); fly(longX ? V3(tg.x + dl * .1, tg.y + dl * .3, tg.z + dl) : V3(tg.x + dl, tg.y + dl * .3, tg.z + dl * .1), tg, 900); return; }
-    if (name === 'trans') { secSetAll(tra); fly(longX ? V3(tg.x + dt, tg.y + dt * .3, tg.z + dt * .1) : V3(tg.x + dt * .1, tg.y + dt * .3, tg.z + dt), tg, 900); }
+    if (name === 'long') { secSetAll(lon); ir(longX ? V3(tg.x + dl * .1, tg.y + dl * .3, tg.z + dl) : V3(tg.x + dl, tg.y + dl * .3, tg.z + dl * .1), tg, 900); return; }
+    if (name === 'trans') { secSetAll(tra); ir(longX ? V3(tg.x + dt, tg.y + dt * .3, tg.z + dt * .1) : V3(tg.x + dt * .1, tg.y + dt * .3, tg.z + dt), tg, 900); }
   }
 
   /* ---------------- puntero ---------------- */
@@ -560,13 +570,13 @@ export function createBimViewer(opts) {
   function snapshot(w, hgt, bg, angle) {
     var pw = stage.clientWidth, ph = stage.clientHeight, pr = renderer.getPixelRatio();
     var keepPos = camera.position.clone(), keepTgt = controls.target.clone(), wasOv = ov.visible; ov.visible = false;
-    renderer.setPixelRatio(1); capU.uPx.value = 1; renderer.setSize(w, hgt, false); camera.aspect = w / hgt; camera.updateProjectionMatrix();
+    renderer.setPixelRatio(1); capU.uPx.value = 1; renderer.setSize(w, hgt, false); camera.aspect = w / hgt; camera.clearViewOffset(); camera.updateProjectionMatrix();
     var a = angle || {}, e = encuadre(a.az != null ? a.az : azimut(), a.el != null ? a.el : .46, a.llena || .9, a.sinBase), sp = shadowPlane && shadowPlane.visible;
     camera.position.copy(e.pos); camera.lookAt(e.tgt); if (groundMesh) groundMesh.visible = !a.sinBase; if (shadowPlane) shadowPlane.visible = false;   /* la sombra fuera de la base quedaría cortada por el marco */
     renderer.setClearColor(bg || 0x14181c, 1); renderer.render(scene, camera);
     var url = canvas.toDataURL('image/webp', .86);
     if (shadowPlane) shadowPlane.visible = sp; if (groundMesh) groundMesh.visible = true; renderer.setClearColor(0x000000, 0); renderer.setPixelRatio(pr); capU.uPx.value = pr; renderer.setSize(pw, ph, false); ov.visible = wasOv;
-    camera.aspect = pw / ph; camera.updateProjectionMatrix(); fit(true); camera.position.copy(keepPos); controls.target.copy(keepTgt); controls.update(); need = true;
+    camera.aspect = pw / ph; marco(pw, ph); fit(true); camera.position.copy(keepPos); controls.target.copy(keepTgt); controls.update(); need = true;
     return url;
   }
 

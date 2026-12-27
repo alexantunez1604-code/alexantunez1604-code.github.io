@@ -108,7 +108,8 @@ export function createHero(opts){
   function load(url,onProgress){
     return new Promise(function(res,rej){
       var turno=function(f){setTimeout(f,0)};
-      function done(g){turno(function(){try{arma(g)}catch(e){rej(e)}})}
+      var marca=function(n){performance.mark('maqueta-'+n)};
+      function done(g){marca('descargada');turno(function(){try{arma(g)}catch(e){rej(e)}})}
       function arma(g){
         var root=g.scene,box=new THREE.Box3();
         ORDER.forEach(function(k){
@@ -179,10 +180,10 @@ export function createHero(opts){
         /* los sombreadores se preparan en segundo plano, sin congelar la página */
         /* cada parte se prepara y se dibuja en su propio turno, con el lienzo aún oculto: así ninguna tarea larga frena el dedo */
         var cola=ORDER.filter(function(k){return groups[k]});cola.forEach(function(k){groups[k].visible=false});
-        turno(function(){parte(0)});
+        marca('geometria');turno(function(){parte(0)});
         function parte(i){
           if(i)groups[cola[i-1]].visible=false;
-          if(i>=cola.length){cola.forEach(function(k){groups[k].visible=true});caliente=true;need=true;res({size:size.clone()});return}
+          if(i>=cola.length){cola.forEach(function(k){groups[k].visible=true});caliente=true;need=true;marca('lista');res({size:size.clone()});return}
           var g=groups[cola[i]];g.visible=true;
           renderer.compileAsync(g,camera,scene).then(function(){turno(function(){renderer.render(scene,camera);turno(function(){parte(i+1)})})}).catch(rej);
         }
@@ -299,7 +300,7 @@ export function createHero(opts){
      mover el cursor sobre el modelo o al regresar a la portada. Si los cuadros salen lentos, baja la
      resolución por pasos y, si no alcanza, deja de girar solo; al quedar quieto se redibuja una vez en alta. */
   var REST=20000;
-  var vis=true,hid=false,last=0,raf=0,autoOK=!reduce,awake=0,slow=false,prev=0,sum=0,cnt=0;
+  var vis=true,hid=false,last=0,raf=0,autoOK=true,giro=!reduce&&opts.giro!==false,awake=0,slow=false,prev=0,sum=0,cnt=0;
   var crisp=true;
   function res(r){renderer.setPixelRatio(r);resize()}
   function wake(){awake=performance.now()}
@@ -320,7 +321,7 @@ export function createHero(opts){
     if(ex.to!==ex.v)need=true;
     if(Math.abs(ex.to-ex.v)>.0008){ex.v+=(ex.to-ex.v)*Math.min(1,.1*(now-last||16)/16);applyExplode();placeCamera(false);closeFocus()}
     else if(ex.v!==ex.to){ex.v=ex.to;applyExplode();placeCamera(false);closeFocus()}
-    controls.autoRotate=autoOK&&!slow&&ex.v<.03&&focusOn===null&&now-awake<REST;
+    controls.autoRotate=giro&&autoOK&&!slow&&ex.v<.03&&focusOn===null&&now-awake<REST;
     if(controls.update()||controls.autoRotate)need=true;
     last=now;
     if(!need){
@@ -335,11 +336,22 @@ export function createHero(opts){
   window.addEventListener('resize',resize);
   var rt=0;
   controls.addEventListener('start',function(){dragging=true;autoOK=false;clearTimeout(rt)});
-  controls.addEventListener('end',function(){dragging=false;ptr.dirty=ptr.in;clearTimeout(rt);if(!reduce)rt=setTimeout(function(){autoOK=true;wake()},3600)});
+  controls.addEventListener('end',function(){dragging=false;ptr.dirty=ptr.in;descansa()});
+  /* tras moverla a mano, el giro espera un momento antes de seguir */
+  function descansa(){autoOK=false;clearTimeout(rt);rt=setTimeout(function(){autoOK=true;wake()},3600)}
+  /* giro con teclado, con los mismos límites que al arrastrar */
+  function girar(a,b){
+    var d=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(d);
+    s.theta+=a;s.phi=Math.min(controls.maxPolarAngle,Math.max(controls.minPolarAngle,s.phi+b));
+    camera.position.copy(controls.target).add(d.setFromSpherical(s));descansa();wake();need=true;
+  }
   resize();raf=requestAnimationFrame(frame);
 
   return {load:load,setExplode:setExplode,focus:focus,levels:LV,on:function(f){listeners.push(f)},
-    value:function(){return ex.to},
+    value:function(){return ex.to},girar:girar,
+    /* giro automático: lo decide quien mira; pedirlo de forma expresa también lo reactiva en un equipo lento */
+    auto:function(x){if(x!==undefined){giro=!!x;autoOK=true;if(giro){slow=false;wake()}need=true}return giro},
+    angulo:function(){return controls.getAzimuthalAngle()},
     snap:function(){placeCamera(true);controls.update();renderer.render(scene,camera);return canvas.toDataURL('image/png')},
     render:function(){if(ready){placeCamera(true);controls.update();renderer.render(scene,camera)}},
     destroy:function(){cancelAnimationFrame(raf);renderer.dispose()}};

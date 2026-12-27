@@ -80,7 +80,7 @@ const salida = await Promise.all(CASOS.map(async ([nombre, casos, detiene]) => {
   const FIJAS = new Set(["Lima", "BIM"]);
   const zonas = (w, p) => {
     const f = w[`proyectos/${p.slug}/index.html`], z = { metadatos: f.match(/<head>[\s\S]*<\/head>/)[0].replace(/<script>[\s\S]*/, ""), ficha: f.match(/<article>[\s\S]*?(?=<aside)/)[0], archivo: w["archivo/index.html"].match(new RegExp(`<li class="ar"(?:(?!</li>)[\\s\\S])*/proyectos/${p.slug}/[\\s\\S]*?</li>`))[0] };
-    for (const x of p.bloques.flatMap((b) => b.slugs || [])) z["modelo " + x] = w["bim/index.html"].match(new RegExp(`<li><a class="bl" href="/bim/\\?modelo=${x}#[\\s\\S]*?</li>`))[0];
+    for (const x of p.bloques.flatMap((b) => b.slugs || [])) z["modelo " + x] = w["bim/index.html"].match(new RegExp(`<li><a class="bl" href="[^"]*" data-slug="${x}"[\\s\\S]*?</li>`))[0];
     for (const [n, r] of [["inicio", "index.html"], ["proyectos", "proyectos/index.html"]]) { const t = [...w[r].matchAll(new RegExp(`<article class="[^"]*">(?:(?!</article>)[\\s\\S])*/proyectos/${p.slug}/[\\s\\S]*?</article>`, "g"))].map((m) => m[0]).join(""); if (t) z["tarjeta en " + n] = t; }
     if (p.slug === "pumarrinri-amazon-lodge") z.portada = w["index.html"].match(/<section class="hero[\s\S]*?<\/section>/)[0]; if (p.slug === "la-huaraca") z["Método del inicio"] = met(w["index.html"]);
     if (p.slug === "las-lagunas") z.coordinación = w["bim/index.html"].match(/<section class="blo" id="coord-bim">[\s\S]*?<\/section>/)[0]; if (p.slug === "paisaje-costero-tuquillo") z["frente de concursos"] = w["proyectos/index.html"].match(/<section class="sec gru" id="concursos-investigacion"[\s\S]*?<section class="sec gru" id="docencia"/)[0];

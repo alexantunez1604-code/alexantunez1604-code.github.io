@@ -10,7 +10,7 @@ export default {
    "shown": 2099,
    "types": 130,
    "levels": 6,
-   "kb": 205,
+   "kb": 206,
    "tris": 171578,
    "app": "Revit 2026",
    "schema": "IFC4"
