@@ -7,7 +7,7 @@ export const foto = (f, sizes) => `<figure class="ft"><button type="button" clas
 const N = (n) => Number(n).toLocaleString("en-US");
 
 export const modelo = (m) => `<article class="mo" data-modelo="${m.slug}"><a class="mo-i" href="/bim/?modelo=${m.slug}#visor" tabindex="-1" aria-hidden="true">${img({ src: `cub-${m.slug}.webp`, alt: "" }, { sizes: "(max-width:700px) 92vw, 44vw" })}</a>
-  <div class="mo-t"><h3>${esc(m.title)}</h3><p>${esc(m.lede)}</p>${si(m.credit, `<p class="mo-c">${esc(m.credit)}</p>`)}<p class="mo-d">${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</p><a class="bot" href="/bim/?modelo=${m.slug}#visor">Recorrer en 3D<span class="vh">: ${esc(m.title)}</span></a></div></article>`;
+  <div class="mo-t"><h3>${esc(m.title)}</h3><p>${esc(m.lede)}</p><div class="mo-r">${si(m.credit, `<p class="mo-c">${esc(m.credit)}</p>`)}<p class="mo-d">${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</p><a class="bot" href="/bim/?modelo=${m.slug}#visor">Recorrer en 3D<span class="vh">: ${esc(m.title)}</span></a></div></div></article>`;
 
 export const figura = (b) => `<div class="fig" data-fig="${b.figura}"${si(b.lecturas, () => ` data-l="${esc(JSON.stringify(b.lecturas))}"`)}><div class="m-fig" tabindex="0" role="group" aria-label="${esc(`${b.cifra}. ${b.rotulo}`)}">
   <div class="big">${esc(b.cifra)}</div><ul class="bkey">${b.leyenda.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>

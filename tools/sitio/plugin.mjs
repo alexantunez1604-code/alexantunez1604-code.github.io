@@ -8,12 +8,14 @@ const RAIZ = path.resolve(import.meta.dirname, "../..").replace(/\\/g, "/");
 
 const SIMULAR = Object.fromEntries((process.env.SITIO_SIMULAR || "").split(",").filter(Boolean).map((x) => x.split(":")));
 let reservados = { modelos: [], archivos: [] }, modelos = {};
+/* ajuste de texto en las páginas ya revisadas: el punto medio no empieza línea, y los ciclos y años no se parten */
+const ajusta = (h) => { const i = h.indexOf("<body"); return i < 0 ? h : h.slice(0, i) + h.slice(i).split(/(<(?:script|textarea|pre|svg)\b[\s\S]*?<\/(?:script|textarea|pre|svg)>|<[^>]+>)/).map((t, k) => (k % 2 ? t : t.replace(/ · /g, "\u00a0· ").replace(/La Huaraca/g, "La\u00a0Huaraca").replace(/\b(20\d\d-\d|as-built)\b/g, '<span class="nw">$1</span>'))).join(""); };
 /* al compilar, las plantillas se importan una vez; en la vista previa las carga Vite, que descarta las que cambian */
 async function paginas(cargar = () => import(pathToFileURL(`${RAIZ}/src/plantillas/rutas.mjs`).href)) {
   const { rutas } = await cargar();
   const D = await leer(SIMULAR);
   reservados = D.reservados; modelos = D.modelos;
-  return D.revisar(rutas(D));
+  return Object.fromEntries(Object.entries(D.revisar(rutas(D))).map(([r, t]) => [r, r.endsWith(".html") ? ajusta(t) : t]));
 }
 
 export default function sitio() {

@@ -95,7 +95,7 @@ const VISIBLE = /\b(?:alt|data-t|data-d|data-l|data-c|data-n|data-x|data-k|aria-
 const ajeno = /<aside class="sec rel"[\s\S]*?<\/aside>|<nav\b[\s\S]*?<\/nav>/g;
 const bolsaDe = (h) => { const s = sinCodigo(h).replace(ajeno, ""); return [clave(s.replace(/<[^>]+>/g, " ")), ...[...s.matchAll(VISIBLE)].map((m) => clave(m[1]))].join("\u0001"); };
 function leerDist(dir) {
-  const html = {}, js = []; const ver = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) ver(p); else if (/\.html$/.test(f)) html[path.relative(dir, p).replace(/\\/g, "/").replace(/index\.html$/, "")] = fs.readFileSync(p, "utf8"); else if (/\.(js|css)$/.test(f)) js.push(fs.readFileSync(p, "utf8")); } }; ver(dir);
+  const html = {}, js = []; const ver = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) ver(p); else if (/\.html$/.test(f)) html[path.relative(dir, p).replace(/\\/g, "/").replace(/index\.html$/, "")] = fs.readFileSync(p, "utf8").replace(/<span class="nw">([^<]*)<\/span>/g, "$1").replace(/\u00a0/g, " "); else if (/\.(js|css)$/.test(f)) js.push(fs.readFileSync(p, "utf8")); } }; ver(dir);
   return { html, js: js.join("\n") };
 }
 function comparar(dir, { html, js, bytes = {} }, silencio) {

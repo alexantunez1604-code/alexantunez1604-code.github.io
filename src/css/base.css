@@ -83,14 +83,16 @@ main:focus{outline:0}
 .pie{background:var(--tinta);color:var(--claro);border-top:1px solid rgba(var(--claro-rgb),.16)}
 .pie-f{display:grid;grid-template-columns:1fr auto auto;gap:var(--e3) var(--e5);align-items:start;padding-block:var(--e4);font-size:var(--fs-b)}
 .pie-n{font:500 21px/1.2 var(--serif)}
+/* fechas y ciclos que no se parten al final de la línea */
+.nw{white-space:nowrap}
 .pie p:not(.pie-n):not(.pie-c){color:var(--claro-2)}
 .pie nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 .pie nav a{padding:4px 0}
 .pie a{text-decoration-color:rgba(var(--claro-rgb),.35)}
 .cie{background:var(--tinta);color:var(--claro)}
-.cie-f{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e3) var(--cal);align-items:end;padding-block:var(--e5)}
+.cie-f{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--e3) var(--cal);align-items:start;padding-block:var(--e5)}
 .cie h2{grid-column:span 8;font-size:var(--fs-h2)}
-.cie-f>div{grid-column:9/-1;display:grid;gap:var(--e3);justify-items:start}
+.cie-f>div{padding-top:calc(var(--fs-h2)*.198 - 8px);grid-column:9/-1;display:grid;gap:var(--e3);justify-items:start}
 .cie p{color:var(--claro-2)}
 .cie .bot{background:var(--claro);border-color:var(--claro);color:var(--tinta)}
 .cie .bot:hover{background:var(--acento);border-color:var(--acento);color:var(--blanco)}
@@ -162,6 +164,7 @@ main:focus{outline:0}
 .dos,.rej2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4) var(--cal)}
 .dos .lead{margin:8px 0 18px;color:var(--tinta-2)}
 
+@media (min-width:901px) and (max-width:1120px){.pie-f{column-gap:var(--e4)}.pie-f>div{white-space:nowrap}}
 @media (max-width:900px){
   :root{--cab:62px}
   .js .men{display:block;min-height:44px;padding:8px 0 8px 16px;background:none;border:0;font-weight:500;font-size:17px}
@@ -174,14 +177,14 @@ main:focus{outline:0}
   .nav{flex-wrap:wrap;gap:0 18px}
   html:not(.js) .cab-f{height:auto;flex-wrap:wrap;padding-block:12px}
   .sel{row-gap:40px}
-  .sel .tj{grid-column:1/-1!important}
+  .sel .tj{grid-column:span 6!important}
   .sel .tj .tj-i{aspect-ratio:4/3!important;height:auto!important}
-  .sel3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  :is(.st>p:not(.st-a),.st-d,.pg-d){padding-top:0}
+  :is(.st>p:not(.st-a),.st-d,.pg-d,.cie-f>div){padding-top:0}
   .blo-a>.blo-t>:is(h2,p),.st:has(>p,>.st-d)>:is(h2,p,.st-d),.pg-f h1,.pg-d,.blo-t,.blo-c,.cie h2,.cie-f>div{grid-column:1/-1}
   .pie-f{grid-template-columns:1fr}
 }
 @media (max-width:620px){
+  .sel .tj{grid-column:1/-1!important}
   .sel3,.dos,.rej2{grid-template-columns:minmax(0,1fr)}
   .dl>div{grid-template-columns:1fr}
   .cap{font-size:var(--fs-m)}

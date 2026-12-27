@@ -306,3 +306,15 @@ Codex da por resueltas D-01, D-03, E2-10 y E2-32. Rechaza la etapa 3 por E3-01 (
 - **E3-08.** Con movimiento reducido las figuras no se animan; la unión y el planero cambian de estado de una vez.
 - **E2-11.** La imagen ampliada tiene botones para acercar y pasar de imagen, flechas, + y −, foco contenido y regreso al origen.
 - **E2-14.** Pruebas de copiado con permiso concedido y denegado. Versiones de 900 px de las fotos y de la portada, y lienzo 3D creado con su tamaño final.
+
+### Revisión propia antes del envío 3/2 (no es una auditoría ni una calificación)
+A pedido del dueño, el envío a Codex se detuvo para revisar antes las 27 páginas en ocho anchos (360 a 1920 px), las seis figuras en movimiento y el visor. Hallado y corregido:
+- **Cierre.** El título de contacto quedaba por debajo de su texto. Prueba en seis páginas y tres anchos.
+- **Fichas.** Los datos de cabecera mezclaban dos letras; el rol largo ocupaba cinco líneas en La Huaraca. Prueba: una sola letra por cabecera.
+- **Bloque Modelo BIM.** Título y descripción a la izquierda; cifras, crédito y acceso a la derecha.
+- **Área construida.** Las barras de Las Lagunas no eran proporcionales a los metros cuadrados. Prueba: misma escala en las cuatro.
+- **Tableta.** Tarjetas de dos en dos, galerías y datos de tres en tres, sin huecos.
+- **Relacionados.** Las maquetas recuperan su marco.
+- **Texto.** Fechas como «2023-2», «as-built» y «La Huaraca» no se parten entre líneas; ninguna línea empieza con «·».
+- **404 y pie.** El pie llega al fondo y no se parte a 1024 px.
+- **La Huaraca.** El sello de entrega se separa de la banda siguiente y las cifras usan el mismo estilo que el resto.

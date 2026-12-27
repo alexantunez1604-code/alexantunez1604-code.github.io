@@ -48,7 +48,7 @@
 .pl-del dl>div{display:grid;grid-template-columns:minmax(84px,30%) minmax(0,1fr);align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--linea)}
 .pl-del dl>div:first-child{border-top:1px solid var(--linea)}
 .pl-del dt{font-size:var(--fs-xs);letter-spacing:var(--ls-3);color:var(--tinta-2)}
-.pl-del dd{margin:0;font:500 clamp(19px,1.7vw,23px)/1.15 var(--serif);color:var(--tinta)}
+.pl-del dd{margin:0;font:500 clamp(19px,1.7vw,23px)/1.15 var(--serif);color:var(--tinta);font-variant-numeric:lining-nums}
 .pl-del .aviso{margin:16px 0 0;max-width:34ch;font-size:var(--fs-m);line-height:1.45;color:var(--tinta-2)}
 .pl-scan{position:absolute;top:30px;bottom:30px;left:0;width:1px;z-index:25;pointer-events:none;opacity:0;background:var(--acento)}
 .pl-scan::before{content:"";position:absolute;left:-5px;width:11px;height:11px;border:1px solid var(--acento);background:var(--hoja);top:-5px}
@@ -114,6 +114,7 @@
 .pl-x::after{content:" ×";letter-spacing:0}
 .pl-x:hover,.pl-x:focus-visible{color:var(--acento)}
 .pl-cj>*{flex:none}
+.p-ficha .etp.flat{padding-bottom:var(--sep)}
 .etp.flat .pl{display:block;height:auto;max-width:780px;margin-inline:auto;border:0;background:none}
 .etp.flat .pl-cj{display:block;overflow:visible;padding:22px 20px;border:1px solid var(--linea)}
 .etp.flat .pl-draw .cr,.etp.flat .pl-scan{display:none}
@@ -191,7 +192,7 @@
 }
 @media (max-height:740px){.etp.pin .pl-cj .where{display:none}}
 @media (min-width:600px){
-  .etp.flat .pl-del{flex-direction:row;align-items:flex-end}
+  .etp.flat .pl-del{flex-direction:row;align-items:flex-start}
   .etp.flat .pl-del .ph{width:330px}
   .etp.flat .pl-del .nt{flex:1 1 0}
 }

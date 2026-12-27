@@ -148,7 +148,7 @@ export function ficha(p, D) {
   if (p.periodo?.etiqueta) cabeza.push(["Fecha", p.periodo.etiqueta]);
   for (const x of [["Lugar", p.lugar], ["Naturaleza", p.naturaleza]]) if (cabeza.length < 3 && x[1]) cabeza.push(x);
   const resto = [["Lugar", p.lugar], ["Disciplinas", p.disciplinas.join(", ")], ["Tipología", p.tipologia], ["Naturaleza", p.naturaleza], ["Estado", p.estado], ["Participación", par.alcance]].filter((x) => x[1] && !cabeza.some((c) => c[0] === x[0]));
-  const dl = (l, c) => { const n = l.filter((x) => c !== "fd-m" || x[0] !== "Participación").length; return `<dl class="${c}" style="--n:${Math.max(3, n)}">${l.map(([a, b]) => `<div${c === "fd-m" && a === "Participación" ? ' class="an"' : b.length > 34 ? ' class="lg"' : ""}><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`; };
+  const dl = (l, c) => { const n = l.filter((x) => c !== "fd-m" || x[0] !== "Participación").length; return `<dl class="${c}${si(c === "fh-a" && l.some((x) => x[1].length > 60), " den")}" style="--n:${Math.max(3, n)}">${l.map(([a, b]) => `<div${c === "fd-m" && a === "Participación" ? ' class="an"' : ""}><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`; };
   return pagina(D, { ruta: `/proyectos/${p.slug}/`, titulo: p.titulo, actual: gru ? "/proyectos/" : "/archivo/", clase: "p-ficha", js: "ficha", descripcion: p.resumen, social: fs.existsSync(new URL(`../../public/img/og-${p.slug}.jpg`, import.meta.url)) ? [`/img/og-${p.slug}.jpg`, p.portada.alt] : null, migas: [["Inicio", "/"], gru ? ["Proyectos", "/proyectos/"] : ["Archivo", "/archivo/"], [p.titulo]], cuerpo: `
 <article>
 <header class="fh"><div class="ancho rej">
