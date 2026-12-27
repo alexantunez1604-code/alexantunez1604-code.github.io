@@ -68,7 +68,7 @@
   .hx-lv small{display:none!important}
   .hx-lv,.hx-lv li{max-width:128px}
   .hx-lv button em{display:none}
-  .hx-lv li.f button em{display:inline}
-  .hx-lv li.f button{background:var(--hoja-2);padding-left:6px}
+  /* el nombre del nivel elegido va al pie de la escena, frente a la pausa: junto al número taparía la maqueta */
+  .hx-lv li.f button em{display:block;position:absolute;right:calc(var(--mar) - 8px);top:calc(100% + 14px);white-space:nowrap;line-height:20px}
 }
 @media (max-width:400px){.hx-cta .bot{flex:1 1 100%}}
