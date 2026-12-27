@@ -378,3 +378,8 @@ De 3/4 quedan resueltas todas salvo E6-10. Pendientes:
 - **E6-14 (baja).** El visor no libera toda la memoria gráfica de las cajas de corte y las selecciones anteriores.
 - **E4-13 (baja).** Al bajar por los metrados desplegados se pierden de vista los encabezados de las columnas.
 - Sin observación propia: en un celular lento, la maqueta de portada tarda unos 1.8 s tras el primer toque.
+
+### Pantallas grandes (después de publicar b5e06b6)
+Alex señaló dos franjas vacías a los costados en una ventana de unos 2030 px. Causa: el contenido tenía un tope de 1440 px. Las auditorías no lo vieron porque las capturas llegaban solo a 1920 px. Ahora el ancho crece hasta 2240 px, y con él los titulares, las fotografías, el visor y la mesa de La Huaraca; hasta 1500 px no cambia.
+
+Consulta puntual a Codex, pedida por Alex y sin calificación: la observación es válida y la propuesta la resuelve. Se aplicaron sus tres ajustes: nombre de portada limitado por la altura de la ventana, texto secundario un punto mayor desde 1800 px y mesa de La Huaraca más alta en pantallas altas. Una prueba nueva recorre seis páginas en cinco tamaños, de 1560 a 2560 px.
