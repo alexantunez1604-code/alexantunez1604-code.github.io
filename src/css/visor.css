@@ -110,6 +110,10 @@
 .bxgh td{padding:12px 4px 5px;border-bottom:1px solid var(--claro-2);font-weight:500;font-size:var(--fs-m)}
 .bxgh td .bxsw{display:inline-block;margin-right:8px;vertical-align:-1px}
 .bxgh td small{margin-left:10px;color:var(--claro-2);font-size:var(--fs-s)}
+.bxmas{padding:4px 0;border:0;background:none;color:var(--claro);font:inherit;font-weight:500;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--claro-2)}
+.bxmas:hover{text-decoration-color:currentColor}
+.bxmas:focus-visible{outline:2px solid var(--claro);outline-offset:2px}
+html:not(.js) #bxAbrir,html:not(.js) #bxPeso{display:none}
 .bxmore td{color:var(--claro-2);font-size:var(--fs-s)}
 .bxbars>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 54px;gap:10px;align-items:center;margin:8px 0;font-size:var(--fs-m);color:var(--claro-2)}
 .bxbars i{display:block;position:relative;height:1px;background:var(--linei)}

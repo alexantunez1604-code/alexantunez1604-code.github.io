@@ -67,7 +67,7 @@ export function createHero(opts){
   var alpha={},fo={},foT={},tint={},tintT={};ORDER.forEach(function(k){alpha[k]=1;fo[k]=1;foT[k]=1;tint[k]=0;tintT[k]=0});
   var focusOn=null,lift=[0,0,0,0];
 
-  var groups={},hb=1,ctr=new THREE.Vector3(),size=new THREE.Vector3(),home={},ready=false;
+  var groups={},hb=1,ctr=new THREE.Vector3(),size=new THREE.Vector3(),home={},ready=false,caliente=false;
   var ex={v:0,to:0};
   var listeners=[],need=true; /* need: hay algo nuevo que dibujar */
   var lvBox=[],lvOff=[0,0,0,0],lvCtr=[0,0,0,0],foot=null,stackTop=0,lowY=0,guides=null,plates=[],pick=[],shadow=null;
@@ -107,7 +107,9 @@ export function createHero(opts){
   /* ---- carga ---- */
   function load(url,onProgress){
     return new Promise(function(res,rej){
-      function done(g){
+      var turno=function(f){setTimeout(f,0)};
+      function done(g){turno(function(){try{arma(g)}catch(e){rej(e)}})}
+      function arma(g){
         var root=g.scene,box=new THREE.Box3();
         ORDER.forEach(function(k){
           var n=root.getObjectByName(k);if(!n)return;
@@ -175,7 +177,15 @@ export function createHero(opts){
         controls.target.set(ctr.x,ctr.y,ctr.z);placeCamera(true);controls.update();
         applyExplode();
         /* los sombreadores se preparan en segundo plano, sin congelar la página */
-        renderer.compileAsync(scene,camera).then(function(){res({size:size.clone()})},rej);
+        /* cada parte se prepara y se dibuja en su propio turno, con el lienzo aún oculto: así ninguna tarea larga frena el dedo */
+        var cola=ORDER.filter(function(k){return groups[k]});cola.forEach(function(k){groups[k].visible=false});
+        turno(function(){parte(0)});
+        function parte(i){
+          if(i)groups[cola[i-1]].visible=false;
+          if(i>=cola.length){cola.forEach(function(k){groups[k].visible=true});caliente=true;need=true;res({size:size.clone()});return}
+          var g=groups[cola[i]];g.visible=true;
+          renderer.compileAsync(g,camera,scene).then(function(){turno(function(){renderer.render(scene,camera);turno(function(){parte(i+1)})})}).catch(rej);
+        }
       }
       function fromB64(){
         return fetch(url+'.txt').then(function(r){if(!r.ok)throw new Error('modelo no disponible');return r.text()}).then(function(t){
@@ -304,7 +314,7 @@ export function createHero(opts){
   }
   function frame(now){
     raf=requestAnimationFrame(frame);
-    if(!ready||!vis||hid)return;
+    if(!caliente||!vis||hid)return;
     if(stepFocus())need=true;
     stepHover(now);
     if(ex.to!==ex.v)need=true;

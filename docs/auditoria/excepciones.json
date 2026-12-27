@@ -92,6 +92,18 @@
     "Haz clic o toca la imagen para ver el detalle",
     "Haz clic o toca la imagen para volver a verla entera"
    ]
+  },
+  {
+   "motivo": "Prometía «todas las propiedades», pero la versión web guarda hasta 70 por elemento. La frase nueva no promete más de lo que hay, y cada ficha dice cuántas muestra (observación E4-06).",
+   "textos": [
+    "Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y todas las propiedades que trae el IFC."
+   ]
+  },
+  {
+   "motivo": "Rótulo provisional del visor. La página trae ya escrita la ficha del primer modelo (observación E4-08).",
+   "textos": [
+    "Elige un modelo"
+   ]
   }
  ],
  "activos": [],

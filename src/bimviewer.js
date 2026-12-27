@@ -97,7 +97,7 @@ export function createBimViewer(opts) {
   var H = null, cells = [], root = new THREE.Group(), shadowPlane = null, groundMesh = null, vx = 0, vz = 0; scene.add(root);
   var mode = 'nat', visSys = {}, visLvl = {}, need = true, visible = true, drag = false, ready = false, home = {}, anim = null;
   var bbox = new THREE.Box3(), size = new THREE.Vector3(), ctr = new THREE.Vector3(), expl = { kind: 'lvl', t: 0 };
-  var selFx = [], loadId = 0, corriente = null, crudo = null, medidas = {}, completo = false, recortado = false;
+  var selFx = [], loadId = 0, corriente = null, crudo = null, medidas = {}, completo = false, recortado = false, dormido = false;
 
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
@@ -274,6 +274,7 @@ export function createBimViewer(opts) {
     H = null; ready = false;
   }
   function load(url, o) {
+    dormido = true;   /* el modelo anterior deja de dibujarse; el visor despierta cuando el nuevo está montado */
     o = o || {}; var my = ++loadId; if (corriente) corriente.abort(); corriente = new AbortController(); var s = { signal: corriente.signal };
     return (o.b64 ? fetch(url + '.txt', s).then(function (r) { if (!r.ok) throw new Error('modelo no disponible'); return r.text(); }).then(function (t) {
       var bin = atob(t.trim()), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u;
@@ -292,7 +293,7 @@ export function createBimViewer(opts) {
   }
   /* sinCorte: el modelo entero, tal como salió de Revit; si no, terreno, losas exteriores y muros llegan hasta el entorno del edificio */
   function monta(u8, sinCorte) {
-        clearModel(); anim = null; dragH = null; completo = sinCorte; recortado = false;
+        clearModel(); dormido = false; anim = null; dragH = null; completo = sinCorte; recortado = false;
         var d = decode(u8); H = d.head; var tris = 0;
         var datos = H.cells.map(function (c) { var q = cellData(H, c, d.P, d.I); q.key = H.sys[c.s]; return q; }); mide(datos); var E = sinCorte ? null : entorno(datos);
         H.cells.forEach(function (c, i) {
@@ -577,7 +578,7 @@ export function createBimViewer(opts) {
   resize();
   (function loop(now) {
     requestAnimationFrame(loop);
-    if (!ready || !visible) return;
+    if (!ready || !visible || dormido) return;
     var moving = controls.autoRotate || drag, an = stepAnim(now || performance.now());
     if (controls.update() || moving || need || an) { if (sec.on) scaleHandles(); renderer.render(scene, camera); need = false; }
   })();

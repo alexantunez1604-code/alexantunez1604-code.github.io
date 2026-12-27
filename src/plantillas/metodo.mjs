@@ -15,7 +15,7 @@ export function metodo(p) {
   const filas = p.bloques.find((b) => b.tipo === "ficha")?.filas || falta("un bloque de ficha");
   const cifra = ([v, r]) => { const [n, ...u] = v.split(" "); return `<p class="fg"><b><span data-c="${n}"${si(n.includes("."), () => ` data-d="${n.split(".")[1].length}"`)}>${n}</span><small>${esc(u.join(" "))}</small></b><span class="u tech">${esc(r)}</span></p>`; };
   const foto = esc(p.portada.pie || "");
-  return `<div class="etp" id="etp"><div class="etp-f">
+  return `<div class="etp flat" id="etp"><div class="etp-f">
     <div class="pl">
       <aside class="pl-cj" aria-label="El encargo">
         <div class="cj-r cj-top">
@@ -32,7 +32,7 @@ export function metodo(p) {
           ${ETAPAS.map(([t, x], i) => `<li data-i="${i}"${si(!i, ' class="on"')}><button type="button" data-i="${i}" aria-pressed="${!i}"><span class="n tech">0${i + 1}</span><span class="t">${t}</span></button><div class="d"><p>${x}</p></div></li>`).join("\n          ")}
         </ol>
         <button type="button" class="cj-r pl-more tech" id="etMore" aria-expanded="false" aria-controls="etFicha"><i aria-hidden="true"></i><span>Datos del encargo</span></button>
-        <div class="pl-fi" id="etFicha" role="region" aria-label="Datos del encargo" aria-hidden="true">
+        <div class="pl-fi" id="etFicha" role="region" aria-label="Datos del encargo">
           <button type="button" class="pl-x tech" id="etClose" tabindex="-1">Cerrar</button>
           <dl>
             ${filas.map(([t, x]) => `<div><dt class="tech">${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join("\n            ")}

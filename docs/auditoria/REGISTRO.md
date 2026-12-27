@@ -335,3 +335,22 @@ Correcciones, pendientes de verificación externa:
 - **E7-01.** `vuelta.mjs` proyecta todos los vértices. La versión anterior tomaba uno de cada tres, aunque este registro decía lo contrario.
 
 Revisión propia antes del envío: un recorrido con Tab por todas las páginas, en 1440 y 390 px, no deja controles invisibles ni sin nombre. Se reforzó la marca de foco de la barra del despiece.
+
+### Auditoría 3/3 (commit 457c164): 9.1, rechazada
+Codex da por resueltas las diez observaciones de 3/2 y mantiene aprobada la etapa 3. Observaciones nuevas: E4-04 (alta); E4-05, E4-06, E5-02, E5-03 y E6-05 (medias); E4-07, E4-08, E6-06, E6-07 y E7-02 (bajas).
+
+Correcciones, pendientes de verificación externa:
+- **E4-04.** Una medida que existe nunca se escribe como cero: se añaden decimales hasta el último que guarda el archivo y, si no alcanza, se escribe «< 0.0001 m³». «·» queda solo para lo que no trae la medida. Los volúmenes guardados como cero son positivos en los IFC de origen (entre 0.00001 y 0.00005 m³).
+- **E4-05.** «+ N tipos más» es un botón que despliega las filas restantes. `integridad.mjs` abre los diez cuadros y comprueba que el desglose dé el total de cada sistema.
+- **E4-06.** La ficha dice cuántas propiedades muestra («70 de 97») y ya no promete todas.
+- **E4-07.** El botón del visor responde al instante; tres instrucciones habían quedado dentro de un comentario.
+- **E4-08.** La página trae escrita la ficha del primer modelo. Sin JavaScript, cada modelo enlaza a su proyecto y el botón 3D no aparece.
+- **E5-02.** La etapa activa sale de la misma progresión que mueve las hojas: cambia cuando la hoja que entra domina la mesa. Una pulsación sobre la hoja que entra no abre la imagen de debajo.
+- **E5-03.** Las cinco hojas llegan en secuencia vertical; la mesa superpuesta aparece cuando su programa está en marcha.
+- **E6-05.** «Datos del encargo» lleva el foco a Cerrar y deja inerte lo que tapa.
+- **E6-06.** En el enchape, las flechas avanzan 1 m² y Re Pág y Av Pág, 100.
+- **E6-07.** El visor deja de dibujar al empezar una descarga y mientras se ve la ficha estática.
+- **E7-02.** La prueba enfoca y abre las imágenes reales de cada hoja tras cada cambio de modalidad.
+- **Portada.** La maqueta 3D se prepara por partes. Tarda más en aparecer y frena menos el primer toque.
+
+Las pruebas nuevas de navegador se ejecutaron también sobre el código anterior y fallaron, como debían, salvo la de E7-02, que revisa algo que ya funcionaba.

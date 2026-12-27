@@ -46,7 +46,7 @@ const V = {
     const cv = crear("canvas"), x = cv.getContext("2d"), linea = crear("i", "scan"), F = 24, C = Math.ceil(TOT / F); let n = TOT; viz.append(cv, linea);
     const dibujar = () => { const W = viz.clientWidth, H = viz.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!W) return; if (cv.width !== Math.round(W * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); } x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); const w = W / C, h = H / F, g = Math.max(0.6, w * 0.16); for (let i = 0; i < TOT; i++) { const c = Math.floor(i / F), r = i % F; x.fillStyle = i < n ? (((c * 7 + r * 13) % 11) < 2 ? "#3A3F40" : "#181B1C") : "#D9D8D2"; x.fillRect(c * w + g / 2, r * h + g / 2, w - g, h - g); } linea.style.left = (n / TOT) * W + "px"; };
     const ver = (m, fija) => { n = m; viz.classList.toggle("hd", m < TOT); dibujar(); vd.textContent = m < TOT || fija ? leer(L.uno, miles(m)) : REPOSO; };
-    seguir(viz, (e) => { const b = viz.getBoundingClientRect(); ver(Math.max(0, Math.min(TOT, Math.round(((e.clientX - b.left) / b.width) * TOT)))); }, () => ver(TOT)); teclas(viz, vd, (k) => ver(k + 1, true), () => ver(TOT), { n: TOT, paso: Math.max(1, Math.round(TOT / 100)), salto: Math.max(1, Math.round(TOT / 10)), ini: Math.round(TOT / 2) - 1 });
+    seguir(viz, (e) => { const b = viz.getBoundingClientRect(); ver(Math.max(0, Math.min(TOT, Math.round(((e.clientX - b.left) / b.width) * TOT)))); }, () => ver(TOT)); teclas(viz, vd, (k) => ver(k + 1, true), () => ver(TOT), { n: TOT, salto: 100, ini: Math.round(TOT / 2) - 1 });
     new ResizeObserver(dibujar).observe(viz); dibujar();
   }
 };

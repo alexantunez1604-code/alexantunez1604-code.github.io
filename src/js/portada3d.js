@@ -32,7 +32,7 @@ export function portada3d(){
   });
 
   function start(){
-    import('../hero3d.js').then(function(m){
+    import('../hero3d.js').then(function(m){return new Promise(function(r){setTimeout(function(){r(m)},0)})}).then(function(m){
       H=m.createHero({stage:view,canvas:cv,reduce:reduce,tip:tip,still:!!import.meta.env.VITE_DEBUG&&/[?&]snap/.test(location.search)});
       if(import.meta.env.VITE_DEBUG&&/[?&](snap|dbg)/.test(location.search))window.__h3=H;
       /* niveles en el margen de la barra, de abajo hacia arriba */

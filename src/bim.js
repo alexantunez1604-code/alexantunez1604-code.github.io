@@ -8,6 +8,9 @@ var $ = function (id) { return document.getElementById(id); };
 var by = {}; REG.models.forEach(function (m) { by[m.slug] = m; });
 var n0 = function (n) { return Number(n).toLocaleString('en-US'); };
 var nf = function (n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+/* cantidad con los decimales de costumbre, o con más si así redondearía a cero una medida que existe. El archivo guarda hasta max decimales:
+   un cero guardado es una medida positiva menor que ese límite (en los IFC de origen ningún volumen vale cero) */
+var cant = function (v, d, max, u) { if (v > 0) for (; d < max && !+Number(v).toFixed(d); d++); return (+Number(v).toFixed(d) ? nf(v, d) : '< ' + nf(Math.pow(10, -max), max)) + (u ? ' ' + u : ''); };
 function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
 
@@ -62,7 +65,7 @@ export function initBim(o) {
   function row(dl, k, v) { if (v == null || v === '') return; dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); }
   function showSel(info) {
     var chip = $('bxsel'); marcaLista(info ? info.ei : null);
-    if (!info) { chip.hidden = true; clear($('bxFic')).appendChild(el('p', 'small bxempty', 'Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y todas las propiedades que trae el IFC.')); return; }
+    if (!info) { chip.hidden = true; clear($('bxFic')).appendChild(el('p', 'small bxempty', 'Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y propiedades del IFC.')); return; }
     var ei = info.ei, e = H.el[ei], ft = str(e[F.ft]) || 'Elemento', lvl = H.lv[e[F.lvl]], sys = SYS[H.sys[e[F.sys]]];
     $('bxsK').textContent = sys.l + ' · ' + (lvl && lvl.z != null ? lvl.n : 'sin nivel');
     $('bxsT').textContent = ft;
@@ -76,19 +79,20 @@ export function initBim(o) {
     row(dl, 'Fase de creación', str(e[F.phase]));
     row(dl, 'Función', str(e[F.fun]));
     row(dl, 'Código de montaje', str(e[F.cod]));
-    if (e[F.vol] != null) row(dl, 'Volumen', nf(e[F.vol], 3) + ' m³');
-    if (e[F.area] != null) row(dl, 'Área', nf(e[F.area], 2) + ' m²');
-    if (e[F.len] != null) row(dl, 'Longitud', nf(e[F.len], 2) + ' m');
-    row(dl, 'Envolvente', nf(Math.max(info.dim.x, info.dim.z), 2) + ' × ' + nf(Math.min(info.dim.x, info.dim.z), 2) + ' × ' + nf(info.dim.y, 2) + ' m');
+    if (e[F.vol] != null) row(dl, 'Volumen', cant(e[F.vol], 3, 4, 'm³'));
+    if (e[F.area] != null) row(dl, 'Área', cant(e[F.area], 2, 3, 'm²'));
+    if (e[F.len] != null) row(dl, 'Longitud', cant(e[F.len], 2, 3, 'm'));
+    row(dl, 'Envolvente', [Math.max(info.dim.x, info.dim.z), Math.min(info.dim.x, info.dim.z), info.dim.y].map(function (v) { return cant(v, 2, 3); }).join(' × ') + ' m');
     row(dl, 'ID Revit', str(e[F.tag]));
     box.appendChild(dl);
     /* propiedades del IFC, agrupadas por conjunto */
     var groups = [], map = {}, p0 = e[F.p0], pn = e[F.pn];
     for (var i = p0; i < p0 + pn; i++) {
       var ps = str(H.pr[i * 3]), g = map[ps]; if (!g) { g = map[ps] = { n: ps, r: [] }; groups.push(g); }
-      g.r.push([str(H.pr[i * 3 + 1]), str(H.pr[i * 3 + 2])]);
+      var pk = str(H.pr[i * 3 + 1]), pv = str(H.pr[i * 3 + 2]); g.r.push([pk, pk === 'Volumen' && pv === '0' && e[F.vol] != null ? cant(0, 3, 4) : pv]);
     }
-    box.appendChild(el('h4', 'bxsub', 'Propiedades del IFC · ' + pn));
+    box.appendChild(el('h4', 'bxsub', 'Propiedades del IFC · ' + n0(pn) + (e[F.np] > pn ? ' de ' + n0(e[F.np]) : '')));
+    box.appendChild(el('p', 'small bxempty bxen-n', (e[F.np] > pn ? 'Esta versión web muestra ' + n0(pn) + ' de las ' + n0(e[F.np]) + ' propiedades del elemento. ' : '') + 'Los números llevan hasta cuatro decimales: un 0 puede ser un valor menor.'));
     groups.forEach(function (g, gi) {
       var d = el('details', 'bxps'); if (gi < 2) d.open = true;
       var s = el('summary'); s.appendChild(el('span', null, g.n)); s.appendChild(el('i', null, String(g.r.length))); d.appendChild(s);
@@ -161,8 +165,8 @@ export function initBim(o) {
     ab.addEventListener('click', function () { V.onlyLevel(null); lu.querySelectorAll('.bxlt').forEach(function (b) { b.setAttribute('aria-pressed', true); }); });
     all.appendChild(ab); lu.appendChild(all);
     /* materiales y fases (solo se ven en esas vistas) */
-    var mg = {}, vols = {}; H.el.forEach(function (e) { var k = H.mg[e[F.mg]]; mg[k] = (mg[k] || 0) + 1; if (H.sys[e[F.sys]] !== 'ter' && e[F.vol]) vols[k] = (vols[k] || 0) + e[F.vol]; });
-    var mu = clear($('bxMat')); H.mg.forEach(function (k) { if (!mg[k]) return; var li = el('li'), b = el('div', 'bxlt'); var sw = el('i', 'bxsw'); sw.style.background = MG[k].c; b.appendChild(sw); b.appendChild(el('span', 'bxlb', MG[k].l)); b.appendChild(el('span', 'bxct', n0(mg[k]) + (vols[k] ? ' · ' + nf(vols[k], 1) + ' m³' : ''))); li.appendChild(b); mu.appendChild(li); });
+    var mg = {}, vols = {}; H.el.forEach(function (e) { var k = H.mg[e[F.mg]]; mg[k] = (mg[k] || 0) + 1; if (H.sys[e[F.sys]] !== 'ter' && e[F.vol] != null) vols[k] = (vols[k] || 0) + e[F.vol]; });
+    var mu = clear($('bxMat')); H.mg.forEach(function (k) { if (!mg[k]) return; var li = el('li'), b = el('div', 'bxlt'); var sw = el('i', 'bxsw'); sw.style.background = MG[k].c; b.appendChild(sw); b.appendChild(el('span', 'bxlb', MG[k].l)); b.appendChild(el('span', 'bxct', n0(mg[k]) + (vols[k] != null ? ' · ' + cant(vols[k], 1, 4, 'm³') : ''))); li.appendChild(b); mu.appendChild(li); });
     var ph = {}; H.el.forEach(function (e) { var k = e[F.phase] >= 0 ? str(e[F.phase]) : 'Sin fase'; ph[k] = (ph[k] || 0) + 1; });
     var pu = clear($('bxPh')), pc = { 'Nueva construcción': '#DDE1E3', 'Existente': '#E3A74B', 'Sin fase': '#4B555C' };
     Object.keys(ph).forEach(function (k) { var li = el('li'), b = el('div', 'bxlt'); var sw = el('i', 'bxsw'); sw.style.background = pc[k] || '#7A858D'; b.appendChild(sw); b.appendChild(el('span', 'bxlb', k)); b.appendChild(el('span', 'bxct', n0(ph[k]))); li.appendChild(b); pu.appendChild(li); });
@@ -188,18 +192,29 @@ export function initBim(o) {
     metBuilt = true; var T = clear($('bxMet')), tot = 0;
     var th = el('thead'), tr = el('tr'); ['Tipo', 'Cant.', 'm³', 'm²', 'ml'].forEach(function (h, i) { tr.appendChild(el('th', i ? 'n' : null, h)); }); th.appendChild(tr); T.appendChild(th);
     var tb = el('tbody'); T.appendChild(tb);
-    var cell = function (v, d) { return v > 0 ? nf(v, d) : '·'; };
+    /* el cuadro redondea cada suma; lo que ahí queda en cero se vuelve a sumar elemento por elemento, y «·» queda solo para lo que no trae la medida */
+    var hay = {}; H.el.forEach(function (e) { var h = hay[e[F.sys] + '|' + e[F.ft]] || (hay[e[F.sys] + '|' + e[F.ft]] = {}); [F.vol, F.area, F.len].forEach(function (f) { if (e[f] != null) h[f] = (h[f] || 0) + e[f]; }); });
+    var fila = function (r) {
+      var t = el('tr'), h = hay[r[0] + '|' + r[1]] || {}; t.appendChild(el('td', 'bxtt', H.strs[r[1]])); t.appendChild(el('td', 'n', n0(r[2])));
+      [[3, F.vol, 2, 4], [4, F.area, 1, 3], [5, F.len, 1, 3]].forEach(function (c) { t.appendChild(el('td', 'n', r[c[0]] > 0 ? cant(r[c[0]], c[2], c[3]) : h[c[1]] != null ? cant(h[c[1]], c[2], c[3]) : '·')); });
+      return t;
+    };
     H.sys.forEach(function (k, si) {
       if (k === 'ter') return;
       var rows = H.sched.filter(function (r) { return r[0] === si; }); if (!rows.length) return;
       var sw = el('tr', 'bxgh'), td = el('td'); td.colSpan = 5; td.appendChild(el('i', 'bxsw')).style.background = SYS[k].c; td.appendChild(el('span', null, SYS[k].l)); td.appendChild(el('small', null, n0(rows.reduce(function (a, r) { return a + r[2]; }, 0)) + ' elementos')); sw.appendChild(td); tb.appendChild(sw);
       rows.forEach(function (r, i) { tot += r[2]; });
-      rows.slice(0, 10).forEach(function (r) {
-        var t = el('tr'); t.appendChild(el('td', 'bxtt', H.strs[r[1]])); t.appendChild(el('td', 'n', n0(r[2]))); t.appendChild(el('td', 'n', cell(r[3], 2))); t.appendChild(el('td', 'n', cell(r[4], 1))); t.appendChild(el('td', 'n', cell(r[5], 1))); tb.appendChild(t);
-      });
-      if (rows.length > 10) { var more = el('tr', 'bxmore'), c = el('td'); c.colSpan = 5; c.textContent = '+ ' + (rows.length - 10) + ' tipos más, con ' + n0(rows.slice(10).reduce(function (a, r) { return a + r[2]; }, 0)) + ' elementos'; more.appendChild(c); tb.appendChild(more); }
+      rows.slice(0, 10).forEach(function (r) { tb.appendChild(fila(r)); });
+      if (rows.length > 10) {
+        var resto = rows.slice(10), otras = null, more = el('tr', 'bxmore'), c = el('td'), b = el('button', 'bxmas'), di = '+ ' + resto.length + (resto.length === 1 ? ' tipo más, con ' : ' tipos más, con ') + n0(resto.reduce(function (a, r) { return a + r[2]; }, 0)) + ' elementos';
+        c.colSpan = 5; b.type = 'button'; b.textContent = di; b.setAttribute('aria-expanded', false); c.appendChild(b); more.appendChild(c); tb.appendChild(more);
+        b.addEventListener('click', function () {
+          var ver = b.getAttribute('aria-expanded') !== 'true'; if (!otras) otras = resto.map(function (r) { return tb.insertBefore(fila(r), more); });
+          otras.forEach(function (t) { t.hidden = !ver; }); b.setAttribute('aria-expanded', ver); b.textContent = ver ? 'Mostrar solo los diez primeros' : di;
+        });
+      }
     });
-    $('bxMetN').textContent = 'Cuadro de metrados que sale del propio modelo: cantidad, volumen, área y longitud por tipo, agrupados por sistema. Cantidades tal como salen de Revit en el IFC; «·» indica que el tipo no trae esa medida. Total: ' + n0(tot) + ' elementos (terreno aparte).';
+    $('bxMetN').textContent = 'Cuadro de metrados que sale del propio modelo: cantidad, volumen, área y longitud por tipo, agrupados por sistema. Cantidades tal como salen de Revit en el IFC; «·» indica que el tipo no trae esa medida y «<», que es menor que el último decimal guardado. Total: ' + n0(tot) + ' elementos (terreno aparte).';
   }
 
   /* ---------- carga de un modelo ---------- */

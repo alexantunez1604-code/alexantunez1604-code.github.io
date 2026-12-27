@@ -1,5 +1,5 @@
 /* Lienzo, controles y panel de datos del visor BIM */
-export const visor = () => `<div class="bxs" id="bxs">
+export const visor = (f) => `<div class="bxs" id="bxs">
         <canvas id="bxc" aria-label="Visor 3D del modelo elegido: arrastra para girar, usa la rueda para acercar y toca un elemento para ver su ficha. Con teclado, las flechas giran y los signos más y menos acercan y alejan; los elementos se eligen en la pestaña Ficha" role="application" tabindex="0" inert></canvas>
         <div class="bxload" id="bxload" aria-live="polite">Cargando modelo</div>
         <div class="bxmodes" id="bxModes" role="group" aria-label="Vista del modelo">
@@ -19,7 +19,7 @@ export const visor = () => `<div class="bxs" id="bxs">
         </div>
       </div>
       <div class="bxp">
-        <div class="bxph"><span class="tech" id="bxK">Modelo</span><h3 id="bxT">Elige un modelo</h3><p class="small" id="bxL"></p></div>
+        <div class="bxph"><span class="tech" id="bxK">${f.k}</span><h3 id="bxT">${f.t}</h3><p class="small" id="bxL">${f.l}</p></div>
         <div class="bxtabs" id="bxTabs" role="tablist" aria-label="Datos del modelo">
           <button class="bxtab" type="button" role="tab" id="bxt-mod" aria-controls="bxp-mod" data-t="mod" aria-selected="true">Modelo</button>
           <button class="bxtab" type="button" role="tab" id="bxt-fic" aria-controls="bxp-fic" data-t="fic" aria-selected="false">Ficha</button>
@@ -28,7 +28,7 @@ export const visor = () => `<div class="bxs" id="bxs">
           <button class="bxtab" type="button" role="tab" id="bxt-cor" aria-controls="bxp-cor" data-t="cor" aria-selected="false">Corte</button>
         </div>
         <div class="bxpn" id="bxp-mod" role="tabpanel" aria-labelledby="bxt-mod" data-t="mod">
-          <dl class="bxd" id="bxD"></dl>
+          <dl class="bxd" id="bxD">${f.d.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
           <h4 class="bxsub">Sistemas</h4><ul class="bxli" id="bxSys"></ul>
           <h4 class="bxsub">Niveles</h4><ul class="bxli" id="bxLvl"></ul>
           <div id="bxMatW" hidden><h4 class="bxsub">Materiales</h4><ul class="bxli static" id="bxMat"></ul></div>
@@ -48,7 +48,7 @@ export const visor = () => `<div class="bxs" id="bxs">
             <label class="w">Buscar por tipo, material o ID<input id="bxBq" type="search" autocomplete="off" spellcheck="false"></label>
             <label class="w"><span id="bxBc" aria-live="polite">Elementos</span><select id="bxBe" size="5" aria-label="Elementos del modelo: elige uno para ver su ficha"></select></label>
           </div>
-          <div id="bxFic"><p class="small bxempty">Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y todas las propiedades que trae el IFC.</p></div>
+          <div id="bxFic"><p class="small bxempty">Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y propiedades del IFC.</p></div>
         </div>
         <div class="bxpn" id="bxp-met" role="tabpanel" aria-labelledby="bxt-met" data-t="met" hidden>
           <p class="small bxempty" id="bxMetN"></p>

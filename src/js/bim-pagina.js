@@ -18,7 +18,8 @@ function datos(slug) {
 const estado = (e) => { caja.dataset.estado = e; $("bxc").inert = e !== "3d"; };
 function falla(t) { datos(actual); estado("ficha"); aviso.textContent = t; aviso.hidden = false; abrir.textContent = "Reintentar"; abrir.disabled = false; cargando = false; }
 async function visor() {
-  const slug = actual, yo = ++turno; cargando = true;     // si se elige otro modelo a mitad de camino, este pedido ya no escribe nada abrir.disabled = true; abrir.textContent = "Cargando…"; aviso.hidden = true;
+  const slug = actual, yo = ++turno; cargando = true;     // si se elige otro modelo a mitad de camino, este pedido ya no escribe nada
+  abrir.disabled = true; abrir.textContent = "Cargando…"; aviso.hidden = true;
   try {
     const m = api || (await import("../bim.js")); if (yo !== turno) return;
     if (!api) { const dbg = !!import.meta.env.VITE_DEBUG && /[?&]debug/.test(location.search); api = m.initBim({ reduce: quieto, keepBuffer: dbg }); if (dbg) window.__bim = api; }
@@ -26,7 +27,7 @@ async function visor() {
   estado("3d");
   const r = await api.open(slug); if (yo !== turno) return;
   if (!r) return falla("No se pudo descargar el modelo. Revisa la conexión y vuelve a intentarlo.");
-  cargando = false; abrir.disabled = false;
+  cargando = false; abrir.disabled = false; abrir.textContent = "Recorrer en 3D";
 }
 abrir.addEventListener("click", visor);
 function elegir(slug, abrir3d) { if (slug !== actual) datos(slug); if (abrir3d || cargando) visor(); }
