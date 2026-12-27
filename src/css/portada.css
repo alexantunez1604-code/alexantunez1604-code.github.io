@@ -1,6 +1,7 @@
 /* Portada: el modelo del Módulo 3A ocupa la escena y el nombre, el rol y los accesos quedan sobre papel limpio */
 .hx{position:relative;height:clamp(540px,calc(86svh - var(--cab)),860px);overflow:hidden;background:var(--papel);border-bottom:1px solid var(--linea)}
-.hx-stage{position:absolute;inset:0 0 0 33%}
+/* la escala del despiece tiene su propia franja a la derecha: la maqueta nunca pasa por debajo de sus rótulos */
+.hx-stage{position:absolute;--o:max(0px,(100% - 1440px)/2);inset:0 calc(var(--o) + var(--mar) + 192px) 78px calc(var(--o) + var(--mar) + clamp(56px,8.6vw,136px)*3.65)}
 .hx-view{position:absolute;inset:0}
 .hx-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .5s}
 .hx-stage.on .hx-poster{opacity:0}
@@ -16,7 +17,7 @@
 .hx-fr{margin-top:20px;max-width:24ch;font:italic 500 var(--fs-h5)/1.15 var(--serif)}
 .hx-rol{margin-top:12px;max-width:34ch;font-size:var(--fs-lead);line-height:1.4}
 .hx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.hx-cap{position:absolute;left:calc(var(--mar) + (100% - 2*var(--mar) + var(--cal))*8/12);bottom:clamp(26px,5vh,52px);max-width:40ch;font-size:var(--fs-m);line-height:1.45;color:var(--tinta-2)}
+.hx-cap{position:absolute;right:var(--mar);text-align:right;bottom:26px;font-size:var(--fs-m);line-height:1.45;color:var(--tinta-2)}
 .hx-cap b{font-weight:500;color:var(--tinta)}
 .hx-cap span{display:block}
 .hx-bar{position:absolute;right:calc(var(--mar) - 14px);top:47%;transform:translateY(-50%);height:clamp(240px,46svh,420px);display:flex;align-items:stretch;gap:16px;opacity:0;transition:opacity .8s ease .2s}
@@ -47,7 +48,8 @@
 .hx-tip span{font-family:var(--sans);font-size:var(--fs-m);letter-spacing:0;text-transform:none;line-height:1.35;color:var(--tinta-2)}
 @media (max-width:900px){
   .hx{height:auto;background:none}
-  .hx-stage{position:relative;inset:auto;height:clamp(300px,46svh,440px);background:var(--hoja-2)}
+  .hx-stage{position:relative;inset:auto;padding-right:74px;height:clamp(300px,46svh,440px);background:var(--hoja-2)}
+  .hx-view{inset:0 74px 0 0}
   .hx-ov{position:static;padding-block:26px 8px}
   .hx-id,.hx-cap{position:static;max-width:none;text-align:left}
   .hx h1{font-size:clamp(56px,17.5vw,104px)}

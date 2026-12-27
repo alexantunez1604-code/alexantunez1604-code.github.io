@@ -103,13 +103,24 @@ export function createBimViewer(opts) {
     var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); need = true; if (ready) fit(true);
   }
+  /* Encuadre exacto: la distancia y el centro con los que todos los puntos del modelo, terreno y base incluidos, caben en el marco.
+     llena: parte del marco que puede ocupar, de 0 a 1 */
+  var puntos = [];
+  function encuadre(az, el, llena, sinBase) {
+    var P = sinBase ? puntos.slice(0, puntos.propios) : puntos;
+    var f = new THREE.Vector3(-Math.sin(az) * Math.cos(el), -Math.sin(el), -Math.cos(az) * Math.cos(el)), r = new THREE.Vector3().crossVectors(f, camera.up).normalize(), u = new THREE.Vector3().crossVectors(r, f);
+    var ty = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * llena, tx = ty * camera.aspect, I = Infinity, a = -I, b = I, c = -I, e = I, p = new THREE.Vector3();
+    for (var i = 0; i < P.length; i += 3) {
+      p.set(P[i] - ctr.x, P[i + 1] - ctr.y, P[i + 2] - ctr.z); var x = p.dot(r), y = p.dot(u), z = p.dot(f);
+      a = Math.max(a, x - tx * z); b = Math.min(b, x + tx * z); c = Math.max(c, y - ty * z); e = Math.min(e, y + ty * z);
+    }
+    var d = Math.max((a - b) / (2 * tx), (c - e) / (2 * ty)), tgt = ctr.clone().addScaledVector(r, (a + b) / 2).addScaledVector(u, (c + e) / 2);
+    return { d: d, tgt: tgt, pos: tgt.clone().addScaledVector(f, -d) };
+  }
   function fit(keep) {
-    var a = Math.max(.5, camera.aspect), k = (1.04) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(1, .95 / Math.min(1, a));
-    var dAll = size.length() * .5 * k, d = (H && H.fc ? H.fc[2] : size.length() * .5) * k;   /* fc: la edificación, cuando el terreno es mucho más grande */
-    home.d = d; var az = .62, el = .46;
-    home.pos = new THREE.Vector3(vx + d * Math.sin(az) * Math.cos(el), ctr.y + d * Math.sin(el) * 1.0, vz + d * Math.cos(az) * Math.cos(el));
-    home.tgt = new THREE.Vector3(vx, ctr.y, vz); home.tgt.y -= size.y * .06;
-    controls.minDistance = d * .18; controls.maxDistance = Math.max(d * 2.6, dAll * 1.3);
+    var e = encuadre(.62, .46, .9), k = 1.04 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(1, .95 / Math.min(1, camera.aspect));
+    home.d = e.d; home.pos = e.pos; home.tgt = e.tgt;
+    controls.minDistance = (H && H.fc ? Math.min(e.d, H.fc[2] * k) : e.d) * .18; controls.maxDistance = Math.max(e.d * 2.2, size.length() * .65 * k);
     if (!keep) { camera.position.copy(home.pos); controls.target.copy(home.tgt); controls.update(); }
   }
   function reset() { fly(home.pos, home.tgt, 700); }
@@ -144,17 +155,42 @@ export function createBimViewer(opts) {
         var cc = colorOf(rg[k]), r = cc.r, g = cc.g, b = cc.b;
         for (var v = rg[k + 3]; v <= rg[k + 4]; v++) { col[v * 3] = r; col[v * 3 + 1] = g; col[v * 3 + 2] = b; }
       }
-      c.geom.attributes.color.needsUpdate = true;
+      c.geom.attributes.color.needsUpdate = true; if (c.borde) c.borde.material.color.copy(colorOf(rg[0]));
     });
     var mq = mode === 'maq'; if (groundMesh) groundMesh.material.color.set(mq ? '#C2BEB2' : '#4B585F');
     hemi.groundColor.set(mq ? '#8C877B' : '#1F2428'); hemi.intensity = mq ? 1.9 : 1.1;
     EDM.opacity = mode === 'nat' ? .5 : .38; need = true;
   }
 
+  /* El terreno se recorta al entorno del proyecto (tools/bim/pack.py) y a veces queda sin las caras del corte, como dos láminas sueltas.
+     Aquí se cierran: cada borde abierto baja hasta la base del propio terreno. Es solo dibujo: no se selecciona ni cuenta como elemento */
+  function cierraTerreno(c) {
+    var P = c.geom.attributes.position.array, out = [];
+    for (var k = 0; k < c.rg.length; k += 5) {
+      var E = new Map(), t0 = c.rg[k + 1] * 3, t1 = t0 + c.rg[k + 2] * 3, y0 = Infinity, t, j;
+      var id = function (i) { return Math.round(P[i * 3] * 200) + ',' + Math.round(P[i * 3 + 1] * 200) + ',' + Math.round(P[i * 3 + 2] * 200); };
+      for (t = t0; t < t1; t++) y0 = Math.min(y0, P[c.idx[t] * 3 + 1]);
+      for (t = t0; t < t1; t += 3) for (j = 0; j < 3; j++) {
+        var a = c.idx[t + j], b = c.idx[t + (j + 1) % 3], ia = id(a), ib = id(b), q = ia < ib ? ia + '|' + ib : ib + '|' + ia, e = E.get(q);
+        if (e) e.n++; else E.set(q, { a: a, b: b, c: c.idx[t + (j + 2) % 3], n: 1 });
+      }
+      E.forEach(function (e) {
+        if (e.n > 1) return; var a = e.a * 3, b = e.b * 3; if (P[a + 1] - y0 < .05 && P[b + 1] - y0 < .05) return;
+        /* la cara mira hacia fuera: al lado contrario del triángulo del que sale el borde */
+        var o = e.c * 3; if ((P[b] - P[a]) * (P[o + 2] - P[a + 2]) - (P[b + 2] - P[a + 2]) * (P[o] - P[a]) > 0) { o = a; a = b; b = o; }
+        out.push(P[a], P[a + 1], P[a + 2], P[a], y0, P[a + 2], P[b], y0, P[b + 2], P[a], P[a + 1], P[a + 2], P[b], y0, P[b + 2], P[b], P[b + 1], P[b + 2]);
+      });
+    }
+    if (!out.length) return;
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+    var m = new THREE.Mesh(g, clip(new THREE.MeshStandardMaterial({ roughness: .9, metalness: 0, flatShading: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+    m.receiveShadow = true; m.raycast = function () { }; c.mesh.add(m); c.borde = m;
+  }
+
   /* ---------------- carga ---------------- */
   function clearModel() {
     clearFx();
-    cells.forEach(function (c) { c.mesh.removeFromParent(); c.geom.dispose(); if (c.edges) c.edges.geometry.dispose(); });
+    cells.forEach(function (c) { c.mesh.removeFromParent(); c.geom.dispose(); if (c.borde) { c.borde.geometry.dispose(); c.borde.material.dispose(); } if (c.edges) c.edges.geometry.dispose(); });
     cells = []; if (groundMesh) { groundMesh.removeFromParent(); groundMesh.geometry.dispose(); groundMesh = null; }
     if (shadowPlane) { shadowPlane.removeFromParent(); shadowPlane.geometry.dispose(); shadowPlane = null; }
     H = null; ready = false;
@@ -176,7 +212,7 @@ export function createBimViewer(opts) {
           var key = H.sys[c.s], m = new THREE.Mesh(g, SYS[key].glass ? MATG : MATS);
           m.castShadow = !SYS[key].glass; m.receiveShadow = !SYS[key].glass; if (SYS[key].glass) m.renderOrder = 2;
           root.add(m); tris += c.nt;
-          cells.push({ mesh: m, geom: g, rg: cd.rg, s: c.s, l: c.l, key: key, nt: c.nt, idx: cd.idx, edges: null });
+          cells.push({ mesh: m, geom: g, rg: cd.rg, s: c.s, l: c.l, key: key, nt: c.nt, idx: cd.idx, edges: null }); if (key === 'ter') cierraTerreno(cells[cells.length - 1]);
           m.userData.ci = cells.length - 1;
         });
         visSys = {}; visLvl = {}; H.sys.forEach(function (k) { visSys[k] = true; }); H.lv.forEach(function (_, i) { visLvl[i] = true; });
@@ -196,6 +232,8 @@ export function createBimViewer(opts) {
         sun.position.set(ctr.x - R * .5, bbox.max.y + R * .9, ctr.z + R * .6); sun.target.position.copy(ctr);
         var s = R * .75; sun.shadow.camera.left = -s; sun.shadow.camera.right = s; sun.shadow.camera.top = s; sun.shadow.camera.bottom = -s; sun.shadow.camera.near = .5; sun.shadow.camera.far = R * 4; sun.shadow.camera.updateProjectionMatrix();
         mode = 'nat'; expl.t = 0; paint(); applyVis(); sec.on = false; ov.visible = false; capU.uCap.value = 0; setPlanes();
+        puntos = []; cells.forEach(function (c) { var q = c.geom.attributes.position.array, s = 3 * Math.max(1, Math.floor(q.length / 3 / 1500)); for (var i = 0; i + 2 < q.length; i += s) puntos.push(q[i], q[i + 1], q[i + 2]); }); puntos.propios = puntos.length;
+        [bbox.min.x, bbox.max.x].forEach(function (x) { [bbox.min.z, bbox.max.z].forEach(function (z) { if (groundMesh) puntos.push(x + (x < ctr.x ? -6 : 6), bbox.min.y, z + (z < ctr.z ? -6 : 6)); }); });
         fit(); buildSection(); ready = true; need = true; controls.autoRotate = !reduce;
         queueEdges(tris);
         return H;
@@ -418,12 +456,12 @@ export function createBimViewer(opts) {
   function snapshot(w, hgt, bg, angle) {
     var pw = stage.clientWidth, ph = stage.clientHeight, pr = renderer.getPixelRatio();
     var keepPos = camera.position.clone(), keepTgt = controls.target.clone(), wasOv = ov.visible; ov.visible = false;
-    renderer.setPixelRatio(1); capU.uPx.value = 1; renderer.setSize(w, hgt, false); camera.aspect = w / hgt; camera.updateProjectionMatrix(); fit(true);
-    var a = angle || {}; var d = home.d * (a.d || .92), az = a.az != null ? a.az : .62, el = a.el != null ? a.el : .46;
-    camera.position.set(home.tgt.x + d * Math.sin(az) * Math.cos(el), home.tgt.y + d * Math.sin(el), home.tgt.z + d * Math.cos(az) * Math.cos(el)); camera.lookAt(home.tgt);
+    renderer.setPixelRatio(1); capU.uPx.value = 1; renderer.setSize(w, hgt, false); camera.aspect = w / hgt; camera.updateProjectionMatrix();
+    var a = angle || {}, e = encuadre(a.az != null ? a.az : .62, a.el != null ? a.el : .46, a.llena || .9, a.sinBase), sp = shadowPlane && shadowPlane.visible;
+    camera.position.copy(e.pos); camera.lookAt(e.tgt); if (groundMesh) groundMesh.visible = !a.sinBase; if (shadowPlane) shadowPlane.visible = false;   /* la sombra fuera de la base quedaría cortada por el marco */
     renderer.setClearColor(bg || 0x14181c, 1); renderer.render(scene, camera);
     var url = canvas.toDataURL('image/webp', .86);
-    renderer.setClearColor(0x000000, 0); renderer.setPixelRatio(pr); capU.uPx.value = pr; renderer.setSize(pw, ph, false); ov.visible = wasOv;
+    if (shadowPlane) shadowPlane.visible = sp; if (groundMesh) groundMesh.visible = true; renderer.setClearColor(0x000000, 0); renderer.setPixelRatio(pr); capU.uPx.value = pr; renderer.setSize(pw, ph, false); ov.visible = wasOv;
     camera.aspect = pw / ph; camera.updateProjectionMatrix(); fit(true); camera.position.copy(keepPos); controls.target.copy(keepTgt); controls.update(); need = true;
     return url;
   }

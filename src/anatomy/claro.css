@@ -1,0 +1,6 @@
+/* Tema claro de las seis figuras: papel cálido y aristas de grafito, como las maquetas del sitio. El óxido queda para lo que la figura señala */
+.fig .iso[data-theme="light"]{
+  --anatomy-face:#F6F5F0;--anatomy-top:#F6F5F0;--anatomy-lit-top:#FFFFFF;--anatomy-lit-shade:#E9E7E0;
+  --anatomy-shade-0:#C3BFB4;--anatomy-shade-1:#D0CCC2;--anatomy-shade-2:#DDDAD1;--anatomy-shade-3:#E9E7E0;
+  --anatomy-hi:#2B2E2F;--anatomy-mid:#5E5F5B;--anatomy-lo:#8D8A81;--anatomy-faint:#B9B5AA;--anatomy-lit:#181B1C;
+  --anatomy-halo:#6F6A5F;--anatomy-halo-opacity:.34;--anatomy-dot:#3A3C3B}

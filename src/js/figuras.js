@@ -1,5 +1,6 @@
 /* Figuras isométricas: cada una se descarga cuando su tarjeta se acerca */
 import { todos } from "./comun.js";
+import "../anatomy/claro.css";
 const F = {
   bim: () => import("../anatomy/bim.js"), obra: () => import("../anatomy/obra.js"), balanza: () => import("../anatomy/balanza.js"),
   concursos: () => import("../anatomy/concursos.js"), docencia: () => import("../anatomy/docencia.js"), diseno: () => import("../anatomy/diseno.js")

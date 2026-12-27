@@ -147,7 +147,7 @@
   .bxsel .tech{grid-area:k;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--fs-xs)}
 }
 @media (max-width:400px){
-  .bxhb .bxb{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:var(--fs-s);letter-spacing:var(--ls-1)}
+  .bxhb .bxb{padding-inline:6px;font-size:var(--fs-s);letter-spacing:var(--ls-1)}
   .bxsel .tech{letter-spacing:var(--ls-1);font-size:var(--fs-xs)}
   .bxsel .bxsa .bxb.sm{padding:4px 7px;font-size:var(--fs-s);letter-spacing:var(--ls-1)}
 }

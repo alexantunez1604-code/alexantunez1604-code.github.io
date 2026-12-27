@@ -79,10 +79,10 @@ export function createHero(opts){
     if(!ready)return;
     var asp=camera.aspect,t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),r=Math.max(size.x,size.z)*.5;
     /* cerrado: el volumen ocupa cerca de la mitad de la altura y cabe a lo ancho en pantallas angostas */
-    home.d=Math.max((r*1.36)/t,(r*1.62)/(t*Math.max(.3,asp)));
+    home.d=Math.max((r*1.28)/t,(r*1.45)/(t*Math.max(.3,asp)));
     /* abierto: alto de la pila y radio en planta, vistos a unos 20° */
     var el=THREE.MathUtils.degToRad(20),rxz=Math.hypot(size.x,size.z)*.5*.92;
-    var halfV=((stackTop-lowY)*.5*Math.cos(el)+rxz*Math.sin(el))*1.12,halfH=rxz*1.05;
+    var halfV=((stackTop-lowY)*.5*Math.cos(el)+rxz*Math.sin(el))*1.05,halfH=rxz*1.05;
     home.dx=Math.max(home.d,halfV/t,halfH/(t*Math.max(.3,asp)));
   }
   var PHI_EX=THREE.MathUtils.degToRad(72),lastE=0;
@@ -151,7 +151,7 @@ export function createHero(opts){
         gr.addColorStop(0,'rgba(40,36,30,.3)');gr.addColorStop(.55,'rgba(40,36,30,.12)');gr.addColorStop(1,'rgba(40,36,30,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
         var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
         shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,toneMapped:false}));
-        shadow.rotation.x=-Math.PI/2;shadow.scale.setScalar(R*2.5);shadow.position.set(ctr.x,all.min.y-hb*.041,ctr.z);shadow.renderOrder=-1;scene.add(shadow);
+        shadow.rotation.x=-Math.PI/2;shadow.scale.setScalar(R*1.9);shadow.position.set(ctr.x,all.min.y-hb*.041,ctr.z);shadow.renderOrder=-1;scene.add(shadow);
         /* marcos de nivel y guías verticales, en tinta fina */
         var pm=new THREE.LineBasicMaterial({color:INK,transparent:true,opacity:0});
         for(i=1;i<4;i++){

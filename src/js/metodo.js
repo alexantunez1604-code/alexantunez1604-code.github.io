@@ -9,9 +9,10 @@ const etp = $("etp");
 if (etp) {
   const TRAMO = 600, AT = [0, 1.45, 2.45, 3.45, 4.6], CAMBIO = [0, 1.1, 2.1, 3.1, 4.1, 5];     // px por etapa; punto de reposo; cambio de etapa activa
   const marco = etp.firstElementChild, hojas = todos(".pl-st", etp), S = hojas.length, lis = todos("#etNav li", etp), bot = todos("#etNav button", etp), pares = todos(".pl-pairs .pr", etp);
-  const sello = etp.querySelector(".pl-stamp"), mas = $("etMore"), fi = $("etFicha"), xb = $("etClose"), mq = matchMedia("(min-width:720px) and (min-height:480px)");
+  const sello = etp.querySelector(".pl-stamp"), mas = $("etMore"), fi = $("etFicha"), xb = $("etClose"), mq = matchMedia("(min-width:720px) and (min-height:660px)");
   const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
-  let modo = "", actual = -1, s = 0, meta = 0, cuadro = 0, io = null, relojes = [];
+  let modo = "", actual = -1, s = 0, meta = 0, cuadro = 0, io = null, vista = null, relojes = [];
+  const activa = (a) => { lis.forEach((l, k) => { l.classList.toggle("on", k === a); l.classList.toggle("ok", k < a); }); bot.forEach((b, k) => b.setAttribute("aria-pressed", k === a)); };
   etp.style.setProperty("--tramo", S * TRAMO + "px");
 
   const ficha = (on) => { fi.classList.toggle("open", on); mas.setAttribute("aria-expanded", on); fi.setAttribute("aria-hidden", !on); fi.inert = !on; xb.tabIndex = on ? 0 : -1; };
@@ -36,7 +37,7 @@ if (etp) {
     const i = CAMBIO.findIndex((c, k) => v < CAMBIO[k + 1]);
     const a = i < 0 ? S - 1 : i;
     if (a !== actual) {
-      actual = a; lis.forEach((l, k) => { l.classList.toggle("on", k === a); l.classList.toggle("ok", k < a); }); bot.forEach((b, k) => b.setAttribute("aria-pressed", k === a));
+      actual = a; activa(a);
       hojas.forEach((h, k) => (h.inert = k !== a));
       if (fi.classList.contains("open")) ficha(false);
       if (a === 3) recorrer(); else { parar(); marcar(-1); }
@@ -57,11 +58,12 @@ if (etp) {
   }));
 
   function decidir() {
-    const m = mq.matches ? "pin" : "flat"; if (m === modo) return; modo = m; actual = -1; parar(); marcar(-1); ficha(false); io?.disconnect();
+    const m = mq.matches ? "pin" : "flat"; if (m === modo) return; modo = m; actual = -1; parar(); marcar(-1); ficha(false); io?.disconnect(); vista?.disconnect();
     hojas.forEach((h) => { h.style.cssText = ""; h.inert = false; h.classList.remove("in"); }); lis.forEach((l) => l.style.removeProperty("--f"));
     etp.classList.toggle("pin", m === "pin"); etp.classList.toggle("flat", m === "flat");
     if (m === "pin") { leer(); s = meta; dibujar(s); }
-    else { io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); hojas.forEach((h) => (quieto ? h.classList.add("in") : io.observe(h))); }
+    else { io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); hojas.forEach((h) => (quieto ? h.classList.add("in") : io.observe(h)));
+      activa(0); vista = new IntersectionObserver((en) => en.forEach((e) => e.isIntersecting && activa(hojas.indexOf(e.target))), { rootMargin: "-35% 0px -60% 0px" }); hojas.forEach((h) => vista.observe(h)); }
   }
   mq.addEventListener("change", decidir); decidir();
 }

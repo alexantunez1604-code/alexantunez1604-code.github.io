@@ -278,3 +278,13 @@ Codex da por resueltas D-05, D-04 y E2-29. Bloquea solo E2-30 (media): la imagen
 Correcciones, pendientes de verificación externa:
 - **E2-30.** La lista se guarda junto a su consulta cada vez que cambia el Archivo, no al hacer clic en una fila. La ficha la usa solo si es la de esa consulta; si no, ofrece volver a los resultados. Pruebas desde la imagen lateral con almacenamiento vacío, tras otra consulta y con una lista ajena.
 - **E2-31.** «Una de las dos propuestas», y presentación propia del informe cuando no hay láminas.
+
+### Auditoría 2/9 (commit ae1fea3): etapa 2 aprobada, 9.4
+E2-30 y E2-31 resueltas. Matriz del producto completo: 9.0 sobre los 95 puntos evaluables (rendimiento sin medir en ese commit). La meta de 9.5 no está alcanzada. Queda E2-32 (baja): la continuación del Archivo sin filtros. Se avanza a la entrega 2.
+
+### Entrega 2 · figuras, 3D y La Huaraca (sin auditar)
+- **D-01.** Las seis figuras usan el tema claro (`src/anatomy/claro.css`): papel cálido, aristas de grafito y óxido solo en lo que la figura señala. Conservan piezas, medidas y animación.
+- **D-02.** El visor calcula el encuadre con los puntos del modelo, así que cada uno cabe entero. Al terreno recortado para la web se le cierran las caras laterales al dibujarlo; no cuenta como elemento ni cambia los archivos .bim. Las veinte vistas fijas y la portada se regeneraron con `tools/bim/caratulas.mjs`. La escala del despiece y el crédito tienen su propia franja.
+- **D-03.** Hojas sueltas definitivas. Boceto y modelo llenan su hoja; el contraste deja ver el entorno del modelo, que antes se perdía. El original completo sigue en la vista ampliada.
+- **E2-10.** En vertical hay un índice con las cinco hojas. En pantallas bajas siguen visibles el encargo y el rol; por debajo de 660 px de alto las hojas van una tras otra.
+- **E2-32.** Sin filtros, la continuación es la misma desde el índice y la galería.

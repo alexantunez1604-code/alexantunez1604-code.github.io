@@ -266,7 +266,57 @@
   {
    "ruta": "img/hero-3d.webp",
    "motivo": "Imagen fija de la portada, vuelta a generar desde el mismo modelo (models/pumarrinri-3a) con el encuadre del visor, para que el paso de la imagen al modelo 3D no salte. La anterior sigue en la versión de referencia.",
-   "huella": "33acf470487e526a5e5ba018373c0d6a9b9630d3"
+   "huella": "e4555c56082cf75c240b748504c7798a64ecc421"
+  },
+  {
+   "ruta": "img/bx-casa-h.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "afe3cc4f9689d04b3eb809b3e7fd45c61cc543e0"
+  },
+  {
+   "ruta": "img/bx-casa-nilo.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "6c99da33c8da810eff7875f498b2225b2b7391a8"
+  },
+  {
+   "ruta": "img/bx-casa-violeta.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "39517a1c788d51ff58213ed230c88a90b36c4548"
+  },
+  {
+   "ruta": "img/bx-gocta-1a.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "88737da8f9e8565fe39150a514171e3d4fc4f80e"
+  },
+  {
+   "ruta": "img/bx-gocta-1b.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "849216e2556eda44631f34d7209996a4704e6cd4"
+  },
+  {
+   "ruta": "img/bx-hotel-tucan.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "35795870004ed8992036740012090597226eeb16"
+  },
+  {
+   "ruta": "img/bx-mastil-2.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "866fa5b68a8d78ddef231523a1736bf918ba472c"
+  },
+  {
+   "ruta": "img/bx-plantilla-jjcc.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "d8346cc3fafc712e2e3f5cd17c6802d5b2f331a0"
+  },
+  {
+   "ruta": "img/bx-pumarrinri-banos.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "776b40b2709ba63187e7a30459c772a10f55416a"
+  },
+  {
+   "ruta": "img/bx-pumarrinri-mod3a.webp",
+   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
+   "huella": "e8beef0d8fbc820ce27f8e07d69bf6775177d8ab"
   }
  ]
 }

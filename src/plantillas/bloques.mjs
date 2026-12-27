@@ -11,7 +11,7 @@ export const modelo = (m) => `<article class="mo" data-modelo="${m.slug}"><a cla
 
 export const figura = (b) => `<div class="fig" data-fig="${b.figura}"${si(b.lecturas, () => ` data-l="${esc(JSON.stringify(b.lecturas))}"`)}><div class="m-fig" tabindex="0" role="group" aria-label="${esc(`${b.cifra}. ${b.rotulo}`)}">
   <div class="big">${esc(b.cifra)}</div><ul class="bkey">${b.leyenda.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-  <div class="fig-${{ balanza: "bal", obra: "obra", bim: "bim", docencia: "doc", concursos: "con", diseno: "dis" }[b.figura]} iso" aria-hidden="true"></div>
+  <div class="fig-${{ balanza: "bal", obra: "obra", bim: "bim", docencia: "doc", concursos: "con", diseno: "dis" }[b.figura]} iso" data-theme="light" aria-hidden="true"></div>
   <span class="lbl" aria-live="polite">${esc(b.rotulo)}</span></div></div>`;
 
 const T = {
