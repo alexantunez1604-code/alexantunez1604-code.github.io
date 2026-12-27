@@ -24,20 +24,47 @@ if (quieto) document.documentElement.classList.add("rm");
   addEventListener("pageshow", (e) => { if (e.persisted) poner(false); });
 }
 
-/* ---------- imagen ampliada ---------- */
+/* ---------- imagen ampliada ----------
+   Con teclado: Tab recorre los controles, + y − acercan y alejan, las flechas pasan de imagen o, de cerca, recorren la que está abierta; Escape cierra */
 {
-  const lb = $("lb"), im = $("lbImg"), caja = im.parentNode, T = $("lbT"), D = $("lbD"), H = $("lbH"); let origen = null;
-  const abrir = (el) => {
-    origen = el; const i = el.querySelector("img") || el;
-    caja.classList.remove("z"); im.src = el.dataset.lb; im.alt = i.alt || el.dataset.t || ""; T.textContent = el.dataset.t || ""; D.textContent = el.dataset.d || "";
-    H.textContent = "Haz clic o toca la imagen para ver el detalle"; lb.hidden = false; document.body.classList.add("lbo"); $("lbX").focus({ preventScroll: true });
+  const lb = $("lb"), im = $("lbImg"), caja = $("lbC"), T = $("lbT"), D = $("lbD"), H = $("lbH"), Z = $("lbZ"), A = $("lbA"), S = $("lbS"), X = $("lbX");
+  let origen = null, lista = [], i = 0;
+  const cerca = () => caja.classList.contains("z");
+  /* de cerca se ve a su tamaño real y, si es pequeña, al doble de como cabía; el punto pedido queda al centro */
+  const acercar = (on, fx = .5, fy = .5) => {
+    if (on === cerca()) return; const w = im.clientWidth;
+    caja.classList.toggle("z", on); im.style.width = on ? Math.max(im.naturalWidth, w * 2) + "px" : ""; Z.textContent = on ? "Ver entera" : "Ver el detalle"; Z.setAttribute("aria-pressed", on);
+    if (on) { caja.tabIndex = 0; caja.setAttribute("aria-label", "Imagen de cerca. Recórrela con las flechas"); caja.scrollTo(caja.scrollWidth * fx - caja.clientWidth / 2, caja.scrollHeight * fy - caja.clientHeight / 2); }
+    else { if (document.activeElement === caja) Z.focus(); caja.removeAttribute("tabindex"); caja.setAttribute("aria-label", "Imagen"); }
   };
-  const cerrar = () => { if (lb.hidden) return; lb.hidden = true; document.body.classList.remove("lbo"); im.removeAttribute("src"); origen?.focus({ preventScroll: true }); };
+  const poner = (n) => {
+    i = (n + lista.length) % lista.length; const el = lista[i], g = el.querySelector("img") || el;
+    acercar(false); im.src = el.dataset.lb; im.alt = g.alt || el.dataset.t || ""; T.textContent = el.dataset.t || ""; D.textContent = el.dataset.d || "";
+    $("lbN").hidden = lista.length < 2; H.textContent = `${i + 1} de ${lista.length}`;
+  };
+  const abrir = (el) => {
+    const vistas = new Set(); lista = todos("[data-lb]").filter((x) => x === el || (x.dataset.lb !== el.dataset.lb && !vistas.has(x.dataset.lb) && vistas.add(x.dataset.lb)));
+    origen = el; lb.hidden = false; document.body.classList.add("lbo"); poner(lista.indexOf(el)); X.focus({ preventScroll: true });
+  };
+  const cerrar = () => { if (lb.hidden) return; acercar(false); lb.hidden = true; document.body.classList.remove("lbo"); im.removeAttribute("src"); origen?.focus({ preventScroll: true }); };
   document.addEventListener("click", (e) => { const el = e.target.closest?.("[data-lb]"); if (el) { e.preventDefault(); abrir(el); } });
-  todos("[data-lb]:not(button)").forEach((el) => { el.tabIndex = 0; el.setAttribute("role", "button"); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(el); } }); });
-  caja.addEventListener("click", () => { const z = caja.classList.toggle("z"); H.textContent = z ? "Haz clic o toca la imagen para volver a verla entera" : "Haz clic o toca la imagen para ver el detalle"; caja.scrollTo(0, 0); });
-  $("lbX").addEventListener("click", cerrar); lb.querySelector("[data-lbx]").addEventListener("click", cerrar);
-  document.addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") cerrar(); if (e.key === "Tab") { e.preventDefault(); $("lbX").focus(); } });
+  todos("[data-lb]:not(button)").forEach((el) => { el.tabIndex = 0; el.setAttribute("role", "button"); if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", "Ampliar: " + (el.dataset.t || "imagen")); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(el); } }); });
+  caja.addEventListener("click", (e) => { const r = im.getBoundingClientRect(); acercar(!cerca(), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+  Z.addEventListener("click", () => { acercar(!cerca()); if (cerca()) caja.focus({ preventScroll: true }); });
+  A.addEventListener("click", () => poner(i - 1)); S.addEventListener("click", () => poner(i + 1));
+  X.addEventListener("click", cerrar); lb.querySelector("[data-lbx]").addEventListener("click", cerrar);
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+    if (k === "Escape") cerrar();
+    else if (k === "+" || k === "-") acercar(k === "+");
+    else if (dir && cerca()) { e.preventDefault(); caja.scrollBy({ left: dir[0] * 120, top: dir[1] * 120 }); }
+    else if (dir && dir[0] && lista.length > 1) { e.preventDefault(); poner(i + dir[0]); }
+    else if (k === "Tab") {   /* el foco no sale del diálogo */
+      const f = [caja, Z, A, S, X].filter((x) => (x !== caja || cerca()) && x.getClientRects().length), n = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(n + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
 }
 
 /* ---------- copiar con respuesta en el propio botón ---------- */

@@ -12,7 +12,7 @@ import { CAJONES } from "./concursos.model.mjs";
 const OPEN = 0.6, HOLD = 1.1, CLOSE = 0.45, EACH = OPEN + HOLD + CLOSE;
 const smooth = (t) => t * t * (3 - 2 * t);
 
-export function mount(stage, card, caption, L, enlaces = []) {
+export function mount(stage, card, caption, L, enlaces = [], deUnaVez = false) {
   /* un documento por cajón, en el orden de la página; un cajón sin documento queda cerrado */
   CAJONES.forEach((c, i) => Object.assign(c, { laminas: 0, paginas: 0, dice: "" }, L[i]));
   const n = Math.min(L.length, CAJONES.length);
@@ -40,7 +40,7 @@ export function mount(stage, card, caption, L, enlaces = []) {
     svg.setAttribute("viewBox", viewAt(Math.max(...t)));
   }
   function tick(now) {
-    const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
+    const dt = deUnaVez ? 10 : last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
     last = now;
     if (clock >= 0 && fijo < 0) clock += dt;
     if (clock >= EACH * n) clock = -1;

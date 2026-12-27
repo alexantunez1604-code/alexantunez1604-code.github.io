@@ -105,7 +105,10 @@ export function createBimViewer(opts) {
   }
   /* Encuadre exacto: la distancia y el centro con los que todos los puntos del modelo, terreno y base incluidos, caben en el marco.
      llena: parte del marco que puede ocupar, de 0 a 1 */
-  var puntos = [];
+  var puntos = [], BASE = 2.5;
+  /* desde dónde se mira cada modelo al abrirlo, y dónde se corta el terreno cuando un talud tapa la fachada */
+  var VISTA = { 'gocta-1b': 2.5 }, CORTE = { 'casa-h': { z1: .3 } };
+  function azimut() { return (H && VISTA[H.slug]) || .62; }
   function encuadre(az, el, llena, sinBase) {
     var P = sinBase ? puntos.slice(0, puntos.propios) : puntos;
     var f = new THREE.Vector3(-Math.sin(az) * Math.cos(el), -Math.sin(el), -Math.cos(az) * Math.cos(el)), r = new THREE.Vector3().crossVectors(f, camera.up).normalize(), u = new THREE.Vector3().crossVectors(r, f);
@@ -117,13 +120,32 @@ export function createBimViewer(opts) {
     var d = Math.max((a - b) / (2 * tx), (c - e) / (2 * ty)), tgt = ctr.clone().addScaledVector(r, (a + b) / 2).addScaledVector(u, (c + e) / 2);
     return { d: d, tgt: tgt, pos: tgt.clone().addScaledVector(f, -d) };
   }
-  function fit(keep) {
-    var e = encuadre(.62, .46, .9), k = 1.04 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(1, .95 / Math.min(1, camera.aspect));
-    home.d = e.d; home.pos = e.pos; home.tgt = e.tgt;
-    controls.minDistance = (H && H.fc ? Math.min(e.d, H.fc[2] * k) : e.d) * .18; controls.maxDistance = Math.max(e.d * 2.2, size.length() * .65 * k);
-    if (!keep) { camera.position.copy(home.pos); controls.target.copy(home.tgt); controls.update(); }
+  /* Encuadre para girar: la distancia y la altura de la mira con las que el modelo cabe en el marco durante toda la vuelta.
+     Un punto recorre un círculo alrededor del eje, así que basta el más alejado de cada altura */
+  function orbita(az, el, llena) {
+    var N = 48, R = [], y0 = bbox.min.y, dy = Math.max(size.y, .01) / (N - 1), i, j, v;
+    for (i = 0; i < puntos.length; i += 3) { var x = puntos[i] - ctr.x, z = puntos[i + 2] - ctr.z, r = x * x + z * z; j = Math.max(0, Math.min(N - 1, Math.round((puntos[i + 1] - y0) / dy))); if (R[j] == null || r > R[j]) R[j] = r; }
+    var ty = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * llena, tx = ty * camera.aspect, s = Math.sin(el), c = Math.cos(el), a = -Infinity, b = Infinity, dx = 0;
+    /* con la mira en el eje: z hacia el fondo, y hacia arriba de la pantalla */
+    for (j = 0; j < N; j++) if (R[j] != null) { var ro = Math.sqrt(R[j]), h = y0 + j * dy - ctr.y; for (i = 0; i <= 24; i++) {
+      v = i / 24 * Math.PI; var f = ro * Math.cos(v), zz = f * c - h * s, yy = f * s + h * c;
+      a = Math.max(a, yy - ty * zz); b = Math.min(b, yy + ty * zz); dx = Math.max(dx, ro * Math.abs(Math.sin(v)) / tx - zz);
+    } }
+    /* subir la mira t mueve los puntos −t·cos(el) en pantalla y +t·sen(el) en profundidad: se busca la t que pide menos distancia */
+    var mejor = { d: Infinity }; for (i = -40; i <= 40; i++) { v = i / 40 * size.y; var d = Math.max((a - v * (c + ty * s)) / ty, (-b + v * (c - ty * s)) / ty, dx - v * s); if (d < mejor.d) mejor = { d: d, t: v }; }
+    var tgt = ctr.clone(); tgt.y += mejor.t;
+    return { d: mejor.d, tgt: tgt, pos: lugar(tgt, mejor.d, az, el) };
   }
-  function reset() { fly(home.pos, home.tgt, 700); }
+  function lugar(t, d, az, el) { return new THREE.Vector3(t.x + Math.sin(az) * Math.cos(el) * d, t.y + Math.sin(el) * d, t.z + Math.cos(az) * Math.cos(el) * d); }
+  var propia = false;   /* si la persona ya movió la vista, no se le cambia al redimensionar */
+  function fit(keep) {
+    var e = orbita(azimut(), .46, .92), k = 1.04 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(1, .95 / Math.min(1, camera.aspect));
+    home.d = e.d; home.pos = e.pos; home.tgt = e.tgt;
+    controls.minDistance = e.d * .18; controls.maxDistance = Math.max(e.d * 2.2, size.length() * .65 * k);
+    if (keep && !propia && !anim) { var v = camera.position.clone().sub(controls.target); camera.position.copy(lugar(home.tgt, home.d, Math.atan2(v.x, v.z), .46)); controls.target.copy(home.tgt); controls.update(); return; }
+    if (!keep) { propia = false; camera.position.copy(home.pos); controls.target.copy(home.tgt); controls.update(); }
+  }
+  function reset() { propia = false; fly(home.pos, home.tgt, 700); }
   function fly(pos, tgt, ms) {
     if (reduce || !ms) { camera.position.copy(pos); controls.target.copy(tgt); controls.update(); need = true; anim = null; return; }
     anim = { t0: performance.now(), ms: ms, p0: camera.position.clone(), p1: pos.clone(), g0: controls.target.clone(), g1: tgt.clone() }; need = true;
@@ -162,20 +184,76 @@ export function createBimViewer(opts) {
     EDM.opacity = mode === 'nat' ? .5 : .38; need = true;
   }
 
-  /* El terreno se recorta al entorno del proyecto (tools/bim/pack.py) y a veces queda sin las caras del corte, como dos láminas sueltas.
-     Aquí se cierran: cada borde abierto baja hasta la base del propio terreno. Es solo dibujo: no se selecciona ni cuenta como elemento */
-  function cierraTerreno(c) {
+  /* Entorno del edificio: su planta más un margen. Terreno, losas exteriores y muros perimetrales se dibujan hasta ahí, para que el modelo quede centrado
+     y el terreno no lo tape. Es solo dibujo: las cantidades y las fichas salen de la cabecera del modelo, que no cambia */
+  function entorno(datos) {
+    var B = null, nucleo = { est: 1, cub: 1, car: 1, uni: 1, cir: 1, equ: 1, otr: 1 };
+    datos.forEach(function (d) {
+      if (!nucleo[d.key]) return; B = B || [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+      for (var i = 0; i < d.pos.length; i++) { var k = i % 3; if (d.pos[i] < B[k]) B[k] = d.pos[i]; if (d.pos[i] > B[k + 3]) B[k + 3] = d.pos[i]; }
+    });
+    if (!B) return null;
+    var m = THREE.MathUtils.clamp(Math.max(B[3] - B[0], B[5] - B[2]) * .12, 1.2, 4);
+    var c = CORTE[H.slug] || {};
+    return { x0: B[0] - m, x1: B[3] + m, z0: B[2] - m, z1: B[5] + (c.z1 != null ? c.z1 : m), y0: B[1], m: m };
+  }
+  /* corta por los cuatro planos del entorno los triángulos que lo pasan, y conserva la estructura por elementos de la celda */
+  function recorta(d, E) {
+    var P = d.pos, fuera = false, i;
+    for (i = 0; i < P.length && !fuera; i += 3) fuera = P[i] < E.x0 || P[i] > E.x1 || P[i + 2] < E.z0 || P[i + 2] > E.z1;
+    if (!fuera) return false;
+    var pos = [], idx = [], rg = new Int32Array(d.rg.length), L = [[0, E.x0, 1], [0, E.x1, -1], [2, E.z0, 1], [2, E.z1, -1]];
+    for (var k = 0; k < d.rg.length; k += 5) {
+      var mapa = new Map(), t0 = idx.length / 3, v0 = pos.length / 3;
+      var pon = function (q) { var s = q.join(','), n = mapa.get(s); if (n == null) { n = pos.length / 3; pos.push(q[0], q[1], q[2]); mapa.set(s, n); } return n; };
+      for (var t = d.rg[k + 1] * 3, fin = t + d.rg[k + 2] * 3; t < fin; t += 3) {
+        var pol = [0, 1, 2].map(function (j) { var a = d.idx[t + j] * 3; return [P[a], P[a + 1], P[a + 2]]; });
+        L.forEach(function (l) {
+          var eje = l[0], lim = l[1], sg = l[2], out = [];
+          pol.forEach(function (a, j) {
+            var b = pol[(j + 1) % pol.length], da = (a[eje] - lim) * sg, db = (b[eje] - lim) * sg;
+            if (da >= 0) out.push(a);
+            if ((da > 0 && db < 0) || (da < 0 && db > 0)) { var f = da / (da - db), c = [0, 1, 2].map(function (n) { return a[n] + (b[n] - a[n]) * f; }); c[eje] = lim; out.push(c); }
+          });
+          pol = out;
+        });
+        for (var j = 1; j + 1 < pol.length; j++) idx.push(pon(pol[0]), pon(pol[j]), pon(pol[j + 1]));
+      }
+      rg[k] = d.rg[k]; rg[k + 1] = t0; rg[k + 2] = idx.length / 3 - t0; rg[k + 3] = v0; rg[k + 4] = pos.length / 3 - 1;
+    }
+    d.pos = new Float32Array(pos); d.idx = pos.length / 3 < 65536 ? new Uint16Array(idx) : new Uint32Array(idx); d.rg = rg; return true;
+  }
+  /* el bloque de terreno baja lo justo por debajo de su punto más bajo a la vista, con la base plana: así no pesa más que el edificio.
+     Los vértices que no tocan ninguna cara que mira hacia arriba son la base */
+  function adelgaza(d, E) {
+    var P = d.pos, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), y = Infinity, i, arriba = new Set();
+    var id = function (v) { return Math.round(P[v * 3] * 200) + ',' + Math.round(P[v * 3 + 1] * 200) + ',' + Math.round(P[v * 3 + 2] * 200); };
+    for (i = 0; i < d.idx.length; i += 3) {
+      a.fromArray(P, d.idx[i] * 3); b.fromArray(P, d.idx[i + 1] * 3); c.fromArray(P, d.idx[i + 2] * 3); n.subVectors(b, a).cross(c.clone().sub(a)).normalize();
+      if (n.y > .3) { y = Math.min(y, a.y, b.y, c.y); arriba.add(id(d.idx[i])).add(id(d.idx[i + 1])).add(id(d.idx[i + 2])); }
+    }
+    if (y === Infinity) return; y = Math.min(y - E.m * .35, E.y0 - .05);
+    var base = []; for (i = 0; i < P.length / 3; i++) if (!arriba.has(id(i))) base.push(i);
+    base.forEach(function (v) { P[v * 3 + 1] = y; });
+    return y;
+  }
+
+  /* El terreno queda abierto por donde se corta, como dos láminas sueltas. Aquí se cierra: cada borde abierto baja hasta la base del propio terreno.
+     En losas y muros solo se cierran los bordes del corte. Tampoco se selecciona ni cuenta como elemento */
+  function cierraTerreno(c, E0, piso) {
     var P = c.geom.attributes.position.array, out = [];
     for (var k = 0; k < c.rg.length; k += 5) {
+      if (!c.rg[k + 2]) continue;
       var E = new Map(), t0 = c.rg[k + 1] * 3, t1 = t0 + c.rg[k + 2] * 3, y0 = Infinity, t, j;
       var id = function (i) { return Math.round(P[i * 3] * 200) + ',' + Math.round(P[i * 3 + 1] * 200) + ',' + Math.round(P[i * 3 + 2] * 200); };
-      for (t = t0; t < t1; t++) y0 = Math.min(y0, P[c.idx[t] * 3 + 1]);
+      if (piso != null) y0 = piso; else for (t = t0; t < t1; t++) y0 = Math.min(y0, P[c.idx[t] * 3 + 1]);
       for (t = t0; t < t1; t += 3) for (j = 0; j < 3; j++) {
         var a = c.idx[t + j], b = c.idx[t + (j + 1) % 3], ia = id(a), ib = id(b), q = ia < ib ? ia + '|' + ib : ib + '|' + ia, e = E.get(q);
         if (e) e.n++; else E.set(q, { a: a, b: b, c: c.idx[t + (j + 2) % 3], n: 1 });
       }
       E.forEach(function (e) {
-        if (e.n > 1) return; var a = e.a * 3, b = e.b * 3; if (P[a + 1] - y0 < .05 && P[b + 1] - y0 < .05) return;
+        if (e.n > 1) return; var a = e.a * 3, b = e.b * 3;
+        if (E0 && ![[0, E0.x0], [0, E0.x1], [2, E0.z0], [2, E0.z1]].some(function (l) { return Math.abs(P[a + l[0]] - l[1]) < .002 && Math.abs(P[b + l[0]] - l[1]) < .002; })) return; if (P[a + 1] - y0 < .05 && P[b + 1] - y0 < .05) return;
         /* la cara mira hacia fuera: al lado contrario del triángulo del que sale el borde */
         var o = e.c * 3; if ((P[b] - P[a]) * (P[o + 2] - P[a + 2]) - (P[b + 2] - P[a + 2]) * (P[o] - P[a]) > 0) { o = a; a = b; b = o; }
         out.push(P[a], P[a + 1], P[a + 2], P[a], y0, P[a + 2], P[b], y0, P[b + 2], P[a], P[a + 1], P[a + 2], P[b], y0, P[b + 2], P[b], P[b + 1], P[b + 2]);
@@ -204,22 +282,25 @@ export function createBimViewer(opts) {
         if (my !== loadId) return null;
         clearModel();
         var d = decode(u8); H = d.head; var tris = 0;
-        H.cells.forEach(function (c) {
-          var cd = cellData(H, c, d.P, d.I), g = new THREE.BufferGeometry();
+        var datos = H.cells.map(function (c) { var q = cellData(H, c, d.P, d.I); q.key = H.sys[c.s]; return q; }), E = entorno(datos);
+        H.cells.forEach(function (c, i) {
+          var cd = datos[i], corte = E && (cd.key === 'ter' || cd.key === 'lsa' || cd.key === 'mur') && recorta(cd, E), piso = E && cd.key === 'ter' && cd.idx.length ? adelgaza(cd, E) : null;
+          if (!cd.idx.length) return;
+          var g = new THREE.BufferGeometry();
           g.setAttribute('position', new THREE.BufferAttribute(cd.pos, 3));
           g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cd.pos.length), 3));
           g.setIndex(new THREE.BufferAttribute(cd.idx, 1));
           var key = H.sys[c.s], m = new THREE.Mesh(g, SYS[key].glass ? MATG : MATS);
           m.castShadow = !SYS[key].glass; m.receiveShadow = !SYS[key].glass; if (SYS[key].glass) m.renderOrder = 2;
-          root.add(m); tris += c.nt;
-          cells.push({ mesh: m, geom: g, rg: cd.rg, s: c.s, l: c.l, key: key, nt: c.nt, idx: cd.idx, edges: null }); if (key === 'ter') cierraTerreno(cells[cells.length - 1]);
+          root.add(m); tris += cd.idx.length / 3;
+          cells.push({ mesh: m, geom: g, rg: cd.rg, s: c.s, l: c.l, key: key, nt: cd.idx.length / 3, idx: cd.idx, edges: null }); if (key === 'ter' || corte) cierraTerreno(cells[cells.length - 1], key === 'ter' ? null : E, piso);
           m.userData.ci = cells.length - 1;
         });
         visSys = {}; visLvl = {}; H.sys.forEach(function (k) { visSys[k] = true; }); H.lv.forEach(function (_, i) { visLvl[i] = true; });
-        bbox.min.set(H.bb[0][0], H.bb[0][1], H.bb[0][2]); bbox.max.set(H.bb[1][0], H.bb[1][1], H.bb[1][2]);
-        bbox.getSize(size); bbox.getCenter(ctr); vx = H.fc ? H.fc[0] : ctr.x; vz = H.fc ? H.fc[1] : ctr.z;
+        bbox.makeEmpty(); cells.forEach(function (c) { c.geom.computeBoundingBox(); bbox.union(c.geom.boundingBox); });
+        bbox.getSize(size); bbox.getCenter(ctr); vx = ctr.x; vz = ctr.z;
         if (!cells.some(function (c) { return c.key === 'ter'; })) {   /* el IFC no trae terreno: base neutra de apoyo, para que siempre haya suelo */
-          groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(size.x + 12, size.z + 12), clip(new THREE.MeshStandardMaterial({ color: 0x4b585f, roughness: .95, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 })));
+          groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(size.x + 2 * BASE, size.z + 2 * BASE), clip(new THREE.MeshStandardMaterial({ color: 0x4b585f, roughness: .95, metalness: 0, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 })));
           groundMesh.rotation.x = -Math.PI / 2; groundMesh.position.set(ctr.x, bbox.min.y - .03, ctr.z); groundMesh.receiveShadow = true; groundMesh.raycast = function () { }; root.add(groundMesh);
         }
         var shadows = tris < 170000; renderer.shadowMap.enabled = shadows; sun.castShadow = shadows;
@@ -233,7 +314,7 @@ export function createBimViewer(opts) {
         var s = R * .75; sun.shadow.camera.left = -s; sun.shadow.camera.right = s; sun.shadow.camera.top = s; sun.shadow.camera.bottom = -s; sun.shadow.camera.near = .5; sun.shadow.camera.far = R * 4; sun.shadow.camera.updateProjectionMatrix();
         mode = 'nat'; expl.t = 0; paint(); applyVis(); sec.on = false; ov.visible = false; capU.uCap.value = 0; setPlanes();
         puntos = []; cells.forEach(function (c) { var q = c.geom.attributes.position.array, s = 3 * Math.max(1, Math.floor(q.length / 3 / 1500)); for (var i = 0; i + 2 < q.length; i += s) puntos.push(q[i], q[i + 1], q[i + 2]); }); puntos.propios = puntos.length;
-        [bbox.min.x, bbox.max.x].forEach(function (x) { [bbox.min.z, bbox.max.z].forEach(function (z) { if (groundMesh) puntos.push(x + (x < ctr.x ? -6 : 6), bbox.min.y, z + (z < ctr.z ? -6 : 6)); }); });
+        [bbox.min.x, bbox.max.x].forEach(function (x) { [bbox.min.z, bbox.max.z].forEach(function (z) { if (groundMesh) puntos.push(x + (x < ctr.x ? -BASE : BASE), bbox.min.y, z + (z < ctr.z ? -BASE : BASE)); }); });
         fit(); buildSection(); ready = true; need = true; controls.autoRotate = !reduce;
         queueEdges(tris);
         return H;
@@ -369,6 +450,7 @@ export function createBimViewer(opts) {
   function secReset() { secSetAll({ x: [0, 1], y: [0, 1], z: [0, 1] }); }
   var V3 = function (x, y, z) { return new THREE.Vector3(x, y, z); };
   function preset(name) {
+    propia = true;
     var longX = size.x >= size.z, d = home.d * 1.05, y0 = 0;
     if (H && H.base != null) {   /* el corte en planta va 1.3 m sobre el primer nivel con contenido, no sobre la cimentación */
       var cl = H.lv.filter(function (l) { return l.z != null && l.c > 0; }), mx = Math.max.apply(null, cl.map(function (l) { return l.c; }));
@@ -457,7 +539,7 @@ export function createBimViewer(opts) {
     var pw = stage.clientWidth, ph = stage.clientHeight, pr = renderer.getPixelRatio();
     var keepPos = camera.position.clone(), keepTgt = controls.target.clone(), wasOv = ov.visible; ov.visible = false;
     renderer.setPixelRatio(1); capU.uPx.value = 1; renderer.setSize(w, hgt, false); camera.aspect = w / hgt; camera.updateProjectionMatrix();
-    var a = angle || {}, e = encuadre(a.az != null ? a.az : .62, a.el != null ? a.el : .46, a.llena || .9, a.sinBase), sp = shadowPlane && shadowPlane.visible;
+    var a = angle || {}, e = encuadre(a.az != null ? a.az : azimut(), a.el != null ? a.el : .46, a.llena || .9, a.sinBase), sp = shadowPlane && shadowPlane.visible;
     camera.position.copy(e.pos); camera.lookAt(e.tgt); if (groundMesh) groundMesh.visible = !a.sinBase; if (shadowPlane) shadowPlane.visible = false;   /* la sombra fuera de la base quedaría cortada por el marco */
     renderer.setClearColor(bg || 0x14181c, 1); renderer.render(scene, camera);
     var url = canvas.toDataURL('image/webp', .86);
@@ -466,7 +548,7 @@ export function createBimViewer(opts) {
     return url;
   }
 
-  controls.addEventListener('start', function () { drag = true; controls.autoRotate = false; anim = null; if (opts.onInteract) opts.onInteract(); });
+  controls.addEventListener('start', function () { drag = true; propia = true; controls.autoRotate = false; anim = null; if (opts.onInteract) opts.onInteract(); });
   controls.addEventListener('end', function () { drag = false; });
   controls.addEventListener('change', function () { need = true; if (sec.on) scaleHandles(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) need = true; }).observe(stage);
@@ -485,6 +567,6 @@ export function createBimViewer(opts) {
     reset: reset, auto: function (on) { controls.autoRotate = on; need = true; }, isAuto: function () { return controls.autoRotate; },
     snapshot: snapshot, sec: { enable: secEnable, isOn: function () { return sec.on; }, set: secSet, state: secState, reset: secReset, preset: preset },
     ready: function () { return ready; }, edgesDone: function () { return cells.every(function (c) { return c.edges || c.key === 'car' || c.key === 'uni' || c.key === 'equ' || c.key === 'ter'; }); },
-    _r: renderer, _cam: camera, _scene: scene, _cells: function () { return cells; }
+    target: function () { return controls.target; }, _r: renderer, _cam: camera, _scene: scene, _cells: function () { return cells; }
   };
 }

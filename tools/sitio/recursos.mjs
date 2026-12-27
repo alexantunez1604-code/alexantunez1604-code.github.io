@@ -12,7 +12,7 @@ export function medidas(src) {
   if (t === "VP8X") { w = 1 + b.readUIntLE(24, 3); h = 1 + b.readUIntLE(27, 3); }
   else if (t === "VP8 ") { w = b.readUInt16LE(26) & 0x3fff; h = b.readUInt16LE(28) & 0x3fff; }
   else { const n = b.readUInt32LE(21); w = (n & 0x3fff) + 1; h = ((n >> 14) & 0x3fff) + 1; }
-  const base = src.replace(/\.webp$/, ""), set = [640, 1200].filter((x) => fs.existsSync(path.join(DIR, `${base}-${x}.webp`))).map((x) => [`/img/${base}-${x}.webp`, x]);
+  const base = src.replace(/\.webp$/, ""), set = [640, 900, 1200].filter((x) => fs.existsSync(path.join(DIR, `${base}-${x}.webp`))).map((x) => [`/img/${base}-${x}.webp`, x]);
   const r = { w, h, srcset: set.length ? [...set, [`/img/${src}`, w]].map(([u, x]) => `${u} ${x}w`).join(", ") : "" };
   memo.set(src, r);
   return r;

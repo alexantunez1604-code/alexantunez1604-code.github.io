@@ -288,3 +288,21 @@ E2-30 y E2-31 resueltas. Matriz del producto completo: 9.0 sobre los 95 puntos e
 - **D-03.** Hojas sueltas definitivas. Boceto y modelo llenan su hoja; el contraste deja ver el entorno del modelo, que antes se perdía. El original completo sigue en la vista ampliada.
 - **E2-10.** En vertical hay un índice con las cinco hojas. En pantallas bajas siguen visibles el encargo y el rol; por debajo de 660 px de alto las hojas van una tras otra.
 - **E2-32.** Sin filtros, la continuación es la misma desde el índice y la galería.
+
+### Auditoría 3/1 (commit 170f760): 8.9, rechazada
+Codex da por resueltas D-01, D-03, E2-10 y E2-32. Rechaza la etapa 3 por E3-01 (alta: Casa H recortada en su ficha), E3-02 (media: figuras con áreas que se pisan) y E3-03 (media: crédito y botones de portada sin columnas propias). Deja como bajas E3-04 a E3-08, E2-11 y E2-14. Durante la corrección, el dueño pidió además alinear arriba los títulos con su texto, ordenar la franja «Archivo completo» y centrar los modelos recortando el terreno.
+
+### Entrega 2, segunda versión (sin auditar)
+- **Dueño, títulos.** En todas las páginas, el título y su texto arrancan a la misma altura.
+- **Dueño, franja del Archivo.** Encabezado, ocho disciplinas en cuatro columnas y biblioteca BIM, cada bloque bajo su línea.
+- **Dueño, modelos.** El visor dibuja terreno, losas exteriores y muros perimetrales solo hasta el entorno del edificio (su planta más un margen de 1,2 a 4 m) y con la base plana. Las cantidades, las fichas y los archivos .bim no cambian. Gocta 1B se abre por la fachada de terrazas; en Casa H el corte pasa junto a la fachada, que el talud tapaba.
+- **E3-01, D-02.** Las maquetas usan `contain` y fondo propio en fichas y listas. Prueba en cinco anchos sobre la imagen ya colocada en su marco.
+- **E3-02.** Retícula de dos columnas y pie en la tarjeta; se apila según el ancho de la tarjeta. Prueba de las seis figuras en reposo y en movimiento, en tres anchos.
+- **E3-03.** Columnas separadas para accesos y crédito. Prueba de 901 a 1180 px, con 600 y 768 px de alto.
+- **E3-04.** La imagen fija del visor se ve completa y los controles tienen su fila.
+- **E3-05.** El encuadre se calcula para toda la vuelta y se rehace al cambiar el tamaño si nadie movió la vista. `tools/bim/vuelta.mjs` lo comprueba con todos los vértices en 24 posiciones, cuatro tamaños y tras reiniciar.
+- **E3-06.** La pestaña Modelo vuelve al empezar un cambio y al fallar. Prueba desde las cuatro pestañas con la descarga bloqueada.
+- **E3-07.** Mesa fija desde 960 px; en la entrega, la foto toma el alto o la mitad del ancho disponible. Prueba en seis tamaños.
+- **E3-08.** Con movimiento reducido las figuras no se animan; la unión y el planero cambian de estado de una vez.
+- **E2-11.** La imagen ampliada tiene botones para acercar y pasar de imagen, flechas, + y −, foco contenido y regreso al origen.
+- **E2-14.** Pruebas de copiado con permiso concedido y denegado. Versiones de 900 px de las fotos y de la portada, y lienzo 3D creado con su tamaño final.

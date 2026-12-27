@@ -15,7 +15,7 @@ const SAYS = [
   [0.95, `Platina, ${U.cartela.length} alas, ${U.anclaje.length} anclajes, ${U.perno.length} pernos · ${PIEZAS.tornilleria} tuercas y arandelas`],
 ];
 
-export function mount(stage, card, caption) {
+export function mount(stage, card, caption, _L, _enlaces, quieto) {
   stage.innerHTML = SVG;
   const svg = stage.querySelector("svg"), union = stage.querySelector('[data-part="union"]');
   const resting = caption ? caption.textContent : "";
@@ -54,7 +54,7 @@ export function mount(stage, card, caption) {
   function tick(now) {
     const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
     last = now;
-    share += Math.sign(target - share) * Math.min(Math.abs(target - share), dt / RUN);
+    share = quieto ? target : share + Math.sign(target - share) * Math.min(Math.abs(target - share), dt / RUN);
     draw();
     frame = visible && share !== target ? requestAnimationFrame(tick) : 0;
   }
@@ -64,7 +64,7 @@ export function mount(stage, card, caption) {
   card.addEventListener("pointerleave", () => set(0));
   card.addEventListener("focus", () => set(1));
   card.addEventListener("blur", () => set(0));
-  if (matchMedia("(hover: none)").matches) {
+  if (!quieto && matchMedia("(hover: none)").matches) {
     let timer = 0;
     new IntersectionObserver((entries) => {
       if (entries[0].intersectionRatio < 0.6 || target === 1) return;

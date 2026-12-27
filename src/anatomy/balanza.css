@@ -1,9 +1,6 @@
 /* Balanza en la tarjeta de Presupuestos: el papel de la figura es el fondo blanco de la tarjeta */
 .iso.fig-bal{
-  --anatomy-paper:var(--white,#FFFFFF);--anatomy-card:var(--white,#FFFFFF);--anatomy-weight:.6px;
-  /* columna propia a la derecha del texto; abajo queda la franja del rótulo */
-  position:absolute;left:44%;right:10px;top:10px;bottom:34px;display:flex;align-items:center;pointer-events:none}
-.iso.fig-bal svg{width:100%;height:100%}
+  --anatomy-paper:var(--white,#FFFFFF);--anatomy-card:var(--white,#FFFFFF);--anatomy-weight:.6px;pointer-events:none}
 .iso.fig-bal [data-part="needle"] .iso-edge{stroke:var(--mag,#C8402F)}
 .iso.fig-bal .w-exceso>.iso-edge{stroke:var(--mag,#C8402F);stroke-width:1px}
 .iso.fig-bal .w-exceso>.iso-crease,.iso.fig-bal .w-exceso>.iso-bevel{stroke:var(--mag,#C8402F);opacity:.55}

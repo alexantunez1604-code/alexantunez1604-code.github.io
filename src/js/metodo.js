@@ -9,7 +9,7 @@ const etp = $("etp");
 if (etp) {
   const TRAMO = 600, AT = [0, 1.45, 2.45, 3.45, 4.6], CAMBIO = [0, 1.1, 2.1, 3.1, 4.1, 5];     // px por etapa; punto de reposo; cambio de etapa activa
   const marco = etp.firstElementChild, hojas = todos(".pl-st", etp), S = hojas.length, lis = todos("#etNav li", etp), bot = todos("#etNav button", etp), pares = todos(".pl-pairs .pr", etp);
-  const sello = etp.querySelector(".pl-stamp"), mas = $("etMore"), fi = $("etFicha"), xb = $("etClose"), mq = matchMedia("(min-width:720px) and (min-height:660px)");
+  const sello = etp.querySelector(".pl-stamp"), mas = $("etMore"), fi = $("etFicha"), xb = $("etClose"), mq = matchMedia("(min-width:960px) and (min-height:660px)");
   const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
   let modo = "", actual = -1, s = 0, meta = 0, cuadro = 0, io = null, vista = null, relojes = [];
   const activa = (a) => { lis.forEach((l, k) => { l.classList.toggle("on", k === a); l.classList.toggle("ok", k < a); }); bot.forEach((b, k) => b.setAttribute("aria-pressed", k === a)); };

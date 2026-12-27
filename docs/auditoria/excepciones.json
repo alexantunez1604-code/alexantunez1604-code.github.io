@@ -85,6 +85,13 @@
    "textos": [
     "Ficha completa"
    ]
+  },
+  {
+   "motivo": "Instrucciones de la imagen ampliada (E2-11): las reemplazan botones visibles, «Ver el detalle» y «Ver entera», que también sirven con teclado.",
+   "textos": [
+    "Haz clic o toca la imagen para ver el detalle",
+    "Haz clic o toca la imagen para volver a verla entera"
+   ]
   }
  ],
  "activos": [],
@@ -270,53 +277,53 @@
   },
   {
    "ruta": "img/bx-casa-h.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "afe3cc4f9689d04b3eb809b3e7fd45c61cc543e0"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "69bb6898812593001f3dd3d5b69b8647fa1ecd8a"
   },
   {
    "ruta": "img/bx-casa-nilo.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "6c99da33c8da810eff7875f498b2225b2b7391a8"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "6d70bb114022c16200f82a95353748b7ebeea4a1"
   },
   {
    "ruta": "img/bx-casa-violeta.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "39517a1c788d51ff58213ed230c88a90b36c4548"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "b7891a9d1c4c07e04396a01960f3d48923334545"
   },
   {
    "ruta": "img/bx-gocta-1a.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "88737da8f9e8565fe39150a514171e3d4fc4f80e"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "1938adb69b8d85d970ec808d953af5327fc901f5"
   },
   {
    "ruta": "img/bx-gocta-1b.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "849216e2556eda44631f34d7209996a4704e6cd4"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "9b8ddc8e8aba076512bd0cf30e97baf37056c15e"
   },
   {
    "ruta": "img/bx-hotel-tucan.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "35795870004ed8992036740012090597226eeb16"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "3fc2bfc94527cd2665a437e2c3debf4a06e18222"
   },
   {
    "ruta": "img/bx-mastil-2.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "866fa5b68a8d78ddef231523a1736bf918ba472c"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "207e3f702cd445f53571de7e86ec618da27c9e6e"
   },
   {
    "ruta": "img/bx-plantilla-jjcc.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "d8346cc3fafc712e2e3f5cd17c6802d5b2f331a0"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "9d88f3a03974b49de7d7a8763a46ea405099fd7c"
   },
   {
    "ruta": "img/bx-pumarrinri-banos.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "776b40b2709ba63187e7a30459c772a10f55416a"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "0be02705bda443947ce8b8396681e38c27f8539a"
   },
   {
    "ruta": "img/bx-pumarrinri-mod3a.webp",
-   "motivo": "Auditoría 2/7, D-02: vista tomada del mismo modelo con tools/bim/caratulas.mjs, ahora con la maqueta completa dentro del marco y el terreno cerrado en su borde.",
-   "huella": "e8beef0d8fbc820ce27f8e07d69bf6775177d8ab"
+   "motivo": "Pedido del dueño (26 de diciembre de 2026) y auditoría 3/1: vista tomada del mismo modelo con tools/bim/caratulas.mjs, centrada en el edificio y con el terreno dibujado solo hasta su entorno.",
+   "huella": "11527684977eb1310dde7e2fa57a41e6a3e5e8d7"
   }
  ]
 }

@@ -27,7 +27,7 @@ export function inicio(D) {
   return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
 <section class="hero hx" aria-label="Presentación">
   <figure class="hx-stage" id="h3stage"><div class="hx-view" id="h3view">
-    <img class="hx-poster" src="/img/hero-3d.webp" width="1600" height="1412" fetchpriority="high" alt="Módulo 3A del ${esc(`${pum.titulo}, ${pum.frases.habitaciones}: ${pum.frases.terreno}`)}, con cubierta a dos aguas y un camino de acceso.">
+    <img class="hx-poster" src="/img/hero-3d.webp" srcset="/img/hero-3d-640.webp 640w, /img/hero-3d-900.webp 900w, /img/hero-3d-1200.webp 1200w, /img/hero-3d.webp 1600w" sizes="(max-width:900px) 92vw, 48vw" width="1600" height="1412" fetchpriority="high" alt="Módulo 3A del ${esc(`${pum.titulo}, ${pum.frases.habitaciones}: ${pum.frases.terreno}`)}, con cubierta a dos aguas y un camino de acceso.">
     <canvas id="h3cv" aria-label="Modelo 3D del Módulo 3A. Se puede girar arrastrando; la barra vertical lo abre en cuatro niveles." role="img"></canvas>
     <div class="hx-tip" id="h3tip" hidden><b></b><span></span></div>
   </div></figure>
@@ -57,10 +57,10 @@ export function inicio(D) {
   ${metodo(hua)}
 </div></section>
 
-<section class="sec acc-arch" id="archivo" aria-labelledby="t-arc"><div class="ancho rej">
-  <div class="aa-t"><h2 id="t-arc">Archivo completo</h2><p class="lead">${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p class="acc"><a class="bot bot-c" href="/archivo/">Abrir el archivo</a></p></div>
+<section class="sec acc-arch" id="archivo" aria-labelledby="t-arc"><div class="ancho">
+  <header class="st"><h2 id="t-arc">Archivo completo</h2><div class="st-d"><p>${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p><a class="bot bot-c" href="/archivo/">Abrir el archivo</a></p></div></header>
   <nav class="aa-l" aria-label="Archivo por disciplina"><ul>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}</ul></nav>
-  <a class="aa-b" href="/bim/"><span class="aa-i">${img({ src: `cub-${M[0].slug}.webp`, alt: "" }, { sizes: "(max-width:900px) 92vw, 30vw" })}</span><span class="aa-n"><b>Biblioteca de modelos BIM</b><span>${mayus(letras(M.length))} modelos de Revit para recorrer en 3D.</span></span></a>
+  <a class="aa-b rej" href="/bim/"><span class="aa-n"><b>Biblioteca de modelos BIM</b><span>${mayus(letras(M.length))} modelos de Revit para recorrer en 3D.</span></span><span class="aa-i">${img({ src: `cub-${M[0].slug}.webp`, alt: "" }, { sizes: "(max-width:900px) 92vw, 48vw" })}</span></a>
 </div></section>
 
 <section class="sec per" aria-labelledby="t-per"><div class="ancho rej">
@@ -157,7 +157,7 @@ export function ficha(p, D) {
   ${dl(cabeza, "fh-a")}
 </div></header>
 <div class="ancho">
-<figure class="fp${si(!p.portada.src, " tj-d")}">${p.portada.src ? `<button type="button" class="ft-b" ${amp({ titulo: p.titulo, detalle: p.portada.pie || p.subtitulo, ...p.portada })} aria-label="Ampliar la imagen principal">${portada(p, D, { sizes: "(max-width:1440px) 92vw, 1320px", eager: true })}</button>` : portada(p, D)}${si(p.portada.pie || p.portada.rotulo, `<figcaption>${esc(p.portada.pie || p.portada.rotulo)}</figcaption>`)}</figure>
+<figure class="fp${p.portada.src ? (/^cub-/.test(p.portada.src) ? " fp-m" : "") : " tj-d"}">${p.portada.src ? `<button type="button" class="ft-b" ${amp({ titulo: p.titulo, detalle: p.portada.pie || p.subtitulo, ...p.portada })} aria-label="Ampliar la imagen principal">${portada(p, D, { sizes: "(max-width:1440px) 92vw, 1320px", eager: true })}</button>` : portada(p, D)}${si(p.portada.pie || p.portada.rotulo, `<figcaption>${esc(p.portada.pie || p.portada.rotulo)}</figcaption>`)}</figure>
 ${dl(resto, "fd-m")}
 ${si(sueltos.length, `<ul class="fn">${sueltos.map(([v, t]) => `<li><b>${esc(v)}</b><span>${esc(t)}</span></li>`).join("")}</ul>`)}
 ${bloques(p, D, { metodo: () => `<section class="metodo fm" id="metodo"><header class="st"><h2>Cinco etapas</h2><div class="st-d"><p>Del boceto a la estructura montada.</p><p class="st-a"><a class="mas" href="#relacionados">Seguir a los relacionados</a></p></div></header>${metodo(p)}</section>` })}

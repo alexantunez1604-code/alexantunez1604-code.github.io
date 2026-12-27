@@ -63,9 +63,10 @@ ${cuerpo}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
   <div class="lb-bg" data-lbx></div>
   <figure class="lb-f">
+    <div class="lb-im" id="lbC" role="group" aria-label="Imagen"><img id="lbImg" alt=""></div>
+    <figcaption><b id="lbT"></b><span id="lbD"></span></figcaption>
+    <div class="lb-b"><button class="bot" id="lbZ" type="button" aria-pressed="false">Ver el detalle</button><span class="lb-n" id="lbN"><button class="bot" id="lbA" type="button">Anterior</button><button class="bot" id="lbS" type="button">Siguiente</button><small id="lbH" aria-live="polite"></small></span></div>
     <button class="lb-x" id="lbX" type="button" aria-label="Cerrar"><i></i><i></i></button>
-    <div class="lb-im"><img id="lbImg" alt=""></div>
-    <figcaption><b id="lbT"></b><span id="lbD"></span><small id="lbH">Haz clic o toca la imagen para ver el detalle</small></figcaption>
   </figure>
 </div>
 </body>

@@ -180,7 +180,7 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const vistas = new Map();
   if (ocultos.length) { const { ficha } = await import("../../src/plantillas/paginas.mjs"), T = { ...resolver({ ...sitio }, new Map(todos.map((p) => [p.slug, p]))), proyectos: todos, modelos, grupos: REG.groups }; ocultos.forEach((p) => vistas.set(p.slug, mostradas(ficha(p, T), p))); }
   for (const p of ocultos) { const queda = delata(p, final, comunesA, modelos, vistas.get(p.slug)); if (queda) throw new Error(`«${p.titulo}» no está publicado, pero sus datos siguen escritos en otro lugar sin marcar: «${queda.slice(0, 90)}». En contenido/sitio.mjs cítalo con [[${p.slug}:clave]]; en otra ficha, retíralo.`); }
-  const variantes = (x) => [x, x.replace(".webp", "-640.webp"), x.replace(".webp", "-1200.webp")];
+  const variantes = (x) => [x, x.replace(".webp", "-640.webp"), x.replace(".webp", "-900.webp"), x.replace(".webp", "-1200.webp")];
   const existe = (x) => fs.existsSync(path.join(RAIZ, "public", x));
   const reservados = { modelos: so, archivos: [...new Set([...ocultos.filter((p) => p.modelo3d).map((p) => "models/" + p.modelo3d), ...ocultos.map((p) => `img/og-${p.slug}.jpg`), ...so.flatMap((s) => [`models/m-${s}.bim`, `img/bx-${s}.webp`, ...variantes(`cub-${s}.webp`).map((x) => "img/" + x)]), ...fo.flatMap((x) => variantes(x).map((y) => "img/" + y))])].filter(existe) };
   /* última barrera, sobre las páginas ya generadas: cubre también lo que escriban las plantillas */

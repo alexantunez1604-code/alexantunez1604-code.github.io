@@ -174,7 +174,7 @@ export function initBim(o) {
   function open(slug) {
     var m = by[slug]; if (!m || !V) return Promise.resolve(false);
     if (cur === slug && V.ready()) { return Promise.resolve(true); }
-    cur = slug; metBuilt = false;
+    cur = slug; metBuilt = false; setTab('mod');
     loader.textContent = 'Cargando ' + m.title; loader.classList.remove('off');
     V.select(null);
     return V.load('/models/m-' + slug + '.bim', { b64: b64 }).then(function (h) {
@@ -184,7 +184,7 @@ export function initBim(o) {
       V.sec.enable(false); syncSec(V.sec.state()); setTab('mod'); showSel(null);
       $('bxR').setAttribute('aria-pressed', V.isAuto());
       loader.classList.add('off'); return true;
-    }).catch(function (e) { console.warn('modelo no disponible:', e.message); if (cur === slug) cur = null; loader.classList.add('off'); return false; });
+    }).catch(function (e) { console.warn('modelo no disponible:', e.message); if (cur === slug) cur = null; setTab('mod'); loader.classList.add('off'); return false; });
   }
   function setModeBtn(m) {
     document.querySelectorAll('#bxModes .bxb').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === m); });

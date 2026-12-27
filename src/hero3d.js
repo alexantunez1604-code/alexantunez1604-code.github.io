@@ -13,6 +13,8 @@ export function createHero(opts){
   var stage=opts.stage,canvas=opts.canvas,reduce=!!opts.reduce,still=!!opts.still,tipEl=opts.tip||null;
   /* sin aceleración gráfica el navegador dibujaría el 3D con el procesador, a un cuadro por segundo:
      en ese caso no se crea el visor y queda la imagen fija */
+  /* el lienzo nace con su tamaño final: así no se reserva la memoria dos veces */
+  canvas.width=Math.floor(stage.clientWidth*Math.min(window.devicePixelRatio||1,1.75));canvas.height=Math.floor(stage.clientHeight*Math.min(window.devicePixelRatio||1,1.75));
   var ctx=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
   var inf=ctx&&ctx.getExtension('WEBGL_debug_renderer_info'),motor=inf?String(ctx.getParameter(inf.UNMASKED_RENDERER_WEBGL)):'';
   if(!ctx||/swiftshader|llvmpipe|softpipe|software|basic render/i.test(motor))throw new Error('sin aceleración gráfica');
