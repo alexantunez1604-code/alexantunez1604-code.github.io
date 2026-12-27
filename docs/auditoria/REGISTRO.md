@@ -242,3 +242,22 @@ Trabajo en pausa por indicación del dueño hasta que vuelva Codex. Nada de esto
 | D-05 | No hay una narrativa clara en toda la navegación | Recorrido completo: qué cuenta cada página, en qué orden y cómo lleva a la siguiente |
 
 **Pedido del dueño para la auditoría 2/7:** que Codex ordene la narrativa de la navegación; las demás correcciones se deciden a partir de ese orden. La auditoría pasa de `416ea94` a la versión con el estilo nuevo, que es la que el dueño revisó.
+
+## Etapa 2 · Iteración 7 (`734e8a7`) · RECHAZADA, 8.2
+
+La nota baja de 8.9 a 8.2 y se calcula sobre 95 de los 100 puntos: Codex no calificó Rendimiento por falta de mediciones de esta versión. Criterios: identidad 8.4, composición 8.3, jerarquía 8.4, arquitectura de información 7.6, navegación 7.9, escalabilidad 8.8, interacciones 8.5, adaptabilidad 7.9, contenido 8.9.
+
+Dio por resueltas E2-09, E2-12, E2-13, E2-22, E2-25, E2-26, E2-27 y E2-28. El dictamen completo, con la narrativa página por página, está en `narrativa-codex.json`.
+
+| Id | Severidad | Observación | Estado |
+|---|---|---|---|
+| D-05 | media | Inicio y Proyectos muestran los mismos seis trabajos en el mismo orden; falta progresión entre páginas | Abierta. Hilo propuesto: «Del dibujo a la obra» |
+| D-04 | media | El planero no corresponde al acceso al Archivo | Abierta. Propone llevarlo a Concursos e investigación, con tres enlaces visibles |
+| E2-29 | media | El planero usa el ancho visual (`ancho`) para decidir qué láminas cuenta; un cambio de presentación lo rompe | Abierta |
+| E2-30 | media | La ficha marca siempre Proyectos y «Siguiente» sigue el orden cronológico, ajeno al recorrido | Abierta |
+| D-01 | baja | Seis figuras con tema oscuro; existe la variante clara sin activar | Abierta |
+| D-02 | baja | Maquetas recortadas en portada, Proyectos y Biblioteca BIM | Abierta |
+| D-03 | — | La Huaraca | Decidida por Codex: hojas sueltas, igual que prefería el dueño. El borrador de pestañas queda descartado |
+| E2-10, E2-11, E2-14 | baja | Índice de etapas en celular, ampliación por teclado, copia y mediciones | Abiertas |
+
+Comprobado en el código antes de aceptar: la selección repetida, el filtro por `ancho`, el siguiente cronológico, el tema claro sin activar y el recorte `cover` de las maquetas. No se repitió la simulación de E2-29.
