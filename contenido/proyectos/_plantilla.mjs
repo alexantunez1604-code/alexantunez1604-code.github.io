@@ -4,7 +4,7 @@
    3. Borra lo que no aplique: un campo ausente no se muestra. No completes con datos sin confirmar.
       Son obligatorios slug, titulo, subtitulo, disciplinas, naturaleza, resumen, portada y bloques; los demás pueden faltar.
    Todo proyecto publicado entra solo en el archivo (índice y galería), sus filtros, contadores y el mapa del sitio.
-   Con «destacado» entra además en Proyectos, y los seis primeros números, en la selección del inicio.
+   Con «recorrido» entra además en Proyectos, dentro de su grupo, y con «inicio», en los cuatro trabajos del inicio.
    Vocabularios de disciplinas, tipologías y naturalezas: contenido/sitio.mjs. Tipos de bloque: src/plantillas/bloques.mjs. */
 export default {
   slug: "plantilla",
@@ -17,7 +17,8 @@ export default {
   naturaleza: "Proyecto propio",                            // «Colaboración profesional» obliga a llevar créditos
   estado: null,                                             // solo si está confirmado
   publicacion: "borrador",                                  // publicado | borrador | privado
-  destacado: null,                                          // 1, 2, 3… para Proyectos; los seis primeros, también en el inicio
+  recorrido: null,                                          // ["bim", 3]: grupo de Proyectos (RECORRIDO, en contenido/sitio.mjs) y orden dentro de él
+  inicio: null,                                             // 1, 2, 3…: se muestran los cuatro primeros
   resumen: "Una frase que diga qué es y qué se hizo.",
   participacion: { cargo: "Cargo", alcance: "Qué se hizo, con verbos concretos." },
   creditos: [["Estudio", "Nombre"]],

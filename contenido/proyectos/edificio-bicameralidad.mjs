@@ -8,7 +8,8 @@ export default {
   tipologia: "Equipamiento",
   naturaleza: "Experiencia de obra",
   estado: null,
-  destacado: 4,
+  recorrido: ["obra-presupuestos", 2],
+  inicio: 4,
   resumen: "{{frase:giro}} ante el comitente.",
   participacion: { cargo: "Coordinador de proyecto", alcance: "Drywall, acabados e instalaciones sanitarias. Informes técnicos de adicionales, metrados y presupuestos." },
   creditos: [["Empresa", { nombre: "Fractal Construcciones Generales", corto: "Fractal" }], ["Comitente", "Unidad Ejecutora de la Bicameralidad (UEB)"]],
@@ -26,12 +27,6 @@ export default {
     diferencia: "Diferencia de +{{cantidad:exceso}} % entre el metrado contractual y el modelado en BIM."
   },
   bloques: [
-    { tipo: "cifras", titulo: "Lo sustentado", cifras: [
-      { clave: "inf", valor: "{{cantidad:informes}}", n: "{{cantidad:informes}}", lecturas: { uno: "Informe {k} de {n}, con evidencia fotográfica georreferenciada." }, texto: "{{rotulo:0}}", alt: "{{cantidad:informes|letras|may}} hojas apiladas, una por cada informe técnico" },
-      { clave: "met", n: "{{cantidad:exceso}}", valor: "+{{cantidad:exceso}} %", lecturas: { rotulo1: "Metrado contractual", rotulo2: "Metrado ejecutado (as-built en BIM)", r1: "Metrado contractual: es la base, 100.", base: "Metrado ejecutado, validado con el as-built modelado en BIM: {{cantidad:100+exceso}} sobre esa base de 100.", diff: "Lo ejecutado superó al contrato en {{cantidad:exceso}} %. El as-built modelado sustentó la diferencia y se aprobaron los adicionales." }, texto: "{{rotulo:1}}", alt: "Dos barras: el metrado contractual y el metrado ejecutado, validado con el as-built modelado en BIM, que es {{cantidad:exceso}} por ciento mayor" },
-      { clave: "dre", valor: "{{cantidad:drenaje}}", n: "{{cantidad:drenaje}}", lecturas: { uno: "Punto {k} de {n}, contrastado con el proyecto aprobado." }, texto: "{{rotulo:2}}", alt: "Matriz de {{cantidad:drenaje}} puntos, uno por cada punto de drenaje verificado" }
-    ] },
-    { tipo: "figura", titulo: "Lo contratado y lo ejecutado", figura: "balanza", lecturas: { exceso: "{{cantidad:exceso}}" }, rotulo: "Ejecutado sobre el contractual", cifra: "+{{cantidad:exceso}} %", leyenda: ["Metrado contractual", "Metrado ejecutado"] },
     { tipo: "pasos", titulo: "El proceso, paso a paso", pasos: [
       ["Hallazgo en campo", "Se identifica en obra una partida, un metrado o una condición que difiere de lo contratado."],
       ["Evidencia fotográfica", "Se registra con fotografías georreferenciadas, para que cada hallazgo se pueda ubicar y comprobar."],
@@ -44,6 +39,12 @@ export default {
       ["{{frase:nube}}", "{{frase:nubedetalle}}"],
       ["{{frase:interferencias}}", "{{frase:interferenciasdetalle}}"]
     ] },
+    { tipo: "cifras", titulo: "Lo sustentado", cifras: [
+      { clave: "inf", valor: "{{cantidad:informes}}", n: "{{cantidad:informes}}", lecturas: { uno: "Informe {k} de {n}, con evidencia fotográfica georreferenciada." }, texto: "{{rotulo:0}}", alt: "{{cantidad:informes|letras|may}} hojas apiladas, una por cada informe técnico" },
+      { clave: "met", n: "{{cantidad:exceso}}", valor: "+{{cantidad:exceso}} %", lecturas: { rotulo1: "Metrado contractual", rotulo2: "Metrado ejecutado (as-built en BIM)", r1: "Metrado contractual: es la base, 100.", base: "Metrado ejecutado, validado con el as-built modelado en BIM: {{cantidad:100+exceso}} sobre esa base de 100.", diff: "Lo ejecutado superó al contrato en {{cantidad:exceso}} %. El as-built modelado sustentó la diferencia y se aprobaron los adicionales." }, texto: "{{rotulo:1}}", alt: "Dos barras: el metrado contractual y el metrado ejecutado, validado con el as-built modelado en BIM, que es {{cantidad:exceso}} por ciento mayor" },
+      { clave: "dre", valor: "{{cantidad:drenaje}}", n: "{{cantidad:drenaje}}", lecturas: { uno: "Punto {k} de {n}, contrastado con el proyecto aprobado." }, texto: "{{rotulo:2}}", alt: "Matriz de {{cantidad:drenaje}} puntos, uno por cada punto de drenaje verificado" }
+    ] },
+    { tipo: "figura", une: true, titulo: "Lo contratado y lo ejecutado", figura: "balanza", lecturas: { exceso: "{{cantidad:exceso}}" }, rotulo: "Ejecutado sobre el contractual", cifra: "+{{cantidad:exceso}} %", leyenda: ["Metrado contractual", "Metrado ejecutado"] },
     { tipo: "galeria", titulo: "Registro en obra", nota: "Fotografías de obra del {{titulo}}.", fotos: [
       { src: "pr-fr-2.webp", rotulo: "En obra", pie: "Frente a los paños de vidrio de la fachada.",
         titulo: "En obra, frente a los paños de vidrio", detalle: "{{titulo}}, {{corto:Empresa}}.",

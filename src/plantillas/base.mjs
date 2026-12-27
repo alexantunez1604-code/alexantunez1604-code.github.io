@@ -94,9 +94,13 @@ export const portada = (p, D, o) => (p.portada.src ? img(p.portada, o) : dibujo(
 /* Datos de una línea: disciplina principal y fecha. Lo que no consta no se escribe */
 export const linea = (p) => [p.disciplinas[0], p.periodo?.etiqueta].filter(Boolean).join(" · ");
 
-export const tarjeta = (p, D, { sizes, clase = "", h = "h3", eager } = {}) => `<article class="tj ${clase}"><a href="/proyectos/${p.slug}/">
+/* Lo que hizo en ese trabajo: su cargo o la primera frase de su alcance; si no constan, la naturaleza del trabajo */
+export const aporte = (p) => p.participacion?.cargo || p.participacion?.alcance?.split(". ")[0].replace(/\.$/, "") || p.naturaleza;
+
+/* nota: la línea bajo el subtítulo; mas: contenido adicional fuera del enlace principal */
+export const tarjeta = (p, D, { sizes, clase = "", h = "h3", eager, nota = linea(p), mas = "" } = {}) => `<article class="tj ${clase}"><a href="/proyectos/${p.slug}/">
   <div class="tj-i${si(!p.portada.src, " tj-d")}">${portada(p, D, { sizes, eager })}</div>
-  <div class="tj-t"><${h}>${esc(p.titulo)}</${h}><p class="tj-s">${esc(p.subtitulo)}</p><p class="tj-m">${esc(linea(p))}</p></div>
-</a></article>`;
+  <div class="tj-t"><${h}>${esc(p.titulo)}</${h}><p class="tj-s">${esc(p.subtitulo)}</p><p class="tj-m">${esc(nota)}</p></div>
+</a>${mas}</article>`;
 
 export const cierre = (titulo = "Cuéntame tu proyecto", texto = "Escríbeme con el tipo de encargo, la ubicación y el plazo previsto.", tema = "") => `<section class="cie"><div class="ancho cie-f"><h2>${titulo}</h2><div><p>${texto}</p><a class="bot bot-c" href="/contacto/${si(tema, `?tema=${slug(tema)}`)}">Escribir</a></div></div></section>`;

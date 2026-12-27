@@ -8,7 +8,7 @@ export default {
   tipologia: "Equipamiento",
   naturaleza: "Propuesta presentada a concurso",
   estado: null,
-  destacado: null,
+  recorrido: ["concursos-investigacion", 2],
   resumen: "«{{subtitulo}}»: propuesta para revitalizar los pabellones H6 y H7 del campus FAUA de la UNI.",
   participacion: null,
   creditos: [],

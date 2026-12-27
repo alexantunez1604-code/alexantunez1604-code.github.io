@@ -8,7 +8,7 @@ export default {
   tipologia: "Formación",
   naturaleza: "Docencia",
   estado: null,
-  destacado: null,
+  recorrido: ["docencia", 1],
   resumen: "Curso {{titulo}}, de nivel básico a intermedio: aprender haciendo, sobre un proyecto real.",
   participacion: { cargo: "Docente principal", alcance: "Nivel básico a intermedio, virtual, sobre un solo proyecto: vivienda unifamiliar." },
   creditos: [["Institución","Oasis Studio"]],

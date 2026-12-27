@@ -58,6 +58,16 @@ export const FRENTES = [
     datos: [["Demuestra", "Capacidad de transmitir lo que hago"], ["Rol", "Docente principal · asistente principal de cátedra"], ["Instituciones", "[[revit-i-oasis-studio:institucion]] · [[creatividad-01-faua-uni:institucion]] · [[maestria-esan:institucion]]"]] }
 ];
 
+/* Proyectos: los casos se agrupan por lo que demuestran. Cada ficha dice a cuál pertenece y en qué orden («recorrido»).
+   frentes: las entradas de FRENTES que se explican en ese grupo; ver: disciplinas del archivo que lo amplían */
+export const RECORRIDO = [
+  { id: "diseno", corto: "Diseño", titulo: "Diseño y documentación", lead: "Un proyecto propio y una estructura que se dibujó, se documentó y se ejecutó.", frentes: [], ver: ["Arquitectura", "Diseño"] },
+  { id: "bim", corto: "BIM", titulo: "Modelado y coordinación BIM", frentes: ["BIM"], ver: ["BIM"] },
+  { id: "obra-presupuestos", corto: "Obra y presupuestos", titulo: "Obra y presupuestos", lead: "Cómo se siguió la ejecución y cómo se sustentaron las diferencias con el proyecto.", frentes: ["Obra", "Gestión y presupuestos"], ver: [] },
+  { id: "concursos-investigacion", corto: "Concursos e investigación", titulo: "Concursos e investigación", frentes: ["Concursos"], ver: ["Concursos", "Investigación"] },
+  { id: "docencia", corto: "Docencia", titulo: "Docencia", frentes: ["Docencia"], ver: ["Docencia"], breve: true }
+];
+
 export const PRESENTACION = {
   titulo: "Primero que funcione.",
   parrafos: ["Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima. Empecé en estudios de arquitectura, modelando y desarrollando planimetría; después pasé a la supervisión de calidad y a la coordinación de obra. Por eso leo un proyecto desde los dos lados: cómo se dibuja y cómo se construye.",
@@ -66,9 +76,10 @@ export const PRESENTACION = {
 };
 
 /* Biblioteca BIM: cómo se trabaja y qué se coordinó */
+/* modalidad, frase, actividades y proyectos publicados donde se ve */
 export const MODALIDADES = [
-  ["Desde cero","Armé modelos con el detalle que necesita quien construye",["Modelado en Revit de proyectos y de lo construido","Levantamiento 3D de edificaciones existentes","Metrados que salen del propio modelo"]],
-  ["Integrándome a un modelo en marcha","Coordiné con los especialistas sobre lo que ya existía",["Detección de incompatibilidades entre especialidades","Propuesta de soluciones constructivas con los especialistas","Formación de practicantes y reducción de retrabajos"]]
+  ["Desde cero","Armé modelos con el detalle que necesita quien construye",["Modelado en Revit de proyectos y de lo construido","Levantamiento 3D de edificaciones existentes","Metrados que salen del propio modelo"],["hotel-tucan-suites","casa-h"]],
+  ["Integrándome a un modelo en marcha","Coordiné con los especialistas sobre lo que ya existía",["Detección de incompatibilidades entre especialidades","Propuesta de soluciones constructivas con los especialistas","Formación de practicantes y reducción de retrabajos"],["gocta-andes-lodge","edificio-bicameralidad"]]
 ];
 /* tema, descripción y proyecto donde ocurrió: la fila solo aparece si el proyecto está publicado */
 export const COORDINACION = [
@@ -82,10 +93,11 @@ export const SERVICIOS = {
   items: [["Crítica de proyecto", "Reviso tu propuesta y te devuelvo observaciones claras sobre partido, proporción, recorrido y resolución."], ["Apoyo en tus modelos", "Te ayudo a ordenar, corregir o avanzar tu modelo en Revit, SketchUp o AutoCAD."], ["Consultas a medida", "Si lo que necesitas no está en la lista, cuéntamelo y acordamos el alcance."], ["Demuestra", "Criterio de proyecto y capacidad de apoyar a otros"], ["Para quién", "Profesionales y estudiantes de arquitectura"], ["Herramientas", "Revit · AutoCAD · SketchUp"]]
 };
 
+/* principio, explicación y proyecto donde se comprueba */
 export const PRINCIPIOS = [
-  ["Rigor", "Las decisiones se toman con datos: lo ejecutado se contrasta con el proyecto aprobado y cada diferencia se clasifica y se cuantifica."],
-  ["Trazabilidad", "Cada adicional y cada observación se sustentan con evidencia fotográfica georreferenciada y verificación cruzada contra los planos aprobados."],
-  ["Control", "Metrados, avance y valorización llevados con hojas de control propias y seguimiento semanal, para que el cliente sepa en todo momento dónde está su obra."]
+  ["Rigor", "Las decisiones se toman con datos: lo ejecutado se contrasta con el proyecto aprobado y cada diferencia se clasifica y se cuantifica.", "la-huaraca"],
+  ["Trazabilidad", "Cada adicional y cada observación se sustentan con evidencia fotográfica georreferenciada y verificación cruzada contra los planos aprobados.", "edificio-bicameralidad"],
+  ["Control", "Metrados, avance y valorización llevados con hojas de control propias y seguimiento semanal, para que el cliente sepa en todo momento dónde está su obra.", "las-lagunas"]
 ];
 
 /* polo izquierdo, polo derecho, posición del punto de 0 a 100 */

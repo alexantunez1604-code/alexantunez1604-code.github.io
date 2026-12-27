@@ -1,25 +1,29 @@
 /* Páginas del sitio. Cada función devuelve el HTML completo. */
 import fs from "node:fs";
-import { esc, slug, si, img, amp, pagina, portada, tarjeta, linea, cierre } from "./base.mjs";
+import { esc, slug, si, img, amp, pagina, portada, tarjeta, aporte, cierre } from "./base.mjs";
 import { bloques, foto, figura } from "./bloques.mjs";
 import { metodo } from "./metodo.mjs";
 import { visor } from "./visor.mjs";
 import { clave, anios, enLetras as letras } from "../../tools/sitio/datos.mjs";
 
-const cab = (titulo, texto) => `<header class="pg"><div class="ancho pg-f"><h1>${titulo}</h1>${si(texto, `<p>${texto}</p>`)}</div></header>`;
-const destacados = (D) => D.proyectos.filter((p) => p.destacado).sort((a, b) => a.destacado - b.destacado);
+/* cabecera de página: título, texto y un acceso opcional; indice: los destinos dentro de la propia página */
+const cab = (titulo, texto, acceso = "") => `<header class="pg"><div class="ancho pg-f"><h1>${titulo}</h1>${si(texto, `<div class="pg-d"><p>${texto}</p>${si(acceso, `<p>${acceso}</p>`)}</div>`)}</div></header>`;
+const indice = (l) => `<nav class="ix ancho" aria-label="En esta página"><ul>${l.map(([u, n, c]) => `<li><a href="${u}">${n}${si(c, ` <i>${c}</i>`)}</a></li>`).join("")}</ul></nav>`;
+const plural = (n, s, p = s + "s") => `${n} ${n === 1 ? s : p}`;
+/* los cuatro trabajos del inicio, por su orden editorial */
+const portadas = (D) => D.proyectos.filter((p) => p.inicio).sort((a, b) => a.inicio - b.inicio).slice(0, 4);
+const alArchivo = (d, dis) => `<a class="mas" href="/archivo/?disciplina=${slug(d)}">${d} en el archivo <i>${dis.get(d)}</i></a>`;
+/* tema del cajetín de contacto que corresponde a la primera disciplina de un trabajo */
+const TEMA = { BIM: "Modelado y coordinación BIM", Obra: "Supervisión y coordinación de obra", "Gestión y presupuestos": "Presupuestos y adicionales", Concursos: "Concursos e investigación", "Investigación": "Concursos e investigación", Docencia: "Docencia", Arquitectura: "Asistencia de diseño", "Diseño": "Asistencia de diseño" };
 const mayus = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (n) => Number(n).toLocaleString("en-US");
 const cuenta = (D, campo) => { const c = new Map(); D.proyectos.forEach((p) => [p[campo]].flat().filter(Boolean).forEach((v) => c.set(v, (c.get(v) || 0) + 1))); return c; };
 
 /* ---------- inicio ---------- */
 export function inicio(D) {
-  const S = D.SITIO, sel = destacados(D).slice(0, 6), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo").menciones;
-  /* planero: tres cajones, con las dos primeras propuestas (por destaque y fecha) y la investigación. La cifra y la leyenda cuentan lo que hay en los cajones */
-  const con = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso"), hojas = (p) => p.bloques.filter((b) => b.tipo === "laminas" && !b.ancho).flatMap((b) => b.fotos).length;
-  const caj = con.filter(hojas).sort((a, b) => (a.destacado || 99) - (b.destacado || 99)).slice(0, 2).map((p) => ({ titulo: p.titulo, laminas: hojas(p) }));
-  /* composición: anchos distintos por fila, según el formato de cada imagen */
-  const cl = ["s8", "s4", "s4", "s8", "s8", "s4"], sz = { s8: "(max-width:800px) 92vw, 62vw", s4: "(max-width:800px) 92vw, 62vw", s7: "(max-width:800px) 92vw, 56vw", s5: "(max-width:800px) 92vw, 40vw", s6: "(max-width:800px) 92vw, 48vw" };
+  const S = D.SITIO, sel = portadas(D), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), tuq = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo"), M = Object.values(D.modelos);
+  /* composición: anchos distintos por fila */
+  const cl = ["s8", "s4", "s4", "s8"], sz = "(max-width:800px) 92vw, 62vw";
   return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
 <section class="hero hx" aria-label="Presentación">
   <figure class="hx-stage" id="h3stage"><div class="hx-view" id="h3view">
@@ -30,6 +34,7 @@ export function inicio(D) {
   <div class="hx-ov ancho">
     <div class="hx-id">
       <h1><span class="nm1">Alexander</span> <span class="nm2">Antúnez</span></h1>
+      <p class="hx-fr">Del dibujo al modelo y del modelo a la obra.</p>
       <p class="hx-rol">${S.cargo}. Bachiller en Arquitectura. ${S.ciudad}.</p>
       <p class="hx-cta"><a class="bot bot-c" href="/proyectos/">Explorar proyectos</a><a class="bot" href="/archivo/">Archivo completo</a></p>
     </div>
@@ -43,42 +48,66 @@ export function inicio(D) {
 </section>
 
 <section class="sec" aria-labelledby="t-sel"><div class="ancho">
-  <header class="st"><h2 id="t-sel">Proyectos seleccionados</h2><a class="mas" href="/proyectos/">Ver todos los destacados</a></header>
-  <div class="sel">${sel.map((p, i) => tarjeta(p, D, { clase: cl[i], sizes: sz[cl[i]] })).join("")}</div>
+  <header class="st"><h2 id="t-sel">Proyectos seleccionados</h2><a class="mas" href="/proyectos/">Ver todos los casos</a></header>
+  <div class="sel">${sel.map((p, i) => tarjeta(p, D, { clase: cl[i], sizes: sz, nota: [aporte(p), p.periodo?.etiqueta].filter(Boolean).join(" · ") })).join("")}</div>
 </div></section>
 
 <section class="sec metodo" id="metodo" aria-labelledby="t-met"><div class="ancho">
-  <header class="st"><h2 id="t-met">Un proyecto, cinco etapas</h2><p>Del boceto a la estructura montada: lo que se dibujó, contrastado con lo que se construyó.</p></header>
+  <header class="st"><h2 id="t-met">Un proyecto, cinco etapas</h2><div class="st-d"><p>Del boceto a la estructura montada: lo que se dibujó, contrastado con lo que se construyó. ${esc(hua.portada.pie)}</p><p class="st-a"><a class="mas" href="/proyectos/${hua.slug}/">Ver el proyecto completo</a><a class="mas" href="#archivo">Seguir al archivo</a></p></div></header>
   ${metodo(hua)}
 </div></section>
 
-<section class="sec acc-arch" aria-labelledby="t-arc"><div class="ancho rej">
-  <div class="aa-t"><h2 id="t-arc">Archivo permanente</h2><p class="lead">${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p class="acc"><a class="bot" href="/archivo/">Abrir el archivo</a></p>
-    ${figura({ figura: "concursos", cifra: `${caj.length} propuestas`, rotulo: con.length > caj.length ? `en los cajones, de ${con.length} presentadas a concurso · y una investigación` : "presentadas a concurso · y una investigación", lecturas: [...caj.map((c) => ({ dice: `${c.titulo} · ${c.laminas} láminas`, laminas: c.laminas })), { dice: inf.cajon, paginas: Number(inf.hojas) }], leyenda: [`Láminas: ${caj.map((c) => c.laminas).join(" + ")}`, `Informe: ${inf.paginas}`, "Un cajón por trabajo"] })}</div>
-  <nav class="aa-l" aria-label="Archivo por disciplina"><ul>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}<li><a href="/bim/"><span>Biblioteca de modelos BIM</span><i>${Object.keys(D.modelos).length}</i></a></li></ul></nav>
+<section class="sec acc-arch" id="archivo" aria-labelledby="t-arc"><div class="ancho rej">
+  <div class="aa-t"><h2 id="t-arc">Archivo completo</h2><p class="lead">${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p class="acc"><a class="bot bot-c" href="/archivo/">Abrir el archivo</a></p></div>
+  <nav class="aa-l" aria-label="Archivo por disciplina"><ul>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}</ul></nav>
+  <a class="aa-b" href="/bim/"><span class="aa-i">${img({ src: `cub-${M[0].slug}.webp`, alt: "" }, { sizes: "(max-width:900px) 92vw, 30vw" })}</span><span class="aa-n"><b>Biblioteca de modelos BIM</b><span>${mayus(letras(M.length))} modelos de Revit para recorrer en 3D.</span></span></a>
 </div></section>
 
 <section class="sec per" aria-labelledby="t-per"><div class="ancho rej">
   <div class="per-t"><h2 id="t-per" class="cita">Dibujo para entender el lugar; modelo para comprobar que se construye.</h2></div>
-  <div class="per-d"><p>Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima.</p><p class="acc"><a class="mas" href="/perfil/">Perfil y trayectoria</a></p></div>
-</div></section>
-
-<section class="pano" id="paisaje" aria-label="Render de paisaje"><figure><div class="pf">${img({ src: "tq-panorama.webp", alt: "Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al fondo, con el trazo a línea superpuesto." }, { sizes: "(max-width:600px) 267vw, (max-width:1000px) 148vw, 100vw" })}</div>
+  <div class="per-d"><p>Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima.</p><p class="st-a"><a class="mas" href="/perfil/">Perfil y trayectoria</a><a class="mas" href="/proyectos/${tuq.slug}/">${esc(tuq.titulo)}</a></p></div>
+</div>
+<figure class="pano" id="paisaje"><div class="pf">${img({ src: "tq-panorama.webp", alt: "Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al fondo, con el trazo a línea superpuesto." }, { sizes: "(max-width:600px) 267vw, (max-width:1000px) 148vw, 100vw" })}</div>
   <figcaption class="ancho"><span class="frase">Primero el lugar.</span><span>Render de paisaje</span></figcaption></figure></section>
 <div id="contacto">${cierre()}</div>
 <script type="application/json" id="anclas">${JSON.stringify(D.ANCLAS)}</script>` });
 }
 
-/* ---------- proyectos: la selección ---------- */
+/* ---------- proyectos: casos agrupados por lo que demuestran ---------- */
+/* Planero: hasta tres cajones, con las láminas de las dos primeras propuestas y el informe de la investigación. Los enlaces de al lado dicen lo mismo
+   sin depender de la animación. Los detalles de una lámina («detalle» en su bloque) no cuentan como láminas */
+function planero(D) {
+  const con = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso"), hojas = (p) => p.bloques.filter((b) => b.tipo === "laminas" && !b.detalle).flatMap((b) => b.fotos).length;
+  const inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo"), caj = con.filter(hojas).sort((a, b) => (a.recorrido?.[1] || 99) - (b.recorrido?.[1] || 99)).slice(0, 2).map((p) => ({ p, n: hojas(p), dice: plural(hojas(p), "lámina") }));
+  const docs = [...caj, { p: inf, dice: `Informe de ${inf.menciones.paginas}` }], total = caj.reduce((s, c) => s + c.n, 0), k = caj.length;
+  const de = con.length > k ? `de ${letras(k)} de las ${letras(con.length)} propuestas presentadas a concurso` : k === 1 ? "de una propuesta presentada a concurso" : `de ${letras(k)} propuestas presentadas a concurso`;
+  return `<section class="pla" data-fig-grupo aria-labelledby="t-pla"><div class="pla-t"><h3 id="t-pla">Láminas de concurso e investigación</h3>
+    <ul class="pla-l">${docs.map((c, i) => `<li><a href="/proyectos/${c.p.slug}/" data-cajon="${i}"><b>${esc(c.p.titulo)}</b><span>${c.dice}</span></a></li>`).join("")}</ul></div>
+    ${figura({ figura: "concursos", cifra: plural(total, "lámina"), rotulo: `${de}, y un informe de investigación`, lecturas: [...caj.map((c) => ({ dice: `${c.p.titulo} · ${c.dice}`, laminas: c.n })), { dice: inf.menciones.cajon, paginas: Number(inf.menciones.hojas) }], leyenda: [`Láminas: ${caj.map((c) => c.n).join(" + ")}`, `Informe: ${inf.menciones.paginas}`, "Un cajón por trabajo"] })}</section>`;
+}
+/* accesos directos de un caso: sus etapas o su modelo en la biblioteca */
+function accesos(p, D) {
+  const m = p.bloques.flatMap((b) => b.slugs || []), l = [];
+  if (p.bloques.some((b) => b.tipo === "metodo")) l.push([`/proyectos/${p.slug}/#metodo`, "Ver sus cinco etapas"]);
+  if (m.length) l.push([`/bim/?modelo=${m[0]}#visor`, `Recorrer en 3D: ${D.modelos[m[0]].title}`]);
+  return si(l.length, () => `<p class="tj-l">${l.map(([u, n]) => `<a class="mas" href="${u}">${esc(n)}</a>`).join("")}</p>`);
+}
 export function proyectos(D) {
-  const sel = destacados(D), dis = cuenta(D, "disciplinas");
-  return pagina(D, { ruta: "/proyectos/", titulo: "Proyectos", actual: "/proyectos/", clase: "p-proy", js: "comun", descripcion: "Proyectos seleccionados de Alexander Antúnez: estructura metálica, coordinación BIM, obra, presupuestos, concursos e investigación.", migas: [["Inicio", "/"], ["Proyectos"]], cuerpo: `
-${cab("Proyectos", "Una selección que cubre todo el recorrido: diseño, modelo, obra, presupuesto e investigación.")}
-<div class="ancho lista">${sel.map((p, i) => `<article class="pr-f"><a class="pr-i${si(!p.portada.src, " tj-d")}" href="/proyectos/${p.slug}/" tabindex="-1" aria-hidden="true">${portada({ ...p, portada: { ...p.portada, alt: "" } }, D, { sizes: "(max-width:800px) 92vw, 58vw", eager: !i })}</a>
-  <div class="pr-t"><h2><a href="/proyectos/${p.slug}/">${esc(p.titulo)}</a></h2><p class="tj-s">${esc(p.subtitulo)}</p><p class="pr-r">${esc(p.resumen)}</p>
-  <dl class="pr-d">${[["Disciplinas", p.disciplinas.join(", ")], ["Lugar", p.lugar], ["Fecha", p.periodo?.etiqueta], ["Naturaleza", p.naturaleza]].filter((x) => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div></article>`).join("")}</div>
-<section class="sec"><div class="ancho"><header class="st"><h2>Por frente de trabajo</h2><a class="mas" href="/archivo/">Ver los ${D.proyectos.length} registros del archivo</a></header>
-  <ul class="fre">${D.FRENTES.filter((f) => dis.get(f.disciplina)).map((f) => `<li><h3><a href="/archivo/?disciplina=${slug(f.disciplina)}">${f.titulo}</a></h3><p>${f.lead}</p><dl class="fre-d">${f.datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><p class="fre-n"><a href="/archivo/?disciplina=${slug(f.disciplina)}">${dis.get(f.disciplina)} ${dis.get(f.disciplina) === 1 ? "registro" : "registros"}</a></p></li>`).join("")}</ul></div></section>
+  const dis = cuenta(D, "disciplinas"), sz = "(max-width:900px) 92vw, 62vw";
+  /* la imagen dominante cambia de lado en cada grupo; con tres casos, el tercero comparte fila con el planero */
+  const anchos = { diseno: ["s4", "s8"], bim: ["s8", "s4"], "obra-presupuestos": ["s4", "s8"], "concursos-investigacion": ["s8", "s4"] };
+  const caso = (p, c, eager) => tarjeta(p, D, { clase: c, sizes: sz, eager, nota: [aporte(p), p.lugar, p.periodo?.etiqueta].filter(Boolean).join(" · "), mas: `<div class="tj-x"><p>${esc(p.resumen)}</p>${si(p.creditos.length && p.naturaleza !== "Proyecto propio", () => `<p class="tj-c">${esc(p.creditos.map((c) => c.join(": ")).join(" · "))}</p>`)}${accesos(p, D)}</div>` });
+  const breve = (p) => `<li><h3><a href="/proyectos/${p.slug}/">${esc(p.titulo)}</a></h3><p class="tj-m">${[p.participacion?.cargo, p.creditos.find((c) => c[0] === "Institución")?.[1], p.periodo?.etiqueta].filter(Boolean).map(esc).join(" · ")}</p></li>`;
+  const frente = (f, g) => `<li><div class="fre-t">${si(f.titulo !== g.titulo, () => `<h3>${f.titulo}</h3><p>${f.lead}</p>`)}${si(dis.get(f.disciplina) && !g.ver.length, () => `<p class="st-a">${alArchivo(f.disciplina, dis)}</p>`)}${si(g.ver.length, () => `<p class="st-a">${g.ver.filter((d) => dis.get(d)).map((d) => alArchivo(d, dis)).join("")}${si(g.breve, '<a class="mas" href="/perfil/#docencia">Docencia en Perfil</a>')}</p>`)}</div><dl class="fre-d">${f.datos.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></li>`;
+  return pagina(D, { ruta: "/proyectos/", titulo: "Proyectos", actual: "/proyectos/", clase: "p-proy", js: "proyectos", descripcion: "Proyectos seleccionados de Alexander Antúnez: estructura metálica, coordinación BIM, obra, presupuestos, concursos e investigación.", migas: [["Inicio", "/"], ["Proyectos"]], cuerpo: `
+${cab("Proyectos", "Una selección que cubre todo el recorrido: diseño, modelo, obra, presupuesto e investigación.", `<a class="mas" href="/archivo/">Archivo completo: ${D.proyectos.length} registros</a>`)}
+${indice(D.RECORRIDO.map((g) => [`#${g.id}`, g.corto, g.casos.length]))}
+${D.RECORRIDO.map((g, n) => `<section class="sec gru" id="${g.id}" aria-labelledby="t-${g.id}"><div class="ancho">
+  <header class="st"><h2 id="t-${g.id}">${g.titulo}</h2><p>${g.lead || g.frentes[0]?.lead || ""}</p></header>
+  ${g.breve ? `<ul class="gru-b">${g.casos.map(breve).join("")}</ul>` : `<div class="sel">${g.casos.map((p, i) => caso(p, (anchos[g.id] || [])[i] || "s4", !n && !i)).join("")}${si(g.id === "concursos-investigacion", () => planero(D))}</div>`}
+  ${g.frentes.length ? `<ul class="fre">${g.frentes.map((f) => frente(f, g)).join("")}</ul>` : `<p class="st-a gru-a">${g.ver.filter((d) => dis.get(d)).map((d) => alArchivo(d, dis)).join("")}</p>`}
+</div></section>`).join("\n")}
+<section class="sec gru-f"><div class="ancho"><header class="st"><h2>Los demás trabajos</h2><p>El archivo reúne los ${D.proyectos.length} registros, con búsqueda y filtros por disciplina, tipología, naturaleza y año.</p></header><p class="acc"><a class="bot bot-c" href="/archivo/">Archivo completo</a><a class="bot" href="/bim/">Biblioteca BIM</a></p></div></section>
 ${cierre()}` });
 }
 
@@ -86,7 +115,7 @@ ${cierre()}` });
 export function archivo(D) {
   const dis = cuenta(D, "disciplinas"), op = (l, c) => l.filter((x) => c.get(x)).map((x) => `<option value="${slug(x)}">${x}</option>`).join("");
   return pagina(D, { ruta: "/archivo/", titulo: "Archivo", actual: "/archivo/", clase: "p-arch", js: "archivo", descripcion: `Archivo completo: ${D.proyectos.length} proyectos, obras, concursos, investigación y docencia, con búsqueda y filtros por disciplina, tipología, naturaleza y año.`, migas: [["Inicio", "/"], ["Archivo"]], cuerpo: `
-${cab("Archivo", "Todo el trabajo publicado, en un solo índice.")}
+${cab("Archivo", "Todo el trabajo publicado, en un solo índice. Los modelos que se recorren en 3D también están reunidos en la biblioteca BIM.", `<a class="mas" href="/bim/">Biblioteca BIM: ${plural(Object.keys(D.modelos).length, "modelo")}</a>`)}
 <div class="ancho">
 <form class="fil" id="fil" role="search" aria-label="Filtrar el archivo">
   <div class="fil-b"><label for="f-q">Buscar</label><input id="f-q" name="q" type="search" placeholder="Nombre, lugar, crédito o tema" autocomplete="off"></div>
@@ -97,19 +126,20 @@ ${cab("Archivo", "Todo el trabajo publicado, en un solo índice.")}
   <label>Año<select name="anio"><option value="">Todos</option>${[...new Set(D.proyectos.flatMap(anios))].sort((a, b) => b - a).map((a) => `<option>${a}</option>`).join("")}</select></label>
   <label>Orden<select name="orden"><option value="">Más reciente</option><option value="antiguo">Más antiguo</option><option value="nombre">Alfabético</option></select></label></div>
 </form>
-<div class="res"><p id="res" role="status">${D.proyectos.length} registros</p><button type="button" class="mas" id="limpiar" hidden>Quitar filtros</button><div class="vis" role="group" aria-label="Forma de ver"><button type="button" data-v="" aria-pressed="true">Índice</button><button type="button" data-v="galeria" aria-pressed="false">Galería</button></div></div>
+<div class="res"><p id="res" role="status">${D.proyectos.length} registros</p><p class="res-c" id="con" hidden></p><button type="button" class="mas" id="limpiar" hidden>Quitar filtros</button><div class="vis" role="group" aria-label="Forma de ver"><button type="button" data-v="" aria-pressed="true">Índice</button><button type="button" data-v="galeria" aria-pressed="false">Galería</button></div></div>
 <div class="arch-c"><div class="arch-g"><p class="ar-h" id="arh" aria-hidden="true"><span>Proyecto</span><span>Disciplinas</span><span>Tipología</span><span>Naturaleza</span><span>Fecha</span></p>
 <ol class="arch" id="arch" data-vista="indice">${D.proyectos.map((p, i) => `<li class="ar" data-dis="${p.disciplinas.map(slug).join(" ")}" data-tip="${p.tipologia ? slug(p.tipologia) : ""}" data-nat="${slug(p.naturaleza)}" data-anios="${anios(p).join(" ")}" data-orden="${clave(p) || ""}" data-i="${i}" data-q="${esc([p.titulo, p.subtitulo, p.lugar, p.resumen, p.tipologia, p.naturaleza, p.disciplinas.join(" "), p.participacion?.cargo, p.creditos.flat().join(" "), p.periodo?.etiqueta, anios(p).join(" "), p.estado].filter(Boolean).join(" "))}"><a href="/proyectos/${p.slug}/">
   <span class="ar-i${si(!p.portada.src, " tj-d")}">${portada({ ...p, portada: { ...p.portada, alt: "" } }, D, { sizes: "(max-width:700px) 92vw, 31vw" })}</span>
   <span class="ar-n"><b>${esc(p.titulo)}</b><small>${esc(p.subtitulo)}</small></span><span class="ar-d">${p.disciplinas.join(", ")}</span><span class="ar-m">${si(p.tipologia || p.estado, () => `<span class="ar-p">${si(p.tipologia, () => `<span>${esc(p.tipologia)}</span>`)}${si(p.estado, () => `<em>${esc(p.estado)}</em>`)}</span>`)}<span class="ar-t">${esc(p.naturaleza)}</span></span><span class="ar-f">${esc(p.periodo?.etiqueta || "")}</span></a></li>`).join("")}</ol></div><a class="arch-p" id="arp" href="/archivo/" tabindex="-1" aria-hidden="true"><span class="arp-z" id="arz"></span><span class="arp-t" id="art"></span></a></div>
 <div class="vac" id="vac" hidden><h2>Ningún registro coincide</h2><p>Prueba con otra palabra o quita alguno de los filtros.</p><button type="button" class="bot" id="limpiar2">Quitar filtros</button></div>
-<p class="arch-b">Los modelos que se recorren en 3D también están reunidos en la <a href="/bim/">biblioteca BIM</a>.</p>
 </div>` });
 }
 
 /* ---------- ficha de proyecto ---------- */
 export function ficha(p, D) {
-  const i = D.proyectos.indexOf(p), sig = D.proyectos[(i + 1) % D.proyectos.length], rel = p.relacionados.map((s) => D.proyectos.find((x) => x.slug === s)), esM = p.bloques.some((b) => b.tipo === "metodo");
+  /* procedencia y continuación: los casos de Proyectos siguen su recorrido; los demás pertenecen al archivo y continúan por su disciplina */
+  const G = D.RECORRIDO, gru = p.recorrido && G.find((g) => g.id === p.recorrido[0]), fila = G.flatMap((g) => g.casos || []), sig = gru && fila[fila.findIndex((x) => x.slug === p.slug) + 1], dis = cuenta(D, "disciplinas"), d0 = p.disciplinas[0];
+  const rel = p.relacionados.map((s) => D.proyectos.find((x) => x.slug === s)), esM = p.bloques.some((b) => b.tipo === "metodo");
   /* las cifras que ya desarrolla un bloque de la ficha no se repiten arriba */
   const ya = p.bloques.flatMap((b) => (b.cifras || []).map((c) => c.valor)), sueltos = esM ? [] : p.datos.filter(([v]) => !ya.includes(v));
   /* encabezado: quién lo hizo, con qué participación y cuándo; si faltan datos, se completa con lugar y naturaleza. Lo demás va bajo la imagen */
@@ -118,10 +148,10 @@ export function ficha(p, D) {
   for (const x of [["Lugar", p.lugar], ["Naturaleza", p.naturaleza]]) if (cabeza.length < 3 && x[1]) cabeza.push(x);
   const resto = [["Lugar", p.lugar], ["Disciplinas", p.disciplinas.join(", ")], ["Tipología", p.tipologia], ["Naturaleza", p.naturaleza], ["Estado", p.estado], ["Participación", par.alcance]].filter((x) => x[1] && !cabeza.some((c) => c[0] === x[0]));
   const dl = (l, c) => { const n = l.filter((x) => c !== "fd-m" || x[0] !== "Participación").length; return `<dl class="${c}" style="--n:${Math.max(3, n)}">${l.map(([a, b]) => `<div${c === "fd-m" && a === "Participación" ? ' class="an"' : b.length > 34 ? ' class="lg"' : ""}><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`; };
-  return pagina(D, { ruta: `/proyectos/${p.slug}/`, titulo: p.titulo, actual: "/proyectos/", clase: "p-ficha", js: "ficha", descripcion: p.resumen, social: fs.existsSync(new URL(`../../public/img/og-${p.slug}.jpg`, import.meta.url)) ? [`/img/og-${p.slug}.jpg`, p.portada.alt] : null, migas: [["Inicio", "/"], ["Proyectos", "/proyectos/"], [p.titulo]], cuerpo: `
+  return pagina(D, { ruta: `/proyectos/${p.slug}/`, titulo: p.titulo, actual: gru ? "/proyectos/" : "/archivo/", clase: "p-ficha", js: "ficha", descripcion: p.resumen, social: fs.existsSync(new URL(`../../public/img/og-${p.slug}.jpg`, import.meta.url)) ? [`/img/og-${p.slug}.jpg`, p.portada.alt] : null, migas: [["Inicio", "/"], gru ? ["Proyectos", "/proyectos/"] : ["Archivo", "/archivo/"], [p.titulo]], cuerpo: `
 <article>
 <header class="fh"><div class="ancho rej">
-  <div class="fh-t"><p class="migas"><a href="/archivo/" id="volver">Archivo</a></p><h1>${esc(p.titulo)}</h1><p class="fh-s">${esc(p.subtitulo)}</p></div>
+  <div class="fh-t"><p class="migas">${gru ? `<a href="/proyectos/#${gru.id}" id="volver">Proyectos: ${gru.corto}</a>` : `<a href="/archivo/" id="volver">Archivo</a>`}</p><h1>${esc(p.titulo)}</h1><p class="fh-s">${esc(p.subtitulo)}</p></div>
   <p class="fh-r lead">${esc(p.resumen)}</p>
   ${dl(cabeza, "fh-a")}
 </div></header>
@@ -129,52 +159,58 @@ export function ficha(p, D) {
 <figure class="fp${si(!p.portada.src, " tj-d")}">${p.portada.src ? `<button type="button" class="ft-b" ${amp({ titulo: p.titulo, detalle: p.portada.pie || p.subtitulo, ...p.portada })} aria-label="Ampliar la imagen principal">${portada(p, D, { sizes: "(max-width:1440px) 92vw, 1320px", eager: true })}</button>` : portada(p, D)}${si(p.portada.pie || p.portada.rotulo, `<figcaption>${esc(p.portada.pie || p.portada.rotulo)}</figcaption>`)}</figure>
 ${dl(resto, "fd-m")}
 ${si(sueltos.length, `<ul class="fn">${sueltos.map(([v, t]) => `<li><b>${esc(v)}</b><span>${esc(t)}</span></li>`).join("")}</ul>`)}
-${si(esM, () => `<section class="metodo fm" id="metodo"><header class="st"><h2>Cinco etapas</h2><p>Del boceto a la estructura montada.</p></header>${metodo(p)}</section>`)}
-${bloques(p, D)}
+${bloques(p, D, { metodo: () => `<section class="metodo fm" id="metodo"><header class="st"><h2>Cinco etapas</h2><div class="st-d"><p>Del boceto a la estructura montada.</p><p class="st-a"><a class="mas" href="#relacionados">Seguir a los relacionados</a></p></div></header>${metodo(p)}</section>` })}
 </div>
 </article>
-<aside class="sec rel" aria-labelledby="t-rel"><div class="ancho"><header class="st"><h2 id="t-rel">${rel.length ? "Relacionados" : "Seguir viendo"}</h2><a class="mas" href="/proyectos/${sig.slug}/">Siguiente: ${esc(sig.titulo)}</a></header><div class="sel3">${rel.map((r) => tarjeta(r, D, { sizes: "(max-width:700px) 92vw, 31vw" })).join("")}</div></div></aside>
-${cierre()}` });
+<aside class="sec rel" id="relacionados" aria-labelledby="t-rel"><div class="ancho"><header class="st"><h2 id="t-rel">${rel.length ? "Relacionados" : "Seguir viendo"}</h2><p class="st-a">${sig ? `<a class="mas" id="sig" href="/proyectos/${sig.slug}/">Siguiente caso: ${esc(sig.titulo)}</a>` : gru ? '<a class="mas" id="sig" href="/archivo/">Archivo completo</a>' : ""}${si(dis.get(d0), () => alArchivo(d0, dis))}</p></header><div class="sel3">${rel.map((r) => tarjeta(r, D, { sizes: "(max-width:700px) 92vw, 31vw" })).join("")}</div></div></aside>
+${cierre(undefined, undefined, TEMA[d0])}` });
 }
 
 /* ---------- biblioteca BIM ---------- */
 export function bim(D) {
   const G = ["inf", "mue", "dis"], M = Object.values(D.modelos), KIND = { inf: "Modelo de información BIM", mue: "Plantilla de muestra", dis: "Modelo de diseño" };
+  /* qué contiene cada tipo de modelo, para saberlo antes de abrir el visor */
+  const QUE = { inf: "Con sistemas, tipos y niveles que se pueden consultar.", mue: "Una base de trabajo, no un edificio.", dis: "Volumetría y distribución de proyectos propios." };
+  /* los modelos de un mismo proyecto van juntos */
+  const porProyecto = (ms) => [...new Set(ms.map((m) => reg[m.slug].slug))].map((s) => ms.filter((m) => reg[m.slug].slug === s));
   const reg = Object.fromEntries(D.proyectos.flatMap((p) => p.bloques.flatMap((b) => (b.slugs || []).map((s) => [s, p]))));
   const li = (m) => `<li><a class="bl" href="/bim/?modelo=${m.slug}#visor" data-slug="${m.slug}" data-k="${KIND[m.g]}" data-t="${esc(m.title + (m.g === "inf" ? " · " + m.proj : ""))}" data-l="${esc(m.lede)}" data-c="${esc(m.credit)}" data-o="${esc(`${m.app} → ${m.schema}`)}" data-n="${N(m.n)}" data-s="${N(m.shown)}" data-y="${N(m.types)}" data-v="${m.levels}" data-kb="${m.kb}" data-p="/proyectos/${reg[m.slug].slug}/">
     <span class="bl-i"><img src="/img/bx-${m.slug}.webp" width="640" height="420" alt="Vista 3D del modelo ${esc(m.title)} (${esc(m.proj)}), coloreado por sistemas${m.g === "dis" ? "" : " constructivos"}." loading="lazy" decoding="async">${img({ src: `cub-${m.slug}.webp`, alt: "" }, { sizes: m.g === "mue" ? "(max-width:900px) 92vw, 62vw" : "(max-width:620px) 92vw, 46vw" })}</span><span class="bl-t"><b>${esc(m.title)}</b><small>${esc(m.proj)}</small><em>${N(m.n)} elementos · ${N(m.types)} tipos · ${m.levels} niveles</em></span></a></li>`;
   return pagina(D, { ruta: "/bim/", titulo: "Biblioteca BIM", actual: "/archivo/", clase: "p-bim", js: "bim-pagina", descripcion: mayus(letras(M.length)) + " modelos de Revit para recorrer en 3D: sistemas, niveles, materiales, fases, fichas de elemento, metrados, calidad del IFC y cortes.", migas: [["Inicio", "/"], ["Archivo", "/archivo/"], ["Biblioteca BIM"]], cuerpo: `
-${cab("Biblioteca BIM", D.FRENTES[0].lead + " Aquí se pueden recorrer " + letras(M.length) + ", en 3D.")}
+${cab("Biblioteca BIM", D.FRENTES[0].lead + " Aquí se pueden recorrer " + letras(M.length) + ", en 3D.", '<a class="mas" href="/archivo/?disciplina=bim">Volver al archivo</a>')}
+${indice([["#biblioteca", "Modelos", M.length], ["#modalidades", "Modalidades de trabajo"], ...(D.COORDINACION.length ? [["#coord-bim", "Coordinación"]] : [])])}
+<div class="ancho"><dl class="bib-q">${G.filter((g) => M.some((m) => m.g === g)).map((g) => `<div><dt>${D.grupos[g][0]} <i>${M.filter((m) => m.g === g).length}</i></dt><dd>${QUE[g]}</dd></div>`).join("")}</dl></div>
 <div class="ancho">
 <section class="vz" id="visor" aria-label="Visor de modelos"><div class="bxv" id="bxv" data-estado="ficha">
 ${visor().replace('<div class="bxload"', `<div class="bxp0" id="bxp0"><img id="bxImg" src="/img/cub-${M[0].slug}.webp" width="1600" height="1200" alt="Vista del modelo ${esc(M[0].title)}"><div class="bxp0-c"><p id="bxAviso" role="status" hidden></p><button class="bot bot-c" type="button" id="bxAbrir">Recorrer en 3D</button><small id="bxPeso"></small></div></div>\n        <div class="bxload off"`)}
 </div>
 <p class="cap" id="bxCred"></p></section>
-<section class="bib" id="biblioteca" aria-labelledby="t-bib"><h2 class="vh" id="t-bib">Modelos</h2>${G.map((g) => { const ms = M.filter((m) => m.g === g); return !ms.length ? "" : `<section class="bg bg-${g}"><header><h3>${D.grupos[g][0]}</h3><p>${D.grupos[g][1].replace(/^Cinco modelos/, ms.length === 1 ? "Un modelo" : `${mayus(letras(ms.length))} modelos`)}</p></header><ul class="bls">${ms.map(li).join("")}</ul></section>`; }).join("")}</section>
+<section class="bib" id="biblioteca" aria-labelledby="t-bib"><h2 class="vh" id="t-bib">Modelos</h2>${G.map((g) => { const ms = M.filter((m) => m.g === g); return !ms.length ? "" : `<section class="bg bg-${g}"><header><h3>${D.grupos[g][0]}</h3><p>${D.grupos[g][1].replace(/^Cinco modelos/, ms.length === 1 ? "Un modelo" : `${mayus(letras(ms.length))} modelos`)}</p></header>${g === "inf" ? `<div class="bps">${porProyecto(ms).map((l) => `<div class="bp" style="--n:${l.length}"><h4><a href="/proyectos/${reg[l[0].slug].slug}/">${esc(reg[l[0].slug].titulo)}</a></h4><ul class="bls">${l.map(li).join("")}</ul></div>`).join("")}</div>` : `<ul class="bls">${ms.map(li).join("")}</ul>`}</section>`; }).join("")}</section>
 <p class="cap bib-n">Los modelos se exportaron de Revit a IFC y se comprimieron para la web. Las cifras salen del propio archivo IFC, y la pestaña Calidad muestra qué tan completa está la información de cada modelo.</p>
 <section class="blo" id="modalidades"><div class="blo-t"><h2>Modalidades de trabajo</h2></div><div class="blo-c dos">
-  ${D.MODALIDADES.map(([t, l, i]) => `<div><h3>${t}</h3><p class="lead">${l}</p><ul class="lis">${i.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>
+  ${D.MODALIDADES.map(([t, l, i, e]) => `<div><h3>${t}</h3><p class="lead">${l}</p><ul class="lis">${i.map((x) => `<li>${x}</li>`).join("")}</ul>${ejemplos(e, D)}</div>`).join("")}</div></section>
 ${si(D.COORDINACION.length, () => `<section class="blo" id="coord-bim"><div class="blo-t"><h2>Coordinación sobre el modelo</h2></div><div class="blo-c"><dl class="dl">
 ${D.COORDINACION.map(([t, d, e]) => `<div><dt>${t}</dt><dd>${d}${si(e, () => ` <a href="/proyectos/${e}/">${esc(D.proyectos.find((p) => p.slug === e).titulo)}</a>`)}</dd></div>`).join("")}</dl></div></section>`)}
 </div>${cierre("Cuéntame qué modelo necesitas", "Desde cero o integrándome a uno en marcha.", "Modelado y coordinación BIM")}` });
 }
 
 /* ---------- perfil ---------- */
+const ejemplos = (l, D) => si(l?.length, () => `<p class="ej"><span>Se ve en</span> ${l.map((s) => `<a href="/proyectos/${s}/">${esc(D.proyectos.find((p) => p.slug === s).titulo)}</a>`).join(", ")}</p>`);
 export function perfil(D) {
   return pagina(D, { ruta: "/perfil/", titulo: "Perfil", actual: "/perfil/", clase: "p-perfil", js: "perfil", descripcion: "Alexander Antúnez, bachiller en Arquitectura por la UNI: criterio, trayectoria en estudios y obras, formación y certificaciones.", migas: [["Inicio", "/"], ["Perfil"]], cuerpo: `
 <header class="pg"><div class="ancho rej pe-h"><h1>${D.PRESENTACION.titulo}</h1><div class="pe-t">
   ${D.PRESENTACION.parrafos.map((t, i) => `<p${si(!i, ' class="lead"')}>${t}</p>`).join("\n  ")}
   <p class="epi">«${D.PRESENTACION.epigrafe[0]}» <span>${D.PRESENTACION.epigrafe[1]}, <i>${D.PRESENTACION.epigrafe[2]}</i></span></p></div></div></header>
 <div class="ancho">
-<section class="blo"><div class="blo-t"><h2>Cómo trabajo</h2></div><div class="blo-c"><dl class="dl">${D.PRINCIPIOS.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>
-<section class="blo" id="trayectoria"><div class="blo-t"><h2>Trayectoria</h2></div><div class="blo-c tra">${[...D.TRAYECTORIA].reverse().sort((a, b) => /Universidad/.test(a.n) - /Universidad/.test(b.n)).map((j) => `<article data-empleador="${esc(j.n)}"><header><h3>${j.r}</h3><p>${j.n}</p><p class="tj-m">${j.sub}</p></header><ul class="lis">${j.pts.map((t) => `<li>${t}</li>`).join("")}</ul></article>`).join("")}</div></section>
-${((l) => si(l.length, () => `<section class="blo" id="docencia"><div class="blo-t"><h2>Docencia</h2><p><a class="mas" href="/archivo/?disciplina=docencia">Ver en el archivo</a></p></div><div class="blo-c"><ul class="doc">${l.map((p) => `<li><h3><a href="/proyectos/${p.slug}/">${esc(p.titulo)}</a></h3><p class="tj-m">${[p.participacion?.cargo, p.creditos.find((c) => c[0] === "Institución")?.[1], p.periodo?.etiqueta].filter(Boolean).map(esc).join(" · ")}</p><p>${esc(p.resumen)}</p></li>`).join("")}</ul></div></section>`))(D.proyectos.filter((p) => p.disciplinas.includes("Docencia")))}
+<section class="blo"><div class="blo-t"><h2>Cómo trabajo</h2></div><div class="blo-c"><dl class="dl">${D.PRINCIPIOS.map(([a, b, s]) => `<div><dt>${a}</dt><dd>${b}${ejemplos(s && [s], D)}</dd></div>`).join("")}</dl></div></section>
 <section class="blo blo-a" id="criterio"><div class="blo-t"><h2>Criterio de diseño</h2><p>Así ubico mi criterio en ocho ejes. Cada eje va de un polo al otro; el punto marca dónde me ubico.</p></div><div class="blo-c rej2">
   <ul class="tens in" id="tens">${D.EJES.map(([a, b, v]) => `<li class="ten"><span aria-hidden="true">${a}</span><i aria-hidden="true"><b style="left:${Math.max(4, Math.min(96, v))}%"></b></i><span aria-hidden="true">${b}</span><em class="vh">${a} o ${b}: ${v} de 100</em></li>`).join("")}</ul>
   ${figura({ figura: "diseno", cifra: "3 formatos", rotulo: "Dibujo para entender el lugar", leyenda: ["Croquis a mano", "Observaciones", "Tablero con tecnígrafo"] })}</div></section>
 <section class="blo blo-a" id="cuaderno"><div class="blo-t"><h2>Cuaderno</h2></div><div class="blo-c gal">${D.CUADERNO.map((f) => foto(f, "(max-width:700px) 92vw, 31vw")).join("")}</div></section>
-<section class="blo" id="servicios"><div class="blo-t"><h2>Diseño y asistencia</h2><p>${D.SERVICIOS.lead}</p></div><div class="blo-c"><dl class="dl">${D.SERVICIOS.items.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><p class="acc"><a class="bot" href="/contacto/?tema=asistencia-de-diseno">Consultar por asistencia</a></p></div></section>
+<section class="blo" id="trayectoria"><div class="blo-t"><h2>Trayectoria</h2></div><div class="blo-c tra">${[...D.TRAYECTORIA].reverse().sort((a, b) => /Universidad/.test(a.n) - /Universidad/.test(b.n)).map((j) => `<article data-empleador="${esc(j.n)}"><header><h3>${j.r}</h3><p>${j.n}</p><p class="tj-m">${j.sub}</p></header><ul class="lis">${j.pts.map((t) => `<li>${t}</li>`).join("")}</ul>${ejemplos(j.ver, D)}</article>`).join("")}</div></section>
+${((l) => si(l.length, () => `<section class="blo" id="docencia"><div class="blo-t"><h2>Docencia</h2><p><a class="mas" href="/archivo/?disciplina=docencia">Ver en el archivo</a></p></div><div class="blo-c"><ul class="doc">${l.map((p) => `<li><h3><a href="/proyectos/${p.slug}/">${esc(p.titulo)}</a></h3><p class="tj-m">${[p.participacion?.cargo, p.creditos.find((c) => c[0] === "Institución")?.[1], p.periodo?.etiqueta].filter(Boolean).map(esc).join(" · ")}</p><p>${esc(p.resumen)}</p></li>`).join("")}</ul></div></section>`))(D.proyectos.filter((p) => p.disciplinas.includes("Docencia")))}
 <section class="blo blo-a" id="formacion"><div class="blo-t"><h2>Formación y herramientas</h2></div><div class="blo-c tres">${D.FORMACION.map(([t, l]) => `<div><h3>${t}</h3><dl>${l.map(([a, b]) => `<div><dt>${a}</dt>${si(b, `<dd>${b}</dd>`)}</div>`).join("")}</dl></div>`).join("")}</div></section>
+<section class="blo" id="servicios"><div class="blo-t"><h2>Diseño y asistencia</h2><p>${D.SERVICIOS.lead}</p></div><div class="blo-c"><dl class="dl">${D.SERVICIOS.items.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl><p class="acc"><a class="bot" href="/contacto/?tema=asistencia-de-diseno">Consultar por asistencia</a></p></div></section>
 </div>${cierre()}` });
 }
 
@@ -183,7 +219,7 @@ const TEMAS = [["Modelado y coordinación BIM", "BIM"], ["Supervisión y coordin
 export function contacto(D) {
   const S = D.SITIO;
   return pagina(D, { ruta: "/contacto/", titulo: "Contacto", actual: "/contacto/", clase: "p-cont", js: "contacto", descripcion: "Escribe a Alexander Antúnez: modelado y coordinación BIM, obra, presupuestos, asistencia de diseño, concursos y docencia.", migas: [["Inicio", "/"], ["Contacto"]], cuerpo: `
-<div class="ancho rej con"><div class="con-t"><h1>Cuéntame tu proyecto</h1><p class="lead">Escríbeme directamente o completa el cajetín: con el tipo de encargo, la ubicación y el plazo previsto, el mensaje se arma solo.</p>
+<div class="ancho rej con"><div class="con-t"><h1>Cuéntame tu proyecto</h1><p class="lead">Escríbeme directamente o prepara tu consulta con el tipo de encargo, la ubicación y el plazo previsto.</p>
   <p class="con-m"><a id="mailT" href="mailto:${S.correo}">${S.correo}</a></p><p><button class="bot" id="mailB" type="button">Copiar correo</button></p><p class="cap">${S.ciudad}</p></div>
 <form class="enc" id="enc" autocomplete="off" novalidate aria-label="Cajetín de encargo" data-correo="${S.correo}">
   <fieldset class="enc-r"><legend>Tipo de encargo</legend><div class="topics" id="topics">${TEMAS.map(([t, c]) => `<button type="button" data-t="${t}" data-s="${slug(t)}" aria-pressed="false" title="${t}">${c}</button>`).join("")}</div></fieldset>

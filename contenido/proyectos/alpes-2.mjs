@@ -8,7 +8,6 @@ export default {
   tipologia: "Vivienda",
   naturaleza: "Experiencia de obra",
   estado: null,
-  destacado: null,
   resumen: "Control de calidad de acabados en {{cantidad:departamentos}} departamentos: {{frase:partidas}}.",
   participacion: { cargo: "Supervisor de calidad de acabados (QA/QC)", alcance: "Supervisión diaria de acabados y levantamiento de observaciones." },
   creditos: [["Empresa", "BRAVEN E.I.R.L."]],
@@ -23,7 +22,7 @@ export default {
   },
   frases: { partidas: "mueblería de melamina, puertas y enchapes" },
   bloques: [
-    { tipo: "departamentos", titulo: "Lo que se controló", n: "{{cantidad:departamentos}}", lectura: "Departamento {k} de {n}: {{cantidad:mueble}} ml de mueblería, {{cantidad:puertas}} puertas y {{cantidad:enchape}} m² de enchape.", nota: "Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno.", totales: [["{{cantidad:departamentos*mueble}} ml", "de mueblería de melamina", "{{cantidad:mueble}} ml por departamento × {{cantidad:departamentos}}"], ["{{cantidad:departamentos*puertas}}", "puertas", "{{cantidad:puertas}} por departamento × {{cantidad:departamentos}}"], ["{{cantidad:departamentos*enchape}} m²", "de enchape en baños y cocinas", "{{cantidad:enchape}} m² por departamento × {{cantidad:departamentos}}"]], pie: "Los totales son el producto de las cantidades por departamento por los {{cantidad:departamentos}} departamentos." },
-    { tipo: "alcance", titulo: "Alcance", items: ["{{frase:partidas|may}} de baños y cocinas en cada departamento.", "Observaciones registradas en acta y levantadas de forma continua.", "El cargo incluía además ventanas, pintura y luminarias, con supervisión diaria de acabados."], exigio: "Un control repetitivo y sostenido: las mismas tres líneas de control en {{cantidad:departamentos}} departamentos, con observaciones que se levantaban de forma continua." }
+    { tipo: "alcance", titulo: "Alcance", items: ["{{frase:partidas|may}} de baños y cocinas en cada departamento.", "Observaciones registradas en acta y levantadas de forma continua.", "El cargo incluía además ventanas, pintura y luminarias, con supervisión diaria de acabados."], exigio: "Un control repetitivo y sostenido: las mismas tres líneas de control en {{cantidad:departamentos}} departamentos, con observaciones que se levantaban de forma continua." },
+    { tipo: "departamentos", titulo: "Lo que se controló", n: "{{cantidad:departamentos}}", lectura: "Departamento {k} de {n}: {{cantidad:mueble}} ml de mueblería, {{cantidad:puertas}} puertas y {{cantidad:enchape}} m² de enchape.", nota: "Cada celda es un departamento. Recórrelas para ver lo controlado en cada uno.", totales: [["{{cantidad:departamentos*mueble}} ml", "de mueblería de melamina", "{{cantidad:mueble}} ml por departamento × {{cantidad:departamentos}}"], ["{{cantidad:departamentos*puertas}}", "puertas", "{{cantidad:puertas}} por departamento × {{cantidad:departamentos}}"], ["{{cantidad:departamentos*enchape}} m²", "de enchape en baños y cocinas", "{{cantidad:enchape}} m² por departamento × {{cantidad:departamentos}}"]], pie: "Los totales son el producto de las cantidades por departamento por los {{cantidad:departamentos}} departamentos." }
   ]
 };

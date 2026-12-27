@@ -3,12 +3,18 @@ import "./metodo.js";
 import "./figuras.js";
 import "./graficos.js";
 
-/* Si se llegó desde el archivo, el enlace de regreso conserva la búsqueda, los filtros, el orden y la vista. También al pasar de una ficha a otra.
-   Con un acceso directo lleva al archivo completo. */
+/* El regreso y la continuación siguen la procedencia. Desde el archivo, vuelven a la misma búsqueda, filtros, orden y vista, y «Siguiente» es el
+   resultado siguiente; también al pasar de una ficha a otra. Desde cualquier otro lugar quedan los de la página: el grupo de Proyectos o el archivo. */
 {
   const CLAVE = "archivo-consulta", de = document.referrer.startsWith(location.origin + "/") ? new URL(document.referrer) : null;
   try {
     if (de?.pathname === "/archivo/") sessionStorage.setItem(CLAVE, de.search); else if (!de?.pathname.startsWith("/proyectos/") || de.pathname === "/proyectos/") sessionStorage.removeItem(CLAVE);
-    const q = sessionStorage.getItem(CLAVE); if (q) { const a = $("volver"); a.href = "/archivo/" + q; a.textContent = "Volver a los resultados del archivo"; }
-  } catch { /* sin almacenamiento, queda el enlace general */ }
+    const q = sessionStorage.getItem(CLAVE), v = $("volver");
+    if (q !== null) { v.href = "/archivo/" + q; v.textContent = q ? "Volver a los resultados del archivo" : "Archivo"; }
+    if (q) {
+      const l = JSON.parse(sessionStorage.getItem("archivo-lista") || "[]"), i = l.findIndex((x) => x[0] === location.pathname), n = i >= 0 && l[i + 1];
+      let s = $("sig"); if (n && !s) { s = document.createElement("a"); s.id = "sig"; s.className = "mas"; document.querySelector(".rel .st-a").prepend(s); }
+      if (n) { s.href = n[0]; s.textContent = "Siguiente resultado: " + n[1]; } else if (s && i >= 0) { s.href = "/archivo/" + q; s.textContent = "Volver a los resultados"; }
+    }
+  } catch { /* sin almacenamiento, quedan los enlaces de la página */ }
 }

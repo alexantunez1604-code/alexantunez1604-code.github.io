@@ -8,7 +8,7 @@ export default {
   tipologia: "Paisaje y urbanismo",
   naturaleza: "Propuesta presentada a concurso",
   estado: null,
-  destacado: 6,
+  recorrido: ["concursos-investigacion", 1],
   resumen: "Propuesta para la Alameda Central, {{subtitulo|min}}.",
   participacion: null,
   creditos: [],
@@ -24,7 +24,7 @@ export default {
         titulo: "{{titulo}}, lámina L02",
         alt: "Lámina L02 de la propuesta {{titulo}}: axonometría con los atrios y zonas de trabajo y de exposición, dos cortes, muestras de ladrillo y concreto, y tres perspectivas peatonales." }
     ] },
-    { tipo: "laminas", ancho: true, titulo: "Detalle de las láminas", fotos: [
+    { tipo: "laminas", ancho: true, detalle: true, titulo: "Detalle de las láminas", fotos: [
       { src: "co-al-3.webp", rotulo: "Detalle de L01", pie: "Movilidad, vialidad y ciclovías de la UNI; la alameda y los ejes, ahora y en la propuesta.",
         titulo: "Detalle de la lámina L01", detalle: "Sistema de movilidad de la UNI, con la alameda, el eje vehicular y el de bicicletas, ahora y en la propuesta.",
         alt: "Detalle de la lámina L01: tres mapas de la ciudad y la UNI, y esquemas de la alameda, del eje vehicular y del eje de bicicletas, ahora y en la propuesta." },

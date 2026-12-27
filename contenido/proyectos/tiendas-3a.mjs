@@ -8,7 +8,6 @@ export default {
   tipologia: "Comercial",
   naturaleza: "Experiencia de obra",
   estado: "Ejecutada",
-  destacado: null,
   resumen: "Una tienda ejecutada en {{cantidad:dias|letras}} días calendario, {{frase:alcance}}.",
   participacion: { cargo: "Coordinador adjunto del residente", alcance: "{{cantidad:operarios|letras|may}} operarios a cargo, en {{cantidad:partidas|letras}} partidas." },
   creditos: [["Empresa", "Proyectos DMD"], ["Cliente", "Grupo AJE"]],
@@ -22,8 +21,8 @@ export default {
   },
   frases: { alcance: "del levantamiento de medidas a la entrega final" },
   bloques: [
-    { tipo: "dias", cuenta: "{{cantidad:partidas}}", titulo: "{{cantidad:dias|letras|may}} días", dias: "{{cantidad:dias}}", rotulo: "{{cantidad:partidas|letras|may}} partidas, {{cantidad:operarios}} operarios a cargo", partidas: ["Drywall", "Sanitarias", "Eléctricas", "Albañilería", "Pintura", "Enchapes"], nota: "Arriba, los {{cantidad:dias|letras}} días calendario hasta la entrega. Abajo, las partidas con operarios a cargo." },
     { tipo: "alcance", titulo: "Alcance", items: ["Coordinación de los {{cantidad:operarios}} operarios de las {{cantidad:partidas|letras}} partidas.", "Coordinación con la partida eléctrica.", "{{frase:alcance|may}}."], exigio: "Ejecutar en {{cantidad:dias|letras}} días calendario, en horarios extendidos, para entregar una tienda funcional y lista para la mudanza de sus productos." },
+    { tipo: "dias", cuenta: "{{cantidad:partidas}}", titulo: "{{cantidad:dias|letras|may}} días", dias: "{{cantidad:dias}}", rotulo: "{{cantidad:partidas|letras|may}} partidas, {{cantidad:operarios}} operarios a cargo", partidas: ["Drywall", "Sanitarias", "Eléctricas", "Albañilería", "Pintura", "Enchapes"], nota: "Arriba, los {{cantidad:dias|letras}} días calendario hasta la entrega. Abajo, las partidas con operarios a cargo." },
     { tipo: "galeria", titulo: "Registro en obra", nota: "Fotografías del registro de obra, publicadas con autorización.", fotos: [
       { src: "ob-ti-1.webp", rotulo: "Fachada", pie: "Trabajos en la fachada, con andamio.",
         titulo: "Fachada en obra", detalle: "{{titulo}}, {{lugar:0}}.",

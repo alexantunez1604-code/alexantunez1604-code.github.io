@@ -38,6 +38,8 @@ function aplicar(guardar) {
   mostrar(filas.includes(vista) && !vista.hidden ? vista : ol.querySelector(".ar:not([hidden])"));
   const filtra = E.q || E.disciplina || E.tipologia || E.naturaleza || E.anio;
   $("res").textContent = filtra ? `${n} de ${total} registros` : `${total} registros`; $("limpiar").hidden = !filtra;
+  /* la consulta activa, en palabras: se entiende aunque los filtros estén plegados */
+  const dice = [E.q && `«${E.q}»`, E.disciplina && dis.find((b) => b.dataset.d === E.disciplina).firstChild.textContent.trim(), ...["tipologia", "naturaleza", "anio"].map((k) => E[k] && f[k].selectedOptions[0].textContent)].filter(Boolean).join(", "); $("con").textContent = dice; $("con").hidden = !dice;
   const n2 = [E.disciplina, ...SEL.map((k) => E[k])].filter(Boolean).length; mas.textContent = "Filtros y orden" + (n2 ? ` (${n2})` : "");
   if (guardar) { const p = new URLSearchParams(); CAMPOS.forEach((k) => E[k] && p.set(k, E[k])); const u = location.pathname + (p.size ? "?" + p : ""); if (u !== location.pathname + location.search) history[guardar === "nuevo" ? "pushState" : "replaceState"](null, "", u); }
 }
@@ -49,4 +51,6 @@ dis.forEach((b) => b.addEventListener("click", () => poner("disciplina", b.datas
 vis.forEach((b) => b.addEventListener("click", () => poner("vista", b.dataset.v)));
 ["limpiar", "limpiar2"].forEach((id) => $(id).addEventListener("click", () => { ["q", "disciplina", "tipologia", "naturaleza", "anio"].forEach((k) => (E[k] = "")); aplicar("nuevo"); f.q.focus(); }));
 addEventListener("popstate", () => { leer(); aplicar(); });
+/* la ficha abierta desde una consulta puede seguir con el resultado siguiente */
+ol.addEventListener("click", (e) => { if (!e.target.closest(".ar a")) return; try { sessionStorage.setItem("archivo-lista", JSON.stringify(todos(".ar:not([hidden])", ol).map((l) => [l.querySelector("a").getAttribute("href"), l.querySelector("b").textContent]))); } catch { /* sin almacenamiento, la ficha sigue su orden propio */ } });
 leer(); aplicar();

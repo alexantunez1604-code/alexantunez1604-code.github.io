@@ -32,7 +32,7 @@ Cada registro vive en `contenido/proyectos/<identificador>.mjs` y se publica en 
 | Maqueta 3D de portada, con despiece en cuatro niveles | `#inicio` | `/` | `src/hero3d.js` |
 | Un proyecto, cinco etapas | `#metodo` | `/#metodo` y ficha de La Huaraca | `src/plantillas/metodo.mjs` |
 | Biblioteca, visor, modalidades de trabajo y coordinación sobre el modelo | `#bim` | `/bim/` | `src/bimreg.js`, `contenido/sitio.mjs` |
-| Seis figuras isométricas | tarjetas de ventanas | BIM, obra, balanza y docencia en sus fichas; planero en el acceso al archivo; tablero en `/perfil/#criterio` | `src/anatomy/` |
+| Seis figuras isométricas | tarjetas de ventanas | BIM, obra, balanza y docencia en sus fichas; planero en `/proyectos/#concursos-investigacion`, con un enlace por cajón; tablero en `/perfil/#criterio` | `src/anatomy/` |
 | Criterio en ocho ejes, cuaderno (tres dibujos) y servicios de diseño | `#diseno` | `/perfil/` | `contenido/sitio.mjs` |
 | Presentación, principios, trayectoria (9), formación, certificaciones y herramientas | `#quien` | `/perfil/` | `contenido/sitio.mjs` |
 | Panorama «Primero el lugar.» | `#paisaje` | `/#paisaje` | plantilla de inicio |

@@ -60,11 +60,11 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0054 | texto | ventanas | De profesional a profesional o a estudiante: crítica de proyecto, apoyo en modelos y consultas a medida. | /perfil/, en 3 campos |
 | T0055 | texto | ventanas | Hoja 05 / 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
 | T0056 | texto | ventanas | Concursos | / |
-| T0057 | texto | ventanas | propuestas | / |
-| T0058 | texto | ventanas | Láminas: 2 + 3 | / |
-| T0059 | texto | ventanas | Informe: 42 páginas | / |
-| T0060 | texto | ventanas | Un cajón por trabajo | / |
-| T0061 | texto | ventanas | presentadas a concurso · y una investigación | / |
+| T0057 | texto | ventanas | propuestas | /proyectos/ |
+| T0058 | texto | ventanas | Láminas: 2 + 3 | /proyectos/ |
+| T0059 | texto | ventanas | Informe: 42 páginas | /proyectos/ |
+| T0060 | texto | ventanas | Un cajón por trabajo | /proyectos/ |
+| T0061 | texto | ventanas | presentadas a concurso · y una investigación | retirado: Auditoría 2/7, D-04: el planero pasó a Concursos e investigación, con tres enlaces visibles. Su rótulo dice ahora de cuántas propuestas son las láminas y que hay un informe. |
 | T0062 | texto | ventanas | Concursos e investigación | /proyectos/ |
 | T0063 | texto | ventanas | Dos propuestas presentadas a concurso para el campus de la UNI y una investigación sobre el paisaje costero de | /proyectos/ |
 | T0064 | texto | ventanas | Hoja 06 / 06 | retirado: Navegación y controles de la interfaz anterior (barra de seis ventanas, botones para abrirlas o repetir una animación). No describen trabajo. |
@@ -418,10 +418,10 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0412 | texto | w-presupuestos | Sustento de costos, metrados y adicionales | /proyectos/ |
 | T0413 | texto | w-presupuestos | Obra | /proyectos/ |
 | T0414 | texto | w-presupuestos | Edificio de la Bicameralidad (Jr. Abancay) | /proyectos/edificio-bicameralidad/, en 2 campos |
-| T0415 | texto | w-presupuestos | Empresa | /proyectos/edificio-bicameralidad/ |
-| T0416 | texto | w-presupuestos | Fractal Construcciones Generales | /proyectos/edificio-bicameralidad/ |
+| T0415 | texto | w-presupuestos | Empresa | /proyectos/ |
+| T0416 | texto | w-presupuestos | Fractal Construcciones Generales | /proyectos/ |
 | T0417 | texto | w-presupuestos | Comitente | /proyectos/ |
-| T0418 | texto | w-presupuestos | Unidad Ejecutora de la Bicameralidad (UEB) | /proyectos/edificio-bicameralidad/ |
+| T0418 | texto | w-presupuestos | Unidad Ejecutora de la Bicameralidad (UEB) | /proyectos/ |
 | T0419 | texto | w-presupuestos | Frentes | /proyectos/ |
 | T0420 | texto | w-presupuestos | Drywall · acabados · instalaciones sanitarias | /proyectos/ |
 | T0421 | texto | w-presupuestos | Entrega | /proyectos/ |
@@ -444,7 +444,7 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0438 | texto | w-presupuestos | Escalera | /proyectos/edificio-bicameralidad/ |
 | T0439 | texto | w-presupuestos | Caja de escalera con barandas de vidrio, en acabados. | /proyectos/edificio-bicameralidad/ |
 | T0440 | texto | w-presupuestos | Caja de escalera en ejecución, con andamios y cinta de seguridad. | /proyectos/edificio-bicameralidad/ |
-| T0441 | texto | w-presupuestos | Fachada | /proyectos/edificio-bicameralidad/ |
+| T0441 | texto | w-presupuestos | Fachada | /proyectos/ |
 | T0442 | texto | w-presupuestos | Trabajos en la fachada desde andamio. | /proyectos/edificio-bicameralidad/ |
 | T0443 | texto | w-presupuestos | Fotografías de obra del Edificio de la Bicameralidad. | /proyectos/edificio-bicameralidad/ |
 | T0444 | alternativo | w-diseno | Boceto a línea en perspectiva de un volumen largo y bajo con vegetación. | /perfil/ |
@@ -635,7 +635,7 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | T0629 | texto | metodo | Cada encuentro construido, contrastado con su detalle. | / |
 | T0630 | texto | metodo | Entrega | / |
 | T0631 | texto | metodo | La estructura roja, montada sobre las columnas y los muros existentes. | / |
-| T0632 | texto | metodo | Ficha completa | / |
+| T0632 | texto | metodo | Ficha completa | retirado: Auditoría 2/7, E2-10: el botón abre información del encargo dentro del Método, no la ficha del proyecto. Ahora se llama «Datos del encargo» y la ficha tiene su propio enlace. |
 | T0633 | texto | metodo | Cerrar | / |
 | T0634 | texto | metodo | Encargo | / |
 | T0635 | texto | metodo | La escuela necesitaba una estructura que cubriera todo La Huaraca, su patio-teatro: primera etapa para techarl | / |
@@ -1121,4 +1121,4 @@ Generado por `node tools/inventario.mjs traza dist`. Cada elemento de la versió
 | models/m-pumarrinri-banos.bim | modelo BIM | pumarrinri-amazon-lodge | /bim/, /proyectos/pumarrinri-amazon-lodge/ |
 | models/m-pumarrinri-mod3a.bim | modelo BIM | pumarrinri-amazon-lodge | /bim/, /proyectos/pumarrinri-amazon-lodge/ |
 | models/pumarrinri-modulo.glb | modelo 3D de portada | inicio: portada 3D | desde el código |
-| og.png | icono o tarjeta social | sitio | las 27 páginas |
+| og.png | icono o tarjeta social | sitio | /404.html, /archivo/, /bim/, /contacto/, /, /perfil/, /proyectos/ |

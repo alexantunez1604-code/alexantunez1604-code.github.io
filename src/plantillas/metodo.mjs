@@ -31,8 +31,8 @@ export function metodo(p) {
         <ol class="cj-r pl-ix" id="etNav" aria-label="Etapas del proyecto">
           ${ETAPAS.map(([t, x], i) => `<li data-i="${i}"${si(!i, ' class="on"')}><button type="button" data-i="${i}" aria-pressed="${!i}"><span class="n tech">0${i + 1}</span><span class="t">${t}</span></button><div class="d"><p>${x}</p></div></li>`).join("\n          ")}
         </ol>
-        <button type="button" class="cj-r pl-more tech" id="etMore" aria-expanded="false" aria-controls="etFicha"><i aria-hidden="true"></i><span>Ficha completa</span></button>
-        <div class="pl-fi" id="etFicha" role="region" aria-label="Ficha completa" aria-hidden="true">
+        <button type="button" class="cj-r pl-more tech" id="etMore" aria-expanded="false" aria-controls="etFicha"><i aria-hidden="true"></i><span>Datos del encargo</span></button>
+        <div class="pl-fi" id="etFicha" role="region" aria-label="Datos del encargo" aria-hidden="true">
           <button type="button" class="pl-x tech" id="etClose" tabindex="-1">Cerrar</button>
           <dl>
             ${filas.map(([t, x]) => `<div><dt class="tech">${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join("\n            ")}

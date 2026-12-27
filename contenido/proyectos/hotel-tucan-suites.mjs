@@ -8,7 +8,6 @@ export default {
   tipologia: "Hotelería",
   naturaleza: "Colaboración profesional",
   estado: null,
-  destacado: null,
   resumen: "{{subtitulo}} del hotel, {{frase:orden}}.",
   participacion: { cargo: null, alcance: "Levantamiento 3D y modelado BIM." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],

@@ -1,7 +1,7 @@
 /* Bloques de contenido de las fichas de proyecto. Un tipo desconocido detiene la compilación. */
 import { esc, img, amp, si } from "./base.mjs";
 import { enLetras } from "../../tools/sitio/datos.mjs";
-const sec = (t, h, c = "", nota = "") => `<section class="blo ${c}"><div class="blo-t">${si(t, `<h2>${esc(t)}</h2>`)}${si(nota, `<p>${esc(nota)}</p>`)}</div><div class="blo-c">${h}</div></section>`;
+const sec = (t, h, c = "", nota = "", n = "h2") => `<section class="blo ${c}"><div class="blo-t">${si(t, `<${n}>${esc(t)}</${n}>`)}${si(nota, `<p>${esc(nota)}</p>`)}</div><div class="blo-c">${h}</div></section>`;
 const defs = (f) => `<dl class="dl">${f.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
 export const foto = (f, sizes) => `<figure class="ft"><button type="button" class="ft-b" ${amp(f)} aria-label="Ampliar: ${esc(f.titulo || f.rotulo)}">${img(f, { sizes })}</button><figcaption><b>${esc(f.rotulo)}.</b> ${esc(f.pie)}</figcaption></figure>`;
 const N = (n) => Number(n).toLocaleString("en-US");
@@ -17,8 +17,8 @@ export const figura = (b) => `<div class="fig" data-fig="${b.figura}"${si(b.lect
 const T = {
   ficha: (b) => sec(b.titulo, defs(b.filas), "", b.nota),
   modelos: (b, p, D) => sec(b.titulo, b.slugs.map((s) => modelo(D.modelos[s])).join(""), "blo-a"),
-  /* la figura de Docencia narra las sesiones que enumera la ficha */
-  figura: (b, p) => sec(b.titulo, figura(b.figura === "docencia" ? { ...b, lecturas: p.bloques.find((x) => x.tipo === "sesiones").sesiones.map((s) => s[0]) } : b)),
+  /* la figura de Docencia narra las sesiones que enumera la ficha. Con «une», la figura explica el bloque anterior y no abre una sección nueva */
+  figura: (b, p) => sec(b.titulo, figura(b.figura === "docencia" ? { ...b, lecturas: p.bloques.find((x) => x.tipo === "sesiones").sesiones.map((s) => s[0]) } : b), b.une ? "blo-u" : "", "", b.une ? "h3" : "h2"),
   cifras: (b) => sec(b.titulo, `<div class="nums">${b.cifras.map((c) => `<div class="num on"${si(c.clave === "met", () => ` style="--b:${(1e4 / (100 + c.n)).toFixed(1)}%"`)} data-k="${c.clave}" data-total="${c.clave === "met" ? "" : c.n}" data-l="${esc(JSON.stringify(c.lecturas))}"><strong>${esc(c.valor)}</strong><p>${esc(c.texto)}</p><div class="viz" role="img" aria-label="${esc(c.alt)}"></div><p class="vd" aria-live="polite">Recorre el dibujo con el cursor o el dedo.</p></div>`).join("")}</div>`, "blo-a"),
   pasos: (b) => sec(b.titulo, `<ol class="pasos">${b.pasos.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>`),
   barras: (b) => { const m = Math.max(...b.barras.map((x) => x[1])); return sec(b.titulo, `<dl class="bars">${b.barras.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd><i style="width:${(v / m * 100).toFixed(1)}%"></i><b>${v} ${b.unidad}</b></dd></div>`).join("")}</dl>`, "", b.nota); },

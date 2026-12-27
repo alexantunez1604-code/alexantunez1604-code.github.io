@@ -60,6 +60,17 @@ El proyecto es la entidad central. Las disciplinas pasan a ser filtros.
 
 **Registros (20).** El origen, el destino, la clasificación, los créditos y la evidencia de cada uno están en [MAPA_CONTENIDO.md](MAPA_CONTENIDO.md), junto con los contenidos transversales.
 
+**Narrativa.** Del dibujo a la obra. Orden propuesto por Codex en la auditoría 2/7 y aprobado por el dueño (`docs/auditoria/narrativa-codex.json`).
+
+| Página | Qué responde | Cómo |
+|---|---|---|
+| Inicio | Quién es y por qué mirar su trabajo | Cuatro trabajos distintos, La Huaraca, archivo, perfil con paisaje y contacto |
+| Proyectos | Qué trabajos muestran la experiencia que se busca | Doce casos en cinco grupos, según lo que demuestran |
+| Archivo | Dónde está un trabajo concreto | Los 20 registros con filtros; la biblioteca BIM, desde el encabezado |
+| Biblioteca BIM | Qué contienen los modelos y qué hizo | Tipos de modelo, visor, catálogo por proyecto, modalidades y coordinación |
+| Perfil | Qué criterio y experiencia lo respaldan | Principios con su prueba, criterio y dibujos; después trayectoria, docencia, formación y asistencia |
+| Ficha | Encargo, participación, proceso y evidencia | Encargo o alcance primero; al final, el caso siguiente de su recorrido o el resultado siguiente de la consulta |
+
 **Navegación.** Una sola cabecera, igual en todas las páginas: marca, Proyectos, Archivo, Perfil, Contacto. En celular, un botón Menú.
 
 **Enlaces antiguos.**

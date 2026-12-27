@@ -8,7 +8,7 @@ export default {
   tipologia: "Paisaje y urbanismo",
   naturaleza: "Investigación",
   estado: null,
-  destacado: 7,
+  recorrido: ["concursos-investigacion", 3],
   resumen: "Variación de los indicadores visuales y su impacto en las preferencias del {{titulo|min}}, {{lugar:1}} ({{cantidad:desde}} a {{cantidad:hasta}}).",
   participacion: null,
   creditos: [["Presentada a", "Concurso de la FAUA-UNI para representar a la facultad en la Medalla del Presidente RIBA 2024, categoría Disertación"]],

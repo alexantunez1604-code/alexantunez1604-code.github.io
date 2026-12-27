@@ -8,7 +8,7 @@ export default {
   tipologia: "Equipamiento",
   naturaleza: "Colaboración profesional",
   estado: "Ejecutada",
-  destacado: 1,
+  recorrido: ["diseno", 2],
   resumen: "Cubrir todo el patio-teatro, como {{frase:etapa}}. Estructura nueva, anclada {{frase:anclaje}}.",
   participacion: { cargo: null, alcance: "Diseño, modelado, documentación, coordinación y supervisión de la ejecución." },
   creditos: [["Institución", { nombre: "Escuela de Teatro Puckllay", corto: "Puckllay" }], ["Equipo", "AOZ Arquitectos, coordinado con un equipo independiente privado"]],
@@ -24,13 +24,13 @@ export default {
     etapa: "primera etapa para techarlo después"
   },
   bloques: [
-    { tipo: "metodo" },
     { tipo: "ficha", titulo: "El encargo", filas: [
       ["Encargo", "La escuela necesitaba una estructura que cubriera todo {{titulo}}, su patio-teatro: {{frase:etapa}} y ampliar la asistencia. Ya existían columnas y muros perimetrales de concreto y ladrillo, sobre los que se anclaron las nuevas estructuras metálicas."],
       ["Escuela", "Formación artística y humana de niñez y juventud en contextos comunitarios, en {{lugar}}"],
       ["Alcance", "Estructura metálica de {{cantidad:acero}} toneladas de acero, ejecutada en {{periodo|min}}. La cubierta es un proyecto aparte, a cargo de la administración de {{corto:Institución}}"],
       ["Plazo y recursos", "{{cantidad:meses|de:mes|may}} del encargo al montaje. Presupuesto limitado, con apoyo financiero del Ministerio de Cultura"],
       ["Equipo", "{{credito:Equipo}}"]
-    ] }
+    ] },
+    { tipo: "metodo" }
   ]
 };

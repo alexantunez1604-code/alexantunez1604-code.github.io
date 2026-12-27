@@ -8,7 +8,6 @@ export default {
   tipologia: null,
   naturaleza: "Proyecto propio",
   estado: null,
-  destacado: null,
   resumen: "Proyecto desarrollado para {{credito:Para}}, {{frase:cliente}}. {{frase:modelo}}",
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
   creditos: [["Proyecto y modelo","Alexander Antúnez"],["Para",{ nombre: "BERMEZ y SRT", precision: "en asociación" }]],

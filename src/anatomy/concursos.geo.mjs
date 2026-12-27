@@ -90,7 +90,7 @@ function cajon(i, t, open) {
           if (top) out.push(Ln(trazos(x0, x1, v0, s1, z, c.clave), { tone: "lo" }));
         }
       }
-    } else {
+    } else if (c.paginas) {
       const x0 = -32, x1 = 30, s0 = INNER + y - DEPTH + 10, s1 = INNER + y - 10, v0 = Math.max(INNER, s0);
       const h = c.paginas / 10;                          // el grosor sigue a las páginas
       if (s1 - v0 > 0.5) {

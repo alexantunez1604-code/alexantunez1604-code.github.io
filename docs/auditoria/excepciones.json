@@ -73,6 +73,18 @@
     "Puesto",
     "Criterio pedagógico:"
    ]
+  },
+  {
+   "motivo": "Auditoría 2/7, D-04: el planero pasó a Concursos e investigación, con tres enlaces visibles. Su rótulo dice ahora de cuántas propuestas son las láminas y que hay un informe.",
+   "textos": [
+    "presentadas a concurso · y una investigación"
+   ]
+  },
+  {
+   "motivo": "Auditoría 2/7, E2-10: el botón abre información del encargo dentro del Método, no la ficha del proyecto. Ahora se llama «Datos del encargo» y la ficha tiene su propio enlace.",
+   "textos": [
+    "Ficha completa"
+   ]
   }
  ],
  "activos": [],

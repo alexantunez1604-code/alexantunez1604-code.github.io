@@ -261,3 +261,13 @@ Dio por resueltas E2-09, E2-12, E2-13, E2-22, E2-25, E2-26, E2-27 y E2-28. El di
 | E2-10, E2-11, E2-14 | baja | Índice de etapas en celular, ampliación por teclado, copia y mediciones | Abiertas |
 
 Comprobado en el código antes de aceptar: la selección repetida, el filtro por `ancho`, el siguiente cronológico, el tema claro sin activar y el recorte `cover` de las maquetas. No se repitió la simulación de E2-29.
+
+### Entrega 1 · narrativa y navegación (sin auditar)
+El dueño aprobó la narrativa el 26 de diciembre de 2026. Cambios, pendientes de verificación externa:
+
+- **D-05.** Inicio con cuatro trabajos; Proyectos con doce casos en cinco grupos, cada uno con su índice, sus datos de frente y su salida al archivo; Archivo con la biblioteca en el encabezado y la consulta activa en palabras; Biblioteca con tipos de modelo explicados antes del visor y catálogo reunido por proyecto; Perfil con criterio y dibujos antes de la trayectoria; fichas con el encargo o el alcance primero.
+- **D-04.** El planero pasó a Concursos e investigación, con un enlace visible por cajón. Señalar o enfocar un enlace abre el suyo.
+- **E2-29.** Las láminas se clasifican por lo que son (`detalle`), no por su ancho. Probado con láminas anchas, con una sola y sin ninguna.
+- **E2-30.** Cada caso vuelve a su grupo y sigue al caso siguiente; los demás registros pertenecen al archivo. Desde una consulta filtrada, «Siguiente» es el resultado siguiente.
+- **D-03.** Se retiró el borrador de pestañas; quedan las hojas sueltas. El Método enlaza al proyecto completo y al archivo antes de empezar.
+- De D-02 se adelantó lo que tocaba a estas páginas: maquetas completas en las tarjetas y portada sin invadir el nombre a 1440 px. El resto corresponde a la entrega 2.

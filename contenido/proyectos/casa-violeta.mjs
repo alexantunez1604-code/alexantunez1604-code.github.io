@@ -8,7 +8,6 @@ export default {
   tipologia: "Vivienda",
   naturaleza: "Proyecto propio",
   estado: null,
-  destacado: null,
   resumen: "{{subtitulo}} en {{lugar}}, {{frase:lote}}.",
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
   creditos: [["Proyecto y modelo","Alexander Antúnez"]],

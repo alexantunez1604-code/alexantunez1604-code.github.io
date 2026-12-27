@@ -6,10 +6,10 @@ import { pathToFileURL } from "node:url";
 import { medidas } from "./recursos.mjs";
 import { filas } from "../hechos.mjs";
 const RAIZ = path.resolve(import.meta.dirname, "../..");
-const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "destacado", "resumen", "participacion", "creditos", "cantidades", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "frases", "bloques"];
+const CAMPOS = ["slug", "titulo", "subtitulo", "periodo", "lugar", "disciplinas", "tipologia", "naturaleza", "estado", "publicacion", "recorrido", "inicio", "resumen", "participacion", "creditos", "cantidades", "datos", "portada", "relacionados", "activos", "modelo3d", "menciones", "frases", "bloques"];
 const OBLIGATORIOS = ["slug", "titulo", "subtitulo", "disciplinas", "naturaleza", "resumen", "portada", "bloques"];
 /* Un campo opcional que falta equivale a vacío, en publicados y en borradores: ninguna plantilla tiene que comprobarlo */
-const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", destacado: null, participacion: null, creditos: [], cantidades: {}, datos: [], relacionados: [], activos: [], menciones: {}, frases: {} };
+const VACIOS = { periodo: null, lugar: null, tipologia: null, estado: null, publicacion: "publicado", recorrido: null, inicio: null, participacion: null, creditos: [], cantidades: {}, datos: [], relacionados: [], activos: [], menciones: {}, frases: {} };
 const completar = (o) => ({ ...VACIOS, ...Object.fromEntries(Object.entries(o).filter(([k, v]) => v != null || !(k in VACIOS))) });
 /* Clave temporal en meses. Sin mes confirmado, el año entero: empieza en enero y termina en diciembre. Se ordena por el final y luego por el inicio */
 /* El crédito de un modelo sale de su proyecto: nadie lo escribe dos veces. En los propios se agrega el año, y «Para» cierra la línea */
@@ -96,6 +96,7 @@ export function revisarCitas(sitio, todos) {
   const cat = new Map(todos.map((p) => [p.slug, p])), mal = [];
   for (const t of textos(sitio)) for (const m of t.matchAll(/\[\[([^\]]*)\]\]/g)) { const [, s, k] = m[1].match(/^([^:|]+):([^|]+)(?:\||$)/) || [], p = cat.get(s); if (!p) mal.push(`${m[0]}: no existe el proyecto «${s || m[1]}»`); else if (k !== "titulo" && !p.menciones?.[k]) mal.push(`${m[0]}: contenido/proyectos/${s}.mjs no tiene la mención «${k}»`); }
   for (const c of sitio.COORDINACION) if (c[2] && !cat.has(c[2])) mal.push(`COORDINACION: no existe el proyecto «${c[2]}»`);
+  for (const s of [...sitio.MODALIDADES.flatMap((m) => m[3] || []), ...sitio.PRINCIPIOS.map((x) => x[2]).filter(Boolean)]) if (!cat.has(s)) mal.push(`MODALIDADES o PRINCIPIOS: no existe el proyecto «${s}»`);
   for (const [s] of sitio.DEPENDENCIAS) if (!cat.has(s)) mal.push(`DEPENDENCIAS: no existe el proyecto «${s}»`);
   for (const [a, u] of Object.entries(sitio.ANCLAS)) { const s = u.match(/^\/proyectos\/([^/]+)\//)?.[1]; if (s && !cat.has(s)) mal.push(`ANCLAS: #${a} apunta a «${s}», que no existe`); }
   if (mal.length) throw new Error("contenido/sitio.mjs tiene referencias que no existen:\n - " + mal.join("\n - "));
@@ -139,6 +140,8 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
     if (!sitio.NATURALEZAS.includes(p.naturaleza)) mal(`naturaleza «${p.naturaleza}» fuera del vocabulario`);
     if (p.periodo) { const F = /^\d{4}(-(0[1-9]|1[0-2]))?$/, { inicio, fin, etiqueta } = p.periodo; if (!F.test(inicio) || !F.test(fin)) mal("periodo: inicio y fin van como 2026 o \"2026-02\""); else if (mes(inicio, 1) > mes(fin, 12)) mal("periodo: termina antes de empezar"); if (!etiqueta) mal("periodo sin etiqueta"); }
     ["disciplinas", "creditos", "datos", "relacionados", "activos", "bloques"].forEach((k) => p[k] && !Array.isArray(p[k]) && mal(`«${k}» debe ser una lista`));
+    if (p.recorrido && !(Array.isArray(p.recorrido) && sitio.RECORRIDO.some((g) => g.id === p.recorrido[0]) && typeof p.recorrido[1] === "number")) mal(`recorrido: va como ["grupo", orden], con un grupo de RECORRIDO (${sitio.RECORRIDO.map((g) => g.id).join(", ")})`);
+    if (p.inicio != null && typeof p.inicio !== "number") mal("inicio: es el número de orden en la portada");
     if (p.publicacion && !["publicado", "borrador", "privado"].includes(p.publicacion)) mal("publicacion debe ser publicado, borrador o privado");
     if (p.naturaleza === "Colaboración profesional" && !(p.creditos || []).length) mal("una colaboración debe llevar créditos");
     const fotos = [p.portada, ...(p.bloques || []).flatMap((b) => b.fotos || [])].filter((x) => x && x.src);
@@ -189,5 +192,12 @@ export async function leer(simular = {}, alterar = (s) => s, alterarFicha = (p) 
   const con = lista.filter((p) => p.naturaleza === "Propuesta presentada a concurso"), donde = [...new Set(con.map((p) => p.lugar?.split(", ")[0]))], s = con.length === 1 ? "" : "s";
   const propuestas = `${con.length === 1 ? "Una" : VARIANTE.may(enLetras(con.length))} propuesta${s} presentada${s} a concurso${donde.length === 1 && donde[0] ? ` para el ${VARIANTE.min(donde[0])}` : ""}`;
   comunes.FRENTES = resolver(sitio.FRENTES, visible).map((f) => ({ ...f, lead: f.lead.replace("{propuestas}", propuestas) }));
-  return { ...resolver({ ...sitio }, visible), ...comunes, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados, revisar };
+  /* los ejemplos solo enlazan lo publicado; en la trayectoria, los proyectos que ya nombra cada empleo */
+  const hay = (l) => (l || []).filter((s) => visible.has(s)), junto = resolver({ ...sitio }, visible);
+  comunes.MODALIDADES = junto.MODALIDADES.map((m, i) => [...m.slice(0, 3), hay(sitio.MODALIDADES[i][3])]); comunes.PRINCIPIOS = junto.PRINCIPIOS.map(([a, b, s]) => [a, b, hay([s])[0]]);
+  comunes.TRAYECTORIA = junto.TRAYECTORIA.map((j, i) => ({ ...j, ver: hay([...new Set([...JSON.stringify(sitio.TRAYECTORIA[i]).matchAll(/\[\[([a-z0-9-]+):/g)].map((m) => m[1]))]) }));
+  /* el recorrido de Proyectos, en orden: grupos con sus casos, y la lista seguida que usa «Siguiente» */
+  const grupos = sitio.RECORRIDO.map((g) => ({ ...g, casos: lista.filter((p) => p.recorrido?.[0] === g.id).sort((a, b) => a.recorrido[1] - b.recorrido[1]) })).filter((g) => g.casos.length);
+  comunes.RECORRIDO = grupos.map((g) => ({ ...g, frentes: comunes.FRENTES.filter((f) => g.frentes.includes(f.disciplina)) }));
+  return { ...junto, ...comunes, proyectos: lista, modelos: Object.fromEntries(Object.entries(modelos).filter(([s]) => sp.has(s))), grupos: REG.groups, reservados, revisar };
 }

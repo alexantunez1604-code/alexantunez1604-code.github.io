@@ -8,7 +8,7 @@ export default {
   tipologia: "Hotelería",
   naturaleza: "Colaboración profesional",
   estado: null,
-  destacado: 2,
+  recorrido: ["bim", 1],
   resumen: "El Módulo 3A, {{frase:habitaciones}}, {{frase:estructura}} sobre terreno en pendiente; y los {{frase:banos}}, también en madera.",
   participacion: { cargo: null, alcance: "Modelado y coordinación BIM." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],

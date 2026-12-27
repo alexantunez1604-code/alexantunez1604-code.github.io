@@ -8,7 +8,6 @@ export default {
   tipologia: null,
   naturaleza: "Modelo de muestra",
   estado: null,
-  destacado: null,
   resumen: "Modelo de muestra para {{frase:muestra}}. Una plantilla estructural en {{subtitulo|min}}: la base sobre la que un estudio empieza a trabajar en BIM.",
   participacion: { cargo: null, alcance: "Desarrollo de la plantilla en Revit, con familias paramétricas, etiquetas y tablas de planificación." },
   creditos: [["Desarrollo","Alexander Antúnez"],["Para","JJCC Ingenieros"]],

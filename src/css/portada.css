@@ -1,6 +1,6 @@
 /* Portada: el modelo del Módulo 3A ocupa la escena y el nombre, el rol y los accesos quedan sobre papel limpio */
 .hx{position:relative;height:clamp(540px,calc(86svh - var(--cab)),860px);overflow:hidden;background:var(--papel);border-bottom:1px solid var(--linea)}
-.hx-stage{position:absolute;inset:0 0 0 24%}
+.hx-stage{position:absolute;inset:0 0 0 33%}
 .hx-view{position:absolute;inset:0}
 .hx-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .5s}
 .hx-stage.on .hx-poster{opacity:0}
@@ -13,7 +13,8 @@
 .hx h1{font-size:clamp(56px,8.6vw,136px);line-height:.84}
 .hx h1 span{display:block}
 .hx .nm2{font-style:italic;font-weight:300;letter-spacing:-.03em}
-.hx-rol{margin-top:22px;max-width:34ch;font-size:var(--fs-lead);line-height:1.4}
+.hx-fr{margin-top:20px;max-width:24ch;font:italic 500 var(--fs-h5)/1.15 var(--serif)}
+.hx-rol{margin-top:12px;max-width:34ch;font-size:var(--fs-lead);line-height:1.4}
 .hx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hx-cap{position:absolute;left:calc(var(--mar) + (100% - 2*var(--mar) + var(--cal))*8/12);bottom:clamp(26px,5vh,52px);max-width:40ch;font-size:var(--fs-m);line-height:1.45;color:var(--tinta-2)}
 .hx-cap b{font-weight:500;color:var(--tinta)}

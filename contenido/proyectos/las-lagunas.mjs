@@ -8,7 +8,8 @@ export default {
   tipologia: "Vivienda",
   naturaleza: "Experiencia de obra",
   estado: null,
-  destacado: 5,
+  recorrido: ["obra-presupuestos", 1],
+  inicio: 3,
   resumen: "Coordinación de obra de {{cuenta:casas|letras}} viviendas {{frase:tipo}}, y su as-built en Revit.",
   participacion: { cargo: "Coordinador de obra", alcance: "Coordinación en obra, metrados para valorizaciones, control de avance y modelado as-built." },
   creditos: [["Empresa", "BERMEZ"]],
@@ -28,8 +29,8 @@ export default {
   },
   frases: { tipo: "de {{cantidad:pisos|letras}} pisos y azotea, cada una con piscina" },
   bloques: [
-    { tipo: "barras", titulo: "Área construida por vivienda", unidad: "m²", barras: "casas", nombre: "Casa", menor: 4, nota: "Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea." },
     { tipo: "alcance", titulo: "Alcance", items: ["Coordinación de las obras de excavación, concreto, albañilería de ladrillo y ladrillo pastelero, tarrajeo, piscinas e instalaciones sanitarias y eléctricas.", "{{frase:seguimiento}}", "{{frase:modelado}}"], exigio: "{{cuenta:casas|letras|may}} viviendas de áreas construidas distintas, de {{minimo:casas}} a {{maximo:casas}} m², cada una con piscina, y todos sus frentes de obra por coordinar. La casa 3 salvaba una luz de 7.8 m en su sala. La casa 4, la de menor área, sumaba una complejidad propia: una piscina en la azotea." },
+    { tipo: "barras", titulo: "Área construida por vivienda", unidad: "m²", barras: "casas", nombre: "Casa", menor: 4, nota: "Área construida por vivienda, a escala. La casa 4 lleva la piscina en la azotea." },
     { tipo: "galeria", titulo: "Registro en obra", nota: "Fotografías del registro de obra, publicadas con autorización. Se difuminaron los rostros de quienes aparecen.", fotos: [
       { src: "ob-lag-1.webp", rotulo: "Casa 3", pie: "Muro de contención de concreto.",
         titulo: "Muro de contención, casa 3", detalle: "{{titulo}}, {{lugar:0}}.",

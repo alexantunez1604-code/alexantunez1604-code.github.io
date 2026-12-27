@@ -8,7 +8,7 @@ export default {
   tipologia: "Formación",
   naturaleza: "Docencia",
   estado: null,
-  destacado: null,
+  recorrido: ["docencia", 2],
   resumen: "Asistencia principal de la cátedra de {{credito:Docente}}, en el primer ciclo de la carrera.",
   participacion: { cargo: "Asistente principal de cátedra", alcance: "Críticas, evaluaciones y acompañamiento de los alumnos." },
   creditos: [["Docente","Augusto Ortiz de Zevallos"],["Institución","FAUA-UNI"]],
