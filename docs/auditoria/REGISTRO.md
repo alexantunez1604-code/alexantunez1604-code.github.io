@@ -367,3 +367,14 @@ Correcciones, pendientes de verificación externa:
 - **E6-11.** La portada tiene «Pausar giro», recuerda la decisión y gira con las flechas.
 - **E6-12.** Desplazar la página con el dedo sobre la maqueta ya no la descarga. Las letras se piden junto con el HTML.
 - **E7-03.** Capturas del visor a 360, 390 y 844×390. Al revisarlas se corrigió lo que mostraban: el modelo quedaba bajo, la etiqueta de selección lo tapaba y la caja de corte se salía del marco.
+
+### Auditoría 3/5 (commit eaa359e): 9.3, rechazada. Última auditoría
+Alex decidió que esta fuera la última. La meta de 9.5 no se alcanzó y la auditoría integral de la etapa 7 no se hizo. Etapas 3 y 5 aprobadas; 4 y 6 rechazadas. Un criterio quedó bajo 9: adaptabilidad y accesibilidad, 8.7. No hubo observaciones críticas ni altas, y el código no se cambió después de este dictamen.
+
+De 3/4 quedan resueltas todas salvo E6-10. Pendientes:
+- **E4-12 (media).** En la ficha del visor, el desplegable Cotas repite volumen, área y longitud con cuatro decimales: en piezas muy pequeñas no coincide con la cifra principal.
+- **E6-10 (media).** En celular horizontal, al usar teclado, el título del modelo y la ficha enfocados pueden quedar fuera de la pantalla.
+- **E6-13 (media).** En celular horizontal, corte en planta: el botón «Giro automático» tapa parte de la flecha inferior.
+- **E6-14 (baja).** El visor no libera toda la memoria gráfica de las cajas de corte y las selecciones anteriores.
+- **E4-13 (baja).** Al bajar por los metrados desplegados se pierden de vista los encabezados de las columnas.
+- Sin observación propia: en un celular lento, la maqueta de portada tarda unos 1.8 s tras el primer toque.
