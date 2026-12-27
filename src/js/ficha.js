@@ -12,9 +12,10 @@ import "./graficos.js";
     const q = sessionStorage.getItem(CLAVE), v = $("volver");
     if (q !== null) { v.href = "/archivo/" + q; v.textContent = q ? "Volver a los resultados del archivo" : "Archivo"; }
     if (q) {
-      const l = JSON.parse(sessionStorage.getItem("archivo-lista") || "[]"), i = l.findIndex((x) => x[0] === location.pathname), n = i >= 0 && l[i + 1];
-      let s = $("sig"); if (n && !s) { s = document.createElement("a"); s.id = "sig"; s.className = "mas"; document.querySelector(".rel .st-a").prepend(s); }
-      if (n) { s.href = n[0]; s.textContent = "Siguiente resultado: " + n[1]; } else if (s && i >= 0) { s.href = "/archivo/" + q; s.textContent = "Volver a los resultados"; }
+      /* la lista solo vale si es la de esta consulta; sin ella, o fuera de ella, se vuelve a los resultados y nunca a un proyecto ajeno */
+      const g = JSON.parse(sessionStorage.getItem("archivo-lista")), l = g?.q === q ? g.l : [], i = l.findIndex((x) => x[0] === location.pathname), n = i >= 0 && l[i + 1];
+      let s = $("sig"); if (!s) { s = document.createElement("a"); s.id = "sig"; s.className = "mas"; document.querySelector(".rel .st-a").prepend(s); }
+      if (n) { s.href = n[0]; s.textContent = "Siguiente resultado: " + n[1]; } else { s.href = "/archivo/" + q; s.textContent = "Volver a los resultados"; }
     }
   } catch { /* sin almacenamiento, quedan los enlaces de la página */ }
 }

@@ -271,3 +271,10 @@ El dueño aprobó la narrativa el 26 de diciembre de 2026. Cambios, pendientes d
 - **E2-30.** Cada caso vuelve a su grupo y sigue al caso siguiente; los demás registros pertenecen al archivo. Desde una consulta filtrada, «Siguiente» es el resultado siguiente.
 - **D-03.** Se retiró el borrador de pestañas; quedan las hojas sueltas. El Método enlaza al proyecto completo y al archivo antes de empezar.
 - De D-02 se adelantó lo que tocaba a estas páginas: maquetas completas en las tarjetas y portada sin invadir el nombre a 1440 px. El resto corresponde a la entrega 2.
+
+### Auditoría 2/8 (commit 590ac26): 8.7, rechazada
+Codex da por resueltas D-05, D-04 y E2-29. Bloquea solo E2-30 (media): la imagen lateral del Archivo no guardaba la lista de resultados. Las demás son bajas y pertenecen a las entregas 2 y 3.
+
+Correcciones, pendientes de verificación externa:
+- **E2-30.** La lista se guarda junto a su consulta cada vez que cambia el Archivo, no al hacer clic en una fila. La ficha la usa solo si es la de esa consulta; si no, ofrece volver a los resultados. Pruebas desde la imagen lateral con almacenamiento vacío, tras otra consulta y con una lista ajena.
+- **E2-31.** «Una de las dos propuestas», y presentación propia del informe cuando no hay láminas.

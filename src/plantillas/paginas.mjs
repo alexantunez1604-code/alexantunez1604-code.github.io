@@ -80,10 +80,11 @@ function planero(D) {
   const con = D.proyectos.filter((p) => p.naturaleza === "Propuesta presentada a concurso"), hojas = (p) => p.bloques.filter((b) => b.tipo === "laminas" && !b.detalle).flatMap((b) => b.fotos).length;
   const inf = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo"), caj = con.filter(hojas).sort((a, b) => (a.recorrido?.[1] || 99) - (b.recorrido?.[1] || 99)).slice(0, 2).map((p) => ({ p, n: hojas(p), dice: plural(hojas(p), "lámina") }));
   const docs = [...caj, { p: inf, dice: `Informe de ${inf.menciones.paginas}` }], total = caj.reduce((s, c) => s + c.n, 0), k = caj.length;
-  const de = con.length > k ? `de ${letras(k)} de las ${letras(con.length)} propuestas presentadas a concurso` : k === 1 ? "de una propuesta presentada a concurso" : `de ${letras(k)} propuestas presentadas a concurso`;
-  return `<section class="pla" data-fig-grupo aria-labelledby="t-pla"><div class="pla-t"><h3 id="t-pla">Láminas de concurso e investigación</h3>
+  /* sin láminas, el planero presenta solo el informe */
+  const de = con.length > k ? `de ${k === 1 ? "una" : letras(k)} de las ${letras(con.length)} propuestas presentadas a concurso` : k === 1 ? "de una propuesta presentada a concurso" : `de ${letras(k)} propuestas presentadas a concurso`;
+  return `<section class="pla" data-fig-grupo aria-labelledby="t-pla"><div class="pla-t"><h3 id="t-pla">${k ? "Láminas de concurso e investigación" : "Informe de investigación"}</h3>
     <ul class="pla-l">${docs.map((c, i) => `<li><a href="/proyectos/${c.p.slug}/" data-cajon="${i}"><b>${esc(c.p.titulo)}</b><span>${c.dice}</span></a></li>`).join("")}</ul></div>
-    ${figura({ figura: "concursos", cifra: plural(total, "lámina"), rotulo: `${de}, y un informe de investigación`, lecturas: [...caj.map((c) => ({ dice: `${c.p.titulo} · ${c.dice}`, laminas: c.n })), { dice: inf.menciones.cajon, paginas: Number(inf.menciones.hojas) }], leyenda: [`Láminas: ${caj.map((c) => c.n).join(" + ")}`, `Informe: ${inf.menciones.paginas}`, "Un cajón por trabajo"] })}</section>`;
+    ${figura({ figura: "concursos", cifra: k ? plural(total, "lámina") : inf.menciones.paginas, rotulo: k ? `${de}, y un informe de investigación` : "del informe de investigación", lecturas: [...caj.map((c) => ({ dice: `${c.p.titulo} · ${c.dice}`, laminas: c.n })), { dice: inf.menciones.cajon, paginas: Number(inf.menciones.hojas) }], leyenda: [...(k ? [`Láminas: ${caj.map((c) => c.n).join(" + ")}`] : []), `Informe: ${inf.menciones.paginas}`, "Un cajón por trabajo"] })}</section>`;
 }
 /* accesos directos de un caso: sus etapas o su modelo en la biblioteca */
 function accesos(p, D) {
