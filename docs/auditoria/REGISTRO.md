@@ -318,3 +318,20 @@ A pedido del dueño, el envío a Codex se detuvo para revisar antes las 27 pági
 - **Texto.** Fechas como «2023-2», «as-built» y «La Huaraca» no se parten entre líneas; ninguna línea empieza con «·».
 - **404 y pie.** El pie llega al fondo y no se parte a 1024 px.
 - **La Huaraca.** El sello de entrega se separa de la banda siguiente y las cifras usan el mismo estilo que el resto.
+
+### Auditoría 3/2 (commit a7612d0): 8.9, rechazada; etapa 3 aprobada
+Codex da por resueltas las once observaciones anteriores. Encuentra fallos nuevos de funcionamiento, no de imagen: E4-01, E4-02, E4-03, E5-01 y E6-02 (altas), E6-01 y E6-03 (medias), E6-04, E3-09 y E7-01 (bajas).
+
+Correcciones, pendientes de verificación externa:
+- **E4-01.** La envolvente sale solo de los vértices de los triángulos de cada elemento, medidos antes de recortar el entorno.
+- **E4-02.** El visor tiene dos vistas del entorno, Recortado y Completo. Elegir en la lista un elemento que queda fuera del recorte abre Completo. `tools/bim/integridad.mjs` lee cada .bim por su cuenta y compara la envolvente de los 10 009 elementos visibles.
+- **E4-03.** Cada elección lleva un turno: cancela la descarga anterior y solo la vigente escribe en la página. Mientras carga, no se muestran datos del modelo anterior. Si falla, la ficha estática del modelo pedido se reconstruye. Prueba con cuatro órdenes de respuesta y con Atrás.
+- **E5-01.** Al cambiar de modalidad se cancela el cuadro pendiente. Prueba en ambas direcciones, por ancho y por alto, en tres momentos del movimiento; falla con el código anterior.
+- **E6-01.** La barra del despiece va antes que los niveles, y estos quedan inertes mientras está cerrada.
+- **E6-02.** La pestaña Ficha tiene una lista de elementos con filtros por sistema, nivel y texto (tipo, material o ID). El lienzo gira con las flechas, marca el foco y no lo recibe si está tapado.
+- **E6-03.** Los cuatro gráficos y la cuadrícula de departamentos se recorren con flechas, Inicio y Fin.
+- **E6-04.** La maqueta 3D de la portada se prepara al mover el cursor sobre ella, o al tocar la maqueta o la barra. Al abrir la página, el bloqueo en escritorio baja de unos 730 a unos 80 ms y la descarga de 1082 a 428 KB.
+- **E3-09.** Si la ficha ya abre con la maqueta de su único modelo, el bloque Modelo BIM deja solo explicación, cifras, crédito y acceso.
+- **E7-01.** `vuelta.mjs` proyecta todos los vértices. La versión anterior tomaba uno de cada tres, aunque este registro decía lo contrario.
+
+Revisión propia antes del envío: un recorrido con Tab por todas las páginas, en 1440 y 390 px, no deja controles invisibles ni sin nombre. Se reforzó la marca de foco de la barra del despiece.

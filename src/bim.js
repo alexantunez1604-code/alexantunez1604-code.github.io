@@ -13,22 +13,55 @@ function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; 
 
 export function initBim(o) {
   o = o || {};
-  var reduce = !!o.reduce, b64 = !!o.b64, stage = $('bxs'), V = null, cur = null, H = null, metBuilt = false;
+  var reduce = !!o.reduce, b64 = !!o.b64, stage = $('bxs'), V = null, H = null, metBuilt = false, caja = $('bxv');
   var wide = window.matchMedia ? window.matchMedia('(min-width:901px)') : { matches: true };
 
   /* ---------- pestañas ---------- */
   function setTab(t) {
-    document.querySelectorAll('#bxTabs .bxtab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t); });
+    document.querySelectorAll('#bxTabs .bxtab').forEach(function (b) { var si = b.dataset.t === t; b.setAttribute('aria-selected', si); b.tabIndex = si ? 0 : -1; });
     document.querySelectorAll('.bxpn').forEach(function (p) { p.hidden = p.dataset.t !== t; });
     if (t === 'met' && !metBuilt && H) buildMet();
   }
   document.querySelectorAll('#bxTabs .bxtab').forEach(function (b) { b.addEventListener('click', function () { setTab(b.dataset.t); }); });
+  $('bxTabs').addEventListener('keydown', function (e) {
+    var l = Array.from(this.children), i = l.indexOf(document.activeElement), j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (i < 0 || j == null) return;
+    e.preventDefault(); var b = l[(j + l.length) % l.length]; setTab(b.dataset.t); b.focus();
+  });
+
+  /* ---------- elegir un elemento sin puntero ---------- */
+  var bs = $('bxBs'), bn = $('bxBn'), bq = $('bxBq'), be = $('bxBe'), LISTA = [], botSys = {}, botLvl = {};
+  function opcion(s, v, t) { var o = el('option', null, t); o.value = v; s.appendChild(o); }
+  function armaLista() {
+    LISTA = []; H.el.forEach(function (e, i) {
+      if (!e[F.shown]) return; var l = H.lv[e[F.lvl]], ni = l && l.z != null ? l.n : 'sin nivel', id = str(e[F.tag]), ti = str(e[F.ft]) || SYS[H.sys[e[F.sys]]].l;
+      LISTA.push({ i: i, s: H.sys[e[F.sys]], l: e[F.lvl], t: ti + ' · ' + ni + ' · ' + (id ? 'ID ' + id : 'n.º ' + (i + 1)), q: (ti + ' ' + ni + ' ' + id + ' ' + str(e[F.mat]) + ' ' + str(e[F.cls])).toLowerCase() });
+    });
+    LISTA.sort(function (a, b) { return a.t.localeCompare(b.t, 'es', { numeric: true }); });
+    clear(bs); opcion(bs, '', 'Todos'); H.sys.forEach(function (k) { if (LISTA.some(function (x) { return x.s === k; })) opcion(bs, k, SYS[k].l); });
+    clear(bn); opcion(bn, '', 'Todos'); H.lv.forEach(function (l, i) { if (LISTA.some(function (x) { return x.l === i; })) opcion(bn, i, l.z != null ? l.n : 'Sin nivel'); });
+    bq.value = ''; filtra();
+  }
+  function filtra() {
+    var q = bq.value.trim().toLowerCase(), v = LISTA.filter(function (x) { return (!bs.value || x.s === bs.value) && (!bn.value || x.l === +bn.value) && x.q.indexOf(q) >= 0; }), d = document.createDocumentFragment();
+    v.forEach(function (x) { opcion(d, x.i, x.t); }); clear(be).appendChild(d); be.selectedIndex = -1; $('bxBc').textContent = n0(v.length) + (v.length === 1 ? ' elemento' : ' elementos');
+  }
+  /* la lista acompaña a lo que se toca en el modelo */
+  function marcaLista(ei) {
+    if (ei == null) { be.selectedIndex = -1; return; } be.value = ei; if (be.selectedIndex < 0) { bs.value = ''; bn.value = ''; bq.value = ''; filtra(); be.value = ei; }
+  }
+  [bs, bn].forEach(function (s) { s.addEventListener('change', filtra); }); bq.addEventListener('input', filtra);
+  be.addEventListener('change', function () {
+    if (be.selectedIndex < 0 || !H) return; var ei = +be.value, e = H.el[ei];
+    if (!V.tiene(ei)) entorno(true);   /* está fuera del entorno recortado: se muestra el modelo completo */
+    [botSys[H.sys[e[F.sys]]], botLvl[e[F.lvl]]].forEach(function (b) { if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); });
+    V.select(ei);
+  });
 
   /* ---------- ficha de elemento ---------- */
   function str(i) { return i == null || i < 0 ? '' : H.strs[i]; }
   function row(dl, k, v) { if (v == null || v === '') return; dl.appendChild(el('dt', null, k)); dl.appendChild(el('dd', null, v)); }
   function showSel(info) {
-    var chip = $('bxsel');
+    var chip = $('bxsel'); marcaLista(info ? info.ei : null);
     if (!info) { chip.hidden = true; clear($('bxFic')).appendChild(el('p', 'small bxempty', 'Toca un elemento del modelo y aquí aparece su ficha: familia, tipo, nivel, material, fase, cantidades y todas las propiedades que trae el IFC.')); return; }
     var ei = info.ei, e = H.el[ei], ft = str(e[F.ft]) || 'Elemento', lvl = H.lv[e[F.lvl]], sys = SYS[H.sys[e[F.sys]]];
     $('bxsK').textContent = sys.l + ' · ' + (lvl && lvl.z != null ? lvl.n : 'sin nivel');
@@ -94,17 +127,17 @@ export function initBim(o) {
   function shownBy() {
     var c = {}; H.el.forEach(function (e) { if (e[F.shown]) { var k = H.sys[e[F.sys]]; c[k] = (c[k] || 0) + 1; } }); return c;
   }
-  function toggleLi(ul, swatch, label, sub, count, on, handler, solo) {
+  function toggleLi(ul, swatch, label, sub, count, on, handler, solo, guarda, clave) {
     var li = el('li'), b = el('button', 'bxlt', null); b.type = 'button'; b.setAttribute('aria-pressed', on);
     var sw = el('i', 'bxsw'); sw.style.background = swatch; b.appendChild(sw);
     var t = el('span', 'bxlb', label); if (sub) t.appendChild(el('small', null, ' ' + sub)); b.appendChild(t);
     b.appendChild(el('span', 'bxct', count)); b.addEventListener('click', function () { var v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); handler(v); });
     li.appendChild(b);
     if (solo) { var s = el('button', 'bxso', 'Solo'); s.type = 'button'; s.addEventListener('click', solo); li.appendChild(s); }
-    ul.appendChild(li); return b;
+    if (guarda) guarda[clave] = b; ul.appendChild(li); return b;
   }
   function fillModel(m) {
-    var st = H.st, dl = clear($('bxD'));
+    var st = H.st, dl = clear($('bxD')); botSys = {}; botLvl = {};
     row(dl, 'Origen', m.app + ' → ' + m.schema);
     row(dl, 'Elementos en el IFC', n0(st.n));
     row(dl, 'En el visor', n0(st.shown));
@@ -114,7 +147,7 @@ export function initBim(o) {
     /* sistemas */
     var sb = shownBy(), ul = clear($('bxSys')), present = {}; H.cells.forEach(function (c) { present[H.sys[c.s]] = 1; });
     if (!present.ter) row(dl, 'Terreno', 'El IFC no trae terreno: el visor muestra una base neutra');
-    H.sys.forEach(function (k) { if (!present[k] || k === 'ter') return; toggleLi(ul, SYS[k].c, SYS[k].l, null, n0(sb[k] || 0), true, function (on) { V.setSys(k, on); }); });
+    H.sys.forEach(function (k) { if (!present[k] || k === 'ter') return; toggleLi(ul, SYS[k].c, SYS[k].l, null, n0(sb[k] || 0), true, function (on) { V.setSys(k, on); }, null, botSys, k); });
     /* niveles */
     var lu = clear($('bxLvl')), real = H.lv.length - 1;
     H.lv.forEach(function (l, i) {
@@ -122,7 +155,7 @@ export function initBim(o) {
       var sub = (l.z >= 0 ? '+' : '−') + nf(Math.abs(l.z), 2) + ' m', chk;
       chk = toggleLi(lu, lvlColor(i, real), l.n, sub, n0(l.c), true, function (on) { V.setLevel(i, on); }, function () {
         V.onlyLevel(i); lu.querySelectorAll('.bxlt').forEach(function (b, k) { b.setAttribute('aria-pressed', b === chk); });
-      });
+      }, botLvl, i);
     });
     var all = el('li'), ab = el('button', 'bxso wide', 'Mostrar todos los niveles'); ab.type = 'button';
     ab.addEventListener('click', function () { V.onlyLevel(null); lu.querySelectorAll('.bxlt').forEach(function (b) { b.setAttribute('aria-pressed', true); }); });
@@ -170,21 +203,28 @@ export function initBim(o) {
   }
 
   /* ---------- carga de un modelo ---------- */
-  var loader = $('bxload');
+  /* turno: cada elección tiene el suyo, y solo la vigente puede escribir en la página. listo: el modelo que está de verdad en el visor */
+  var loader = $('bxload'), turno = 0, listo = null, espera = false;
+  function ocupado(on) { espera = on; caja.toggleAttribute('data-cargando', on); $('bxc').inert = on; loader.classList.toggle('off', !on); }
+  function aplica(m, h, mode, mismo) {
+    H = h; metBuilt = false; fillModel(m); buildQuality(m); if (!mismo) armaLista(); clear($('bxMet')); $('bxMetN').textContent = '';
+    V.setMode(mode); setModeBtn(mode); $('bxEx').value = 0; setExK('lvl');
+    V.sec.enable(false); syncSec(V.sec.state()); showSel(null);
+    $('bxR').setAttribute('aria-pressed', V.isAuto());
+    $('bxEnW').hidden = !V.recortado() && !V.esCompleto(); document.querySelectorAll('#bxEn .bxb').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.e === 'todo') === V.esCompleto()); });
+  }
+  function entorno(todo) { if (espera || !listo || V.esCompleto() === todo) return; var t = document.querySelector('#bxTabs [aria-selected="true"]').dataset.t, m = V.getMode(); aplica(by[listo], V.completo(todo), m, true); if (t === 'met') buildMet(); }
+  document.querySelectorAll('#bxEn .bxb').forEach(function (b) { b.addEventListener('click', function () { entorno(b.dataset.e === 'todo'); }); });
+  /* true: abierto · false: falló · null: se eligió otro modelo mientras tanto */
   function open(slug) {
     var m = by[slug]; if (!m || !V) return Promise.resolve(false);
-    if (cur === slug && V.ready()) { return Promise.resolve(true); }
-    cur = slug; metBuilt = false; setTab('mod');
-    loader.textContent = 'Cargando ' + m.title; loader.classList.remove('off');
-    V.select(null);
+    if (listo === slug && !espera) return Promise.resolve(true);
+    var yo = ++turno; listo = null; H = null; setTab('mod'); V.select(null);
+    loader.textContent = 'Cargando ' + m.title; ocupado(true);
     return V.load('/models/m-' + slug + '.bim', { b64: b64 }).then(function (h) {
-      if (!h || cur !== slug) return true;
-      H = h; fillModel(m); buildQuality(m); clear($('bxMet')); $('bxMetN').textContent = '';
-      var mode = 'sis'; V.setMode(mode); setModeBtn(mode); $('bxEx').value = 0; setExK('lvl');
-      V.sec.enable(false); syncSec(V.sec.state()); setTab('mod'); showSel(null);
-      $('bxR').setAttribute('aria-pressed', V.isAuto());
-      loader.classList.add('off'); return true;
-    }).catch(function (e) { console.warn('modelo no disponible:', e.message); if (cur === slug) cur = null; setTab('mod'); loader.classList.add('off'); return false; });
+      if (yo !== turno || !h) return null;
+      listo = slug; aplica(m, h, 'sis'); setTab('mod'); ocupado(false); return true;
+    }).catch(function (e) { if (yo !== turno) return null; console.warn('modelo no disponible:', e.message); listo = null; H = null; setTab('mod'); ocupado(false); return false; });
   }
   function setModeBtn(m) {
     document.querySelectorAll('#bxModes .bxb').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === m); });

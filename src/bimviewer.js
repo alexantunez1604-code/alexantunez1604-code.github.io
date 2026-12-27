@@ -97,7 +97,7 @@ export function createBimViewer(opts) {
   var H = null, cells = [], root = new THREE.Group(), shadowPlane = null, groundMesh = null, vx = 0, vz = 0; scene.add(root);
   var mode = 'nat', visSys = {}, visLvl = {}, need = true, visible = true, drag = false, ready = false, home = {}, anim = null;
   var bbox = new THREE.Box3(), size = new THREE.Vector3(), ctr = new THREE.Vector3(), expl = { kind: 'lvl', t: 0 };
-  var selFx = [], loadId = 0;
+  var selFx = [], loadId = 0, corriente = null, crudo = null, medidas = {}, completo = false, recortado = false;
 
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
@@ -274,18 +274,30 @@ export function createBimViewer(opts) {
     H = null; ready = false;
   }
   function load(url, o) {
-    o = o || {}; var my = ++loadId;
-    return (o.b64 ? fetch(url + '.txt').then(function (r) { if (!r.ok) throw new Error('modelo no disponible'); return r.text(); }).then(function (t) {
+    o = o || {}; var my = ++loadId; if (corriente) corriente.abort(); corriente = new AbortController(); var s = { signal: corriente.signal };
+    return (o.b64 ? fetch(url + '.txt', s).then(function (r) { if (!r.ok) throw new Error('modelo no disponible'); return r.text(); }).then(function (t) {
       var bin = atob(t.trim()), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u;
-    }) : fetch(url).then(function (r) { if (!r.ok) throw new Error('modelo no disponible'); return r.arrayBuffer(); }).then(function (b) { return new Uint8Array(b); }))
-      .then(function (u8) {
-        if (my !== loadId) return null;
-        clearModel();
+    }) : fetch(url, s).then(function (r) { if (!r.ok) throw new Error('modelo no disponible'); return r.arrayBuffer(); }).then(function (b) { return new Uint8Array(b); }))
+      .then(function (u8) { if (my !== loadId) return null; crudo = u8; return monta(u8, false); })
+      .catch(function (e) { if (my !== loadId) return null; throw e; });   /* lo que falle en una descarga que ya no interesa no cuenta */
+  }
+  /* medidas de cada elemento, solo con los vértices de sus propios triángulos y antes de recortar el entorno */
+  function mide(datos) {
+    medidas = {};
+    datos.forEach(function (d) { for (var k = 0; k < d.rg.length; k += 5) {
+      var a = [Infinity, Infinity, Infinity], b = [-Infinity, -Infinity, -Infinity];
+      for (var t = d.rg[k + 1] * 3, fin = t + d.rg[k + 2] * 3; t < fin; t++) for (var n = 0; n < 3; n++) { var x = d.pos[d.idx[t] * 3 + n]; if (x < a[n]) a[n] = x; if (x > b[n]) b[n] = x; }
+      medidas[d.rg[k]] = { x: b[0] - a[0], y: b[1] - a[1], z: b[2] - a[2] };
+    } });
+  }
+  /* sinCorte: el modelo entero, tal como salió de Revit; si no, terreno, losas exteriores y muros llegan hasta el entorno del edificio */
+  function monta(u8, sinCorte) {
+        clearModel(); anim = null; dragH = null; completo = sinCorte; recortado = false;
         var d = decode(u8); H = d.head; var tris = 0;
-        var datos = H.cells.map(function (c) { var q = cellData(H, c, d.P, d.I); q.key = H.sys[c.s]; return q; }), E = entorno(datos);
+        var datos = H.cells.map(function (c) { var q = cellData(H, c, d.P, d.I); q.key = H.sys[c.s]; return q; }); mide(datos); var E = sinCorte ? null : entorno(datos);
         H.cells.forEach(function (c, i) {
           var cd = datos[i], corte = E && (cd.key === 'ter' || cd.key === 'lsa' || cd.key === 'mur') && recorta(cd, E), piso = E && cd.key === 'ter' && cd.idx.length ? adelgaza(cd, E) : null;
-          if (!cd.idx.length) return;
+          if (corte) recortado = true; if (!cd.idx.length) return;
           var g = new THREE.BufferGeometry();
           g.setAttribute('position', new THREE.BufferAttribute(cd.pos, 3));
           g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cd.pos.length), 3));
@@ -318,7 +330,6 @@ export function createBimViewer(opts) {
         fit(); buildSection(); ready = true; need = true; controls.autoRotate = !reduce;
         queueEdges(tris);
         return H;
-      });
   }
 
   /* aristas: se calculan por celda y por turnos, para pintar el modelo antes */
@@ -505,6 +516,17 @@ export function createBimViewer(opts) {
   });
   canvas.addEventListener('pointercancel', endDrag);
 
+  /* con el teclado: las flechas giran la vista, + y − acercan y alejan */
+  function mueve(da, de, k) {
+    var v = camera.position.clone().sub(controls.target), s = new THREE.Spherical().setFromVector3(v); anim = null; propia = true; controls.autoRotate = false; if (opts.onInteract) opts.onInteract();
+    s.theta += da; s.phi = THREE.MathUtils.clamp(s.phi + de, .05, controls.maxPolarAngle); s.radius = THREE.MathUtils.clamp(s.radius * k, controls.minDistance, controls.maxDistance);
+    camera.position.copy(controls.target).add(v.setFromSpherical(s)); controls.update(); need = true;
+  }
+  canvas.addEventListener('keydown', function (e) {
+    var m = { ArrowLeft: [-.15, 0, 1], ArrowRight: [.15, 0, 1], ArrowUp: [0, -.1, 1], ArrowDown: [0, .1, 1], '+': [0, 0, .88], '=': [0, 0, .88], '-': [0, 0, 1.14] }[e.key];
+    if (!m || !ready || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); mueve(m[0], m[1], m[2]);
+  });
+
   /* ---------------- selección ---------------- */
   function inBox(p) { if (!sec.on) return true; var e = .002; return p.x >= sec.min.x - e && p.x <= sec.max.x + e && p.y >= sec.min.y - e && p.y <= sec.max.y + e && p.z >= sec.min.z - e && p.z <= sec.max.z + e; }
   function clearFx() { selFx.forEach(function (o) { o.removeFromParent(); if (o.geometry && o.userData.own) o.geometry.dispose(); }); selFx = []; }
@@ -522,7 +544,7 @@ export function createBimViewer(opts) {
     clearFx();
     if (ei < 0 || !H) { need = true; if (opts.onSelect) opts.onSelect(null); return; }
     if (!c) { /* búsqueda por índice de elemento */
-      for (var ci = 0; ci < cells.length && !c; ci++) { var rg0 = cells[ci].rg; for (var q = 0; q < rg0.length; q += 5) if (rg0[q] === ei) { c = cells[ci]; k = q / 5; break; } }
+      for (var ci = 0; ci < cells.length && !c; ci++) { var rg0 = cells[ci].rg; for (var q = 0; q < rg0.length; q += 5) if (rg0[q] === ei && rg0[q + 2]) { c = cells[ci]; k = q / 5; break; } }
       if (!c) { if (opts.onSelect) opts.onSelect(null); return; }
     }
     var rg = c.rg, t0 = rg[k * 5 + 1], nt = rg[k * 5 + 2];
@@ -530,9 +552,8 @@ export function createBimViewer(opts) {
     sg.setIndex(new THREE.BufferAttribute(c.idx.subarray(t0 * 3, (t0 + nt) * 3), 1));
     var h = new THREE.Mesh(sg, HLM); h.raycast = function () { }; h.renderOrder = 3; c.mesh.add(h); selFx.push(h);
     var eg = new THREE.EdgesGeometry(sg, 20), l = new THREE.LineSegments(eg, HLL); l.raycast = function () { }; l.renderOrder = 22; l.userData.own = 1; c.mesh.add(l); selFx.push(l);
-    sg.computeBoundingBox(); var bb = sg.boundingBox, sz = new THREE.Vector3(); bb.getSize(sz);
     need = true;
-    if (opts.onSelect) opts.onSelect({ ei: ei, dim: { x: sz.x, y: sz.y, z: sz.z } });
+    if (opts.onSelect) opts.onSelect({ ei: ei, dim: medidas[ei] });
   }
 
   function snapshot(w, hgt, bg, angle) {
@@ -562,7 +583,8 @@ export function createBimViewer(opts) {
   })();
 
   return {
-    load: load, head: function () { return H; }, setMode: function (m) { mode = m; paint(); }, getMode: function () { return mode; },
+    load: load, completo: function (on) { loadId++; return monta(crudo, !!on); }, esCompleto: function () { return completo; }, recortado: function () { return recortado; },
+    medida: function (ei) { return medidas[ei]; }, tiene: function (ei) { return cells.some(function (c) { for (var q = 0; q < c.rg.length; q += 5) if (c.rg[q] === ei && c.rg[q + 2]) return true; return false; }); }, head: function () { return H; }, setMode: function (m) { mode = m; paint(); }, getMode: function () { return mode; },
     setSys: setSys, setLevel: setLevel, onlyLevel: onlyLevel, explode: explode, select: function (ei) { select(ei == null ? -1 : ei); },
     reset: reset, auto: function (on) { controls.autoRotate = on; need = true; }, isAuto: function () { return controls.autoRotate; },
     snapshot: snapshot, sec: { enable: secEnable, isOn: function () { return sec.on; }, set: secSet, state: secState, reset: secReset, preset: preset },

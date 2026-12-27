@@ -194,6 +194,11 @@ html:not(.js) :is(.fil,.res .vis){display:none}
 .mo-d{order:-1;color:var(--tinta);font-weight:500}
 .mo-c{color:var(--tinta-2)}
 .mo-r .bot{margin-top:auto}
+.mo.mo-1{display:grid;grid-template-columns:none;justify-items:start;gap:12px;padding-top:16px;border-top:1px solid var(--tinta)}
+.mo-1 p{max-width:68ch}
+.mo-1 .mo-c{order:1}
+.mo-1 .bot{order:2;margin-top:8px}
+.mo-1 .mo-d{order:0}
 .exi{margin-top:var(--e4);padding-top:18px;border-top:1px solid var(--tinta)}
 .exi p{margin-top:8px}
 .pasos{counter-reset:p;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e3) var(--cal)}

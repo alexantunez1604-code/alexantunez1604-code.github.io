@@ -14,7 +14,7 @@ export function portada3d(){
     x=x<0?0:x>1?1:x;v=x;
     knob.style.bottom='calc('+(x*100).toFixed(2)+'% - 8px)';fillEl.style.height=(x*100).toFixed(2)+'%';
     rail.setAttribute('aria-valuenow',Math.round(x*100));
-    barEl.classList.toggle('open',x>.05);ov.classList.toggle('xo',x>.05);
+    barEl.classList.toggle('open',x>.05);lvEl.inert=x<=.05;ov.classList.toggle('xo',x>.05);
     if(fromUser)usada=true;
     if(H)H.setExplode(x);
   }
@@ -52,7 +52,6 @@ export function portada3d(){
       return H.load('/models/pumarrinri-modulo.glb');
     }).then(function(){
       H.render();stage.classList.add('on');   /* mismo encuadre que la imagen fija: el cambio no se nota */
-      barEl.classList.add('show');
       if(v>0)H.setExplode(v);else if(!reduce)setTimeout(muestra,1500);
     }).catch(function(e){console.warn('modelo 3D no disponible',e);off()});
   }
@@ -65,7 +64,12 @@ export function portada3d(){
     });
   }
   view.addEventListener('pointerdown',function(){usada=true});
-  /* se carga después de pintar la portada, para que el texto aparezca primero */
-  var go=function(){setTimeout(start,reduce?200:120)};
-  if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});
+  /* la imagen fija es la misma vista; el 3D se prepara a la primera señal de interés, y así abrir la página no ocupa el procesador.
+     Con el cursor basta moverlo sobre la portada; con el dedo hay que tocar la maqueta o la barra, para no estorbar a quien solo desplaza */
+  var pedida=false,pide=function(){if(!pedida){pedida=true;start()}};
+  barEl.inert=false;barEl.classList.add('show');
+  stage.closest('.hx').addEventListener('pointermove',function(e){if(e.pointerType==='mouse')pide()},{passive:true});
+  view.addEventListener('pointerdown',pide);barEl.addEventListener('pointerdown',pide);
+  barEl.addEventListener('focusin',function(){usada=true;pide()});
+  if(import.meta.env.VITE_DEBUG&&/[?&](snap|dbg)/.test(location.search))pide();
 }

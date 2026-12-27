@@ -39,10 +39,10 @@ export function inicio(D) {
       <p class="hx-cta"><a class="bot bot-c" href="/proyectos/">Explorar proyectos</a><a class="bot" href="/archivo/">Archivo completo</a></p>
     </div>
     <p class="hx-cap"><a href="/proyectos/${pum.slug}/"><b>Módulo 3A · ${esc(pum.titulo)}</b></a><span>${esc(pum.creditos.map((c) => c.join(": ")).join(" · "))}</span></p>
-    <div class="hx-bar" id="xbar">
+    <div class="hx-bar" id="xbar" inert>
       <p class="hx-hint" aria-hidden="true">Despiece</p>
-      <ol class="hx-lv" id="xlv" aria-label="Niveles del modelo"></ol>
       <div class="hx-rail" id="xrail" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Despiece del modelo en niveles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="hx-line"></span><span class="hx-fill" id="xfill"></span><span class="hx-knob" id="xknob"></span></div>
+      <ol class="hx-lv" id="xlv" inert aria-label="Niveles del modelo"></ol>
     </div>
   </div>
 </section>

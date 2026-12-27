@@ -48,7 +48,7 @@ if (etp) {
   const inicioPx = () => etp.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(marco).top) || 0);
   const leer = () => { meta = Math.min(S, Math.max(0, ((scrollY - inicioPx()) / (S * TRAMO)) * S)); };
   /* la hoja sigue a la página con una inercia corta; se detiene sola al alcanzarla */
-  const paso = () => { cuadro = 0; s += (meta - s) * 0.22; if (Math.abs(meta - s) < 0.002) s = meta; dibujar(s); if (s !== meta) cuadro = requestAnimationFrame(paso); };
+  const paso = () => { cuadro = 0; if (modo !== "pin") return; s += (meta - s) * 0.22; if (Math.abs(meta - s) < 0.002) s = meta; dibujar(s); if (s !== meta) cuadro = requestAnimationFrame(paso); };
   addEventListener("scroll", () => { if (modo !== "pin") return; leer(); if (quieto) { s = AT[CAMBIO.findLastIndex((c) => c <= meta)] ?? AT[S - 1]; dibujar(s); } else if (!cuadro && s !== meta) cuadro = requestAnimationFrame(paso); }, { passive: true });
 
   bot.forEach((b) => b.addEventListener("click", () => {
@@ -58,12 +58,14 @@ if (etp) {
   }));
 
   function decidir() {
-    const m = mq.matches ? "pin" : "flat"; if (m === modo) return; modo = m; actual = -1; parar(); marcar(-1); ficha(false); io?.disconnect(); vista?.disconnect();
+    const m = mq.matches ? "pin" : "flat"; if (m === modo) return; modo = m; cancelAnimationFrame(cuadro); cuadro = 0;     // un cuadro pendiente de la mesa ocultaría hojas en la secuencia vertical
+    actual = -1; parar(); marcar(-1); ficha(false); io?.disconnect(); vista?.disconnect();
     hojas.forEach((h) => { h.style.cssText = ""; h.inert = false; h.classList.remove("in"); }); lis.forEach((l) => l.style.removeProperty("--f"));
     etp.classList.toggle("pin", m === "pin"); etp.classList.toggle("flat", m === "flat");
     if (m === "pin") { leer(); s = meta; dibujar(s); }
     else { io = new IntersectionObserver((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }); hojas.forEach((h) => (quieto ? h.classList.add("in") : io.observe(h)));
       activa(0); vista = new IntersectionObserver((en) => en.forEach((e) => e.isIntersecting && activa(hojas.indexOf(e.target))), { rootMargin: "-35% 0px -60% 0px" }); hojas.forEach((h) => vista.observe(h)); }
   }
+  hojas.forEach((h) => h.addEventListener("focusin", () => modo === "flat" && h.classList.add("in")));     // una hoja con el foco se ve siempre
   mq.addEventListener("change", decidir); decidir();
 }
