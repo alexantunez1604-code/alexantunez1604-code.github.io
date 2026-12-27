@@ -8,9 +8,9 @@ const RAIZ = path.resolve(import.meta.dirname, "../..").replace(/\\/g, "/");
 
 const SIMULAR = Object.fromEntries((process.env.SITIO_SIMULAR || "").split(",").filter(Boolean).map((x) => x.split(":")));
 let reservados = { modelos: [], archivos: [] }, modelos = {};
-async function paginas() {
-  const dir = `${RAIZ}/src/plantillas`, v = Math.max(...fs.readdirSync(dir).map((f) => fs.statSync(`${dir}/${f}`).mtimeMs));
-  const { rutas } = await import(`${pathToFileURL(`${dir}/rutas.mjs`).href}?v=${v}`);
+/* al compilar, las plantillas se importan una vez; en la vista previa las carga Vite, que descarta las que cambian */
+async function paginas(cargar = () => import(pathToFileURL(`${RAIZ}/src/plantillas/rutas.mjs`).href)) {
+  const { rutas } = await cargar();
   const D = await leer(SIMULAR);
   reservados = D.reservados; modelos = D.modelos;
   return D.revisar(rutas(D));
@@ -46,7 +46,7 @@ export default function sitio() {
         const u = decodeURIComponent(q.url.split("?")[0]);
         if (!/(\/|\.html|sitemap\.xml|robots\.txt)$/.test(u)) return sig();
         try {
-          const m = await paginas(), k = (u.endsWith("/") ? u + "index.html" : u).slice(1), t = m[k] ?? m["404.html"];
+          const m = await paginas(() => s.ssrLoadModule("/src/plantillas/rutas.mjs")), k = (u.endsWith("/") ? u + "index.html" : u).slice(1), t = m[k] ?? m["404.html"];
           r.statusCode = m[k] ? 200 : 404;
           r.setHeader("content-type", k.endsWith(".xml") ? "application/xml" : k.endsWith(".txt") ? "text/plain" : "text/html; charset=utf-8");
           r.end(k.endsWith(".xml") || k.endsWith(".txt") ? t : await s.transformIndexHtml(u, t));
