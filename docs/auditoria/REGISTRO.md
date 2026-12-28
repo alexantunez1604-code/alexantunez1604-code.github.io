@@ -392,3 +392,4 @@ Siete láminas de 24 × 12 tercios con margen de un tercio: portada, La Huaraca,
 - **Cinta:** avanza sola, se pausa con su botón (y lo recuerda), espera al señalar o al llegar con el teclado, se arrastra y empieza quieta con movimiento reducido.
 - **Textos que las láminas no mostraban:** se conservan todos.
 - `hechos.json`: solo cambian las imágenes de Casa H y Gocta en el Inicio; ahora son vistas nuevas de los mismos modelos.
+- **Ajustes pedidos por Alex después:** barra de despiece minimal otra vez (línea fina, sin marcas), cinta un 60 % más rápida y entrada discreta de los cuatro proyectos seleccionados, una sola vez y sin movimiento si el equipo pide reducirlo.

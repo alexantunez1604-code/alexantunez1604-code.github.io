@@ -63,15 +63,12 @@
   .hx-cap i{display:none}
   .hx-giro{right:var(--u);bottom:calc(var(--v) - .45em);padding-bottom:2px;min-height:26px}
   .hx-bar{right:calc(var(--u) - 14px);top:calc(1.5*var(--v));height:calc(8.8*var(--v))}
-  .hx-line{width:2px;background:repeating-linear-gradient(var(--tinta) 0 100%)}
-  /* marcas de la escala */
-  .hx-rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:linear-gradient(var(--tinta) 0 0) 0 0/100% 2px,linear-gradient(var(--tinta) 0 0) 0 25%/100% 2px,linear-gradient(var(--tinta) 0 0) 0 50%/100% 2px,linear-gradient(var(--tinta) 0 0) 0 75%/100% 2px,linear-gradient(var(--tinta) 0 0) 0 100%/100% 2px;background-repeat:no-repeat}
-  /* rótulos en la franja que queda entre el círculo y la barra */
   .hx-lv{width:calc(1.5*var(--u))}
   .hx-lv li{max-width:100%}
-  .hx-lv button{display:grid;justify-items:end;gap:1px;font-size:var(--f-d);line-height:1.25}
+  .hx-lv button{gap:8px;font-size:var(--f-d);line-height:1.25;text-align:right}
   .hx-lv small{display:none}
 }
+@media (min-width:960px) and (max-width:1359px){.hx-lv button b{display:none}}
 @media (max-width:959px){
   .hx-stage{position:relative;height:clamp(300px,46svh,440px);background:var(--hoja-2)}
   .hx-view{inset:0 74px 0 0}

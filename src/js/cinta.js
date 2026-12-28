@@ -13,7 +13,7 @@ if (c) {
   const medir = () => { const v = x / largo; largo = ul.children[propios.length].offsetLeft - propios[0].offsetLeft; u = largo / 60; x = v * largo; poner(); };
   const mueve = () => visible && !toque && (Math.abs(impulso) > 4 || (anda && !encima && !foco));
   const paso = (t) => { cuadro = 0; const dt = Math.min(50, t - (antes || t)) / 1000; antes = t; if (!mueve()) { antes = 0; return; }
-    if (Math.abs(impulso) > 4) { x += impulso * dt; impulso *= Math.exp(-3.5 * dt); } else x += u * .5 * dt;     // medio tercio por segundo
+    if (Math.abs(impulso) > 4) { x += impulso * dt; impulso *= Math.exp(-3.5 * dt); } else x += u * .8 * dt;     // ocho décimas de tercio por segundo
     poner(); cuadro = requestAnimationFrame(paso); };
   const sigue = () => { if (!cuadro && mueve()) cuadro = requestAnimationFrame(paso); };
   const rotulo = () => { b.textContent = anda ? "Pausar la cinta" : "Mover la cinta"; };

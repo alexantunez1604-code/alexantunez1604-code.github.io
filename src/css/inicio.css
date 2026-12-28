@@ -12,6 +12,25 @@
 .cs a:hover h3{color:var(--acento)}
 .cs a:focus-visible{outline:0}
 .cs a:focus-visible .cs-i{outline:3px solid var(--acento);outline-offset:3px}
+/* entrada, una sola vez: la foto se descubre desde su borde interior y se asienta; la maqueta sube hasta apoyarse; los textos llegan después.
+   Al señalar, la imagen se acerca apenas. Sin JavaScript o con movimiento reducido todo está a la vista desde el principio */
+.cs-i{overflow:hidden}
+.cs-m .cs-i{overflow:visible}
+.cs-i img{transform-origin:50% 60%;transition:transform 1.1s var(--out),opacity .9s ease}
+.cs-m .cs-i img{transform-origin:50% 100%}
+.anima .cs-i{clip-path:inset(0);transition:clip-path 1.1s var(--out)}
+.anima .cs-m .cs-i{clip-path:none}
+.anima .cs :is(h3,p){transition:opacity .7s ease .3s,transform .8s var(--out) .3s,color .2s}
+.anima .cs p{transition-delay:.4s,.4s,0s}
+.anima .cs-b .cs-i img{transition-delay:.12s}
+@media screen{
+.anima .cs-f:not(.ve) .cs-i{clip-path:inset(0 100% 0 0)}
+.anima .cs-d:not(.ve) .cs-i{clip-path:inset(0 0 0 100%)}
+.anima .cs:is(.cs-f,.cs-d):not(.ve) img{transform:scale(1.08)}
+.anima .cs-m:not(.ve) img{opacity:0;transform:translateY(28px)}
+.anima .cs:not(.ve) :is(h3,p){opacity:0;transform:translateY(12px)}
+}
+@media (hover:hover){.cs a:hover .cs-i img{transform:scale(1.025);transition-delay:0s}}
 /* pasarela: de borde a borde, entre dos líneas */
 .cin{border-block:1px solid var(--tinta);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
 .cin ul{display:flex;align-items:flex-end;width:max-content;height:100%;gap:calc(.5*var(--cu));padding:0 calc(.5*var(--cu)) calc(.5*var(--cu)) var(--cu)}
@@ -62,6 +81,8 @@
   .q.d{font-size:var(--f-d)}
   .q.r{left:auto;right:calc((24 - var(--x))*var(--u));text-align:right}
   /* casos: 3 y 5 en espejo, 4 simétrica */
+  .cs{position:absolute;inset:0;pointer-events:none}
+  .cs a{pointer-events:auto}
   .cs-i{position:absolute}
   .cs .q.c{text-wrap:wrap;--lh:calc(.75*var(--v));width:calc(5*var(--u))}
   .cs-f .cs-i,.cs-d .cs-i{top:calc(3*var(--v));width:calc(16*var(--u));height:calc(8*var(--v))}
