@@ -8,7 +8,8 @@ const HOJAS = [
   ["Comprobar en obra", "Cada encuentro construido, contrastado con su detalle."],
   ["Entrega", "La estructura roja, montada {{anclaje}}."]
 ];
-export function metodo(p) {
+/* titulo: encabezado que la mesa lleva consigo en el inicio; intro: explicación que ahí se lee en «Datos del encargo» */
+export function metodo(p, titulo = "", intro = "") {
   const ETAPAS = HOJAS.map(([t, x]) => [t, esc(x.replace("{{anclaje}}", p.frases.anclaje))]), d = (i) => `<p class="pl-d">${ETAPAS[i][1]}</p>`;
   const falta = (q) => { throw new Error(`contenido/proyectos/${p.slug}.mjs: el Método necesita ${q}`); };
   const dato = (r) => p.datos.find((x) => x[1] === r)?.[0] || falta(`el dato «${r}»`), escuela = p.creditos.find((c) => c[0] === "Institución")?.[1] || falta("el crédito «Institución»");
@@ -16,11 +17,12 @@ export function metodo(p) {
   const cifra = ([v, r]) => { const [n, ...u] = v.split(" "); return `<p class="fg"><b><span data-c="${n}"${si(n.includes("."), () => ` data-d="${n.split(".")[1].length}"`)}>${n}</span><small>${esc(u.join(" "))}</small></b><span class="u tech">${esc(r)}</span></p>`; };
   const foto = esc(p.portada.pie || "");
   return `<div class="etp flat" id="etp"><div class="etp-f">
+    ${titulo}
     <div class="pl">
       <aside class="pl-cj" aria-label="El encargo">
         <div class="cj-r cj-top">
-          <span class="tech eb">Un proyecto, cinco etapas</span>
-          <h2>${esc(p.subtitulo).replace(/\S+-\S+/, (t) => `<span style="white-space:nowrap">${t}</span>`)} ${esc(p.titulo)}</h2>
+          ${si(!titulo, '<span class="tech eb">Un proyecto, cinco etapas</span>')}
+          <${titulo ? "h3" : "h2"}>${esc(p.subtitulo).replace(titulo ? /(del )?\S+-\S+/ : /\S+-\S+/, (t) => `<span style="white-space:nowrap">${t}</span>`)} ${esc(p.titulo)}</${titulo ? "h3" : "h2"}>
           <p class="where tech">${esc([escuela, p.lugar].filter(Boolean).join(" · "))}</p>
         </div>
         <div class="cj-r cj-fig" role="group" aria-label="Cifras de la obra">
@@ -34,6 +36,7 @@ export function metodo(p) {
         <button type="button" class="cj-r pl-more tech" id="etMore" aria-expanded="false" aria-controls="etFicha"><i aria-hidden="true"></i><span>Datos del encargo</span></button>
         <div class="pl-fi" id="etFicha" role="region" aria-label="Datos del encargo">
           <button type="button" class="pl-x tech" id="etClose" tabindex="-1">Cerrar</button>
+          ${si(intro, `<p class="pl-in">${intro}</p>`)}
           <dl>
             ${filas.map(([t, x]) => `<div><dt class="tech">${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join("\n            ")}
           </dl>

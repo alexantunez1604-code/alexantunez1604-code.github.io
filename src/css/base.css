@@ -20,6 +20,7 @@
   --out:cubic-bezier(.2,.7,.2,1); --ease:cubic-bezier(.4,0,.2,1);
   color-scheme:light;
 }
+@media (min-width:960px){:root{--mar:calc(100vw/24);--lim:100vw}}          /* margen de un tercio en todo el sitio, como en el inicio */
 @media (min-width:1800px){:root{--fs-m:15px;--fs-b:16px}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--cab) + 16px);-webkit-text-size-adjust:100%}

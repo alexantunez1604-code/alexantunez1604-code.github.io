@@ -383,3 +383,12 @@ De 3/4 quedan resueltas todas salvo E6-10. Pendientes:
 Alex señaló dos franjas vacías a los costados en una ventana de unos 2030 px. Causa: el contenido tenía un tope de 1440 px. Las auditorías no lo vieron porque las capturas llegaban solo a 1920 px. Ahora el ancho crece hasta 2240 px, y con él los titulares, las fotografías, el visor y la mesa de La Huaraca; hasta 1500 px no cambia.
 
 Consulta puntual a Codex, pedida por Alex y sin calificación: la observación es válida y la propuesta la resuelve. Se aplicaron sus tres ajustes: nombre de portada limitado por la altura de la ventana, texto secundario un punto mayor desde 1800 px y mesa de La Huaraca más alta en pantallas altas. Una prueba nueva recorre seis páginas en cinco tamaños, de 1560 a 2560 px.
+
+### Nuevo Inicio, según los bocetos de Alex (sin auditoría de Codex)
+Siete láminas de 24 × 12 tercios con margen de un tercio: portada, La Huaraca, Bicameralidad, Casa H y Gocta en simetría, Las Lagunas invertida, cinta de modelos con archivo, y paisaje con contacto. Medidas en `src/css/inicio.css`; la cinta, en `src/js/cinta.js`.
+
+- **Por debajo de 960 px** las piezas pasan a una columna. La Huaraca queda fija desde 1200 px de ancho; antes va en secuencia vertical.
+- **Entre 960 y 1359 px** las fotos 3 y 5 ceden tercio y medio para que sus textos sigan legibles.
+- **Cinta:** avanza sola, se pausa con su botón (y lo recuerda), espera al señalar o al llegar con el teclado, se arrastra y empieza quieta con movimiento reducido.
+- **Textos que las láminas no mostraban:** se conservan todos.
+- `hechos.json`: solo cambian las imágenes de Casa H y Gocta en el Inicio; ahora son vistas nuevas de los mismos modelos.

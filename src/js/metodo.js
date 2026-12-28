@@ -12,7 +12,7 @@ if (etp) {
   /* cuánto ha entrado cada hoja (0 a 1). Con MANDA ya domina la mesa: desde ahí es la etapa activa, la del índice y la que responde */
   const MANDA = 0.5, entra = (v, k) => (k ? 1 - (1 - cl((v - (k - 0.25)) / 0.7)) ** 3 : 1), CAMBIO = [0, 1, 2, 3, 4].map((k) => (k ? k - 0.25 + 0.7 * (1 - Math.cbrt(1 - MANDA)) : 0)).concat(5);
   const marco = etp.firstElementChild, hojas = todos(".pl-st", etp), S = hojas.length, lis = todos("#etNav li", etp), bot = todos("#etNav button", etp), pares = todos(".pl-pairs .pr", etp);
-  const sello = etp.querySelector(".pl-stamp"), mas = $("etMore"), fi = $("etFicha"), xb = $("etClose"), mq = matchMedia("(min-width:960px) and (min-height:660px)");
+  const sello = etp.querySelector(".pl-stamp"), mas = $("etMore"), fi = $("etFicha"), xb = $("etClose"), mq = matchMedia(`(min-width:${document.body.classList.contains("p-inicio") ? 1200 : 960}px) and (min-height:660px)`);
   let modo = "", actual = -1, s = 0, meta = 0, cuadro = 0, io = null, vista = null, relojes = [];
   const activa = (a) => { lis.forEach((l, k) => { l.classList.toggle("on", k === a); l.classList.toggle("ok", k < a); }); bot.forEach((b, k) => b.setAttribute("aria-pressed", k === a)); };
   etp.style.setProperty("--tramo", S * TRAMO + "px");
@@ -40,7 +40,7 @@ if (etp) {
       if (eo[k] <= 0) { h.style.visibility = "hidden"; return; }
       const d = eo.slice(k + 1).reduce((a, x) => a + x, 0), en = quieto ? 0 : 1 - eo[k], st = h.style;
       st.visibility = "visible"; st.opacity = Math.min(1, eo[k] * 3).toFixed(3);
-      st.transform = `translate(calc(${(en * 58).toFixed(2)}% - ${(d * 18).toFixed(1)}px),calc(${(en * 16).toFixed(2)}% - ${(d * 24).toFixed(1)}px)) rotate(${(en * 5.5).toFixed(2)}deg)`;
+      st.transform = `translate(calc(${(en * 58).toFixed(2)}% - ${d.toFixed(3)}*var(--dx,18px)),calc(${(en * 16).toFixed(2)}% - ${d.toFixed(3)}*var(--dy,24px))) rotate(${(en * 5.5).toFixed(2)}deg)`;
       st.setProperty("--en", en.toFixed(3)); st.setProperty("--en2", Math.min(1, en * 1.6).toFixed(3)); st.setProperty("--dim", Math.min(d, 2.2).toFixed(3));
     });
     const a = CAMBIO.findLastIndex((c, k) => k < S && c <= v);

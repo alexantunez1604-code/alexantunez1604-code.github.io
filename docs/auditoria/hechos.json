@@ -9,11 +9,11 @@
  "paginas": { "": [
    {
     "respaldo": "nuevo",
-    "fila": [ "en Proyectos seleccionados", "ficha=/proyectos/casa-h/", "imagen=/img/cub-casa-h.webp", "alt=Modelo de diseño de Casa H.", "Casa H", "Encargo particular", "Proyecto y modelo · 2024" ]
+    "fila": [ "en Proyectos seleccionados", "ficha=/proyectos/casa-h/", "imagen=/img/sil-casa-h.webp", "alt=Modelo de diseño de Casa H.", "Casa H", "Encargo particular", "Proyecto y modelo · 2024" ]
    },
    {
     "respaldo": "nuevo",
-    "fila": [ "en Proyectos seleccionados", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/cub-gocta-1b.webp", "alt=Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura.", "Gocta Andes Lodge", "Módulos 1A y 1B", "Modelado y coordinación BIM · 2025" ]
+    "fila": [ "en Proyectos seleccionados", "ficha=/proyectos/gocta-andes-lodge/", "imagen=/img/sil-gocta-1b.webp", "alt=Modelo BIM del Módulo 1B de Gocta Andes Lodge, con cubierta, muros y estructura.", "Gocta Andes Lodge", "Módulos 1A y 1B", "Modelado y coordinación BIM · 2025" ]
    },
    {
     "respaldo": "nuevo",

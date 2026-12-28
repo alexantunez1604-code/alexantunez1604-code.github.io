@@ -9,7 +9,7 @@ export default {
   naturaleza: "Proyecto propio",
   estado: null,
   recorrido: ["diseno", 1],
-  inicio: 1,
+  inicio: 2,
   resumen: "Encargo independiente {{frase:cliente}}. {{frase:modelo}}",
   participacion: { cargo: null, alcance: "Proyecto y modelo." },
   creditos: [["Proyecto y modelo","Alexander Antúnez"]],

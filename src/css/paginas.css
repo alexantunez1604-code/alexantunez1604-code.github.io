@@ -1,27 +1,4 @@
 /* Composición propia de cada página */
-/* inicio */
-.acc-arch{background:var(--hoja-2)}
-/* franja del Archivo: encabezado, disciplinas en cuatro columnas y biblioteca, cada una bajo su línea */
-.per h2{font-size:var(--fs-h2)}
-.aa-l ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--cal)}
-.aa-l a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0 var(--e3);border-top:1px solid var(--linea-2);text-decoration:none;font:500 var(--fs-h5)/1.15 var(--serif);transition:color .2s}
-.aa-l a:hover{color:var(--acento)}
-.aa-l i{font:400 var(--fs-b)/1 var(--sans);color:var(--tinta-2);font-variant-numeric:tabular-nums}
-.aa-b{margin-top:var(--e3);padding-top:var(--e3);border-top:1px solid var(--tinta);align-items:start;text-decoration:none}
-.aa-n{grid-column:span 6;display:grid;gap:10px;color:var(--tinta-2)}
-.aa-n b{font:500 var(--fs-h3)/1.02 var(--serif);color:var(--tinta);max-width:12ch;transition:color .2s}
-.aa-i{grid-column:7/-1;background:var(--modelo)}
-.aa-i img{width:100%;aspect-ratio:2/1;object-fit:contain}
-.aa-b:hover b{color:var(--acento)}
-.per-t{grid-column:span 8}
-.per .cita{max-width:18ch}
-.per-d{grid-column:9/-1;align-self:start;padding-top:calc(var(--fs-h2)*.198 - 8px);display:grid;gap:var(--e2)}
-.per{padding-bottom:0}
-.per .pano{margin-top:var(--sep)}
-.pano{overflow:hidden;background:var(--hoja-2)}
-.pf img{width:100%;height:clamp(260px,34vw,780px);object-fit:cover;object-position:56% 50%}
-.pano figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-block:18px;font-size:var(--fs-m);color:var(--tinta-2)}
-.frase{font:italic 500 var(--fs-h4)/1.1 var(--serif);color:var(--tinta)}
 /* figuras isométricas: columna de información, columna de objeto y pie; en tarjeta estrecha se apilan. El ancho que manda es el de la tarjeta */
 .fig{container-type:inline-size}
 .m-fig{display:grid;grid-template:auto minmax(0,1fr) minmax(51px,auto)/minmax(0,33fr) minmax(0,67fr);column-gap:20px;height:clamp(330px,33vw,620px);padding:18px 20px 14px;background:var(--blanco);border:1px solid var(--linea);overflow:hidden;isolation:isolate}
@@ -316,10 +293,8 @@ html:not(.js) :is(.fil,.res .vis){display:none}
   .mo-t{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start}
 }
 @media (max-width:900px){
-  .aa-n,.aa-i,.per-t,.per-d,.fre-t,.fre-d,.pla,.fh-t,.fh-r,.pe-h h1,.pe-t,.con-t,.enc,.bg h3,.bg header p,.fil-b,.fil-s,.fil-d{grid-column:1/-1!important;order:0!important;grid-row:auto}
-  .per-d,.pe-t,.enc{margin-top:var(--e4)}
-  .aa-l ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .aa-i{margin-top:var(--e3)}
+  .fre-t,.fre-d,.pla,.fh-t,.fh-r,.pe-h h1,.pe-t,.con-t,.enc,.bg h3,.bg header p,.fil-b,.fil-s,.fil-d{grid-column:1/-1!important;order:0!important;grid-row:auto}
+  .pe-t,.enc{margin-top:var(--e4)}
   .fh-r{margin-top:var(--e2)}
   .fh-a{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2) var(--cal);margin-top:var(--e3)}
   .fd-m{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2) var(--cal)}
@@ -358,7 +333,6 @@ html:not(.js) :is(.fil,.res .vis){display:none}
   .gal,.lam,.gal:has(>:nth-child(4):last-child),.lam:has(>:nth-child(3):last-child),[data-vista=galeria],.pasos,.ses-c{grid-template-columns:minmax(0,1fr)}
   .bls,.bg-dis .bls,.bp .bls.bls{grid-template-columns:minmax(0,1fr);gap:var(--e3)}
   .fre-d.fre-d,.bib-q{grid-template-columns:minmax(0,1fr)}
-  .aa-l a{padding-bottom:14px}
   .ix ul{gap:0 var(--e3)}
   .ses-c{padding-left:0}
   .fh-a{grid-template-columns:minmax(0,1fr);gap:12px}

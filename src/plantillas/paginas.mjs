@@ -19,57 +19,85 @@ const mayus = (t) => t[0].toUpperCase() + t.slice(1);
 const N = (n) => Number(n).toLocaleString("en-US");
 const cuenta = (D, campo) => { const c = new Map(); D.proyectos.forEach((p) => [p[campo]].flat().filter(Boolean).forEach((v) => c.set(v, (c.get(v) || 0) + 1))); return c; };
 
-/* ---------- inicio ---------- */
+/* ---------- inicio ----------
+   Siete láminas de 24 × 12 tercios, según los bocetos de Alex. q: pieza colocada por su línea base; --x y --y van en tercios. c: Cormorant; b: Barlow; d: dato; r: alineada a la derecha.
+   En pantallas angostas las piezas vuelven al flujo normal y --x, --y no cuentan (src/css/inicio.css) */
+const SILUETA = { "casa-h": "sil-casa-h.webp", "gocta-andes-lodge": "sil-gocta-1b.webp" };
+const PASARELA = ["hotel-tucan", "casa-nilo", "pumarrinri-banos", "mastil-2", "gocta-1a", "casa-h", "plantilla-jjcc", "pumarrinri-mod3a", "casa-violeta", "gocta-1b"];
 export function inicio(D) {
   const S = D.SITIO, sel = portadas(D), dis = cuenta(D, "disciplinas"), pum = D.proyectos.find((p) => p.slug === "pumarrinri-amazon-lodge"), hua = D.proyectos.find((p) => p.slug === "la-huaraca"), tuq = D.proyectos.find((p) => p.slug === "paisaje-costero-tuquillo"), M = Object.values(D.modelos);
-  /* composición: anchos distintos por fila */
-  const cl = ["s8", "s4", "s4", "s8"], sz = "(max-width:800px) 92vw, 62vw";
+  const xy = (x, y) => `style="--x:${x};--y:${y}"`, lugar = (m) => PASARELA.indexOf(m.slug) + 1 || 99;
+  const caso = (p, i) => { const par = i === 1 || i === 2, x = [18, 1, 13, 1][i], s = par && SILUETA[p.slug]; return `<article class="cs cs-${["f", "a", "b", "d"][i]}${si(par, " cs-m")}"><a href="/proyectos/${p.slug}/">
+      <div class="cs-i${si(!p.portada.src, " tj-d")}">${s ? img({ src: s, alt: p.portada.alt }, { sizes: "(max-width:599px) 92vw, 42vw" }) : portada(p, D, { sizes: par ? "(max-width:599px) 92vw, 42vw" : "(max-width:959px) 92vw, 67vw" })}</div>
+      <h3 class="q c" ${xy(x, 10)}>${esc(p.titulo)}</h3><p class="q b" ${xy(x, 10.625)}>${esc(p.subtitulo)}</p><p class="q b d" ${xy(x, 11)}>${esc([aporte(p), p.periodo?.etiqueta].filter(Boolean).join(" · "))}</p></a></article>`; };
+  /* todas las siluetas ocupan un área parecida: se compara la forma de cada edificio, no su escala real */
+  const paso = (m) => { const f = img({ src: `cin-${m.slug}.webp`, alt: "" }, { sizes: "(max-width:959px) 60vw, 25vw" }), [, w, h] = f.match(/width="(\d+)" height="(\d+)"/).map(Number), p = D.proyectos.find((q) => q.bloques.some((b) => b.tipo === "modelos" && b.slugs.includes(m.slug)));
+    return `<li style="--w:${(Math.sqrt(118000 * w / h) / 80).toFixed(3)}"><a data-modelo="${m.slug}" href="/proyectos/${p.slug}/"><span>${esc(m.title + (m.g === "inf" ? " · " + m.proj : ""))}</span>${f}</a></li>`; };
   return pagina(D, { ruta: "/", clase: "p-inicio", js: "inicio", cuerpo: `
-<section class="hero hx" aria-label="Presentación">
+<section class="hero hx lz" aria-label="Presentación"><div class="tb">
   <figure class="hx-stage" id="h3stage"><div class="hx-view" id="h3view">
-    <img class="hx-poster" src="/img/hero-3d.webp" srcset="/img/hero-3d-640.webp 640w, /img/hero-3d-900.webp 900w, /img/hero-3d-1200.webp 1200w, /img/hero-3d.webp 1600w" sizes="(max-width:900px) 92vw, 48vw" width="1600" height="1412" fetchpriority="high" alt="Módulo 3A del ${esc(`${pum.titulo}, ${pum.frases.habitaciones}: ${pum.frases.terreno}`)}, con cubierta a dos aguas y un camino de acceso.">
+    <img class="hx-poster" src="/img/hero-3d.webp" srcset="/img/hero-3d-640.webp 640w, /img/hero-3d-900.webp 900w, /img/hero-3d-1200.webp 1200w, /img/hero-3d.webp 1600w" sizes="(max-width:959px) 92vw, 42vw" width="1600" height="1412" fetchpriority="high" alt="Módulo 3A del ${esc(`${pum.titulo}, ${pum.frases.habitaciones}: ${pum.frases.terreno}`)}, con cubierta a dos aguas y un camino de acceso.">
     <canvas id="h3cv" aria-label="Modelo 3D del Módulo 3A. Se puede girar arrastrando; la barra vertical lo abre en cuatro niveles." role="img"></canvas>
     <div class="hx-tip" id="h3tip" hidden><b></b><span></span></div>
-  </div><button class="hx-giro" id="h3giro" type="button" hidden>Pausar giro</button></figure>
-  <div class="hx-ov ancho">
+  </div></figure>
+  <div class="hx-ov">
     <div class="hx-id">
-      <h1><span class="nm1">Alexander</span> <span class="nm2">Antúnez</span></h1>
-      <p class="hx-fr">Del dibujo al modelo y del modelo a la obra.</p>
-      <p class="hx-rol">${S.cargo}. Bachiller en Arquitectura. ${S.ciudad}.</p>
-      <p class="hx-cta"><a class="bot bot-c" href="/proyectos/">Explorar proyectos</a><a class="bot" href="/archivo/">Archivo completo</a></p>
+      <p class="hx-fr q c" ${xy(1, 5.25)}>Del dibujo al modelo y del modelo a la obra.</p>
+      <h1 class="q c" ${xy(1, 9)}><span class="nm1">Alexander</span> <span class="nm2">Antúnez</span></h1>
+      <p class="hx-rol q b" ${xy(1, 9.75)}>${S.cargo}. Bachiller en Arquitectura. ${S.ciudad}.</p>
+      <p class="hx-cta"><a class="bot bot-c" href="/proyectos/">Explorar proyectos</a><a class="bot" href="/archivo/">Archivo completo</a><a class="bot" href="/bim/">Biblioteca BIM</a></p>
     </div>
-    <p class="hx-cap"><a href="/proyectos/${pum.slug}/"><b>Módulo 3A · ${esc(pum.titulo)}</b></a><span>${esc(pum.creditos.map((c) => c.join(": ")).join(" · "))}</span></p>
+    <p class="hx-cap"><a href="/proyectos/${pum.slug}/"><b>Módulo 3A · ${esc(pum.titulo)}</b></a><span>${pum.creditos.map((c) => esc(c.join(": "))).join("<i> · </i><br>")}</span></p>
+    <button class="hx-giro" id="h3giro" type="button" hidden>Pausar giro</button>
     <div class="hx-bar" id="xbar" inert>
       <p class="hx-hint" aria-hidden="true">Despiece</p>
       <div class="hx-rail" id="xrail" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Despiece del modelo en niveles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="hx-line"></span><span class="hx-fill" id="xfill"></span><span class="hx-knob" id="xknob"></span></div>
       <ol class="hx-lv" id="xlv" inert aria-label="Niveles del modelo"></ol>
     </div>
   </div>
+</div></section>
+
+<section class="lz metodo" id="metodo" aria-labelledby="t-met">
+  ${metodo(hua, `<h2 id="t-met" class="q c" ${xy(1, 1.5)}>Un proyecto, cinco etapas</h2>
+    <p class="q b d r lz-a" ${xy(23, 1.5)}><a href="/proyectos/${hua.slug}/">Ver el proyecto completo</a><a href="#archivo">Seguir al archivo</a></p>`,
+    `Del boceto a la estructura montada: lo que se dibujó, contrastado con lo que se construyó. ${esc(hua.portada.pie)}`)}
 </section>
 
-<section class="sec" aria-labelledby="t-sel"><div class="ancho">
-  <header class="st"><h2 id="t-sel">Proyectos seleccionados</h2><a class="mas" href="/proyectos/">Ver todos los casos</a></header>
-  <div class="sel">${sel.map((p, i) => tarjeta(p, D, { clase: cl[i], sizes: sz, nota: [aporte(p), p.periodo?.etiqueta].filter(Boolean).join(" · ") })).join("")}</div>
+<section class="lz sele" id="seleccion" aria-labelledby="t-sel">
+  <div class="tb">
+    <h2 id="t-sel" class="q c" ${xy(1, 2)}>Proyectos seleccionados</h2>
+    <p class="q b d lz-a" ${xy(18, 2)}><a href="/proyectos/">Ver todos los casos</a></p>
+    ${sel.slice(0, 1).map((p) => caso(p, 0)).join("")}
+  </div>
+  <div class="tb tb-2">${sel.slice(1, 3).map((p, i) => caso(p, i + 1)).join("")}</div>
+  ${sel.slice(3).map((p) => `<div class="tb">${caso(p, 3)}</div>`).join("")}
+</section>
+
+<section class="lz biar" aria-label="Biblioteca BIM y archivo"><div class="tb">
+  <h2 id="biblioteca-bim" class="q c" ${xy(1, 2)}>Biblioteca BIM interactiva</h2>
+  <p class="q b d lz-a" ${xy(13, 2)}><a href="/bim/">${mayus(letras(M.length))} modelos de Revit para recorrer en 3D</a></p>
+  <button class="q b d r cin-b" id="cinB" type="button" ${xy(23, 2)} hidden>Pausar la cinta</button>
+  <div class="cin" id="cin" role="group" aria-labelledby="biblioteca-bim"><ul>${[...M].sort((a, b) => lugar(a) - lugar(b)).map(paso).join("")}</ul></div>
+  <div class="arc" id="archivo">
+    <h2 class="q c" ${xy(1, 9)}>Archivo completo</h2>
+    <p class="q b d arc-p" ${xy(13, 9)}>${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p>
+    <p class="q b d r lz-a" ${xy(23, 9)}><a href="/archivo/">Abrir el archivo</a></p>
+    <nav aria-label="Archivo por disciplina"><ul class="arc-l">${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}</ul></nav>
+  </div>
 </div></section>
 
-<section class="sec metodo" id="metodo" aria-labelledby="t-met"><div class="ancho">
-  <header class="st"><h2 id="t-met">Un proyecto, cinco etapas</h2><div class="st-d"><p>Del boceto a la estructura montada: lo que se dibujó, contrastado con lo que se construyó. ${esc(hua.portada.pie)}</p><p class="st-a"><a class="mas" href="/proyectos/${hua.slug}/">Ver el proyecto completo</a><a class="mas" href="#archivo">Seguir al archivo</a></p></div></header>
-  ${metodo(hua)}
+<section class="lz fin" aria-label="Paisaje y contacto"><div class="tb">
+  <figure class="pano" id="paisaje">${img({ src: "tq-panorama.webp", alt: "Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al fondo, con el trazo a línea superpuesto." }, { sizes: "(max-width:959px) 160vw, 100vw" })}</figure>
+  <h2 class="q c fin-f" ${xy(1, 5.375)}>Dibujo para entender el lugar; <br>modelo para comprobar que se construye.</h2>
+  <p class="q b d r fin-c" ${xy(23, 5.375)}><em>Primero el lugar.</em> <span>Render de paisaje · <a href="/proyectos/${tuq.slug}/">${esc(tuq.titulo)}</a></span></p>
+  <div class="fin-o" id="contacto">
+    <h2 class="q c" ${xy(1, 9)}>Cuéntame tu proyecto</h2>
+    <p class="q b lz-a" ${xy(1, 10.14)}><a href="/perfil/">Sobre mí</a></p>
+    <p class="q b d fin-p" ${xy(1, 11)}>Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima. <a href="/perfil/">Perfil y trayectoria</a></p>
+    <p class="q b fin-t" ${xy(13, 9)}>Escríbeme con el tipo de encargo, la ubicación y el plazo previsto.</p>
+    <p class="fin-b"><a class="bot bot-c" href="/contacto/">Escribir</a><a class="bot" href="/proyectos/">Explorar proyectos</a></p>
+  </div>
 </div></section>
-
-<section class="sec acc-arch" id="archivo" aria-labelledby="t-arc"><div class="ancho">
-  <header class="st"><h2 id="t-arc">Archivo completo</h2><div class="st-d"><p>${D.proyectos.length} registros: proyectos, obras, concursos, investigación y docencia, con sus créditos y sus pruebas.</p><p><a class="bot bot-c" href="/archivo/">Abrir el archivo</a></p></div></header>
-  <nav class="aa-l" aria-label="Archivo por disciplina"><ul>${D.DISCIPLINAS.filter((d) => dis.get(d)).map((d) => `<li><a href="/archivo/?disciplina=${slug(d)}"><span>${d}</span><i>${dis.get(d)}</i></a></li>`).join("")}</ul></nav>
-  <a class="aa-b rej" href="/bim/"><span class="aa-n"><b>Biblioteca de modelos BIM</b><span>${mayus(letras(M.length))} modelos de Revit para recorrer en 3D.</span></span><span class="aa-i">${img({ src: `cub-${M[0].slug}.webp`, alt: "" }, { sizes: "(max-width:900px) 92vw, 48vw" })}</span></a>
-</div></section>
-
-<section class="sec per" aria-labelledby="t-per"><div class="ancho rej">
-  <div class="per-t"><h2 id="t-per" class="cita">Dibujo para entender el lugar; modelo para comprobar que se construye.</h2></div>
-  <div class="per-d"><p>Soy bachiller en Arquitectura por la UNI, en proceso de titulación, y he coordinado proyectos BIM y obras en Lima.</p><p class="st-a"><a class="mas" href="/perfil/">Perfil y trayectoria</a><a class="mas" href="/proyectos/${tuq.slug}/">${esc(tuq.titulo)}</a></p></div>
-</div>
-<figure class="pano" id="paisaje"><div class="pf">${img({ src: "tq-panorama.webp", alt: "Render al atardecer de una cubierta ligera sobre una playa, con una plataforma larga y una cadena de cerros al fondo, con el trazo a línea superpuesto." }, { sizes: "(max-width:600px) 267vw, (max-width:1000px) 148vw, 100vw" })}</div>
-  <figcaption class="ancho"><span class="frase">Primero el lugar.</span><span>Render de paisaje</span></figcaption></figure></section>
-<div id="contacto">${cierre()}</div>
 <script type="application/json" id="anclas">${JSON.stringify(D.ANCLAS)}</script>` });
 }
 

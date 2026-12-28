@@ -9,7 +9,7 @@ export default {
   naturaleza: "Colaboración profesional",
   estado: null,
   recorrido: ["bim", 2],
-  inicio: 2,
+  inicio: 3,
   resumen: "Dos módulos del conjunto: el 1B, con {{frase:estructura}} y {{frase:uniones}}; y el 1A, que {{frase:fase}} de lo nuevo.",
   participacion: { cargo: null, alcance: "Modelado y coordinación BIM. Coordinación con JJCC Ingenieros para resolver incompatibilidades." },
   creditos: [["Proyecto","Bienestudio Arquitectura"],["Modelado y coordinación BIM","Alexander Antúnez"]],

@@ -81,7 +81,7 @@ export function createHero(opts){
     if(!ready)return;
     var asp=camera.aspect,t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),r=Math.max(size.x,size.z)*.5;
     /* cerrado: el volumen ocupa cerca de la mitad de la altura y cabe a lo ancho en pantallas angostas */
-    home.d=Math.max((r*1.28)/t,(r*1.45)/(t*Math.max(.3,asp)));
+    home.d=Math.max((r*1.28)/t,(r*(Math.abs(asp-1)<.05?1.28:1.45))/(t*Math.max(.3,asp)));   /* en el círculo del inicio el volumen casi toca el borde */
     /* abierto: alto de la pila y radio en planta, vistos a unos 20° */
     var el=THREE.MathUtils.degToRad(20),rxz=Math.hypot(size.x,size.z)*.5*.92;
     var halfV=((stackTop-lowY)*.5*Math.cos(el)+rxz*Math.sin(el))*1.05,halfH=rxz*1.05;

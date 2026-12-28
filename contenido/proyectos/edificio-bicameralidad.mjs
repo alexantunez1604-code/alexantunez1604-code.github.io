@@ -9,7 +9,7 @@ export default {
   naturaleza: "Experiencia de obra",
   estado: null,
   recorrido: ["obra-presupuestos", 2],
-  inicio: 4,
+  inicio: 1,
   resumen: "{{frase:giro}} ante el comitente.",
   participacion: { cargo: "Coordinador de proyecto", alcance: "Drywall, acabados e instalaciones sanitarias. Informes técnicos de adicionales, metrados y presupuestos." },
   creditos: [["Empresa", { nombre: "Fractal Construcciones Generales", corto: "Fractal" }], ["Comitente", "Unidad Ejecutora de la Bicameralidad (UEB)"]],

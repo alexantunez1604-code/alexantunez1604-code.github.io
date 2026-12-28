@@ -9,7 +9,7 @@ export default {
   naturaleza: "Experiencia de obra",
   estado: null,
   recorrido: ["obra-presupuestos", 1],
-  inicio: 3,
+  inicio: 4,
   resumen: "Coordinación de obra de {{cuenta:casas|letras}} viviendas {{frase:tipo}}, y su as-built en Revit.",
   participacion: { cargo: "Coordinador de obra", alcance: "Coordinación en obra, metrados para valorizaciones, control de avance y modelado as-built." },
   creditos: [["Empresa", "BERMEZ"]],

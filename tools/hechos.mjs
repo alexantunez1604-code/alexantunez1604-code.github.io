@@ -24,7 +24,7 @@ export function arbol(html) {
 }
 const andar = (n, f, padre, sup = []) => { if (typeof n === "string") return; f(n, padre, sup); n.h.forEach((h) => andar(h, f, n, [...sup, n])); };
 export const hojas = (n) => { const l = []; const v = (e) => { l.push(...(e.a || [])); e.h.forEach((h) => (typeof h === "string" ? l.push(h) : v(h))); }; v(n); return l; };
-const esFila = (n, p) => (n.t === "div" && p?.t === "dl") || /(^| )(num|fg|cr|m-fig|bl|mo|ten|oxa|pr-f|ar|tj|ft|fp|dias)( |$)/.test(n.c) || (n.t === "li" && /pasos|fn|fre/.test(p?.c || "")) || (n.t === "details" && p?.c === "ses") || (n.t === "article" && n.at?.["data-empleador"]);
+const esFila = (n, p) => (n.t === "div" && p?.t === "dl") || /(^| )(num|fg|cr|m-fig|bl|mo|ten|oxa|pr-f|ar|tj|cs|ft|fp|dias)( |$)/.test(n.c) || (n.t === "li" && /pasos|fn|fre/.test(p?.c || "")) || (n.t === "details" && p?.c === "ses") || (n.t === "article" && n.at?.["data-empleador"]);
 /* a quién pertenece una fila: el proyecto de su tarjeta o, si no, el título de su sección. Las tarjetas relacionadas se
    guardan aparte: comprueban sus datos, pero no prueban el contenido de la ficha que las muestra */
 const duenio = (sup) => { for (const s of [...sup].reverse()) { if (s.t === "aside") { if (/(^| )rel( |$)/.test(s.c)) return "en relacionados"; if (/(^| )pl-cj( |$)/.test(s.c)) return "en el cajetín del Método"; } if (/(^| )(pr-f|tj|mo)( |$)/.test(s.c)) { const f = hojas(s).find((x) => x.startsWith("ficha=")); if (f) return "en " + f; } if (s.t === "section") { let t; andar(s, (n) => { if (!t && /^h[1-3]$/.test(n.t)) t = hojas(n).join(" "); }); if (t) return "en " + t; } } return "en la cabecera"; };
